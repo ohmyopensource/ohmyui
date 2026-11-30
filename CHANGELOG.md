@@ -57,6 +57,15 @@ number.
   back where it was. The footer takes projected content or confirm and cancel
   buttons that emit `confirmed`. Below 480px the centered modal becomes a
   bottom sheet.
+- Skeleton (`ohmyui-skeleton`): placeholders in the shape of the content that
+  is loading (lines of text with a shorter last line, circles, rectangles,
+  buttons and badges) in four sizes and five radii, in a column or a row. They
+  animate with a shimmer, a pulse or a wave, or give way to a spinner, and
+  screen readers hear one loading message in the current language. With
+  reduced motion the shimmer and the wave become a slow pulse.
+- SkeletonIfDirective (`*ohmyuiSkeleton`): shows a skeleton template, or three
+  lines of text, while a condition is true, and the element once it turns
+  false.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

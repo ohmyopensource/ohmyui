@@ -1,0 +1,290 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file skeleton.css
+ * @description Styles of SkeletonComponent (`ohmyui-skeleton`): the column or
+ * row of placeholders, the five shapes in four sizes, the corner radii, the
+ * shimmer, pulse and wave animations and the spinner. With reduced motion the
+ * shimmer and the wave become a slow pulse and the spinner turns slower.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-skeleton-base: var(--ohmyui-color-neutral-200);
+  --ohmyui-skeleton-highlight: var(--ohmyui-color-neutral-100);
+  --ohmyui-skeleton-spinner-track: var(--ohmyui-color-neutral-200);
+  --ohmyui-skeleton-spinner-accent: var(--ohmyui-color-primary-dark);
+  --ohmyui-skeleton-gap: var(--ohmyui-spacing-2-5);
+  --ohmyui-skeleton-text-height-sm: 0.7em;
+  --ohmyui-skeleton-text-height-md: 0.9em;
+  --ohmyui-skeleton-text-height-lg: 1.2em;
+  --ohmyui-skeleton-circle-sm: var(--ohmyui-spacing-7);
+  --ohmyui-skeleton-circle-md: var(--ohmyui-spacing-11);
+  --ohmyui-skeleton-circle-lg: var(--ohmyui-spacing-16);
+  --ohmyui-skeleton-rect-sm: var(--ohmyui-spacing-20);
+  --ohmyui-skeleton-rect-md: 160px;
+  --ohmyui-skeleton-rect-lg: 260px;
+  --ohmyui-skeleton-button-width-sm: 72px;
+  --ohmyui-skeleton-button-width-md: var(--ohmyui-spacing-24);
+  --ohmyui-skeleton-button-width-lg: var(--ohmyui-spacing-32);
+  --ohmyui-skeleton-badge-height: 22px;
+  --ohmyui-skeleton-badge-width: var(--ohmyui-spacing-14);
+  --ohmyui-skeleton-spinner-sm: var(--ohmyui-spacing-4);
+  --ohmyui-skeleton-spinner-md: var(--ohmyui-spacing-6);
+  --ohmyui-skeleton-spinner-lg: var(--ohmyui-spacing-9);
+  --ohmyui-skeleton-spinner-full: var(--ohmyui-spacing-12);
+  --ohmyui-skeleton-spinner-border-sm: var(--ohmyui-border-width-sm);
+  --ohmyui-skeleton-spinner-border-md: 3px;
+  --ohmyui-skeleton-spinner-border-lg: var(--ohmyui-border-width-md);
+  --ohmyui-skeleton-shimmer-bg: linear-gradient(
+    100deg,
+    var(--ohmyui-skeleton-base) 30%,
+    var(--ohmyui-skeleton-highlight) 50%,
+    var(--ohmyui-skeleton-base) 70%
+  );
+  --ohmyui-skeleton-wave-bg: linear-gradient(
+    115deg,
+    var(--ohmyui-skeleton-base) 25%,
+    var(--ohmyui-skeleton-highlight) 40%,
+    var(--ohmyui-skeleton-highlight) 60%,
+    var(--ohmyui-skeleton-base) 75%
+  );
+  --ohmyui-skeleton-shimmer-duration: 1.6s;
+  --ohmyui-skeleton-pulse-duration: 1.4s;
+  --ohmyui-skeleton-wave-duration: 1.8s;
+  --ohmyui-skeleton-spin-duration: 0.75s;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-skeleton-base: var(--ohmyui-color-neutral-300);
+  --ohmyui-skeleton-highlight: var(--ohmyui-color-neutral-400);
+  --ohmyui-skeleton-spinner-track: var(--ohmyui-color-neutral-300);
+  --ohmyui-skeleton-spinner-accent: var(--ohmyui-color-primary-light);
+}
+
+/* Base */
+.ohmyui-skeleton {
+  --ohmyui-skeleton-width: 100%;
+  --ohmyui-skeleton-min-width: 0;
+  --ohmyui-skeleton-height: auto;
+  --ohmyui-skeleton-ratio: auto;
+  --ohmyui-skeleton-radius: 0;
+  --ohmyui-skeleton-fill: var(--ohmyui-skeleton-base);
+  --ohmyui-skeleton-fill-size: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ohmyui-skeleton-gap);
+}
+
+/* Label */
+.ohmyui-skeleton__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Item */
+.ohmyui-skeleton__item {
+  display: block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--ohmyui-skeleton-width);
+  min-width: var(--ohmyui-skeleton-min-width);
+  height: var(--ohmyui-skeleton-height);
+  aspect-ratio: var(--ohmyui-skeleton-ratio);
+  border-radius: var(--ohmyui-skeleton-radius);
+  background: var(--ohmyui-skeleton-fill);
+  background-size: var(--ohmyui-skeleton-fill-size);
+}
+
+/* Spinner */
+.ohmyui-skeleton__spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--ohmyui-skeleton-spinner-size);
+  aspect-ratio: 1 / 1;
+  border: var(--ohmyui-skeleton-spinner-border) solid
+    var(--ohmyui-skeleton-spinner-track);
+  border-top-color: var(--ohmyui-skeleton-spinner-accent);
+  border-radius: var(--ohmyui-radius-full);
+  animation: ohmyui-skeleton-spin var(--ohmyui-skeleton-spin-duration) linear
+    infinite;
+}
+
+/* Variants */
+.ohmyui-skeleton--text {
+  --ohmyui-skeleton-height: var(--ohmyui-skeleton-text-height-md);
+}
+.ohmyui-skeleton--circle {
+  --ohmyui-skeleton-width: var(--ohmyui-skeleton-circle-md);
+  --ohmyui-skeleton-ratio: 1 / 1;
+  --ohmyui-skeleton-radius: var(--ohmyui-radius-full);
+}
+.ohmyui-skeleton--rect {
+  --ohmyui-skeleton-height: var(--ohmyui-skeleton-rect-md);
+}
+.ohmyui-skeleton--button {
+  --ohmyui-skeleton-width: auto;
+  --ohmyui-skeleton-min-width: var(--ohmyui-skeleton-button-width-md);
+  --ohmyui-skeleton-height: var(--ohmyui-control-height-md);
+}
+.ohmyui-skeleton--badge {
+  --ohmyui-skeleton-width: auto;
+  --ohmyui-skeleton-min-width: var(--ohmyui-skeleton-badge-width);
+  --ohmyui-skeleton-height: var(--ohmyui-skeleton-badge-height);
+}
+.ohmyui-skeleton--spinner {
+  --ohmyui-skeleton-spinner-size: var(--ohmyui-skeleton-spinner-md);
+  --ohmyui-skeleton-spinner-border: var(--ohmyui-skeleton-spinner-border-md);
+}
+
+/* Sizes */
+.ohmyui-skeleton--text.ohmyui-skeleton--sm {
+  --ohmyui-skeleton-height: var(--ohmyui-skeleton-text-height-sm);
+}
+.ohmyui-skeleton--text.ohmyui-skeleton--lg {
+  --ohmyui-skeleton-height: var(--ohmyui-skeleton-text-height-lg);
+}
+.ohmyui-skeleton--circle.ohmyui-skeleton--sm {
+  --ohmyui-skeleton-width: var(--ohmyui-skeleton-circle-sm);
+}
+.ohmyui-skeleton--circle.ohmyui-skeleton--lg {
+  --ohmyui-skeleton-width: var(--ohmyui-skeleton-circle-lg);
+}
+.ohmyui-skeleton--circle.ohmyui-skeleton--full {
+  --ohmyui-skeleton-width: 100%;
+}
+.ohmyui-skeleton--rect.ohmyui-skeleton--sm {
+  --ohmyui-skeleton-height: var(--ohmyui-skeleton-rect-sm);
+}
+.ohmyui-skeleton--rect.ohmyui-skeleton--lg {
+  --ohmyui-skeleton-height: var(--ohmyui-skeleton-rect-lg);
+}
+.ohmyui-skeleton--rect.ohmyui-skeleton--full {
+  --ohmyui-skeleton-height: 100%;
+}
+.ohmyui-skeleton--button.ohmyui-skeleton--sm {
+  --ohmyui-skeleton-min-width: var(--ohmyui-skeleton-button-width-sm);
+  --ohmyui-skeleton-height: var(--ohmyui-control-height-sm);
+}
+.ohmyui-skeleton--button.ohmyui-skeleton--lg {
+  --ohmyui-skeleton-min-width: var(--ohmyui-skeleton-button-width-lg);
+  --ohmyui-skeleton-height: var(--ohmyui-control-height-lg);
+}
+.ohmyui-skeleton--button.ohmyui-skeleton--full {
+  --ohmyui-skeleton-width: 100%;
+}
+.ohmyui-skeleton--spinner.ohmyui-skeleton--sm {
+  --ohmyui-skeleton-spinner-size: var(--ohmyui-skeleton-spinner-sm);
+  --ohmyui-skeleton-spinner-border: var(--ohmyui-skeleton-spinner-border-sm);
+}
+.ohmyui-skeleton--spinner.ohmyui-skeleton--lg {
+  --ohmyui-skeleton-spinner-size: var(--ohmyui-skeleton-spinner-lg);
+  --ohmyui-skeleton-spinner-border: var(--ohmyui-skeleton-spinner-border-lg);
+}
+.ohmyui-skeleton--spinner.ohmyui-skeleton--full {
+  --ohmyui-skeleton-spinner-size: var(--ohmyui-skeleton-spinner-full);
+  --ohmyui-skeleton-spinner-border: var(--ohmyui-skeleton-spinner-border-lg);
+}
+
+/* Rounded */
+.ohmyui-skeleton--rounded-none {
+  --ohmyui-skeleton-radius: var(--ohmyui-radius-none);
+}
+.ohmyui-skeleton--rounded-sm {
+  --ohmyui-skeleton-radius: var(--ohmyui-radius-sm);
+}
+.ohmyui-skeleton--rounded-md {
+  --ohmyui-skeleton-radius: var(--ohmyui-radius-md);
+}
+.ohmyui-skeleton--rounded-lg {
+  --ohmyui-skeleton-radius: var(--ohmyui-radius-lg);
+}
+.ohmyui-skeleton--rounded-full {
+  --ohmyui-skeleton-radius: var(--ohmyui-radius-full);
+}
+
+/* Loading animations */
+.ohmyui-skeleton--shimmer {
+  --ohmyui-skeleton-fill: var(--ohmyui-skeleton-shimmer-bg);
+  --ohmyui-skeleton-fill-size: 200% 100%;
+}
+.ohmyui-skeleton--shimmer .ohmyui-skeleton__item {
+  animation: ohmyui-skeleton-shimmer var(--ohmyui-skeleton-shimmer-duration)
+    ease-in-out infinite;
+}
+.ohmyui-skeleton--pulse .ohmyui-skeleton__item {
+  animation: ohmyui-skeleton-pulse var(--ohmyui-skeleton-pulse-duration)
+    ease-in-out infinite;
+}
+.ohmyui-skeleton--wave {
+  --ohmyui-skeleton-fill: var(--ohmyui-skeleton-wave-bg);
+  --ohmyui-skeleton-fill-size: 250% 100%;
+}
+.ohmyui-skeleton--wave .ohmyui-skeleton__item {
+  animation: ohmyui-skeleton-shimmer var(--ohmyui-skeleton-wave-duration) linear
+    infinite;
+}
+
+/* Inline */
+.ohmyui-skeleton--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-skeleton-shimmer-bg: var(--ohmyui-skeleton-base);
+    --ohmyui-skeleton-wave-bg: var(--ohmyui-skeleton-base);
+    --ohmyui-skeleton-spin-duration: 1.6s;
+  }
+  .ohmyui-skeleton--shimmer .ohmyui-skeleton__item,
+  .ohmyui-skeleton--wave .ohmyui-skeleton__item {
+    animation: ohmyui-skeleton-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@keyframes ohmyui-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes ohmyui-skeleton-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

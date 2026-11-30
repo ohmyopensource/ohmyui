@@ -51,6 +51,9 @@
     "of": "di",
     "noResults": "Nessun risultato"
   },
+  "skeleton": {
+    "label": "Caricamento contenuto in corso"
+  },
   "tabs": {
     "label": "Navigazione tab"
   }

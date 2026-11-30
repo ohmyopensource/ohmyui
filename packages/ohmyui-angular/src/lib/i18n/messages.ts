@@ -54,6 +54,7 @@ export interface OhmyuiMessages {
     of: string;
     noResults: string;
   };
+  skeleton: { label: string };
   tabs: { label: string };
 }
 
@@ -112,6 +113,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       of: 'of',
       noResults: 'No results',
     },
+    skeleton: {
+      label: 'Loading content',
+    },
     tabs: {
       label: 'Tabs',
     },
@@ -168,6 +172,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       goToPage: 'Vai alla pagina',
       of: 'di',
       noResults: 'Nessun risultato',
+    },
+    skeleton: {
+      label: 'Caricamento contenuto in corso',
     },
     tabs: {
       label: 'Navigazione tab',

@@ -51,6 +51,9 @@
     "of": "of",
     "noResults": "No results"
   },
+  "skeleton": {
+    "label": "Loading content"
+  },
   "tabs": {
     "label": "Tabs"
   }
