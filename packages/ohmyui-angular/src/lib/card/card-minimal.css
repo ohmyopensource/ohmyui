@@ -1,0 +1,58 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file card-minimal.css
+ * @description Styles of CardMinimalComponent (`ohmyui-card-minimal`): the
+ * horizontal layout of the icon tile and the text.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-card-icon-box: var(--ohmyui-spacing-11);
+  --ohmyui-card-icon-radius: var(--ohmyui-radius-md);
+  --ohmyui-card-icon-size: var(--ohmyui-icon-size-xl);
+}
+
+/* Card */
+ohmyui-card {
+  height: 100%;
+}
+
+/* Base */
+.ohmyui-card-minimal {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-4);
+}
+
+/* Text */
+.ohmyui-card-minimal__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1);
+  min-width: 0;
+}
+
+/* Title */
+.ohmyui-card-minimal__title {
+  font-size: var(--ohmyui-font-size-md);
+  font-weight: var(--ohmyui-font-weight-bold);
+  line-height: var(--ohmyui-font-line-height-tight);
+  color: var(--ohmyui-color-text-default);
+}
+
+/* Subtitle */
+.ohmyui-card-minimal__subtitle {
+  font-size: var(--ohmyui-font-size-sm);
+  line-height: var(--ohmyui-font-line-height-snug);
+  color: var(--ohmyui-color-text-muted);
+}

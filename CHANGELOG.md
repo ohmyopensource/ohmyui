@@ -25,6 +25,8 @@ number.
   text and projected content, stacked vertically. Like the other card variants,
   it takes the color, padding, shadow, border and height inputs of Card, and
   its `title` shows no browser tooltip.
+- CardMinimal (`ohmyui-card-minimal`): a compact card with an icon tile next to
+  a title, a subtitle and projected content, for dense layouts.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

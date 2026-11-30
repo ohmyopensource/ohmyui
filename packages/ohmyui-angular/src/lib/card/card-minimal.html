@@ -1,0 +1,47 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file card-minimal.html
+  @description Template of CardMinimalComponent: a card with the icon tile
+  next to the title, the subtitle and the projected content.
+-->
+
+<ohmyui-card
+  [variant]="variant"
+  [padding]="padding"
+  [shadow]="shadow"
+  [bordered]="bordered"
+  [stretchHeight]="stretchHeight"
+  [hoverable]="hoverable"
+  [clickable]="clickable"
+  [mode]="mode"
+  [href]="href"
+  [target]="target"
+  [ariaLabel]="ariaLabel"
+  (clicked)="clicked.emit($event)"
+>
+  <div class="ohmyui-card-minimal">
+    <!-- Icon -->
+    @if (icon) {
+    <ohmyui-card-icon [icon]="icon" [variant]="variant" />
+    }
+
+    <!-- Text -->
+    <div class="ohmyui-card-minimal__text">
+      @if (title) {
+      <span class="ohmyui-card-minimal__title">{{ title }}</span>
+      } @if (subtitle) {
+      <span class="ohmyui-card-minimal__subtitle">{{ subtitle }}</span>
+      }
+      <ng-content />
+    </div>
+  </div>
+</ohmyui-card>
