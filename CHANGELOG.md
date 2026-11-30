@@ -70,6 +70,12 @@ number.
   (`ohmyui-skeleton-list-item`) and SkeletonStat (`ohmyui-skeleton-stat`):
   loading placeholders in the shape of a simple card, of a row of a list with
   an avatar and of a statistic card. Each is one status for screen readers.
+- Accordion (`ohmyui-accordion`): a list of collapsible items, each a button
+  inside a heading with a region for its panel, in eight accent colors, three
+  sizes and three radii. One or several items stay open (`multiple`),
+  `defaultOpenIndex` opens items at start, items can be disabled or carry a
+  badge, and a template can render the panels. The arrow keys, Home and End
+  move between the headers, and a closed panel is out of the tab order.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

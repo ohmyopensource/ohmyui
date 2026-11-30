@@ -14,6 +14,7 @@
  * that are ready to use. Draft components are not exported.
  */
 
+export * from './lib/accordion/accordion';
 export * from './lib/avatar/avatar';
 export * from './lib/badge/badge';
 export * from './lib/button/button';
