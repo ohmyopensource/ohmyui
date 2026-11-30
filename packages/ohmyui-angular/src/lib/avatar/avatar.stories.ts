@@ -11,289 +11,216 @@
 /**
  * @file avatar.stories.ts
  * @description Storybook stories of AvatarComponent: image, initials and icon,
- * the fallback when the image fails, sizes, shapes, colors, rings and statuses.
+ * the fallback when the image fails, sizes, shapes, variants, rings, presence
+ * dots, the clickable avatar and the accessibility notes.
  */
 
 import type { Meta, StoryObj } from '@storybook/angular';
+import { fn } from 'storybook/test';
 import { AvatarComponent } from './avatar';
+
+const portrait =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' fill='%23cfe3ef'/><circle cx='40' cy='32' r='14' fill='%235ba8d4'/><path d='M14 80c2-16 13-26 26-26s24 10 26 26z' fill='%235ba8d4'/></svg>";
 
 const meta: Meta<AvatarComponent> = {
   title: 'Components/Avatar',
   component: AvatarComponent,
   argTypes: {
-    size: { control: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
-    shape: { control: 'select', options: ['circle', 'square'] },
-    status: {
+    size: {
       control: 'select',
-      options: ['none', 'online', 'offline', 'busy'],
+      options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl'],
     },
-    color: {
-      control: 'select',
-      options: ['primary', 'teal', 'success', 'warning', 'error', 'neutral'],
-    },
-    ring: {
+    shape: { control: 'select', options: ['circle', 'rounded', 'square'] },
+    variant: {
       control: 'select',
       options: [
-        'none',
         'primary',
-        'teal',
+        'secondary',
+        'tertiary',
         'success',
         'warning',
         'error',
+        'info',
         'neutral',
-        'white',
       ],
     },
+    dotStatus: {
+      control: 'select',
+      options: ['none', 'online', 'offline', 'busy', 'away'],
+    },
+    ringSize: { control: 'select', options: ['sm', 'md', 'lg'] },
     src: { control: 'text' },
     alt: { control: 'text' },
     name: { control: 'text' },
+    ringColor: { control: 'color' },
+    ariaLabel: { control: 'text' },
+    showRing: { control: 'boolean' },
+    ringGap: { control: 'boolean' },
+    clickable: { control: 'boolean' },
+    clicked: { action: 'clicked' },
   },
+  args: {
+    src: '',
+    alt: '',
+    name: 'Ada Lovelace',
+    size: 'md',
+    shape: 'circle',
+    variant: 'primary',
+    showRing: false,
+    ringSize: 'md',
+    ringColor: '',
+    ringGap: true,
+    dotStatus: 'none',
+    clickable: false,
+    ariaLabel: '',
+    clicked: fn(),
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <ohmyui-avatar
+        [src]="src" [alt]="alt" [name]="name" [size]="size" [shape]="shape"
+        [variant]="variant" [showRing]="showRing" [ringSize]="ringSize"
+        [ringColor]="ringColor" [ringGap]="ringGap" [dotStatus]="dotStatus"
+        [clickable]="clickable" [ariaLabel]="ariaLabel"
+        (clicked)="clicked($event)"
+      ></ohmyui-avatar>
+    `,
+  }),
 };
-
 export default meta;
 type Story = StoryObj<AvatarComponent>;
 
 /* Playground */
+export const Playground: Story = {};
 
-export const Playground: Story = {
-  args: {
-    src: 'https://i.pravatar.cc/150?img=12',
-    size: 'md',
-    shape: 'circle',
-    status: 'none',
-    color: 'primary',
-    ring: 'none',
-  },
-};
-
-/* Content variants */
-
-export const WithImage: Story = {
+/* Content */
+export const Image: Story = {
   name: 'Content / Image',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=12',
-    alt: 'John Doe',
-    size: 'md',
-    shape: 'circle',
-  },
+  args: { src: portrait, size: 'lg' },
 };
-
-export const WithInitials: Story = {
+export const Initials: Story = {
   name: 'Content / Initials',
-  args: { name: 'John Doe', size: 'md', shape: 'circle', color: 'primary' },
+  args: { size: 'lg' },
 };
-
-export const WithIcon: Story = {
-  name: 'Content / Icon fallback',
-  args: { size: 'md', shape: 'circle', color: 'neutral' },
+export const Icon: Story = {
+  name: 'Content / Icon',
+  args: { name: '', size: 'lg' },
 };
-
 export const ImageFallback: Story = {
-  name: 'Content / Image → initials fallback',
-  args: {
-    src: 'https://broken.invalid/img.jpg',
-    name: 'John Doe',
-    size: 'md',
-    shape: 'circle',
-  },
+  name: 'Content / Initials when the image fails',
+  args: { src: 'https://invalid.example/missing.png', size: 'lg' },
 };
 
 /* Sizes */
-
-export const SizeXs: Story = {
-  name: 'Size / XS',
-  args: { src: 'https://i.pravatar.cc/150?img=1', size: 'xs', shape: 'circle' },
-};
-export const SizeSm: Story = {
-  name: 'Size / SM',
-  args: { src: 'https://i.pravatar.cc/150?img=1', size: 'sm', shape: 'circle' },
-};
-export const SizeMd: Story = {
-  name: 'Size / MD',
-  args: { src: 'https://i.pravatar.cc/150?img=1', size: 'md', shape: 'circle' },
-};
-export const SizeLg: Story = {
-  name: 'Size / LG',
-  args: { src: 'https://i.pravatar.cc/150?img=1', size: 'lg', shape: 'circle' },
-};
-export const SizeXl: Story = {
-  name: 'Size / XL',
-  args: { src: 'https://i.pravatar.cc/150?img=1', size: 'xl', shape: 'circle' },
+export const Sizes: Story = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display: flex; align-items: center; gap: 16px">
+        <ohmyui-avatar [name]="name" size="xs" />
+        <ohmyui-avatar [name]="name" size="sm" />
+        <ohmyui-avatar [name]="name" size="md" />
+        <ohmyui-avatar [name]="name" size="lg" />
+        <ohmyui-avatar [name]="name" size="xl" />
+        <ohmyui-avatar [name]="name" size="2xl" />
+      </div>
+    `,
+  }),
 };
 
 /* Shapes */
-
-export const ShapeCircle: Story = {
-  name: 'Shape / Circle',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=32',
-    size: 'lg',
-    shape: 'circle',
-  },
-};
-export const ShapeSquare: Story = {
-  name: 'Shape / Square',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=32',
-    size: 'lg',
-    shape: 'square',
-  },
+export const Shapes: Story = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display: flex; align-items: center; gap: 16px">
+        <ohmyui-avatar [name]="name" size="lg" shape="circle" />
+        <ohmyui-avatar [name]="name" size="lg" shape="rounded" />
+        <ohmyui-avatar [name]="name" size="lg" shape="square" />
+      </div>
+    `,
+  }),
 };
 
-/* Colors (initials) */
-
-export const ColorPrimary: Story = {
-  name: 'Color / Primary',
-  args: { name: 'John Doe', size: 'md', shape: 'circle', color: 'primary' },
-};
-export const ColorTeal: Story = {
-  name: 'Color / Teal',
-  args: { name: 'John Doe', size: 'md', shape: 'circle', color: 'teal' },
-};
-export const ColorSuccess: Story = {
-  name: 'Color / Success',
-  args: { name: 'John Doe', size: 'md', shape: 'circle', color: 'success' },
-};
-export const ColorWarning: Story = {
-  name: 'Color / Warning',
-  args: { name: 'John Doe', size: 'md', shape: 'circle', color: 'warning' },
-};
-export const ColorError: Story = {
-  name: 'Color / Error',
-  args: { name: 'John Doe', size: 'md', shape: 'circle', color: 'error' },
-};
-export const ColorNeutral: Story = {
-  name: 'Color / Neutral',
-  args: { name: 'John Doe', size: 'md', shape: 'circle', color: 'neutral' },
+/* Variants */
+export const Variants: Story = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display: flex; align-items: center; gap: 12px">
+        <ohmyui-avatar [name]="name" variant="primary" />
+        <ohmyui-avatar [name]="name" variant="secondary" />
+        <ohmyui-avatar [name]="name" variant="tertiary" />
+        <ohmyui-avatar [name]="name" variant="success" />
+        <ohmyui-avatar [name]="name" variant="warning" />
+        <ohmyui-avatar [name]="name" variant="error" />
+        <ohmyui-avatar [name]="name" variant="info" />
+        <ohmyui-avatar [name]="name" variant="neutral" />
+      </div>
+    `,
+  }),
 };
 
 /* Ring */
-
-export const RingPrimary: Story = {
-  name: 'Ring / Primary',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=5',
-    size: 'md',
-    shape: 'circle',
-    ring: 'primary',
-  },
+export const RingSizes: Story = {
+  name: 'Ring / Sizes',
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display: flex; align-items: center; gap: 16px">
+        <ohmyui-avatar [name]="name" size="lg" [showRing]="true" ringSize="sm" />
+        <ohmyui-avatar [name]="name" size="lg" [showRing]="true" ringSize="md" />
+        <ohmyui-avatar [name]="name" size="lg" [showRing]="true" ringSize="lg" />
+        <ohmyui-avatar [name]="name" size="lg" shape="rounded" [showRing]="true" />
+      </div>
+    `,
+  }),
 };
-export const RingTeal: Story = {
-  name: 'Ring / Teal',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=5',
-    size: 'md',
-    shape: 'circle',
-    ring: 'teal',
-  },
+export const RingCustomColor: Story = {
+  name: 'Ring / Custom color',
+  args: { size: 'lg', showRing: true, ringColor: '#e8a838' },
 };
-export const RingSuccess: Story = {
-  name: 'Ring / Success',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=5',
-    size: 'md',
-    shape: 'circle',
-    ring: 'success',
-  },
-};
-export const RingWarning: Story = {
-  name: 'Ring / Warning',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=5',
-    size: 'md',
-    shape: 'circle',
-    ring: 'warning',
-  },
-};
-export const RingError: Story = {
-  name: 'Ring / Error',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=5',
-    size: 'md',
-    shape: 'circle',
-    ring: 'error',
-  },
-};
-export const RingNeutral: Story = {
-  name: 'Ring / Neutral',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=5',
-    size: 'md',
-    shape: 'circle',
-    ring: 'neutral',
-  },
+export const RingWithoutGap: Story = {
+  name: 'Ring / Without gap',
+  args: { size: 'lg', showRing: true, ringGap: false, variant: 'success' },
 };
 
-/* Status */
-
-export const StatusOnline: Story = {
-  name: 'Status / Online',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=5',
-    size: 'md',
-    shape: 'circle',
-    status: 'online',
-  },
-};
-export const StatusOffline: Story = {
-  name: 'Status / Offline',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=5',
-    size: 'md',
-    shape: 'circle',
-    status: 'offline',
-  },
-};
-export const StatusBusy: Story = {
-  name: 'Status / Busy',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=5',
-    size: 'md',
-    shape: 'circle',
-    status: 'busy',
-  },
+/* Presence */
+export const Presence: Story = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display: flex; align-items: center; gap: 16px">
+        <ohmyui-avatar [name]="name" size="lg" dotStatus="online" />
+        <ohmyui-avatar [name]="name" size="lg" dotStatus="away" />
+        <ohmyui-avatar [name]="name" size="lg" dotStatus="busy" />
+        <ohmyui-avatar [name]="name" size="lg" dotStatus="offline" />
+      </div>
+    `,
+  }),
 };
 
-export const StatusOnlineXl: Story = {
-  name: 'Status / Online XL',
+/* Interaction */
+export const Clickable: Story = {
+  name: 'Interaction / Clickable',
   args: {
-    src: 'https://i.pravatar.cc/150?img=8',
-    size: 'xl',
-    shape: 'circle',
-    status: 'online',
-  },
-};
-
-export const StatusWithSquare: Story = {
-  name: 'Status / Square shape',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=8',
     size: 'lg',
-    shape: 'square',
-    status: 'online',
+    clickable: true,
+    ariaLabel: 'Open the profile of Ada Lovelace',
   },
 };
 
-/* Ring + Status combined */
-
-export const RingAndStatus: Story = {
-  name: 'Combined / Ring + Status',
-  args: {
-    src: 'https://i.pravatar.cc/150?img=10',
-    size: 'lg',
-    shape: 'circle',
-    ring: 'primary',
-    status: 'online',
-  },
-};
-
-export const RingAndInitials: Story = {
-  name: 'Combined / Ring + Initials',
-  args: {
-    name: 'John Doe',
-    size: 'lg',
-    shape: 'circle',
-    color: 'teal',
-    ring: 'teal',
+/* Accessibility */
+export const AccessibleLabel: Story = {
+  name: 'Accessibility / Label with presence',
+  args: { size: 'lg', dotStatus: 'online' },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The avatar is an image (`role="img"`) labeled with `ariaLabel`, `alt` or `name`, in this order, followed by the presence in the current language ("Ada Lovelace, online"). The picture, the initials and the dot are hidden from screen readers, so the label is read once. A clickable avatar is a button, activated with Enter or Space.',
+      },
+    },
   },
 };

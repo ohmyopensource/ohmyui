@@ -20,6 +20,14 @@ export type OhmyuiLocale = 'en' | 'it';
 
 /** Texts of the components, grouped by component. */
 export interface OhmyuiMessages {
+  avatar: {
+    label: string;
+    labelWithStatus: string;
+    online: string;
+    offline: string;
+    busy: string;
+    away: string;
+  };
   badge: { remove: string; removeUnlabeled: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
   email: { send: string };
@@ -50,6 +58,14 @@ export interface OhmyuiMessages {
 /** Texts of the components in every language. */
 export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
   en: {
+    avatar: {
+      label: 'Avatar',
+      labelWithStatus: '{label}, {status}',
+      online: 'online',
+      offline: 'offline',
+      busy: 'busy',
+      away: 'away',
+    },
     badge: {
       remove: 'Remove {label}',
       removeUnlabeled: 'Remove',
@@ -90,6 +106,14 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
   },
   it: {
+    avatar: {
+      label: 'Avatar',
+      labelWithStatus: '{label}, {status}',
+      online: 'online',
+      offline: 'offline',
+      busy: 'occupato',
+      away: 'assente',
+    },
     badge: {
       remove: 'Rimuovi {label}',
       removeUnlabeled: 'Rimuovi',

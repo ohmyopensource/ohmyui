@@ -10,34 +10,45 @@
 
 <!--
   @file avatar.html
-  @description Template of AvatarComponent: the image, the initials or the icon,
-  and the status dot on the outer wrapper.
+  @description Template of AvatarComponent: an image, or a button when
+  clickable, with the ring, the picture, the initials or the icon, and the
+  presence dot.
 -->
 
-<!-- outer wrapper: position relative so status dot sits outside overflow:hidden -->
-<span [class]="wrapperClass">
-  <span [class]="avatarClass">
-    @if (resolvedVariant === 'image') {
+<span
+  [ngClass]="classes"
+  [style.--ohmyui-avatar-ring-color]="ringColor || null"
+  [attr.role]="clickable ? 'button' : 'img'"
+  [attr.tabindex]="clickable ? 0 : null"
+  [attr.aria-label]="accessibleLabel"
+  (click)="onClick($event)"
+  (keydown)="onKeydown($event)"
+  (keyup)="onKeyup($event)"
+>
+  <span class="ohmyui-avatar__face">
+    <!-- Content -->
+    @if (showImage) {
     <img
-      [src]="src"
-      [alt]="alt || name"
       class="ohmyui-avatar__img"
+      [src]="src"
+      alt=""
+      draggable="false"
       (error)="onImageError()"
     />
-    } @if (resolvedVariant === 'initials') {
+    } @else if (showInitials) {
     <span class="ohmyui-avatar__initials">{{ initials }}</span>
-    } @if (resolvedVariant === 'icon') {
-    <span class="ohmyui-avatar__icon" aria-hidden="true">
-      <svg lucideUser></svg>
+    } @else {
+    <span class="ohmyui-avatar__icon">
+      <svg [lucideIcon]="userIcon"></svg>
     </span>
     }
-  </span>
 
-  <!-- status dot lives on the wrapper, not inside avatar, so it's never clipped -->
-  @if (status !== 'none') {
-  <span
-    [class]="'ohmyui-avatar__status ohmyui-avatar__status--' + status"
-    [attr.aria-label]="status"
-  ></span>
-  }
+    <!-- Presence dot -->
+    @if (dotStatus !== 'none') {
+    <span
+      class="ohmyui-avatar__dot"
+      [ngClass]="'ohmyui-avatar__dot--' + dotStatus"
+    ></span>
+    }
+  </span>
 </span>

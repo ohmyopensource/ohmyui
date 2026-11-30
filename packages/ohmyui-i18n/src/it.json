@@ -1,4 +1,12 @@
 {
+  "avatar": {
+    "label": "Avatar",
+    "labelWithStatus": "{label}, {status}",
+    "online": "online",
+    "offline": "offline",
+    "busy": "occupato",
+    "away": "assente"
+  },
   "badge": {
     "remove": "Rimuovi {label}",
     "removeUnlabeled": "Rimuovi"

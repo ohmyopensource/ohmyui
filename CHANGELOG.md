@@ -36,6 +36,12 @@ number.
 - CardNav (`ohmyui-card-nav`): a navigation card with an icon tile, a title,
   a subtitle and an arrow that moves on hover and on keyboard focus. It is a
   button that emits `clicked`, a router link or an external link.
+- Avatar (`ohmyui-avatar`): an image of a person or an entity, with the
+  initials of the name or a user icon when there is no image or it fails to
+  load, in six sizes, three shapes and eight colors. It has an optional ring
+  that follows the shape, a presence dot (`online`, `away`, `busy`,
+  `offline`) that screen readers hear with the label, and a button mode that
+  emits `clicked`.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,
