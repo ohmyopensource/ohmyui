@@ -13,6 +13,14 @@ number.
 
 ### Added
 
+- Card (`ohmyui-card`): a surface for grouped content in nine color variants
+  (`default`, the seven color roles and `neutral`), with `padding`, `shadow`
+  and `radius` sizes, an optional border and accent bar, and `stretchHeight`.
+  It renders a container, which acts as a button with `clickable` and emits
+  `clicked` on click, Enter and Space, an internal router link or an external
+  link. It rises on hover when it is interactive or `hoverable`, follows the
+  dark theme and `prefers-reduced-motion`, and exposes its colors, shadows and
+  measures as `--ohmyui-card-*` custom properties.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

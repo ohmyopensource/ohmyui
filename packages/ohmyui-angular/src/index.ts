@@ -16,6 +16,7 @@
 
 export * from './lib/badge/badge';
 export * from './lib/button/button';
+export * from './lib/card/card';
 export * from './lib/checkbox/checkbox';
 export * from './lib/checkbox/checkbox-group';
 export * from './lib/email/email';
