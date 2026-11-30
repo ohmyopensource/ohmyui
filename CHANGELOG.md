@@ -27,6 +27,9 @@ number.
   its `title` shows no browser tooltip.
 - CardMinimal (`ohmyui-card-minimal`): a compact card with an icon tile next to
   a title, a subtitle and projected content, for dense layouts.
+- CardStat (`ohmyui-card-stat`): a card for a single figure, with an icon
+  tile, a prefix and a suffix, a label and a trend (`CardStatTrend`). Screen
+  readers announce the direction of the trend in English or Italian.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

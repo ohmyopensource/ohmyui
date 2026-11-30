@@ -21,6 +21,7 @@ export type OhmyuiLocale = 'en' | 'it';
 /** Texts of the components, grouped by component. */
 export interface OhmyuiMessages {
   badge: { remove: string; removeUnlabeled: string };
+  cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
   email: { send: string };
   input: {
     selectPlaceholder: string;
@@ -52,6 +53,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     badge: {
       remove: 'Remove {label}',
       removeUnlabeled: 'Remove',
+    },
+    cardStat: {
+      trendUp: 'Increase',
+      trendDown: 'Decrease',
+      trendNeutral: 'No change',
     },
     email: {
       send: 'Send an email to {email}',
@@ -87,6 +93,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     badge: {
       remove: 'Rimuovi {label}',
       removeUnlabeled: 'Rimuovi',
+    },
+    cardStat: {
+      trendUp: 'In aumento',
+      trendDown: 'In calo',
+      trendNeutral: 'Invariato',
     },
     email: {
       send: 'Invia email a {email}',

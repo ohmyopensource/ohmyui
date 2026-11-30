@@ -1,0 +1,63 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file card-stat.html
+  @description Template of CardStatComponent: a card with the icon tile, the
+  figure with its prefix and suffix, the label and the trend.
+-->
+
+<ohmyui-card
+  [variant]="variant"
+  [padding]="padding"
+  [shadow]="shadow"
+  [bordered]="bordered"
+  [accentBar]="accentBar"
+  [stretchHeight]="stretchHeight"
+>
+  <div class="ohmyui-card-stat">
+    <!-- Icon -->
+    @if (icon) {
+    <ohmyui-card-icon
+      class="ohmyui-card-stat__icon"
+      [icon]="icon"
+      [variant]="variant"
+    />
+    }
+
+    <!-- Figure -->
+    <div class="ohmyui-card-stat__figure">
+      @if (prefix) {
+      <span class="ohmyui-card-stat__affix">{{ prefix }}</span>
+      }
+      <span class="ohmyui-card-stat__value">{{ value }}</span>
+      @if (suffix) {
+      <span class="ohmyui-card-stat__affix">{{ suffix }}</span>
+      }
+    </div>
+
+    <!-- Label -->
+    @if (label) {
+    <span class="ohmyui-card-stat__label">{{ label }}</span>
+    }
+
+    <!-- Trend -->
+    @if (trend) {
+    <span
+      class="ohmyui-card-stat__trend"
+      [ngClass]="'ohmyui-card-stat__trend--' + trend.direction"
+    >
+      <svg [lucideIcon]="trendIcons[trend.direction]" aria-hidden="true"></svg>
+      <span class="ohmyui-card-stat__sr-only">{{ trendLabel }}</span>
+      {{ trend.value }}
+    </span>
+    }
+  </div>
+</ohmyui-card>

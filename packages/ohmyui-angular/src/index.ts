@@ -19,6 +19,7 @@ export * from './lib/button/button';
 export * from './lib/card/card';
 export * from './lib/card/card-minimal';
 export * from './lib/card/card-simple';
+export * from './lib/card/card-stat';
 export * from './lib/checkbox/checkbox';
 export * from './lib/checkbox/checkbox-group';
 export * from './lib/email/email';

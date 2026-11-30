@@ -3,6 +3,11 @@
     "remove": "Rimuovi {label}",
     "removeUnlabeled": "Rimuovi"
   },
+  "cardStat": {
+    "trendUp": "In aumento",
+    "trendDown": "In calo",
+    "trendNeutral": "Invariato"
+  },
   "email": {
     "send": "Invia email a {email}"
   },
