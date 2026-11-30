@@ -73,6 +73,15 @@ export interface OhmyuiMessages {
     settings: string;
     logout: string;
   };
+  select: {
+    placeholder: string;
+    search: string;
+    searchPlaceholder: string;
+    clear: string;
+    selected: string;
+    results: string;
+    noResults: string;
+  };
   skeleton: { label: string };
   tabs: { label: string };
   toast: {
@@ -159,6 +168,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       addAccount: 'Add account',
       settings: 'Profile settings',
       logout: 'Sign out',
+    },
+    select: {
+      placeholder: 'Select an option',
+      search: 'Search options',
+      searchPlaceholder: 'Search…',
+      clear: 'Clear selection',
+      selected: '{count} selected',
+      results: 'Options found: {count}',
+      noResults: 'No options found',
     },
     skeleton: {
       label: 'Loading content',
@@ -247,6 +265,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       addAccount: 'Aggiungi account',
       settings: 'Impostazioni profilo',
       logout: 'Esci',
+    },
+    select: {
+      placeholder: "Seleziona un'opzione",
+      search: 'Cerca tra le opzioni',
+      searchPlaceholder: 'Cerca…',
+      clear: 'Cancella selezione',
+      selected: '{count} selezionate',
+      results: 'Opzioni trovate: {count}',
+      noResults: 'Nessuna opzione trovata',
     },
     skeleton: {
       label: 'Caricamento contenuto in corso',

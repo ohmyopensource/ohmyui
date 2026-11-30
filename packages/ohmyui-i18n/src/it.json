@@ -70,6 +70,15 @@
     "settings": "Impostazioni profilo",
     "logout": "Esci"
   },
+  "select": {
+    "placeholder": "Seleziona un'opzione",
+    "search": "Cerca tra le opzioni",
+    "searchPlaceholder": "Cerca…",
+    "clear": "Cancella selezione",
+    "selected": "{count} selezionate",
+    "results": "Opzioni trovate: {count}",
+    "noResults": "Nessuna opzione trovata"
+  },
   "skeleton": {
     "label": "Caricamento contenuto in corso"
   },

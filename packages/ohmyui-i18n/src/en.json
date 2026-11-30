@@ -70,6 +70,15 @@
     "settings": "Profile settings",
     "logout": "Sign out"
   },
+  "select": {
+    "placeholder": "Select an option",
+    "search": "Search options",
+    "searchPlaceholder": "Search…",
+    "clear": "Clear selection",
+    "selected": "{count} selected",
+    "results": "Options found: {count}",
+    "noResults": "No options found"
+  },
   "skeleton": {
     "label": "Loading content"
   },

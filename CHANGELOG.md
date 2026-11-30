@@ -103,6 +103,15 @@ number.
   (`FilterState`) on search, or at every change with `live`, the search text
   after a pause; select and chip values keep their type and an empty select is
   `null`. `initialState` sets the filters, also after the first render.
+- Select (`ohmyui-select`): a field that opens a list of options, with the
+  same field as Input, a label, a hint, error and success messages, a search
+  that ignores case and accents, option groups (`SelectOption`), single or
+  multiple choice, a clear button and a loading state, in seven colors, three
+  appearances (`outline`, `filled`, `ghost`) and five sizes. It follows the
+  WAI-ARIA select-only combobox pattern, with the arrow keys, Home, End and
+  typed letters, and the list opens above the field when it does not fit
+  below. It works with Angular forms and `[(value)]`, and values keep their
+  type.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,
