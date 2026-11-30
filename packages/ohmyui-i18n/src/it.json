@@ -56,5 +56,14 @@
   },
   "tabs": {
     "label": "Navigazione tab"
+  },
+  "toast": {
+    "label": "Notifiche",
+    "close": "Chiudi notifica",
+    "success": "Successo",
+    "error": "Errore",
+    "warning": "Avviso",
+    "info": "Informazione",
+    "neutral": "Notifica"
   }
 }

@@ -56,6 +56,15 @@ export interface OhmyuiMessages {
   };
   skeleton: { label: string };
   tabs: { label: string };
+  toast: {
+    label: string;
+    close: string;
+    success: string;
+    error: string;
+    warning: string;
+    info: string;
+    neutral: string;
+  };
 }
 
 /** Texts of the components in every language. */
@@ -119,6 +128,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     tabs: {
       label: 'Tabs',
     },
+    toast: {
+      label: 'Notifications',
+      close: 'Dismiss notification',
+      success: 'Success',
+      error: 'Error',
+      warning: 'Warning',
+      info: 'Information',
+      neutral: 'Notification',
+    },
   },
   it: {
     avatar: {
@@ -178,6 +196,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     tabs: {
       label: 'Navigazione tab',
+    },
+    toast: {
+      label: 'Notifiche',
+      close: 'Chiudi notifica',
+      success: 'Successo',
+      error: 'Errore',
+      warning: 'Avviso',
+      info: 'Informazione',
+      neutral: 'Notifica',
     },
   },
 };

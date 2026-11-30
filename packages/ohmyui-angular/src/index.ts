@@ -40,6 +40,9 @@ export * from './lib/skeleton/skeleton-list-item';
 export * from './lib/skeleton/skeleton-stat';
 export * from './lib/tabs/tabs';
 export * from './lib/text/text';
+export * from './lib/toast/toast';
+export * from './lib/toast/toast-container';
+export * from './lib/toast/toast-item';
 export {
   OhmyuiI18n,
   provideOhmyuiI18n,

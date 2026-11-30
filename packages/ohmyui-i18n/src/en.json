@@ -56,5 +56,14 @@
   },
   "tabs": {
     "label": "Tabs"
+  },
+  "toast": {
+    "label": "Notifications",
+    "close": "Dismiss notification",
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information",
+    "neutral": "Notification"
   }
 }

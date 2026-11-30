@@ -76,6 +76,16 @@ number.
   `defaultOpenIndex` opens items at start, items can be disabled or carry a
   badge, and a template can render the panels. The arrow keys, Home and End
   move between the headers, and a closed panel is out of the tab order.
+- Toast (`ToastService`, `ohmyui-toast-container`, `ohmyui-toast-item`):
+  notifications in five variants (`success`, `error`, `warning`, `info`,
+  `neutral`) shown with `ToastService.show()` or its shortcuts in one of six
+  screen positions, with an optional title, an action and a close button. A
+  bar shows the time left; the time stops while the mouse is over the toast,
+  while it has the focus and while it is dragged, and starts again from where
+  it stopped. A swipe sideways or Escape closes a toast, which slides out
+  while its stack closes up, and each position keeps the five newest toasts.
+  Screen readers hear each new toast, errors and warnings at once.
+  `provideOhmyuiToast()` sets the default duration, position and limit.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,
