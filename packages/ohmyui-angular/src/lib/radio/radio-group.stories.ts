@@ -10,132 +10,224 @@
 
 /**
  * @file radio-group.stories.ts
- * @description Storybook stories of RadioGroupComponent: orientations, sizes, a
- * preselected value, the disabled, error and success states, and option hints.
+ * @description Storybook stories of RadioGroupComponent: the playground, the
+ * colors, the sizes, the orientations, the cards, the states, the label on
+ * the left, a reactive form and the accessibility notes.
  */
 
 import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata } from '@storybook/angular';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { fn } from 'storybook/test';
 import { RadioGroupComponent } from './radio-group';
-import type { RadioOption } from './radio-group';
+import type { RadioOption, RadioVariant } from './radio-group';
+
+const frequencies: RadioOption[] = [
+  { label: 'Daily', value: 'daily' },
+  { label: 'Weekly', value: 'weekly' },
+  { label: 'Monthly', value: 'monthly' },
+  { label: 'Never', value: 'never', disabled: true },
+];
+
+const plans: RadioOption[] = [
+  {
+    label: 'Free',
+    value: 'free',
+    description: 'Up to 3 projects, community support.',
+  },
+  {
+    label: 'Pro',
+    value: 'pro',
+    description: 'Unlimited projects, priority support.',
+  },
+  {
+    label: 'Team',
+    value: 'team',
+    description: 'Everything in Pro, with shared workspaces.',
+  },
+];
+
+const variants: RadioVariant[] = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'success',
+  'warning',
+  'error',
+  'info',
+  'neutral',
+];
 
 const meta: Meta<RadioGroupComponent> = {
   title: 'Components/RadioGroup',
   component: RadioGroupComponent,
   argTypes: {
-    size: { control: 'select', options: ['sm', 'md', 'lg'] },
+    variant: { control: 'select', options: variants },
+    size: { control: 'select', options: ['xs', 'sm', 'md', 'lg'] },
     orientation: { control: 'select', options: ['vertical', 'horizontal'] },
-    status: { control: 'select', options: ['default', 'error', 'success'] },
-    disabled: { control: 'boolean' },
+    appearance: { control: 'select', options: ['default', 'card'] },
+    labelPosition: { control: 'select', options: ['right', 'left'] },
     label: { control: 'text' },
     hint: { control: 'text' },
+    errorMessage: { control: 'text' },
+    successMessage: { control: 'text' },
+    required: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    options: { control: 'object' },
+    valueChange: { action: 'valueChange' },
+  },
+  args: {
+    options: frequencies,
+    label: 'Email digest',
+    hint: '',
+    errorMessage: '',
+    successMessage: '',
+    variant: 'primary',
+    size: 'md',
+    orientation: 'vertical',
+    appearance: 'default',
+    labelPosition: 'right',
+    required: false,
+    disabled: false,
+    value: 'weekly',
+    valueChange: fn(),
   },
 };
-
 export default meta;
 type Story = StoryObj<RadioGroupComponent>;
 
-const plans: RadioOption[] = [
-  {
-    value: 'free',
-    label: 'Free',
-    hint: 'Up to 3 projects, community support.',
-  },
-  { value: 'pro', label: 'Pro', hint: 'Unlimited projects, priority support.' },
-  {
-    value: 'team',
-    label: 'Team',
-    hint: 'Everything in Pro plus team features.',
-  },
-  {
-    value: 'enterprise',
-    label: 'Enterprise',
-    hint: 'Custom pricing and SLA.',
-    disabled: true,
-  },
-];
+/* Playground */
+export const Playground: Story = {};
 
-const simple: RadioOption[] = [
-  { value: 'yes', label: 'Yes' },
-  { value: 'no', label: 'No' },
-  { value: 'maybe', label: 'Maybe' },
-];
-
-export const Playground: Story = {
-  args: {
-    options: plans,
-    label: 'Select a plan',
-    size: 'md',
-    orientation: 'vertical',
-  },
+/* Variants */
+export const Variants: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { variants, options: frequencies.slice(0, 2) },
+    template: `
+      <div style="display: grid; gap: 16px">
+        @for (variant of variants; track variant) {
+          <ohmyui-radio-group
+            orientation="horizontal"
+            size="sm"
+            [label]="variant"
+            [variant]="variant"
+            [options]="options"
+            value="daily"
+          />
+        }
+      </div>
+    `,
+  }),
 };
 
-export const Vertical: Story = {
-  name: 'Orientation / Vertical',
-  args: { options: plans, label: 'Plan', orientation: 'vertical', size: 'md' },
+/* Sizes */
+export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { sizes: ['xs', 'sm', 'md', 'lg'], options: frequencies },
+    template: `
+      <div style="display: grid; gap: 24px">
+        @for (size of sizes; track size) {
+          <ohmyui-radio-group
+            orientation="horizontal"
+            [label]="size"
+            [size]="size"
+            [options]="options"
+            value="weekly"
+          />
+        }
+      </div>
+    `,
+  }),
 };
 
+/* Orientations */
 export const Horizontal: Story = {
   name: 'Orientation / Horizontal',
+  args: { orientation: 'horizontal' },
+};
+
+/* Cards */
+export const Cards: Story = {
+  name: 'Appearance / Cards',
   args: {
-    options: simple,
-    label: 'Do you agree?',
+    options: plans,
+    label: 'Plan',
+    appearance: 'card',
+    value: 'pro',
+  },
+};
+
+export const CardsHorizontal: Story = {
+  name: 'Appearance / Cards in a row',
+  args: {
+    options: plans,
+    label: 'Plan',
+    appearance: 'card',
     orientation: 'horizontal',
-    size: 'md',
+    value: 'pro',
   },
 };
 
-export const SizeSm: Story = {
-  name: 'Size / SM',
-  args: { options: simple, label: 'Small', size: 'sm' },
-};
-export const SizeMd: Story = {
-  name: 'Size / MD',
-  args: { options: simple, label: 'Medium', size: 'md' },
-};
-export const SizeLg: Story = {
-  name: 'Size / LG',
-  args: { options: simple, label: 'Large', size: 'lg' },
-};
-
-export const WithValue: Story = {
-  name: 'State / Pre-selected',
-  args: { options: plans, label: 'Plan', value: 'pro', size: 'md' },
+/* States */
+export const States: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { options: frequencies },
+    template: `
+      <div style="display: grid; gap: 28px">
+        <ohmyui-radio-group label="Hint" hint="You can change it later." [options]="options" value="daily" />
+        <ohmyui-radio-group label="Error" errorMessage="Choose how often." [options]="options" [required]="true" />
+        <ohmyui-radio-group label="Success" successMessage="Preference saved." [options]="options" value="monthly" />
+        <ohmyui-radio-group label="Disabled" [options]="options" value="weekly" [disabled]="true" />
+      </div>
+    `,
+  }),
 };
 
-export const Disabled: Story = {
-  name: 'State / Disabled',
-  args: {
-    options: simple,
-    label: 'Disabled group',
-    disabled: true,
-    size: 'md',
+/* Label positions */
+export const LabelLeft: Story = {
+  name: 'Label / Left',
+  args: { labelPosition: 'left' },
+};
+
+/* Behavior */
+export const ReactiveForm: Story = {
+  name: 'Behavior / Reactive form',
+  decorators: [moduleMetadata({ imports: [ReactiveFormsModule] })],
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: {
+      options: plans,
+      control: new FormControl<string | null>(null, Validators.required),
+    },
+    template: `
+      <div style="display: grid; gap: 12px; max-width: 420px">
+        <ohmyui-radio-group
+          label="Plan"
+          appearance="card"
+          [required]="true"
+          [options]="options"
+          [formControl]="control"
+          [errorMessage]="control.touched && control.invalid ? 'Choose a plan.' : ''"
+        />
+        <code>value: {{ control.value === null ? 'null' : control.value }}</code>
+      </div>
+    `,
+  }),
+};
+
+/* Accessibility */
+export const Accessibility: Story = {
+  name: 'Accessibility / Native radio group',
+  args: { options: plans, label: 'Plan', required: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The options are native radio buttons with one name inside a `fieldset` with `role="radiogroup"`, named by its legend: Tab reaches the chosen option, the arrow keys move between options and choose them, and disabled options are skipped. `aria-required`, `aria-invalid` and `aria-describedby` sit on the group; each description is linked to its radio button.',
+      },
+    },
   },
-};
-
-export const StatusError: Story = {
-  name: 'Status / Error',
-  args: {
-    options: simple,
-    label: 'Required',
-    hint: 'Please select an option.',
-    status: 'error',
-    size: 'md',
-  },
-};
-
-export const StatusSuccess: Story = {
-  name: 'Status / Success',
-  args: {
-    options: simple,
-    label: 'Confirmed',
-    value: 'yes',
-    hint: 'Selection confirmed.',
-    status: 'success',
-    size: 'md',
-  },
-};
-
-export const WithHints: Story = {
-  name: 'Feature / Options with hints',
-  args: { options: plans, label: 'Pricing plan', size: 'md' },
 };

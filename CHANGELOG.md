@@ -112,6 +112,12 @@ number.
   typed letters, and the list opens above the field when it does not fit
   below. It works with Angular forms and `[(value)]`, and values keep their
   type.
+- RadioGroup (`ohmyui-radio-group`): a group of native radio buttons in a
+  `fieldset` with a legend, a description for each option (`RadioOption`), a
+  hint and error or success messages, in eight colors and four sizes, vertical
+  or horizontal, as plain options or as cards (`appearance`), with the label
+  on either side. It works with Angular forms and `[(value)]`, and values keep
+  their type.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,
