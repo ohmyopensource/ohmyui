@@ -118,6 +118,11 @@ number.
   or horizontal, as plain options or as cards (`appearance`), with the label
   on either side. It works with Angular forms and `[(value)]`, and values keep
   their type.
+- Switch (`ohmyui-switch`): an on/off switch built on a native checkbox with
+  `role="switch"`, with a label, an optional text for each state (`labelOn`,
+  `labelOff`), a hint and error or success messages, in eight colors and four
+  sizes, with the label on either side. It works with Angular forms and
+  `[(checked)]`.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

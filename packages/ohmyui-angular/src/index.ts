@@ -42,6 +42,7 @@ export * from './lib/skeleton/skeleton-card';
 export * from './lib/skeleton/skeleton-if';
 export * from './lib/skeleton/skeleton-list-item';
 export * from './lib/skeleton/skeleton-stat';
+export * from './lib/switch/switch';
 export * from './lib/tabs/tabs';
 export * from './lib/text/text';
 export * from './lib/toast/toast';

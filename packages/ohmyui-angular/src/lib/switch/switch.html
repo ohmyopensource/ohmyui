@@ -10,41 +10,64 @@
 
 <!--
   @file switch.html
-  @description Template of SwitchComponent: the hidden native checkbox, the
-  track and the thumb, the label and the hint.
+  @description Template of SwitchComponent: the native input above the
+  track and its thumb, the label with the text of the state, and the message
+  below.
 -->
 
-<div [class]="wrapperClass">
-  <label class="ohmyui-switch__row" [attr.for]="inputId">
-    <input
-      [id]="inputId"
-      class="ohmyui-switch__input"
-      type="checkbox"
-      role="switch"
-      [checked]="checked"
-      [disabled]="disabled"
-      [attr.aria-checked]="checked"
-      [attr.aria-describedby]="hint ? hintId : null"
-      (change)="toggle()"
-    />
-
-    <span class="ohmyui-switch__track" aria-hidden="true">
-      <span class="ohmyui-switch__thumb"></span>
+<div class="ohmyui-switch" [class]="classes">
+  <label class="ohmyui-switch__control" [for]="inputId">
+    <span class="ohmyui-switch__toggle">
+      <input
+        class="ohmyui-switch__input"
+        type="checkbox"
+        role="switch"
+        [id]="inputId"
+        [checked]="checked"
+        [disabled]="disabled"
+        [attr.name]="name || null"
+        [attr.aria-label]="label ? null : ariaLabel || null"
+        [attr.aria-invalid]="status === 'error' ? 'true' : null"
+        [attr.aria-describedby]="describedById"
+        (change)="onInputChange($event)"
+        (blur)="onInputBlur()"
+      />
+      <span class="ohmyui-switch__track" aria-hidden="true">
+        <span class="ohmyui-switch__thumb"></span>
+      </span>
     </span>
-
-    @if (currentLabel) {
-    <span class="ohmyui-switch__label">{{ currentLabel }}</span>
+    @if (label || stateText) {
+    <span class="ohmyui-switch__text">
+      @if (label) {
+      <span class="ohmyui-switch__label">{{ label }}</span>
+      } @if (stateText) {
+      <span
+        class="ohmyui-switch__state"
+        [attr.aria-hidden]="stateHidden || null"
+        >{{ stateText }}</span
+      >
+      }
+    </span>
     }
   </label>
 
-  @if (hint) {
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
   <span
-    [id]="hintId"
-    class="ohmyui-switch__hint"
-    [class.ohmyui-switch__hint--error]="status === 'error'"
-    [class.ohmyui-switch__hint--success]="status === 'success'"
+    class="ohmyui-switch__hint ohmyui-switch__hint--error"
+    role="alert"
+    [id]="inputId + '-hint'"
   >
-    {{ hint }}
+    {{ errorMessage }}
   </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-switch__hint ohmyui-switch__hint--success"
+    [id]="inputId + '-hint'"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-switch__hint" [id]="inputId + '-hint'">{{ hint }}</span>
   }
 </div>
