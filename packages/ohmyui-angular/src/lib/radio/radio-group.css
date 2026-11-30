@@ -20,14 +20,14 @@
 /* Host */
 :host {
   display: block;
-  --ohmyui-radio-dot-border: var(--ohmyui-color-neutral-300);
-  --ohmyui-radio-dot-border-hover: var(--ohmyui-color-neutral-400);
+  --ohmyui-radio-dot-border: var(--ohmyui-color-border-control);
+  --ohmyui-radio-dot-border-hover: var(--ohmyui-color-border-control-hover);
   --ohmyui-radio-dot-mark: var(--ohmyui-color-neutral-0);
   --ohmyui-radio-card-bg: var(--ohmyui-color-neutral-0);
-  --ohmyui-radio-card-border: var(--ohmyui-color-neutral-300);
-  --ohmyui-radio-card-border-hover: var(--ohmyui-color-neutral-400);
-  --ohmyui-radio-error-text: var(--ohmyui-color-error-dark);
-  --ohmyui-radio-success-text: var(--ohmyui-color-success-dark);
+  --ohmyui-radio-card-border: var(--ohmyui-color-border-control);
+  --ohmyui-radio-card-border-hover: var(--ohmyui-color-border-control-hover);
+  --ohmyui-radio-error-text: var(--ohmyui-color-error-strong);
+  --ohmyui-radio-success-text: var(--ohmyui-color-success-strong);
   --ohmyui-radio-border-width: 1.5px;
   --ohmyui-radio-dot-size-xs: var(--ohmyui-spacing-3-5);
   --ohmyui-radio-dot-size-sm: var(--ohmyui-spacing-4);
@@ -43,10 +43,6 @@
 /* Dark theme */
 :host-context(.dark-theme) {
   --ohmyui-radio-card-bg: var(--ohmyui-color-neutral-100);
-  --ohmyui-radio-card-border: var(--ohmyui-color-neutral-300);
-  --ohmyui-radio-card-border-hover: var(--ohmyui-color-neutral-500);
-  --ohmyui-radio-error-text: var(--ohmyui-color-error-light);
-  --ohmyui-radio-success-text: var(--ohmyui-color-success-light);
 }
 
 /* Base */
@@ -187,36 +183,44 @@
 
 /* Variants */
 .ohmyui-radio-group--primary {
-  --ohmyui-radio-accent: var(--ohmyui-color-primary-dark);
+  --ohmyui-radio-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-radio-dot-mark: var(--ohmyui-color-primary-on-strong);
   --ohmyui-radio-focus-color: var(--ohmyui-color-primary-focus);
 }
 .ohmyui-radio-group--secondary {
-  --ohmyui-radio-accent: var(--ohmyui-color-secondary-dark);
+  --ohmyui-radio-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-radio-dot-mark: var(--ohmyui-color-secondary-on-strong);
   --ohmyui-radio-focus-color: var(--ohmyui-color-secondary-focus);
 }
 .ohmyui-radio-group--tertiary {
-  --ohmyui-radio-accent: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-radio-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-radio-dot-mark: var(--ohmyui-color-tertiary-on-strong);
   --ohmyui-radio-focus-color: var(--ohmyui-color-tertiary-focus);
 }
 .ohmyui-radio-group--success {
-  --ohmyui-radio-accent: var(--ohmyui-color-success-dark);
+  --ohmyui-radio-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-radio-dot-mark: var(--ohmyui-color-success-on-strong);
   --ohmyui-radio-focus-color: var(--ohmyui-color-success-focus);
 }
 .ohmyui-radio-group--warning {
-  --ohmyui-radio-accent: var(--ohmyui-color-warning-dark);
+  --ohmyui-radio-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-radio-dot-mark: var(--ohmyui-color-warning-on-strong);
   --ohmyui-radio-focus-color: var(--ohmyui-color-warning-focus);
 }
 .ohmyui-radio-group--error {
-  --ohmyui-radio-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-radio-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-radio-dot-mark: var(--ohmyui-color-error-on-strong);
   --ohmyui-radio-focus-color: var(--ohmyui-color-error-focus);
 }
 .ohmyui-radio-group--info {
-  --ohmyui-radio-accent: var(--ohmyui-color-info-dark);
+  --ohmyui-radio-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-radio-dot-mark: var(--ohmyui-color-info-on-strong);
   --ohmyui-radio-focus-color: var(--ohmyui-color-info-focus);
 }
 .ohmyui-radio-group--neutral {
   --ohmyui-radio-accent: var(--ohmyui-color-neutral-700);
-  --ohmyui-radio-focus-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-radio-dot-mark: var(--ohmyui-color-neutral-50);
+  --ohmyui-radio-focus-color: var(--ohmyui-color-border-control-hover);
 }
 
 /* Orientations */
@@ -275,12 +279,13 @@
 }
 /* Keep after the variants: the error color wins over the variant. */
 .ohmyui-radio-group--invalid {
-  --ohmyui-radio-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-radio-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-radio-dot-mark: var(--ohmyui-color-error-on-strong);
   --ohmyui-radio-focus-color: var(--ohmyui-color-error-focus);
-  --ohmyui-radio-dot-border: var(--ohmyui-color-error-dark);
-  --ohmyui-radio-dot-border-hover: var(--ohmyui-color-error-dark);
-  --ohmyui-radio-card-border: var(--ohmyui-color-error-dark);
-  --ohmyui-radio-card-border-hover: var(--ohmyui-color-error-dark);
+  --ohmyui-radio-dot-border: var(--ohmyui-color-error-strong);
+  --ohmyui-radio-dot-border-hover: var(--ohmyui-color-error-strong);
+  --ohmyui-radio-card-border: var(--ohmyui-color-error-strong);
+  --ohmyui-radio-card-border-hover: var(--ohmyui-color-error-strong);
 }
 .ohmyui-radio-group__option--disabled {
   --ohmyui-radio-option-opacity: var(--ohmyui-radio-disabled-opacity);

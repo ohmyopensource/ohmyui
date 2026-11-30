@@ -22,14 +22,9 @@
   --ohmyui-card-icon-radius: var(--ohmyui-radius-md);
   --ohmyui-card-icon-size: var(--ohmyui-icon-size-xl);
   --ohmyui-card-nav-arrow-color: var(--ohmyui-color-text-subtle);
-  --ohmyui-card-nav-arrow-hover-color: var(--ohmyui-color-primary-dark);
+  --ohmyui-card-nav-arrow-hover-color: var(--ohmyui-color-primary-strong);
   --ohmyui-card-nav-arrow-size: var(--ohmyui-icon-size-xl);
   --ohmyui-card-nav-arrow-shift: translateX(var(--ohmyui-spacing-1-5));
-}
-
-/* Dark theme */
-:host-context(.dark-theme) {
-  --ohmyui-card-nav-arrow-hover-color: var(--ohmyui-color-primary-light);
 }
 
 /* Card */

@@ -24,13 +24,13 @@
   --ohmyui-toast-surface: var(--ohmyui-color-neutral-0);
   --ohmyui-toast-tint-mix: 25%;
   --ohmyui-toast-success-tint: var(--ohmyui-color-success-light);
-  --ohmyui-toast-success-accent: var(--ohmyui-color-success-dark);
+  --ohmyui-toast-success-accent: var(--ohmyui-color-success-strong);
   --ohmyui-toast-error-tint: var(--ohmyui-color-error-light);
-  --ohmyui-toast-error-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-toast-error-accent: var(--ohmyui-color-error-strong);
   --ohmyui-toast-warning-tint: var(--ohmyui-color-warning-light);
-  --ohmyui-toast-warning-accent: var(--ohmyui-color-warning-dark);
+  --ohmyui-toast-warning-accent: var(--ohmyui-color-warning-strong);
   --ohmyui-toast-info-tint: var(--ohmyui-color-info-light);
-  --ohmyui-toast-info-accent: var(--ohmyui-color-info-dark);
+  --ohmyui-toast-info-accent: var(--ohmyui-color-info-strong);
   --ohmyui-toast-neutral-tint: var(--ohmyui-color-neutral-100);
   --ohmyui-toast-neutral-accent: var(--ohmyui-color-neutral-300);
   --ohmyui-toast-neutral-bar: var(--ohmyui-color-neutral-400);
@@ -64,13 +64,9 @@
 :host-context(.dark-theme) {
   --ohmyui-toast-surface: var(--ohmyui-color-neutral-100);
   --ohmyui-toast-success-tint: var(--ohmyui-color-success-dark);
-  --ohmyui-toast-success-accent: var(--ohmyui-color-success-light);
   --ohmyui-toast-error-tint: var(--ohmyui-color-error-dark);
-  --ohmyui-toast-error-accent: var(--ohmyui-color-error-light);
   --ohmyui-toast-warning-tint: var(--ohmyui-color-warning-dark);
-  --ohmyui-toast-warning-accent: var(--ohmyui-color-warning-light);
   --ohmyui-toast-info-tint: var(--ohmyui-color-info-dark);
-  --ohmyui-toast-info-accent: var(--ohmyui-color-info-light);
   --ohmyui-toast-neutral-tint: var(--ohmyui-color-neutral-200);
   --ohmyui-toast-neutral-accent: var(--ohmyui-color-neutral-400);
   --ohmyui-toast-neutral-bar: var(--ohmyui-color-neutral-500);

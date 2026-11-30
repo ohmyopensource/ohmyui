@@ -20,20 +20,16 @@
 /* Host */
 :host {
   display: inline-block;
-  --ohmyui-checkbox-error-text: var(--ohmyui-color-error-dark);
-  --ohmyui-checkbox-box-border: var(--ohmyui-color-neutral-300);
-  --ohmyui-checkbox-box-border-hover: var(--ohmyui-color-neutral-400);
+  --ohmyui-checkbox-error-text: var(--ohmyui-color-error-strong);
+  --ohmyui-checkbox-box-border: var(--ohmyui-color-border-control);
+  --ohmyui-checkbox-box-border-hover: var(--ohmyui-color-border-control-hover);
   --ohmyui-checkbox-box-bg: transparent;
+  --ohmyui-checkbox-mark: var(--ohmyui-color-neutral-0);
   --ohmyui-checkbox-border-width: 1.5px;
   --ohmyui-checkbox-box-size-xs: var(--ohmyui-spacing-3-5);
   --ohmyui-checkbox-box-size-sm: var(--ohmyui-spacing-4);
   --ohmyui-checkbox-box-size-md: 18px;
   --ohmyui-checkbox-box-size-lg: var(--ohmyui-spacing-5);
-}
-
-/* Dark theme */
-:host-context(.dark-theme) {
-  --ohmyui-checkbox-error-text: var(--ohmyui-color-error-light);
 }
 
 /* Base */
@@ -77,7 +73,7 @@
   border: var(--ohmyui-checkbox-border-width) solid
     var(--ohmyui-checkbox-box-border);
   background: var(--ohmyui-checkbox-box-bg);
-  color: var(--ohmyui-color-neutral-0);
+  color: var(--ohmyui-checkbox-mark);
   transition:
     background var(--ohmyui-transition-duration-fast),
     border-color var(--ohmyui-transition-duration-fast);
@@ -163,36 +159,44 @@
 
 /* Variants */
 .ohmyui-checkbox--primary {
-  --ohmyui-checkbox-accent: var(--ohmyui-color-primary-dark);
+  --ohmyui-checkbox-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-checkbox-mark: var(--ohmyui-color-primary-on-strong);
   --ohmyui-checkbox-focus-color: var(--ohmyui-color-primary-focus);
 }
 .ohmyui-checkbox--secondary {
-  --ohmyui-checkbox-accent: var(--ohmyui-color-secondary-dark);
+  --ohmyui-checkbox-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-checkbox-mark: var(--ohmyui-color-secondary-on-strong);
   --ohmyui-checkbox-focus-color: var(--ohmyui-color-secondary-focus);
 }
 .ohmyui-checkbox--tertiary {
-  --ohmyui-checkbox-accent: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-checkbox-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-checkbox-mark: var(--ohmyui-color-tertiary-on-strong);
   --ohmyui-checkbox-focus-color: var(--ohmyui-color-tertiary-focus);
 }
 .ohmyui-checkbox--success {
-  --ohmyui-checkbox-accent: var(--ohmyui-color-success-dark);
+  --ohmyui-checkbox-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-checkbox-mark: var(--ohmyui-color-success-on-strong);
   --ohmyui-checkbox-focus-color: var(--ohmyui-color-success-focus);
 }
 .ohmyui-checkbox--warning {
-  --ohmyui-checkbox-accent: var(--ohmyui-color-warning-dark);
+  --ohmyui-checkbox-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-checkbox-mark: var(--ohmyui-color-warning-on-strong);
   --ohmyui-checkbox-focus-color: var(--ohmyui-color-warning-focus);
 }
 .ohmyui-checkbox--error {
-  --ohmyui-checkbox-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-checkbox-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-checkbox-mark: var(--ohmyui-color-error-on-strong);
   --ohmyui-checkbox-focus-color: var(--ohmyui-color-error-focus);
 }
 .ohmyui-checkbox--info {
-  --ohmyui-checkbox-accent: var(--ohmyui-color-info-dark);
+  --ohmyui-checkbox-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-checkbox-mark: var(--ohmyui-color-info-on-strong);
   --ohmyui-checkbox-focus-color: var(--ohmyui-color-info-focus);
 }
 .ohmyui-checkbox--neutral {
   --ohmyui-checkbox-accent: var(--ohmyui-color-neutral-700);
-  --ohmyui-checkbox-focus-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-checkbox-mark: var(--ohmyui-color-neutral-50);
+  --ohmyui-checkbox-focus-color: var(--ohmyui-color-border-control-hover);
 }
 
 /* States */
@@ -212,10 +216,11 @@
 }
 /* Keep after the variants: the error color wins over the variant. */
 .ohmyui-checkbox--invalid {
-  --ohmyui-checkbox-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-checkbox-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-checkbox-mark: var(--ohmyui-color-error-on-strong);
   --ohmyui-checkbox-focus-color: var(--ohmyui-color-error-focus);
-  --ohmyui-checkbox-box-border: var(--ohmyui-color-error-dark);
-  --ohmyui-checkbox-box-border-hover: var(--ohmyui-color-error-dark);
+  --ohmyui-checkbox-box-border: var(--ohmyui-color-error-strong);
+  --ohmyui-checkbox-box-border-hover: var(--ohmyui-color-error-strong);
 }
 .ohmyui-checkbox--disabled .ohmyui-checkbox__control {
   cursor: not-allowed;

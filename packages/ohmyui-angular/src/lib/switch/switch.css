@@ -20,12 +20,12 @@
 /* Host */
 :host {
   display: inline-block;
-  --ohmyui-switch-track-off: var(--ohmyui-color-neutral-300);
-  --ohmyui-switch-track-off-hover: var(--ohmyui-color-neutral-400);
+  --ohmyui-switch-track-off: var(--ohmyui-color-border-control);
+  --ohmyui-switch-track-off-hover: var(--ohmyui-color-border-control-hover);
   --ohmyui-switch-thumb-bg: var(--ohmyui-color-neutral-0);
   --ohmyui-switch-thumb-shadow: var(--ohmyui-shadow-sm);
-  --ohmyui-switch-error-text: var(--ohmyui-color-error-dark);
-  --ohmyui-switch-success-text: var(--ohmyui-color-success-dark);
+  --ohmyui-switch-error-text: var(--ohmyui-color-error-strong);
+  --ohmyui-switch-success-text: var(--ohmyui-color-success-strong);
   --ohmyui-switch-ring-width: 1.5px;
   --ohmyui-switch-gap: 0.6em;
   --ohmyui-switch-height-sm: 18px;
@@ -34,12 +34,6 @@
   --ohmyui-switch-disabled-opacity: 0.6;
   --ohmyui-switch-duration: var(--ohmyui-transition-duration-normal);
   --ohmyui-switch-easing: var(--ohmyui-transition-easing-ease-in-out);
-}
-
-/* Dark theme */
-:host-context(.dark-theme) {
-  --ohmyui-switch-error-text: var(--ohmyui-color-error-light);
-  --ohmyui-switch-success-text: var(--ohmyui-color-success-light);
 }
 
 /* Base */
@@ -167,36 +161,44 @@
 
 /* Variants */
 .ohmyui-switch--primary {
-  --ohmyui-switch-accent: var(--ohmyui-color-primary-dark);
+  --ohmyui-switch-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-primary-on-strong);
   --ohmyui-switch-focus-color: var(--ohmyui-color-primary-focus);
 }
 .ohmyui-switch--secondary {
-  --ohmyui-switch-accent: var(--ohmyui-color-secondary-dark);
+  --ohmyui-switch-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-secondary-on-strong);
   --ohmyui-switch-focus-color: var(--ohmyui-color-secondary-focus);
 }
 .ohmyui-switch--tertiary {
-  --ohmyui-switch-accent: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-switch-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-tertiary-on-strong);
   --ohmyui-switch-focus-color: var(--ohmyui-color-tertiary-focus);
 }
 .ohmyui-switch--success {
-  --ohmyui-switch-accent: var(--ohmyui-color-success-dark);
+  --ohmyui-switch-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-success-on-strong);
   --ohmyui-switch-focus-color: var(--ohmyui-color-success-focus);
 }
 .ohmyui-switch--warning {
-  --ohmyui-switch-accent: var(--ohmyui-color-warning-dark);
+  --ohmyui-switch-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-warning-on-strong);
   --ohmyui-switch-focus-color: var(--ohmyui-color-warning-focus);
 }
 .ohmyui-switch--error {
-  --ohmyui-switch-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-switch-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-error-on-strong);
   --ohmyui-switch-focus-color: var(--ohmyui-color-error-focus);
 }
 .ohmyui-switch--info {
-  --ohmyui-switch-accent: var(--ohmyui-color-info-dark);
+  --ohmyui-switch-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-info-on-strong);
   --ohmyui-switch-focus-color: var(--ohmyui-color-info-focus);
 }
 .ohmyui-switch--neutral {
   --ohmyui-switch-accent: var(--ohmyui-color-neutral-700);
-  --ohmyui-switch-focus-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-neutral-50);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-border-control-hover);
 }
 
 /* Label positions */
@@ -219,16 +221,18 @@
 .ohmyui-switch--checked {
   --ohmyui-switch-track: var(--ohmyui-switch-accent);
   --ohmyui-switch-track-hover: var(--ohmyui-switch-accent);
+  --ohmyui-switch-thumb-bg: var(--ohmyui-switch-thumb-on);
   --ohmyui-switch-travel: calc(
     var(--ohmyui-switch-width) - var(--ohmyui-switch-height)
   );
 }
 /* Keep after the variants: the error color wins over the variant. */
 .ohmyui-switch--invalid {
-  --ohmyui-switch-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-switch-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-error-on-strong);
   --ohmyui-switch-focus-color: var(--ohmyui-color-error-focus);
   --ohmyui-switch-track-ring: inset 0 0 0 var(--ohmyui-switch-ring-width)
-    var(--ohmyui-color-error-dark);
+    var(--ohmyui-color-error-strong);
 }
 .ohmyui-switch--disabled {
   --ohmyui-switch-track-hover: var(--ohmyui-switch-track);

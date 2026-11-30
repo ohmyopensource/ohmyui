@@ -18,15 +18,9 @@
 /* Host */
 :host {
   display: contents;
-  --ohmyui-email-primary-color: var(--ohmyui-color-primary-dark);
-  --ohmyui-email-secondary-color: var(--ohmyui-color-secondary-dark);
+  --ohmyui-email-primary-color: var(--ohmyui-color-primary-strong);
+  --ohmyui-email-secondary-color: var(--ohmyui-color-secondary-strong);
   --ohmyui-email-icon-size: 1em;
-}
-
-/* Dark theme */
-:host-context(.dark-theme) {
-  --ohmyui-email-primary-color: var(--ohmyui-color-primary-light);
-  --ohmyui-email-secondary-color: var(--ohmyui-color-secondary-light);
 }
 
 /* Base */

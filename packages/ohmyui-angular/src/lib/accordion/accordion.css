@@ -31,13 +31,13 @@
   --ohmyui-accordion-radius-sm: 8px;
   --ohmyui-accordion-radius-md: var(--ohmyui-radius-lg);
   --ohmyui-accordion-radius-lg: 20px;
-  --ohmyui-accordion-primary-accent: var(--ohmyui-color-primary-dark);
-  --ohmyui-accordion-secondary-accent: var(--ohmyui-color-secondary-dark);
-  --ohmyui-accordion-tertiary-accent: var(--ohmyui-color-tertiary-dark);
-  --ohmyui-accordion-success-accent: var(--ohmyui-color-success-dark);
-  --ohmyui-accordion-warning-accent: var(--ohmyui-color-warning-dark);
-  --ohmyui-accordion-error-accent: var(--ohmyui-color-error-dark);
-  --ohmyui-accordion-info-accent: var(--ohmyui-color-info-dark);
+  --ohmyui-accordion-primary-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-accordion-secondary-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-accordion-tertiary-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-accordion-success-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-accordion-warning-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-accordion-error-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-accordion-info-accent: var(--ohmyui-color-info-strong);
   --ohmyui-accordion-neutral-accent: var(--ohmyui-color-neutral-400);
   --ohmyui-accordion-neutral-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   --ohmyui-accordion-duration: var(--ohmyui-transition-duration-normal);
@@ -54,13 +54,6 @@
   --ohmyui-accordion-divider: var(--ohmyui-color-neutral-200);
   --ohmyui-accordion-hover-bg: var(--ohmyui-color-neutral-200);
   --ohmyui-accordion-chevron-bg: var(--ohmyui-color-neutral-200);
-  --ohmyui-accordion-primary-accent: var(--ohmyui-color-primary-light);
-  --ohmyui-accordion-secondary-accent: var(--ohmyui-color-secondary-light);
-  --ohmyui-accordion-tertiary-accent: var(--ohmyui-color-tertiary-light);
-  --ohmyui-accordion-success-accent: var(--ohmyui-color-success-light);
-  --ohmyui-accordion-warning-accent: var(--ohmyui-color-warning-light);
-  --ohmyui-accordion-error-accent: var(--ohmyui-color-error-light);
-  --ohmyui-accordion-info-accent: var(--ohmyui-color-info-light);
 }
 
 /* Base */
@@ -175,31 +168,31 @@
 /* Variants */
 .ohmyui-accordion--primary {
   --ohmyui-accordion-accent: var(--ohmyui-accordion-primary-accent);
-  --ohmyui-accordion-on-accent: var(--ohmyui-color-primary-text);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-primary-on-strong);
 }
 .ohmyui-accordion--secondary {
   --ohmyui-accordion-accent: var(--ohmyui-accordion-secondary-accent);
-  --ohmyui-accordion-on-accent: var(--ohmyui-color-secondary-text);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-secondary-on-strong);
 }
 .ohmyui-accordion--tertiary {
   --ohmyui-accordion-accent: var(--ohmyui-accordion-tertiary-accent);
-  --ohmyui-accordion-on-accent: var(--ohmyui-color-tertiary-text);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-tertiary-on-strong);
 }
 .ohmyui-accordion--success {
   --ohmyui-accordion-accent: var(--ohmyui-accordion-success-accent);
-  --ohmyui-accordion-on-accent: var(--ohmyui-color-success-text);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-success-on-strong);
 }
 .ohmyui-accordion--warning {
   --ohmyui-accordion-accent: var(--ohmyui-accordion-warning-accent);
-  --ohmyui-accordion-on-accent: var(--ohmyui-color-warning-text);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-warning-on-strong);
 }
 .ohmyui-accordion--error {
   --ohmyui-accordion-accent: var(--ohmyui-accordion-error-accent);
-  --ohmyui-accordion-on-accent: var(--ohmyui-color-error-text);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-error-on-strong);
 }
 .ohmyui-accordion--info {
   --ohmyui-accordion-accent: var(--ohmyui-accordion-info-accent);
-  --ohmyui-accordion-on-accent: var(--ohmyui-color-info-text);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-info-on-strong);
 }
 .ohmyui-accordion--neutral {
   --ohmyui-accordion-accent: var(--ohmyui-accordion-neutral-accent);

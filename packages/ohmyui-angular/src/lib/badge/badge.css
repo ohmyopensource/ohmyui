@@ -19,8 +19,8 @@
 :host {
   --ohmyui-badge-ghost-text: var(--ohmyui-color-neutral-500);
   --ohmyui-badge-ghost-border: var(--ohmyui-color-neutral-300);
-  --ohmyui-badge-outline-color: var(--ohmyui-color-primary-dark);
-  --ohmyui-badge-flat-color: var(--ohmyui-color-primary-dark);
+  --ohmyui-badge-outline-color: var(--ohmyui-color-primary-strong);
+  --ohmyui-badge-flat-color: var(--ohmyui-color-primary-strong);
   --ohmyui-badge-remove-hover-bg: rgba(0, 0, 0, 0.1);
   --ohmyui-badge-border-width: 1.5px;
   --ohmyui-badge-shadow-geometry: 0 2px 8px;
@@ -39,10 +39,8 @@
 
 /* Dark theme */
 :host-context(.dark-theme) {
-  --ohmyui-badge-ghost-text: var(--ohmyui-color-neutral-400);
+  --ohmyui-badge-ghost-text: var(--ohmyui-color-text-subtle);
   --ohmyui-badge-ghost-border: var(--ohmyui-color-neutral-600);
-  --ohmyui-badge-outline-color: var(--ohmyui-color-primary-light);
-  --ohmyui-badge-flat-color: var(--ohmyui-color-primary-light);
   --ohmyui-badge-remove-hover-bg: rgba(255, 255, 255, 0.12);
 }
 

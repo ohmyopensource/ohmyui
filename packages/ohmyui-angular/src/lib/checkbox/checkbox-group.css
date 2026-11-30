@@ -18,12 +18,7 @@
 /* Host */
 :host {
   display: block;
-  --ohmyui-checkbox-group-error-text: var(--ohmyui-color-error-dark);
-}
-
-/* Dark theme */
-:host-context(.dark-theme) {
-  --ohmyui-checkbox-group-error-text: var(--ohmyui-color-error-light);
+  --ohmyui-checkbox-group-error-text: var(--ohmyui-color-error-strong);
 }
 
 /* Base */

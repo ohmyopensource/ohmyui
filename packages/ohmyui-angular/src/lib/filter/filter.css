@@ -22,15 +22,15 @@
   display: block;
   --ohmyui-filter-field-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-filter-field-focus-bg: var(--ohmyui-color-neutral-0);
-  --ohmyui-filter-field-border: var(--ohmyui-color-neutral-300);
+  --ohmyui-filter-field-border: var(--ohmyui-color-border-control);
   --ohmyui-filter-field-text: var(--ohmyui-color-neutral-600);
-  --ohmyui-filter-placeholder: var(--ohmyui-color-neutral-400);
-  --ohmyui-filter-icon-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-filter-placeholder: var(--ohmyui-color-text-subtle);
+  --ohmyui-filter-icon-color: var(--ohmyui-color-text-subtle);
   --ohmyui-filter-clear-hover-bg: var(--ohmyui-color-neutral-200);
   --ohmyui-filter-chip-border: var(--ohmyui-color-neutral-300);
   --ohmyui-filter-chip-text: var(--ohmyui-color-neutral-500);
   --ohmyui-filter-chip-hover-bg: var(--ohmyui-color-neutral-200);
-  --ohmyui-filter-chip-hover-border: var(--ohmyui-color-neutral-400);
+  --ohmyui-filter-chip-hover-border: var(--ohmyui-color-border-control-hover);
   --ohmyui-filter-chip-hover-text: var(--ohmyui-color-neutral-600);
   --ohmyui-filter-border-width: 1.5px;
   --ohmyui-filter-focus-ring-width: 3px;
@@ -48,17 +48,12 @@
 :host-context(.dark-theme) {
   --ohmyui-filter-field-bg: var(--ohmyui-color-neutral-200);
   --ohmyui-filter-field-focus-bg: var(--ohmyui-color-neutral-100);
-  --ohmyui-filter-placeholder: var(--ohmyui-color-neutral-500);
-  --ohmyui-filter-icon-color: var(--ohmyui-color-neutral-500);
   --ohmyui-filter-clear-hover-bg: var(--ohmyui-color-neutral-300);
-}
-:host-context(.dark-theme) .ohmyui-filter {
-  --ohmyui-filter-focus-border: var(--ohmyui-filter-accent-light);
 }
 
 /* Base */
 .ohmyui-filter {
-  --ohmyui-filter-focus-border: var(--ohmyui-filter-accent-dark);
+  --ohmyui-filter-focus-border: var(--ohmyui-filter-accent-strong);
   display: flex;
   flex-direction: column;
   gap: var(--ohmyui-spacing-3);
@@ -264,7 +259,7 @@
     transform var(--ohmyui-filter-duration) var(--ohmyui-filter-easing);
 }
 .ohmyui-filter__chip--active {
-  border-color: var(--ohmyui-filter-accent-dark);
+  border-color: var(--ohmyui-filter-accent-strong);
   background: linear-gradient(
     135deg,
     var(--ohmyui-filter-accent-light),
@@ -278,6 +273,7 @@
 .ohmyui-filter--primary {
   --ohmyui-filter-accent-light: var(--ohmyui-color-primary-light);
   --ohmyui-filter-accent-dark: var(--ohmyui-color-primary-dark);
+  --ohmyui-filter-accent-strong: var(--ohmyui-color-primary-strong);
   --ohmyui-filter-accent-text: var(--ohmyui-color-primary-text);
   --ohmyui-filter-accent-shadow: var(--ohmyui-color-primary-shadow);
   --ohmyui-filter-accent-focus: var(--ohmyui-color-primary-focus);
@@ -285,6 +281,7 @@
 .ohmyui-filter--secondary {
   --ohmyui-filter-accent-light: var(--ohmyui-color-secondary-light);
   --ohmyui-filter-accent-dark: var(--ohmyui-color-secondary-dark);
+  --ohmyui-filter-accent-strong: var(--ohmyui-color-secondary-strong);
   --ohmyui-filter-accent-text: var(--ohmyui-color-secondary-text);
   --ohmyui-filter-accent-shadow: var(--ohmyui-color-secondary-shadow);
   --ohmyui-filter-accent-focus: var(--ohmyui-color-secondary-focus);
@@ -292,6 +289,7 @@
 .ohmyui-filter--tertiary {
   --ohmyui-filter-accent-light: var(--ohmyui-color-tertiary-light);
   --ohmyui-filter-accent-dark: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-filter-accent-strong: var(--ohmyui-color-tertiary-strong);
   --ohmyui-filter-accent-text: var(--ohmyui-color-tertiary-text);
   --ohmyui-filter-accent-shadow: var(--ohmyui-color-tertiary-shadow);
   --ohmyui-filter-accent-focus: var(--ohmyui-color-tertiary-focus);
@@ -299,6 +297,7 @@
 .ohmyui-filter--success {
   --ohmyui-filter-accent-light: var(--ohmyui-color-success-light);
   --ohmyui-filter-accent-dark: var(--ohmyui-color-success-dark);
+  --ohmyui-filter-accent-strong: var(--ohmyui-color-success-strong);
   --ohmyui-filter-accent-text: var(--ohmyui-color-success-text);
   --ohmyui-filter-accent-shadow: var(--ohmyui-color-success-shadow);
   --ohmyui-filter-accent-focus: var(--ohmyui-color-success-focus);
@@ -306,6 +305,7 @@
 .ohmyui-filter--warning {
   --ohmyui-filter-accent-light: var(--ohmyui-color-warning-light);
   --ohmyui-filter-accent-dark: var(--ohmyui-color-warning-dark);
+  --ohmyui-filter-accent-strong: var(--ohmyui-color-warning-strong);
   --ohmyui-filter-accent-text: var(--ohmyui-color-warning-text);
   --ohmyui-filter-accent-shadow: var(--ohmyui-color-warning-shadow);
   --ohmyui-filter-accent-focus: var(--ohmyui-color-warning-focus);
@@ -313,6 +313,7 @@
 .ohmyui-filter--error {
   --ohmyui-filter-accent-light: var(--ohmyui-color-error-light);
   --ohmyui-filter-accent-dark: var(--ohmyui-color-error-dark);
+  --ohmyui-filter-accent-strong: var(--ohmyui-color-error-strong);
   --ohmyui-filter-accent-text: var(--ohmyui-color-error-text);
   --ohmyui-filter-accent-shadow: var(--ohmyui-color-error-shadow);
   --ohmyui-filter-accent-focus: var(--ohmyui-color-error-focus);
@@ -320,6 +321,7 @@
 .ohmyui-filter--info {
   --ohmyui-filter-accent-light: var(--ohmyui-color-info-light);
   --ohmyui-filter-accent-dark: var(--ohmyui-color-info-dark);
+  --ohmyui-filter-accent-strong: var(--ohmyui-color-info-strong);
   --ohmyui-filter-accent-text: var(--ohmyui-color-info-text);
   --ohmyui-filter-accent-shadow: var(--ohmyui-color-info-shadow);
   --ohmyui-filter-accent-focus: var(--ohmyui-color-info-focus);
@@ -369,7 +371,7 @@
   transform: translateY(var(--ohmyui-filter-hover-lift));
 }
 .ohmyui-filter__chip--active:hover:not(:disabled) {
-  border-color: var(--ohmyui-filter-accent-dark);
+  border-color: var(--ohmyui-filter-accent-strong);
   background: linear-gradient(
     135deg,
     var(--ohmyui-filter-accent-light),

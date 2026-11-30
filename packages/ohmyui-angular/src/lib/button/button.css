@@ -61,12 +61,12 @@
   --ohmyui-button-ghost-shadow: var(--ohmyui-color-ghost-shadow);
   --ohmyui-button-ghost-focus: var(--ohmyui-color-ghost-focus);
   --ohmyui-button-outline-g1: transparent;
-  --ohmyui-button-outline-text: var(--ohmyui-color-primary-dark);
-  --ohmyui-button-outline-border: var(--ohmyui-color-primary-dark);
+  --ohmyui-button-outline-text: var(--ohmyui-color-primary-strong);
+  --ohmyui-button-outline-border: var(--ohmyui-color-primary-strong);
   --ohmyui-button-outline-hover-bg: var(--ohmyui-color-outline-hover-bg);
   --ohmyui-button-outline-shadow: var(--ohmyui-color-outline-shadow);
   --ohmyui-button-outline-focus: var(--ohmyui-color-outline-focus);
-  --ohmyui-button-flat-text: var(--ohmyui-color-primary-dark);
+  --ohmyui-button-flat-text: var(--ohmyui-color-primary-strong);
   --ohmyui-button-flat-hover-bg: var(--ohmyui-color-flat-hover-bg);
   --ohmyui-button-flat-focus: var(--ohmyui-color-flat-focus);
   --ohmyui-button-disabled-g1: var(--ohmyui-color-neutral-200);
@@ -76,11 +76,11 @@
   --ohmyui-button-succeeded-g2: var(--ohmyui-color-success-dark);
   --ohmyui-button-succeeded-text: var(--ohmyui-color-success-text);
   --ohmyui-button-succeeded-shadow: var(--ohmyui-color-success-shadow);
-  --ohmyui-button-succeeded-ghost-text: var(--ohmyui-color-success-dark);
-  --ohmyui-button-succeeded-ghost-border: var(--ohmyui-color-success-dark);
+  --ohmyui-button-succeeded-ghost-text: var(--ohmyui-color-success-strong);
+  --ohmyui-button-succeeded-ghost-border: var(--ohmyui-color-success-strong);
   --ohmyui-button-succeeded-ghost-bg: color-mix(
     in srgb,
-    var(--ohmyui-color-success-dark) 8%,
+    var(--ohmyui-color-success-strong) 8%,
     transparent
   );
   --ohmyui-button-radius: var(--ohmyui-radius-md);
@@ -103,13 +103,6 @@
   );
   --ohmyui-button-active-transform: translateY(var(--ohmyui-spacing-px))
     scale(0.97);
-}
-
-/* Dark theme */
-:host-context(.dark-theme) {
-  --ohmyui-button-outline-text: var(--ohmyui-color-primary-light);
-  --ohmyui-button-outline-border: var(--ohmyui-color-primary-light);
-  --ohmyui-button-flat-text: var(--ohmyui-color-primary-light);
 }
 
 /* Base */
@@ -340,8 +333,9 @@
 }
 .ohmyui-btn--outline-error {
   background: transparent;
-  color: var(--ohmyui-color-error-dark);
-  border: var(--ohmyui-button-border-width) solid var(--ohmyui-color-error-dark);
+  color: var(--ohmyui-color-error-strong);
+  border: var(--ohmyui-button-border-width) solid
+    var(--ohmyui-color-error-strong);
   box-shadow: var(--ohmyui-button-shadow-geometry-subtle)
     var(--ohmyui-button-error-shadow);
 }
@@ -423,7 +417,11 @@
 .ohmyui-btn--outline-error:not(.ohmyui-btn--disabled):not(
     .ohmyui-btn--loading
   ):hover {
-  background: var(--ohmyui-color-error-light);
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-color-error-strong) 12%,
+    transparent
+  );
   transform: var(--ohmyui-button-hover-transform-subtle);
 }
 .ohmyui-btn--flat:not(.ohmyui-btn--disabled):not(.ohmyui-btn--loading):hover {

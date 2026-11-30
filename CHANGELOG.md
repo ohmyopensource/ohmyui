@@ -200,6 +200,12 @@ number.
   `--ohmyui-button-active-transform`, and Pagination exposes
   `--ohmyui-pagination-hover-transform` and
   `--ohmyui-pagination-active-transform`.
+- Semantic color tokens that meet the contrast levels of WCAG 2.2 AA in the
+  light and in the dark theme: `--ohmyui-color-<role>-strong`, for colored
+  text, icons and small controls on neutral surfaces (at least 4.5:1), and
+  `--ohmyui-color-<role>-on-strong`, for content on a `strong` fill, for the
+  seven color roles; `--ohmyui-color-border-control` (at least 3:1) and
+  `--ohmyui-color-border-control-hover`, for the borders of form controls.
 
 ### Changed
 
@@ -271,6 +277,28 @@ number.
   `ohmyui-input-wrapper__field--invalid` and
   `ohmyui-input-wrapper__field--valid`: `--error` and `--success` are now only
   the classes of the variants.
+- Colors follow the contrast levels of WCAG 2.2 AA in the light and in the
+  dark theme, so automated audits such as Lighthouse and axe report no
+  contrast issue:
+  - colored text uses the `strong` tokens: links, email links, Text colors and
+    gradients, messages and required marks of the form controls, outline and
+    flat Button and Badge, active Tabs, Accordion titles, minimal Pagination,
+    the trend of CardStat, the stars and the verified mark of CardReview, the
+    arrow of CardNav, the accents of Toast and the presence dots of Avatar;
+  - `--ohmyui-color-text-subtle` is `#686f80` in the light theme and `#9097a5`
+    in the dark theme instead of `--ohmyui-color-neutral-400`; hints,
+    placeholders, captions, overlines and the icons of Input, Select, Filter,
+    Image and Embed use it;
+  - Checkbox, RadioGroup, Switch, Input, Select, Filter and the page size
+    select of Pagination have borders of `--ohmyui-color-border-control`, and
+    a checked Checkbox, RadioGroup or Switch is filled with the `strong` color
+    of its variant, with the check mark, the dot or the thumb in the
+    `on-strong` color;
+  - the focus colors `--ohmyui-color-<role>-focus` and
+    `--ohmyui-color-ghost-focus` are stronger, so focus rings reach 3:1 against
+    the background, and `--ohmyui-color-outline-*` and `--ohmyui-color-flat-*`
+    use the primary `strong` and focus colors;
+  - in the dark theme the `code` variant of Text has a dark background.
 
 ### Removed
 

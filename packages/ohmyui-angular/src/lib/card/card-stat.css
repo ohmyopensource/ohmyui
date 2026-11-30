@@ -21,15 +21,9 @@
   --ohmyui-card-icon-box: var(--ohmyui-spacing-10);
   --ohmyui-card-icon-radius: var(--ohmyui-radius-md);
   --ohmyui-card-icon-size: var(--ohmyui-icon-size-xl);
-  --ohmyui-card-stat-trend-up: var(--ohmyui-color-success-dark);
-  --ohmyui-card-stat-trend-down: var(--ohmyui-color-error-dark);
+  --ohmyui-card-stat-trend-up: var(--ohmyui-color-success-strong);
+  --ohmyui-card-stat-trend-down: var(--ohmyui-color-error-strong);
   --ohmyui-card-stat-trend-neutral: var(--ohmyui-color-text-subtle);
-}
-
-/* Dark theme */
-:host-context(.dark-theme) {
-  --ohmyui-card-stat-trend-up: var(--ohmyui-color-success-light);
-  --ohmyui-card-stat-trend-down: var(--ohmyui-color-error-light);
 }
 
 /* Card */

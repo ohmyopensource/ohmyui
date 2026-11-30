@@ -39,10 +39,10 @@
   --ohmyui-avatar-dot-size-lg: 13px;
   --ohmyui-avatar-dot-size-xl: var(--ohmyui-spacing-4);
   --ohmyui-avatar-dot-size-2xl: var(--ohmyui-spacing-5);
-  --ohmyui-avatar-dot-online: var(--ohmyui-color-success-dark);
-  --ohmyui-avatar-dot-offline: var(--ohmyui-color-neutral-400);
-  --ohmyui-avatar-dot-busy: var(--ohmyui-color-error-dark);
-  --ohmyui-avatar-dot-away: var(--ohmyui-color-warning-dark);
+  --ohmyui-avatar-dot-online: var(--ohmyui-color-success-strong);
+  --ohmyui-avatar-dot-offline: var(--ohmyui-color-border-control);
+  --ohmyui-avatar-dot-busy: var(--ohmyui-color-error-strong);
+  --ohmyui-avatar-dot-away: var(--ohmyui-color-warning-strong);
   --ohmyui-avatar-primary-accent: var(--ohmyui-color-primary-dark);
   --ohmyui-avatar-secondary-accent: var(--ohmyui-color-secondary-dark);
   --ohmyui-avatar-tertiary-accent: var(--ohmyui-color-tertiary-dark);
@@ -63,9 +63,6 @@
 /* Dark theme */
 :host-context(.dark-theme) {
   --ohmyui-avatar-surface: var(--ohmyui-color-neutral-100);
-  --ohmyui-avatar-dot-online: var(--ohmyui-color-success-light);
-  --ohmyui-avatar-dot-busy: var(--ohmyui-color-error-light);
-  --ohmyui-avatar-dot-away: var(--ohmyui-color-warning-light);
   --ohmyui-avatar-primary-accent: var(--ohmyui-color-primary-light);
   --ohmyui-avatar-secondary-accent: var(--ohmyui-color-secondary-light);
   --ohmyui-avatar-tertiary-accent: var(--ohmyui-color-tertiary-light);

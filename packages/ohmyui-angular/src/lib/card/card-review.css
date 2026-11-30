@@ -17,16 +17,10 @@
 /* Host */
 :host {
   display: block;
-  --ohmyui-card-review-star-color: var(--ohmyui-color-warning-dark);
+  --ohmyui-card-review-star-color: var(--ohmyui-color-warning-strong);
   --ohmyui-card-review-star-empty-color: var(--ohmyui-color-neutral-300);
   --ohmyui-card-review-star-size: var(--ohmyui-icon-size-lg);
-  --ohmyui-card-review-verified-color: var(--ohmyui-color-success-dark);
-}
-
-/* Dark theme */
-:host-context(.dark-theme) {
-  --ohmyui-card-review-star-color: var(--ohmyui-color-warning-light);
-  --ohmyui-card-review-verified-color: var(--ohmyui-color-success-light);
+  --ohmyui-card-review-verified-color: var(--ohmyui-color-success-strong);
 }
 
 /* Card */

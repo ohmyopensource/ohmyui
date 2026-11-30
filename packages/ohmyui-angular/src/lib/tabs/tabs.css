@@ -17,20 +17,20 @@
 
 /* Host */
 :host {
-  --ohmyui-tabs-line-active-primary: var(--ohmyui-color-primary-dark);
-  --ohmyui-tabs-line-active-secondary: var(--ohmyui-color-secondary-dark);
-  --ohmyui-tabs-line-active-tertiary: var(--ohmyui-color-tertiary-dark);
-  --ohmyui-tabs-line-active-success: var(--ohmyui-color-success-dark);
-  --ohmyui-tabs-line-active-warning: var(--ohmyui-color-warning-dark);
-  --ohmyui-tabs-line-active-error: var(--ohmyui-color-error-dark);
-  --ohmyui-tabs-line-active-info: var(--ohmyui-color-info-dark);
-  --ohmyui-tabs-card-active-primary: var(--ohmyui-color-primary-dark);
-  --ohmyui-tabs-card-active-secondary: var(--ohmyui-color-secondary-dark);
-  --ohmyui-tabs-card-active-tertiary: var(--ohmyui-color-tertiary-dark);
-  --ohmyui-tabs-card-active-success: var(--ohmyui-color-success-dark);
-  --ohmyui-tabs-card-active-warning: var(--ohmyui-color-warning-dark);
-  --ohmyui-tabs-card-active-error: var(--ohmyui-color-error-dark);
-  --ohmyui-tabs-card-active-info: var(--ohmyui-color-info-dark);
+  --ohmyui-tabs-line-active-primary: var(--ohmyui-color-primary-strong);
+  --ohmyui-tabs-line-active-secondary: var(--ohmyui-color-secondary-strong);
+  --ohmyui-tabs-line-active-tertiary: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-tabs-line-active-success: var(--ohmyui-color-success-strong);
+  --ohmyui-tabs-line-active-warning: var(--ohmyui-color-warning-strong);
+  --ohmyui-tabs-line-active-error: var(--ohmyui-color-error-strong);
+  --ohmyui-tabs-line-active-info: var(--ohmyui-color-info-strong);
+  --ohmyui-tabs-card-active-primary: var(--ohmyui-color-primary-strong);
+  --ohmyui-tabs-card-active-secondary: var(--ohmyui-color-secondary-strong);
+  --ohmyui-tabs-card-active-tertiary: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-tabs-card-active-success: var(--ohmyui-color-success-strong);
+  --ohmyui-tabs-card-active-warning: var(--ohmyui-color-warning-strong);
+  --ohmyui-tabs-card-active-error: var(--ohmyui-color-error-strong);
+  --ohmyui-tabs-card-active-info: var(--ohmyui-color-info-strong);
   --ohmyui-tabs-pill-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-tabs-pill-border: var(--ohmyui-color-neutral-200);
   --ohmyui-tabs-card-bg-inactive: var(--ohmyui-color-neutral-100);
@@ -48,20 +48,6 @@
 
 /* Dark theme */
 :host-context(.dark-theme) {
-  --ohmyui-tabs-line-active-primary: var(--ohmyui-color-primary-light);
-  --ohmyui-tabs-line-active-secondary: var(--ohmyui-color-secondary-light);
-  --ohmyui-tabs-line-active-tertiary: var(--ohmyui-color-tertiary-light);
-  --ohmyui-tabs-line-active-success: var(--ohmyui-color-success-light);
-  --ohmyui-tabs-line-active-warning: var(--ohmyui-color-warning-light);
-  --ohmyui-tabs-line-active-error: var(--ohmyui-color-error-light);
-  --ohmyui-tabs-line-active-info: var(--ohmyui-color-info-light);
-  --ohmyui-tabs-card-active-primary: var(--ohmyui-color-primary-light);
-  --ohmyui-tabs-card-active-secondary: var(--ohmyui-color-secondary-light);
-  --ohmyui-tabs-card-active-tertiary: var(--ohmyui-color-tertiary-light);
-  --ohmyui-tabs-card-active-success: var(--ohmyui-color-success-light);
-  --ohmyui-tabs-card-active-warning: var(--ohmyui-color-warning-light);
-  --ohmyui-tabs-card-active-error: var(--ohmyui-color-error-light);
-  --ohmyui-tabs-card-active-info: var(--ohmyui-color-info-light);
   --ohmyui-tabs-pill-bg: var(--ohmyui-color-neutral-200);
   --ohmyui-tabs-pill-border: var(--ohmyui-color-neutral-500);
   --ohmyui-tabs-card-bg-inactive: var(--ohmyui-color-neutral-200);
@@ -224,7 +210,7 @@
     var(--ohmyui-color-neutral-200);
 }
 .ohmyui-tabs--underline .ohmyui-tabs__tab {
-  color: var(--ohmyui-color-neutral-400);
+  color: var(--ohmyui-color-text-subtle);
   border-radius: 0;
   margin-bottom: calc(-1 * var(--ohmyui-tabs-underline-border-width));
 }

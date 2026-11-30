@@ -22,7 +22,7 @@
   --ohmyui-skeleton-base: var(--ohmyui-color-neutral-200);
   --ohmyui-skeleton-highlight: var(--ohmyui-color-neutral-100);
   --ohmyui-skeleton-spinner-track: var(--ohmyui-color-neutral-200);
-  --ohmyui-skeleton-spinner-accent: var(--ohmyui-color-primary-dark);
+  --ohmyui-skeleton-spinner-accent: var(--ohmyui-color-primary-strong);
   --ohmyui-skeleton-gap: var(--ohmyui-spacing-2-5);
   --ohmyui-skeleton-text-height-sm: 0.7em;
   --ohmyui-skeleton-text-height-md: 0.9em;
@@ -69,7 +69,6 @@
   --ohmyui-skeleton-base: var(--ohmyui-color-neutral-300);
   --ohmyui-skeleton-highlight: var(--ohmyui-color-neutral-400);
   --ohmyui-skeleton-spinner-track: var(--ohmyui-color-neutral-300);
-  --ohmyui-skeleton-spinner-accent: var(--ohmyui-color-primary-light);
 }
 
 /* Base */

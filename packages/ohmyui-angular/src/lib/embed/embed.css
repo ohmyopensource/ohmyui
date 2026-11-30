@@ -20,7 +20,7 @@
   display: block;
   --ohmyui-embed-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-embed-border: var(--ohmyui-color-neutral-200);
-  --ohmyui-embed-icon-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-embed-icon-color: var(--ohmyui-color-text-subtle);
   --ohmyui-embed-text: var(--ohmyui-color-text-muted);
   --ohmyui-embed-link: var(--ohmyui-color-primary-700);
   --ohmyui-embed-link-hover: var(--ohmyui-color-primary-800);
@@ -36,7 +36,6 @@
 :host-context(.dark-theme) {
   --ohmyui-embed-bg: var(--ohmyui-color-neutral-200);
   --ohmyui-embed-border: var(--ohmyui-color-neutral-300);
-  --ohmyui-embed-icon-color: var(--ohmyui-color-neutral-500);
   --ohmyui-embed-link: var(--ohmyui-color-primary-300);
   --ohmyui-embed-link-hover: var(--ohmyui-color-primary-200);
 }

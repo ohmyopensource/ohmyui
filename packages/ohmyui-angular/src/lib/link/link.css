@@ -18,15 +18,9 @@
 /* Host */
 :host {
   display: contents;
-  --ohmyui-link-primary-color: var(--ohmyui-color-primary-dark);
-  --ohmyui-link-secondary-color: var(--ohmyui-color-secondary-dark);
+  --ohmyui-link-primary-color: var(--ohmyui-color-primary-strong);
+  --ohmyui-link-secondary-color: var(--ohmyui-color-secondary-strong);
   --ohmyui-link-icon-size: 0.875em;
-}
-
-/* Dark theme */
-:host-context(.dark-theme) {
-  --ohmyui-link-primary-color: var(--ohmyui-color-primary-light);
-  --ohmyui-link-secondary-color: var(--ohmyui-color-secondary-light);
 }
 
 /* Base */

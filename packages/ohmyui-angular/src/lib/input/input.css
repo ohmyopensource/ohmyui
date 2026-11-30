@@ -18,45 +18,35 @@
 /* Host */
 :host {
   --ohmyui-input-field-bg: var(--ohmyui-color-neutral-0);
-  --ohmyui-input-field-border: var(--ohmyui-color-neutral-300);
-  --ohmyui-input-placeholder-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-input-field-border: var(--ohmyui-color-border-control);
+  --ohmyui-input-placeholder-color: var(--ohmyui-color-text-subtle);
   --ohmyui-input-disabled-border: var(--ohmyui-color-neutral-200);
-  --ohmyui-input-icon-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-input-icon-color: var(--ohmyui-color-text-subtle);
   --ohmyui-input-icon-btn-hover-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-input-icon-btn-hover-text: var(--ohmyui-color-neutral-600);
-  --ohmyui-input-hint-color: var(--ohmyui-color-neutral-400);
-  --ohmyui-input-primary-border: var(--ohmyui-color-primary-dark);
-  --ohmyui-input-secondary-border: var(--ohmyui-color-secondary-dark);
-  --ohmyui-input-success-border: var(--ohmyui-color-success-dark);
-  --ohmyui-input-warning-border: var(--ohmyui-color-warning-dark);
-  --ohmyui-input-error-border: var(--ohmyui-color-error-dark);
-  --ohmyui-input-info-border: var(--ohmyui-color-info-dark);
+  --ohmyui-input-hint-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-input-primary-border: var(--ohmyui-color-primary-strong);
+  --ohmyui-input-secondary-border: var(--ohmyui-color-secondary-strong);
+  --ohmyui-input-success-border: var(--ohmyui-color-success-strong);
+  --ohmyui-input-warning-border: var(--ohmyui-color-warning-strong);
+  --ohmyui-input-error-border: var(--ohmyui-color-error-strong);
+  --ohmyui-input-info-border: var(--ohmyui-color-info-strong);
   --ohmyui-input-border-width: 1.5px;
   --ohmyui-input-focus-ring-width: 3px;
   --ohmyui-input-textarea-min-height: 100px;
-  /* Keep the arrow stroke equal to --ohmyui-color-neutral-400: a data URI
+  /* Keep the arrow stroke equal to --ohmyui-color-text-subtle: a data URI
      cannot read custom properties. */
-  --ohmyui-input-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa0ad' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ohmyui-input-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23686f80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* Dark theme */
 :host-context(.dark-theme) {
   --ohmyui-input-field-bg: var(--ohmyui-color-neutral-100);
-  --ohmyui-input-field-border: var(--ohmyui-color-neutral-600);
-  --ohmyui-input-placeholder-color: var(--ohmyui-color-neutral-500);
   --ohmyui-input-disabled-border: var(--ohmyui-color-neutral-500);
-  --ohmyui-input-icon-color: var(--ohmyui-color-neutral-500);
   --ohmyui-input-icon-btn-hover-bg: var(--ohmyui-color-neutral-600);
   --ohmyui-input-icon-btn-hover-text: var(--ohmyui-color-neutral-200);
-  --ohmyui-input-hint-color: var(--ohmyui-color-neutral-500);
-  --ohmyui-input-primary-border: var(--ohmyui-color-primary-light);
-  --ohmyui-input-secondary-border: var(--ohmyui-color-secondary-light);
-  --ohmyui-input-success-border: var(--ohmyui-color-success-light);
-  --ohmyui-input-warning-border: var(--ohmyui-color-warning-light);
-  --ohmyui-input-error-border: var(--ohmyui-color-error-light);
-  --ohmyui-input-info-border: var(--ohmyui-color-info-light);
-  /* Keep the arrow stroke equal to the dark --ohmyui-color-neutral-600. */
-  --ohmyui-input-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c8d0e0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  /* Keep the arrow stroke equal to the dark --ohmyui-color-text-subtle. */
+  --ohmyui-input-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239097a5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* Base */
@@ -77,13 +67,13 @@
 }
 .ohmyui-input-wrapper__label--required::after {
   content: ' *';
-  color: var(--ohmyui-color-error-dark);
+  color: var(--ohmyui-color-error-strong);
 }
 
 /* Field */
 .ohmyui-input-wrapper__field {
   --ohmyui-input-border: var(--ohmyui-input-field-border);
-  --ohmyui-input-border-hover: var(--ohmyui-color-neutral-400);
+  --ohmyui-input-border-hover: var(--ohmyui-color-border-control-hover);
   --ohmyui-input-bg: var(--ohmyui-input-field-bg);
   position: relative;
   display: flex;

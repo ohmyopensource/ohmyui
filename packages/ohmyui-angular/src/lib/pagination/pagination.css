@@ -20,18 +20,18 @@
 /* Host */
 :host {
   --ohmyui-pagination-field-bg: var(--ohmyui-color-neutral-100);
-  --ohmyui-pagination-field-border: var(--ohmyui-color-neutral-300);
+  --ohmyui-pagination-field-border: var(--ohmyui-color-border-control);
   --ohmyui-pagination-button-hover-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-pagination-button-hover-border: var(--ohmyui-color-neutral-300);
   --ohmyui-pagination-button-hover-color: var(--ohmyui-color-neutral-600);
-  --ohmyui-pagination-ellipsis-color: var(--ohmyui-color-neutral-400);
-  --ohmyui-pagination-minimal-primary: var(--ohmyui-color-primary-dark);
-  --ohmyui-pagination-minimal-secondary: var(--ohmyui-color-secondary-dark);
-  --ohmyui-pagination-minimal-tertiary: var(--ohmyui-color-tertiary-dark);
-  --ohmyui-pagination-minimal-success: var(--ohmyui-color-success-dark);
-  --ohmyui-pagination-minimal-warning: var(--ohmyui-color-warning-dark);
-  --ohmyui-pagination-minimal-error: var(--ohmyui-color-error-dark);
-  --ohmyui-pagination-minimal-info: var(--ohmyui-color-info-dark);
+  --ohmyui-pagination-ellipsis-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-pagination-minimal-primary: var(--ohmyui-color-primary-strong);
+  --ohmyui-pagination-minimal-secondary: var(--ohmyui-color-secondary-strong);
+  --ohmyui-pagination-minimal-tertiary: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-pagination-minimal-success: var(--ohmyui-color-success-strong);
+  --ohmyui-pagination-minimal-warning: var(--ohmyui-color-warning-strong);
+  --ohmyui-pagination-minimal-error: var(--ohmyui-color-error-strong);
+  --ohmyui-pagination-minimal-info: var(--ohmyui-color-info-strong);
   --ohmyui-pagination-border-width: 1.5px;
   --ohmyui-pagination-shadow-geometry: 0 2px 8px;
   --ohmyui-pagination-focus-ring-width: 3px;
@@ -40,27 +40,18 @@
     calc(-1 * var(--ohmyui-spacing-px))
   );
   --ohmyui-pagination-active-transform: translateY(0) scale(0.95);
-  /* Keep the arrow stroke equal to --ohmyui-color-neutral-400: a data URI
+  /* Keep the arrow stroke equal to --ohmyui-color-text-subtle: a data URI
      cannot read custom properties. */
-  --ohmyui-pagination-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa0ad' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ohmyui-pagination-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23686f80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* Dark theme */
 :host-context(.dark-theme) {
-  --ohmyui-pagination-field-border: var(--ohmyui-color-neutral-500);
   --ohmyui-pagination-button-hover-bg: var(--ohmyui-color-neutral-600);
   --ohmyui-pagination-button-hover-border: var(--ohmyui-color-neutral-500);
   --ohmyui-pagination-button-hover-color: var(--ohmyui-color-neutral-200);
-  --ohmyui-pagination-ellipsis-color: var(--ohmyui-color-neutral-500);
-  --ohmyui-pagination-minimal-primary: var(--ohmyui-color-primary-light);
-  --ohmyui-pagination-minimal-secondary: var(--ohmyui-color-secondary-light);
-  --ohmyui-pagination-minimal-tertiary: var(--ohmyui-color-tertiary-light);
-  --ohmyui-pagination-minimal-success: var(--ohmyui-color-success-light);
-  --ohmyui-pagination-minimal-warning: var(--ohmyui-color-warning-light);
-  --ohmyui-pagination-minimal-error: var(--ohmyui-color-error-light);
-  --ohmyui-pagination-minimal-info: var(--ohmyui-color-info-light);
-  /* Keep the arrow stroke equal to the dark --ohmyui-color-neutral-600. */
-  --ohmyui-pagination-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c8d0e0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  /* Keep the arrow stroke equal to the dark --ohmyui-color-text-subtle. */
+  --ohmyui-pagination-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239097a5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* Base */
@@ -347,7 +338,7 @@
   transform: var(--ohmyui-pagination-active-transform);
 }
 .ohmyui-pagination__size-select:focus {
-  border-color: var(--ohmyui-color-primary-dark);
+  border-color: var(--ohmyui-color-primary-strong);
   box-shadow: var(--ohmyui-shadow-focus-primary);
 }
 .ohmyui-pagination__btn:focus-visible {
@@ -356,7 +347,7 @@
   outline-offset: var(--ohmyui-spacing-0-5);
 }
 .ohmyui-pagination__jump-input:focus {
-  border-color: var(--ohmyui-color-primary-dark);
+  border-color: var(--ohmyui-color-primary-strong);
   box-shadow: var(--ohmyui-shadow-focus-primary);
 }
 /* Keep the soft and minimal rules after this one: they override it. */

@@ -21,39 +21,32 @@
 :host {
   display: block;
   --ohmyui-select-field-bg: var(--ohmyui-color-neutral-0);
-  --ohmyui-select-field-border: var(--ohmyui-color-neutral-300);
-  --ohmyui-select-field-border-hover: var(--ohmyui-color-neutral-400);
+  --ohmyui-select-field-border: var(--ohmyui-color-border-control);
+  --ohmyui-select-field-border-hover: var(--ohmyui-color-border-control-hover);
   --ohmyui-select-filled-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-select-filled-bg-hover: var(--ohmyui-color-neutral-200);
   --ohmyui-select-ghost-bg-hover: var(--ohmyui-color-neutral-100);
   --ohmyui-select-disabled-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-select-disabled-border: var(--ohmyui-color-neutral-200);
   --ohmyui-select-text: var(--ohmyui-color-neutral-800);
-  --ohmyui-select-placeholder-color: var(--ohmyui-color-neutral-400);
-  --ohmyui-select-icon-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-select-placeholder-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-select-icon-color: var(--ohmyui-color-text-subtle);
   --ohmyui-select-clear-hover-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-select-clear-hover-text: var(--ohmyui-color-neutral-600);
-  --ohmyui-select-hint-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-select-hint-color: var(--ohmyui-color-text-subtle);
   --ohmyui-select-panel-bg: var(--ohmyui-color-neutral-0);
   --ohmyui-select-panel-border: var(--ohmyui-color-neutral-200);
   --ohmyui-select-panel-shadow: var(--ohmyui-shadow-lg);
   --ohmyui-select-divider: var(--ohmyui-color-neutral-200);
   --ohmyui-select-option-text: var(--ohmyui-color-neutral-700);
   --ohmyui-select-option-active-bg: var(--ohmyui-color-neutral-100);
-  --ohmyui-select-primary-border: var(--ohmyui-color-primary-dark);
-  --ohmyui-select-secondary-border: var(--ohmyui-color-secondary-dark);
-  --ohmyui-select-tertiary-border: var(--ohmyui-color-tertiary-dark);
-  --ohmyui-select-success-border: var(--ohmyui-color-success-dark);
-  --ohmyui-select-warning-border: var(--ohmyui-color-warning-dark);
-  --ohmyui-select-error-border: var(--ohmyui-color-error-dark);
-  --ohmyui-select-info-border: var(--ohmyui-color-info-dark);
-  --ohmyui-select-primary-strong: var(--ohmyui-color-primary-700);
-  --ohmyui-select-secondary-strong: var(--ohmyui-color-secondary-700);
-  --ohmyui-select-tertiary-strong: var(--ohmyui-color-tertiary-700);
-  --ohmyui-select-success-strong: var(--ohmyui-color-success-700);
-  --ohmyui-select-warning-strong: var(--ohmyui-color-warning-700);
-  --ohmyui-select-error-strong: var(--ohmyui-color-error-700);
-  --ohmyui-select-info-strong: var(--ohmyui-color-info-700);
+  --ohmyui-select-primary-border: var(--ohmyui-color-primary-strong);
+  --ohmyui-select-secondary-border: var(--ohmyui-color-secondary-strong);
+  --ohmyui-select-tertiary-border: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-select-success-border: var(--ohmyui-color-success-strong);
+  --ohmyui-select-warning-border: var(--ohmyui-color-warning-strong);
+  --ohmyui-select-error-border: var(--ohmyui-color-error-strong);
+  --ohmyui-select-info-border: var(--ohmyui-color-info-strong);
   --ohmyui-select-border-width: 1.5px;
   --ohmyui-select-focus-ring-width: 3px;
   --ohmyui-select-height-xl: 56px;
@@ -69,34 +62,16 @@
 /* Dark theme */
 :host-context(.dark-theme) {
   --ohmyui-select-field-bg: var(--ohmyui-color-neutral-100);
-  --ohmyui-select-field-border: var(--ohmyui-color-neutral-600);
   --ohmyui-select-filled-bg: var(--ohmyui-color-neutral-200);
   --ohmyui-select-filled-bg-hover: var(--ohmyui-color-neutral-300);
   --ohmyui-select-ghost-bg-hover: var(--ohmyui-color-neutral-200);
   --ohmyui-select-disabled-border: var(--ohmyui-color-neutral-500);
-  --ohmyui-select-placeholder-color: var(--ohmyui-color-neutral-500);
-  --ohmyui-select-icon-color: var(--ohmyui-color-neutral-500);
   --ohmyui-select-clear-hover-bg: var(--ohmyui-color-neutral-300);
   --ohmyui-select-clear-hover-text: var(--ohmyui-color-neutral-800);
-  --ohmyui-select-hint-color: var(--ohmyui-color-neutral-500);
   --ohmyui-select-panel-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-select-panel-border: var(--ohmyui-color-neutral-300);
   --ohmyui-select-divider: var(--ohmyui-color-neutral-300);
   --ohmyui-select-option-active-bg: var(--ohmyui-color-neutral-200);
-  --ohmyui-select-primary-border: var(--ohmyui-color-primary-light);
-  --ohmyui-select-secondary-border: var(--ohmyui-color-secondary-light);
-  --ohmyui-select-tertiary-border: var(--ohmyui-color-tertiary-light);
-  --ohmyui-select-success-border: var(--ohmyui-color-success-light);
-  --ohmyui-select-warning-border: var(--ohmyui-color-warning-light);
-  --ohmyui-select-error-border: var(--ohmyui-color-error-light);
-  --ohmyui-select-info-border: var(--ohmyui-color-info-light);
-  --ohmyui-select-primary-strong: var(--ohmyui-color-primary-300);
-  --ohmyui-select-secondary-strong: var(--ohmyui-color-secondary-300);
-  --ohmyui-select-tertiary-strong: var(--ohmyui-color-tertiary-300);
-  --ohmyui-select-success-strong: var(--ohmyui-color-success-300);
-  --ohmyui-select-warning-strong: var(--ohmyui-color-warning-300);
-  --ohmyui-select-error-strong: var(--ohmyui-color-error-300);
-  --ohmyui-select-info-strong: var(--ohmyui-color-info-300);
 }
 
 /* Base */
@@ -136,7 +111,7 @@
 }
 .ohmyui-select__label--required::after {
   content: ' *';
-  color: var(--ohmyui-color-error-dark);
+  color: var(--ohmyui-color-error-strong);
 }
 
 /* Field */
@@ -272,7 +247,7 @@
   display: flex;
   flex: none;
   width: var(--ohmyui-select-icon-size);
-  color: var(--ohmyui-select-strong);
+  color: var(--ohmyui-select-accent);
 }
 .ohmyui-select__group-label {
   padding: 0.6em 0.65em 0.25em;
@@ -376,37 +351,30 @@
 /* Variants */
 .ohmyui-select--primary {
   --ohmyui-select-accent: var(--ohmyui-select-primary-border);
-  --ohmyui-select-strong: var(--ohmyui-select-primary-strong);
   --ohmyui-select-focus-color: var(--ohmyui-color-primary-focus);
 }
 .ohmyui-select--secondary {
   --ohmyui-select-accent: var(--ohmyui-select-secondary-border);
-  --ohmyui-select-strong: var(--ohmyui-select-secondary-strong);
   --ohmyui-select-focus-color: var(--ohmyui-color-secondary-focus);
 }
 .ohmyui-select--tertiary {
   --ohmyui-select-accent: var(--ohmyui-select-tertiary-border);
-  --ohmyui-select-strong: var(--ohmyui-select-tertiary-strong);
   --ohmyui-select-focus-color: var(--ohmyui-color-tertiary-focus);
 }
 .ohmyui-select--success {
   --ohmyui-select-accent: var(--ohmyui-select-success-border);
-  --ohmyui-select-strong: var(--ohmyui-select-success-strong);
   --ohmyui-select-focus-color: var(--ohmyui-color-success-focus);
 }
 .ohmyui-select--warning {
   --ohmyui-select-accent: var(--ohmyui-select-warning-border);
-  --ohmyui-select-strong: var(--ohmyui-select-warning-strong);
   --ohmyui-select-focus-color: var(--ohmyui-color-warning-focus);
 }
 .ohmyui-select--error {
   --ohmyui-select-accent: var(--ohmyui-select-error-border);
-  --ohmyui-select-strong: var(--ohmyui-select-error-strong);
   --ohmyui-select-focus-color: var(--ohmyui-color-error-focus);
 }
 .ohmyui-select--info {
   --ohmyui-select-accent: var(--ohmyui-select-info-border);
-  --ohmyui-select-strong: var(--ohmyui-select-info-strong);
   --ohmyui-select-focus-color: var(--ohmyui-color-info-focus);
 }
 

@@ -19,44 +19,34 @@
 
 /* Host */
 .ohmyui-text {
-  --ohmyui-text-caption-color: var(--ohmyui-color-neutral-400);
-  --ohmyui-text-overline-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-text-caption-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-text-overline-color: var(--ohmyui-color-text-subtle);
   --ohmyui-text-code-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-text-code-border: var(--ohmyui-color-neutral-200);
-  --ohmyui-text-code-color: var(--ohmyui-color-error-dark);
+  --ohmyui-text-code-color: var(--ohmyui-color-error-strong);
   --ohmyui-text-blockquote-color: var(--ohmyui-color-neutral-500);
   --ohmyui-text-blockquote-border: var(--ohmyui-color-primary-dark);
-  --ohmyui-text-subtle-color: var(--ohmyui-color-neutral-400);
-  --ohmyui-text-primary-color: var(--ohmyui-color-primary-dark);
-  --ohmyui-text-secondary-color: var(--ohmyui-color-secondary-dark);
-  --ohmyui-text-tertiary-color: var(--ohmyui-color-tertiary-dark);
-  --ohmyui-text-success-color: var(--ohmyui-color-success-dark);
-  --ohmyui-text-warning-color: var(--ohmyui-color-warning-dark);
-  --ohmyui-text-error-color: var(--ohmyui-color-error-dark);
-  --ohmyui-text-info-color: var(--ohmyui-color-info-dark);
-  --ohmyui-text-gradient-start: var(--ohmyui-color-primary-light);
-  --ohmyui-text-gradient-end: var(--ohmyui-color-primary-dark);
+  --ohmyui-text-subtle-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-text-primary-color: var(--ohmyui-color-primary-strong);
+  --ohmyui-text-secondary-color: var(--ohmyui-color-secondary-strong);
+  --ohmyui-text-tertiary-color: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-text-success-color: var(--ohmyui-color-success-strong);
+  --ohmyui-text-warning-color: var(--ohmyui-color-warning-strong);
+  --ohmyui-text-error-color: var(--ohmyui-color-error-strong);
+  --ohmyui-text-info-color: var(--ohmyui-color-info-strong);
+  --ohmyui-text-gradient-start: var(--ohmyui-color-primary-strong);
+  --ohmyui-text-gradient-end: color-mix(
+    in srgb,
+    var(--ohmyui-text-gradient-start) 55%,
+    var(--ohmyui-color-text-default)
+  );
   --ohmyui-text-underline-offset: 3px;
   --ohmyui-text-blockquote-border-width: 3px;
 }
 
 /* Dark theme */
 .dark-theme .ohmyui-text {
-  --ohmyui-text-caption-color: var(--ohmyui-color-neutral-500);
-  --ohmyui-text-overline-color: var(--ohmyui-color-neutral-500);
-  --ohmyui-text-code-bg: var(--ohmyui-color-neutral-600);
-  --ohmyui-text-code-border: var(--ohmyui-color-neutral-500);
-  --ohmyui-text-code-color: var(--ohmyui-color-error-light);
-  --ohmyui-text-blockquote-color: var(--ohmyui-color-neutral-400);
   --ohmyui-text-blockquote-border: var(--ohmyui-color-primary-light);
-  --ohmyui-text-subtle-color: var(--ohmyui-color-neutral-500);
-  --ohmyui-text-primary-color: var(--ohmyui-color-primary-light);
-  --ohmyui-text-secondary-color: var(--ohmyui-color-secondary-light);
-  --ohmyui-text-tertiary-color: var(--ohmyui-color-tertiary-light);
-  --ohmyui-text-success-color: var(--ohmyui-color-success-light);
-  --ohmyui-text-warning-color: var(--ohmyui-color-warning-light);
-  --ohmyui-text-error-color: var(--ohmyui-color-error-light);
-  --ohmyui-text-info-color: var(--ohmyui-color-info-light);
 }
 
 /* Base */
@@ -372,26 +362,20 @@
   color: transparent;
 }
 .ohmyui-text--gradient.ohmyui-text--color-secondary {
-  --ohmyui-text-gradient-start: var(--ohmyui-color-secondary-light);
-  --ohmyui-text-gradient-end: var(--ohmyui-color-secondary-dark);
+  --ohmyui-text-gradient-start: var(--ohmyui-color-secondary-strong);
 }
 .ohmyui-text--gradient.ohmyui-text--color-tertiary {
-  --ohmyui-text-gradient-start: var(--ohmyui-color-tertiary-light);
-  --ohmyui-text-gradient-end: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-text-gradient-start: var(--ohmyui-color-tertiary-strong);
 }
 .ohmyui-text--gradient.ohmyui-text--color-success {
-  --ohmyui-text-gradient-start: var(--ohmyui-color-success-light);
-  --ohmyui-text-gradient-end: var(--ohmyui-color-success-dark);
+  --ohmyui-text-gradient-start: var(--ohmyui-color-success-strong);
 }
 .ohmyui-text--gradient.ohmyui-text--color-warning {
-  --ohmyui-text-gradient-start: var(--ohmyui-color-warning-light);
-  --ohmyui-text-gradient-end: var(--ohmyui-color-warning-dark);
+  --ohmyui-text-gradient-start: var(--ohmyui-color-warning-strong);
 }
 .ohmyui-text--gradient.ohmyui-text--color-error {
-  --ohmyui-text-gradient-start: var(--ohmyui-color-error-light);
-  --ohmyui-text-gradient-end: var(--ohmyui-color-error-dark);
+  --ohmyui-text-gradient-start: var(--ohmyui-color-error-strong);
 }
 .ohmyui-text--gradient.ohmyui-text--color-info {
-  --ohmyui-text-gradient-start: var(--ohmyui-color-info-light);
-  --ohmyui-text-gradient-end: var(--ohmyui-color-info-dark);
+  --ohmyui-text-gradient-start: var(--ohmyui-color-info-strong);
 }
