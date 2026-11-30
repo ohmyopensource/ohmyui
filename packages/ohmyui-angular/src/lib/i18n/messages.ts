@@ -32,6 +32,7 @@ export interface OhmyuiMessages {
   cardReview: { rating: string; verified: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
   email: { send: string };
+  embed: { title: string; loading: string; unavailable: string; open: string };
   filter: {
     label: string;
     search: string;
@@ -122,6 +123,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     email: {
       send: 'Send an email to {email}',
+    },
+    embed: {
+      title: 'Embedded content',
+      loading: 'Loading content',
+      unavailable: 'This content could not be loaded.',
+      open: 'Open in a new tab',
     },
     filter: {
       label: 'Filters',
@@ -222,6 +229,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     email: {
       send: 'Invia email a {email}',
+    },
+    embed: {
+      title: 'Contenuto incorporato',
+      loading: 'Caricamento contenuto in corso',
+      unavailable: 'Impossibile caricare questo contenuto.',
+      open: 'Apri in una nuova scheda',
     },
     filter: {
       label: 'Filtri',

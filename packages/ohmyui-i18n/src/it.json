@@ -23,6 +23,12 @@
   "email": {
     "send": "Invia email a {email}"
   },
+  "embed": {
+    "title": "Contenuto incorporato",
+    "loading": "Caricamento contenuto in corso",
+    "unavailable": "Impossibile caricare questo contenuto.",
+    "open": "Apri in una nuova scheda"
+  },
   "filter": {
     "label": "Filtri",
     "search": "Cerca",

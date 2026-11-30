@@ -128,6 +128,13 @@ number.
   description, a spinner during loading and a placeholder when the image
   cannot load, which keeps the text alternative. It loads lazily by default,
   fades in once loaded and emits `loaded` and `failed`.
+- Embed (`ohmyui-embed`): an external page, such as a map or a video, in an
+  iframe with a title for screen readers, in a frame with an aspect ratio or
+  a fixed height, a shape, a border and a shadow. It embeds only `http` and
+  `https` addresses, runs the page in a sandbox with six levels and asks for
+  the camera, the microphone, fullscreen and autoplay separately. It shows a
+  spinner while the page loads and a message with a link that opens the page
+  in a new tab when it cannot load, and emits `loaded` and `failed`.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

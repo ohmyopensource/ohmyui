@@ -23,6 +23,12 @@
   "email": {
     "send": "Send an email to {email}"
   },
+  "embed": {
+    "title": "Embedded content",
+    "loading": "Loading content",
+    "unavailable": "This content could not be loaded.",
+    "open": "Open in a new tab"
+  },
   "filter": {
     "label": "Filters",
     "search": "Search",

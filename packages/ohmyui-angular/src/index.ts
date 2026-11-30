@@ -30,6 +30,7 @@ export * from './lib/card/card-team';
 export * from './lib/checkbox/checkbox';
 export * from './lib/checkbox/checkbox-group';
 export * from './lib/email/email';
+export * from './lib/embed/embed';
 export * from './lib/filter/filter';
 export * from './lib/image/image';
 export * from './lib/input/input';
