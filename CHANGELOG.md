@@ -33,6 +33,9 @@ number.
 - CardStatus (`ohmyui-card-status`): a card for a state (`success`,
   `warning`, `error`, `info` or `neutral`) with an accent bar, the icon of the
   state or a custom one, a title, a description and projected content.
+- CardNav (`ohmyui-card-nav`): a navigation card with an icon tile, a title,
+  a subtitle and an arrow that moves on hover and on keyboard focus. It is a
+  button that emits `clicked`, a router link or an external link.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

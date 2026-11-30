@@ -1,0 +1,113 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file card-nav.css
+ * @description Styles of CardNavComponent (`ohmyui-card-nav`): the icon tile,
+ * the text and the trailing arrow, which moves and takes the accent color on
+ * hover and on keyboard focus.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-card-icon-box: var(--ohmyui-spacing-11);
+  --ohmyui-card-icon-radius: var(--ohmyui-radius-md);
+  --ohmyui-card-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-card-nav-arrow-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-card-nav-arrow-hover-color: var(--ohmyui-color-primary-dark);
+  --ohmyui-card-nav-arrow-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-card-nav-arrow-shift: translateX(var(--ohmyui-spacing-1-5));
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-card-nav-arrow-hover-color: var(--ohmyui-color-primary-light);
+}
+
+/* Card */
+ohmyui-card {
+  height: 100%;
+}
+
+/* Base */
+.ohmyui-card-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ohmyui-spacing-4);
+}
+
+/* Main */
+.ohmyui-card-nav__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ohmyui-spacing-3-5);
+  min-width: 0;
+}
+
+/* Text */
+.ohmyui-card-nav__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1);
+  min-width: 0;
+}
+
+/* Title */
+.ohmyui-card-nav__title {
+  font-size: var(--ohmyui-font-size-md);
+  font-weight: var(--ohmyui-font-weight-bold);
+  color: var(--ohmyui-color-text-default);
+}
+
+/* Subtitle */
+.ohmyui-card-nav__subtitle {
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-color-text-muted);
+}
+
+/* Arrow */
+.ohmyui-card-nav__arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ohmyui-card-nav-arrow-color);
+  transition:
+    transform var(--ohmyui-transition-duration-normal)
+      var(--ohmyui-transition-easing-ease-in-out),
+    color var(--ohmyui-transition-duration-normal)
+      var(--ohmyui-transition-easing-ease-in-out);
+}
+.ohmyui-card-nav__arrow svg {
+  width: var(--ohmyui-card-nav-arrow-size);
+  height: var(--ohmyui-card-nav-arrow-size);
+}
+
+/* States */
+:host(:hover) .ohmyui-card-nav__arrow,
+:host(:focus-within) .ohmyui-card-nav__arrow {
+  transform: var(--ohmyui-card-nav-arrow-shift);
+  color: var(--ohmyui-card-nav-arrow-hover-color);
+}
+
+/* Touch devices */
+@media (hover: none) {
+  :host {
+    --ohmyui-card-nav-arrow-shift: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-card-nav-arrow-shift: none;
+  }
+}

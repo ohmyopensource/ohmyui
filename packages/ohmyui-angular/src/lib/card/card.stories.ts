@@ -21,7 +21,7 @@ import {
   type Meta,
   type StoryObj,
 } from '@storybook/angular';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withDisabledInitialNavigation } from '@angular/router';
 import { fn } from 'storybook/test';
 import { CardComponent } from './card';
 import { TextComponent } from '../text/text';
@@ -199,7 +199,11 @@ export const ExternalLink: Story = {
 };
 export const InternalLink: Story = {
   name: 'Interaction / Internal link',
-  decorators: [applicationConfig({ providers: [provideRouter([])] })],
+  decorators: [
+    applicationConfig({
+      providers: [provideRouter([], withDisabledInitialNavigation())],
+    }),
+  ],
   args: {
     variant: 'tertiary',
     mode: 'link-internal',

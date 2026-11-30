@@ -18,6 +18,7 @@ export * from './lib/badge/badge';
 export * from './lib/button/button';
 export * from './lib/card/card';
 export * from './lib/card/card-minimal';
+export * from './lib/card/card-nav';
 export * from './lib/card/card-simple';
 export * from './lib/card/card-stat';
 export * from './lib/card/card-status';

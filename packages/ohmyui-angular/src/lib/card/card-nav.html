@@ -1,0 +1,52 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file card-nav.html
+  @description Template of CardNavComponent: an interactive card with the icon
+  tile, the title, the subtitle and the trailing arrow.
+-->
+
+<ohmyui-card
+  [variant]="variant"
+  [padding]="padding"
+  [shadow]="shadow"
+  [bordered]="bordered"
+  [stretchHeight]="stretchHeight"
+  [hoverable]="true"
+  [clickable]="mode === 'default'"
+  [mode]="mode"
+  [href]="href"
+  [target]="target"
+  [ariaLabel]="ariaLabel"
+  (clicked)="clicked.emit($event)"
+>
+  <div class="ohmyui-card-nav">
+    <div class="ohmyui-card-nav__main">
+      <!-- Icon -->
+      @if (icon) {
+      <ohmyui-card-icon [icon]="icon" [variant]="variant" />
+      }
+
+      <!-- Text -->
+      <div class="ohmyui-card-nav__text">
+        <span class="ohmyui-card-nav__title">{{ title }}</span>
+        @if (subtitle) {
+        <span class="ohmyui-card-nav__subtitle">{{ subtitle }}</span>
+        }
+      </div>
+    </div>
+
+    <!-- Arrow -->
+    <span class="ohmyui-card-nav__arrow" aria-hidden="true">
+      <svg [lucideIcon]="arrowIcon"></svg>
+    </span>
+  </div>
+</ohmyui-card>
