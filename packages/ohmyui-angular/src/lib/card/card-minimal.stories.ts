@@ -52,6 +52,7 @@ const meta: Meta<CardMinimalComponent> = {
     stretchHeight: { control: 'boolean' },
     hoverable: { control: 'boolean' },
     clickable: { control: 'boolean' },
+    clicked: { action: 'clicked' },
   },
   args: {
     icon: LucideMail.icon,

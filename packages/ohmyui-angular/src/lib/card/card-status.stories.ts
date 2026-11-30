@@ -38,6 +38,7 @@ const meta: Meta<CardStatusComponent> = {
     stretchHeight: { control: 'boolean' },
     hoverable: { control: 'boolean' },
     clickable: { control: 'boolean' },
+    clicked: { action: 'clicked' },
   },
   args: {
     variant: 'success',

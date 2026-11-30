@@ -55,6 +55,7 @@ const meta: Meta<CardSimpleComponent> = {
     stretchHeight: { control: 'boolean' },
     hoverable: { control: 'boolean' },
     clickable: { control: 'boolean' },
+    clicked: { action: 'clicked' },
   },
   args: {
     icon: LucideBell.icon,

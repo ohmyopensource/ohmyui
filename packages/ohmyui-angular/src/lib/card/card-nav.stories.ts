@@ -66,6 +66,7 @@ const meta: Meta<CardNavComponent> = {
     ariaLabel: { control: 'text' },
     bordered: { control: 'boolean' },
     stretchHeight: { control: 'boolean' },
+    clicked: { action: 'clicked' },
   },
   args: {
     icon: LucideSettings.icon,

@@ -77,6 +77,7 @@ const meta: Meta<CardComponent> = {
     hoverable: { control: 'boolean' },
     href: { control: 'text' },
     ariaLabel: { control: 'text' },
+    clicked: { action: 'clicked' },
   },
   args: {
     variant: 'default',
