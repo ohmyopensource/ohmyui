@@ -1,0 +1,64 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file card-status.css
+ * @description Styles of CardStatusComponent (`ohmyui-card-status`): the icon
+ * tile next to the title and the description.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-card-icon-box: var(--ohmyui-spacing-9);
+  --ohmyui-card-icon-radius: 8px;
+  --ohmyui-card-icon-size: var(--ohmyui-icon-size-lg);
+}
+
+/* Card */
+ohmyui-card {
+  height: 100%;
+}
+
+/* Base */
+.ohmyui-card-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ohmyui-spacing-4);
+}
+
+/* Icon */
+.ohmyui-card-status__icon {
+  padding-top: var(--ohmyui-spacing-0-5);
+}
+
+/* Content */
+.ohmyui-card-status__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1);
+  min-width: 0;
+}
+
+/* Title */
+.ohmyui-card-status__title {
+  font-size: var(--ohmyui-font-size-md);
+  font-weight: var(--ohmyui-font-weight-bold);
+  line-height: var(--ohmyui-font-line-height-tight);
+  color: var(--ohmyui-color-text-default);
+}
+
+/* Description */
+.ohmyui-card-status__description {
+  font-size: var(--ohmyui-font-size-sm);
+  line-height: var(--ohmyui-font-line-height-normal);
+  color: var(--ohmyui-color-text-muted);
+}

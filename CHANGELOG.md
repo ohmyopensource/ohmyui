@@ -30,6 +30,9 @@ number.
 - CardStat (`ohmyui-card-stat`): a card for a single figure, with an icon
   tile, a prefix and a suffix, a label and a trend (`CardStatTrend`). Screen
   readers announce the direction of the trend in English or Italian.
+- CardStatus (`ohmyui-card-status`): a card for a state (`success`,
+  `warning`, `error`, `info` or `neutral`) with an accent bar, the icon of the
+  state or a custom one, a title, a description and projected content.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,
