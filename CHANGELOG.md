@@ -123,6 +123,11 @@ number.
   `labelOff`), a hint and error or success messages, in eight colors and four
   sizes, with the label on either side. It works with Angular forms and
   `[(checked)]`.
+- Image (`ohmyui-image`): an image in a frame that keeps its aspect ratio
+  while it loads, with a shape, a border and a shadow, a caption and a long
+  description, a spinner during loading and a placeholder when the image
+  cannot load, which keeps the text alternative. It loads lazily by default,
+  fades in once loaded and emits `loaded` and `failed`.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

@@ -41,6 +41,7 @@ export interface OhmyuiMessages {
     all: string;
     activeCount: string;
   };
+  image: { unavailable: string };
   input: {
     selectPlaceholder: string;
     showPassword: string;
@@ -130,6 +131,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       reset: 'Reset',
       all: 'All',
       activeCount: 'Active filters: {count}',
+    },
+    image: {
+      unavailable: 'Image unavailable',
     },
     input: {
       selectPlaceholder: 'Select',
@@ -227,6 +231,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       reset: 'Reimposta',
       all: 'Tutti',
       activeCount: 'Filtri attivi: {count}',
+    },
+    image: {
+      unavailable: 'Immagine non disponibile',
     },
     input: {
       selectPlaceholder: 'Seleziona',

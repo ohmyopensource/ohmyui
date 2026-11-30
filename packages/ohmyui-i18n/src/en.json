@@ -32,6 +32,9 @@
     "all": "All",
     "activeCount": "Active filters: {count}"
   },
+  "image": {
+    "unavailable": "Image unavailable"
+  },
   "input": {
     "selectPlaceholder": "Select",
     "showPassword": "Show password",

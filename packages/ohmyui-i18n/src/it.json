@@ -32,6 +32,9 @@
     "all": "Tutti",
     "activeCount": "Filtri attivi: {count}"
   },
+  "image": {
+    "unavailable": "Immagine non disponibile"
+  },
   "input": {
     "selectPlaceholder": "Seleziona",
     "showPassword": "Mostra password",

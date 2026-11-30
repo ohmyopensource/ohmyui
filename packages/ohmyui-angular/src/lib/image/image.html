@@ -10,57 +10,51 @@
 
 <!--
   @file image.html
-  @description Template of ImageComponent: the hidden long description, the
-  image, the loading overlay, the error placeholder and the caption.
+  @description Template of ImageComponent: the frame with the image, the
+  spinner and the placeholder, the hidden long description and the caption.
 -->
 
-<figure [class]="wrapperClass" [attr.role]="caption ? 'figure' : null">
-  <!-- Hidden long description for screen readers -->
+<figure
+  class="ohmyui-image"
+  [class]="classes"
+  [attr.role]="caption ? null : 'none'"
+>
+  <div class="ohmyui-image__frame">
+    @if (src && state() !== 'error') {
+    <img
+      class="ohmyui-image__img"
+      decoding="async"
+      [src]="src"
+      [alt]="alt"
+      [attr.loading]="lazy ? 'lazy' : 'eager'"
+      [attr.width]="width || null"
+      [attr.height]="height || null"
+      [attr.aria-describedby]="description ? descriptionId : null"
+      (load)="onLoad()"
+      (error)="onError()"
+    />
+    } @if (state() === 'loading') {
+    <div class="ohmyui-image__overlay" aria-hidden="true">
+      <svg class="ohmyui-image__spinner" [lucideIcon]="loaderIcon"></svg>
+    </div>
+    } @if (state() === 'error') {
+    <div
+      class="ohmyui-image__overlay ohmyui-image__placeholder"
+      [attr.role]="alt ? 'img' : null"
+      [attr.aria-label]="alt ? alt + ', ' + unavailableText : null"
+      [attr.aria-hidden]="alt ? null : 'true'"
+    >
+      <svg [lucideIcon]="placeholderIcon"></svg>
+      <span class="ohmyui-image__placeholder-text">{{ unavailableText }}</span>
+    </div>
+    }
+  </div>
+
   @if (description) {
-  <span [id]="descriptionId" class="ohmyui-image__sr-only"
+  <span class="ohmyui-image__description" [id]="descriptionId"
     >{{ description }}</span
   >
-  }
-
-  <!-- Actual image — always in DOM so browser can start loading -->
-  @if (src) {
-  <img
-    [class]="imgClass"
-    [src]="src"
-    [alt]="alt"
-    [attr.loading]="lazy ? 'lazy' : 'eager'"
-    [attr.decoding]="'async'"
-    [attr.width]="width || null"
-    [attr.height]="height || null"
-    [attr.aria-describedby]="description ? descriptionId : null"
-    (load)="onLoad()"
-    (error)="onError()"
-  />
-  }
-
-  <!-- Loading skeleton -->
-  @if (state === 'loading') {
-  <div class="ohmyui-image__overlay" aria-hidden="true">
-    <span class="ohmyui-image__spinner">
-      <svg lucideLoader aria-hidden="true"></svg>
-    </span>
-  </div>
-  }
-
-  <!-- Error placeholder -->
-  @if (state === 'error') {
-  <div
-    class="ohmyui-image__overlay ohmyui-image__placeholder"
-    role="img"
-    [attr.aria-label]="alt || 'Image unavailable'"
-  >
-    <svg lucideImageOff aria-hidden="true"></svg>
-    <span class="ohmyui-image__placeholder-text">Image unavailable</span>
-  </div>
-  }
-
-  <!-- Caption -->
-  @if (caption) {
+  } @if (caption) {
   <figcaption class="ohmyui-image__caption">{{ caption }}</figcaption>
   }
 </figure>

@@ -10,287 +10,157 @@
 
 /**
  * @file image.stories.ts
- * @description Storybook stories of ImageComponent: the loading, loaded and
- * error states, variants, shapes, ratios, fit modes, the caption and the long
- * description.
+ * @description Storybook stories of ImageComponent: the playground, the
+ * shapes, the aspect ratios, the frames, the fits, the caption, the
+ * placeholder and the accessibility notes.
  */
 
 import type { Meta, StoryObj } from '@storybook/angular';
+import { componentWrapperDecorator } from '@storybook/angular';
+import { fn } from 'storybook/test';
 import { ImageComponent } from './image';
+
+const IMAGE = 'https://picsum.photos/seed/ohmyui/800/600';
+const TALL_IMAGE = 'https://picsum.photos/seed/ohmyui2/600/800';
+const BROKEN_IMAGE = 'https://broken.invalid/image.jpg';
 
 const meta: Meta<ImageComponent> = {
   title: 'Components/Image',
   component: ImageComponent,
   argTypes: {
-    variant: {
-      control: 'select',
-      options: ['flat', 'bordered', 'shadow', 'shadow-md', 'shadow-lg'],
-    },
+    src: { control: 'text' },
+    alt: { control: 'text' },
+    description: { control: 'text' },
+    caption: { control: 'text' },
     shape: { control: 'select', options: ['square', 'rounded', 'circle'] },
     ratio: {
       control: 'select',
-      options: ['1/1', '4/3', '16/9', '3/4', 'auto'],
+      options: ['1/1', '4/3', '3/2', '16/9', '3/4', 'auto'],
     },
     fit: { control: 'select', options: ['cover', 'contain'] },
-    src: { control: 'text' },
-    alt: { control: 'text' },
-    caption: { control: 'text' },
-    description: { control: 'text' },
+    shadow: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
+    bordered: { control: 'boolean' },
     lazy: { control: 'boolean' },
+    loaded: { action: 'loaded' },
+    failed: { action: 'failed' },
   },
-};
-
-export default meta;
-type Story = StoryObj<ImageComponent>;
-
-const IMG = 'https://picsum.photos/seed/ohmyui/800/600';
-const IMG_TALL = 'https://picsum.photos/seed/ohmyui2/600/800';
-const IMG_BROKEN = 'https://broken.invalid/img.jpg';
-
-/* Playground */
-
-export const Playground: Story = {
   args: {
-    src: IMG,
-    alt: 'A beautiful landscape photo',
-    variant: 'flat',
+    src: IMAGE,
+    alt: 'Mountain lake at sunrise',
+    description: '',
+    caption: '',
     shape: 'rounded',
     ratio: '16/9',
     fit: 'cover',
+    shadow: 'none',
+    bordered: false,
     lazy: true,
+    loaded: fn(),
+    failed: fn(),
+  },
+  decorators: [
+    componentWrapperDecorator(
+      (story) => `<div style="max-width: 420px">${story}</div>`,
+    ),
+  ],
+};
+export default meta;
+type Story = StoryObj<ImageComponent>;
+
+/* Playground */
+export const Playground: Story = {};
+
+/* Shapes */
+export const Shapes: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { src: IMAGE, shapes: ['square', 'rounded', 'circle'] },
+    template: `
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+        @for (shape of shapes; track shape) {
+          <ohmyui-image [src]="src" alt="" ratio="1/1" [shape]="shape" [caption]="shape" />
+        }
+      </div>
+    `,
+  }),
+};
+
+/* Ratios */
+export const Ratios: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { src: IMAGE, ratios: ['1/1', '4/3', '3/2', '16/9', '3/4'] },
+    template: `
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start">
+        @for (ratio of ratios; track ratio) {
+          <ohmyui-image [src]="src" alt="" [ratio]="ratio" [caption]="ratio" />
+        }
+      </div>
+    `,
+  }),
+};
+
+/* Frames */
+export const Frames: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { src: IMAGE },
+    template: `
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 8px">
+        <ohmyui-image [src]="src" alt="" caption="Bordered" [bordered]="true" />
+        <ohmyui-image [src]="src" alt="" caption="Shadow sm" shadow="sm" />
+        <ohmyui-image [src]="src" alt="" caption="Shadow md" shadow="md" />
+        <ohmyui-image [src]="src" alt="" caption="Shadow lg" shadow="lg" />
+      </div>
+    `,
+  }),
+};
+
+/* Fits */
+export const Fits: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { src: TALL_IMAGE },
+    template: `
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px">
+        <ohmyui-image [src]="src" alt="" caption="Cover" fit="cover" />
+        <ohmyui-image [src]="src" alt="" caption="Contain" fit="contain" />
+      </div>
+    `,
+  }),
+};
+
+/* Content */
+export const Caption: Story = {
+  name: 'Content / Caption and description',
+  args: {
+    caption: 'Lago di Braies, Dolomites.',
+    description:
+      'A still alpine lake reflects the surrounding peaks and a wooden boathouse on the shore.',
   },
 };
 
 /* States */
-
-export const Loaded: Story = {
-  name: 'State / Loaded',
-  args: {
-    src: IMG,
-    alt: 'Loaded image',
-    variant: 'flat',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
+export const Unavailable: Story = {
+  name: 'State / Unavailable',
+  args: { src: BROKEN_IMAGE, alt: 'Team photo' },
 };
 
-export const Loading: Story = {
-  name: 'State / Loading (spinner)',
-  args: {
-    src: 'https://picsum.photos/seed/slow/800/600',
-    alt: 'Loading image',
-    variant: 'flat',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
+export const NoSource: Story = {
+  name: 'State / No source',
+  args: { src: '', alt: '' },
 };
 
-export const Error: Story = {
-  name: 'State / Error (placeholder)',
-  args: {
-    src: IMG_BROKEN,
-    alt: 'Broken image',
-    variant: 'flat',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
-};
-
-export const NoSrc: Story = {
-  name: 'State / No src (placeholder)',
-  args: { src: '', alt: '', variant: 'flat', shape: 'rounded', ratio: '16/9' },
-};
-
-/* Variants */
-
-export const Flat: Story = {
-  name: 'Variant / Flat',
-  args: {
-    src: IMG,
-    alt: 'Flat image',
-    variant: 'flat',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
-};
-
-export const Bordered: Story = {
-  name: 'Variant / Bordered',
-  args: {
-    src: IMG,
-    alt: 'Bordered image',
-    variant: 'bordered',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
-};
-
-export const Shadow: Story = {
-  name: 'Variant / Shadow SM',
-  args: {
-    src: IMG,
-    alt: 'Shadow image',
-    variant: 'shadow',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
-};
-
-export const ShadowMd: Story = {
-  name: 'Variant / Shadow MD',
-  args: {
-    src: IMG,
-    alt: 'Shadow MD image',
-    variant: 'shadow-md',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
-};
-
-export const ShadowLg: Story = {
-  name: 'Variant / Shadow LG',
-  args: {
-    src: IMG,
-    alt: 'Shadow LG image',
-    variant: 'shadow-lg',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
-};
-
-/* Shapes */
-
-export const ShapeSquare: Story = {
-  name: 'Shape / Square',
-  args: {
-    src: IMG,
-    alt: 'Square image',
-    variant: 'shadow',
-    shape: 'square',
-    ratio: '16/9',
-  },
-};
-
-export const ShapeRounded: Story = {
-  name: 'Shape / Rounded',
-  args: {
-    src: IMG,
-    alt: 'Rounded image',
-    variant: 'shadow',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
-};
-
-export const ShapeCircle: Story = {
-  name: 'Shape / Circle',
-  args: {
-    src: IMG,
-    alt: 'Circle image',
-    variant: 'shadow',
-    shape: 'circle',
-    ratio: '1/1',
-  },
-};
-
-/* Ratios */
-
-export const Ratio1x1: Story = {
-  name: 'Ratio / 1:1',
-  args: {
-    src: IMG,
-    alt: 'Square ratio image',
-    variant: 'bordered',
-    shape: 'rounded',
-    ratio: '1/1',
-  },
-};
-
-export const Ratio4x3: Story = {
-  name: 'Ratio / 4:3',
-  args: {
-    src: IMG,
-    alt: '4:3 ratio image',
-    variant: 'bordered',
-    shape: 'rounded',
-    ratio: '4/3',
-  },
-};
-
-export const Ratio16x9: Story = {
-  name: 'Ratio / 16:9',
-  args: {
-    src: IMG,
-    alt: '16:9 ratio image',
-    variant: 'bordered',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
-};
-
-export const Ratio3x4: Story = {
-  name: 'Ratio / 3:4 (portrait)',
-  args: {
-    src: IMG_TALL,
-    alt: 'Portrait ratio image',
-    variant: 'bordered',
-    shape: 'rounded',
-    ratio: '3/4',
-  },
-};
-
-/* Fit */
-
-export const FitCover: Story = {
-  name: 'Fit / Cover',
-  args: {
-    src: IMG,
-    alt: 'Cover fit image',
-    variant: 'bordered',
-    shape: 'rounded',
-    ratio: '16/9',
-    fit: 'cover',
-  },
-};
-
-export const FitContain: Story = {
-  name: 'Fit / Contain',
-  args: {
-    src: IMG,
-    alt: 'Contain fit image',
-    variant: 'bordered',
-    shape: 'rounded',
-    ratio: '16/9',
-    fit: 'contain',
-  },
-};
-
-/* With caption */
-
-export const WithCaption: Story = {
-  name: 'Feature / With caption',
-  args: {
-    src: IMG,
-    alt: 'A beautiful landscape photo',
-    caption: 'Photo courtesy of Lorem Picsum',
-    variant: 'shadow-md',
-    shape: 'rounded',
-    ratio: '16/9',
-  },
-};
-
-/* With description (SEO/a11y) */
-
-export const WithDescription: Story = {
-  name: 'Feature / With aria description',
-  args: {
-    src: IMG,
-    alt: 'Mountain landscape at sunset',
-    description:
-      'A wide-angle photograph of a mountain range during golden hour, with warm orange and pink hues reflecting off snow-capped peaks.',
-    caption: 'Golden hour over the mountains',
-    variant: 'shadow-lg',
-    shape: 'rounded',
-    ratio: '16/9',
+/* Accessibility */
+export const Accessibility: Story = {
+  name: 'Accessibility / Text alternatives',
+  args: { caption: 'Sunrise over the lake.' },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Give `alt` to an image that carries information and leave it empty for a decorative image, which screen readers skip. `description` adds a longer text linked with `aria-describedby`, and `caption` makes the frame a `figure`. When the image cannot load, the placeholder keeps the text alternative and says that the image is unavailable; for a decorative image it stays silent.',
+      },
+    },
   },
 };
