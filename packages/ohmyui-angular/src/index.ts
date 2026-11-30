@@ -24,6 +24,7 @@ export * from './lib/card/card-review';
 export * from './lib/card/card-simple';
 export * from './lib/card/card-stat';
 export * from './lib/card/card-status';
+export * from './lib/card/card-team';
 export * from './lib/checkbox/checkbox';
 export * from './lib/checkbox/checkbox-group';
 export * from './lib/email/email';

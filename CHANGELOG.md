@@ -45,6 +45,9 @@ number.
 - CardReview (`ohmyui-card-review`): a card for a review, with a star rating
   that screen readers read as text, the quoted text and the reviewer
   (`CardReviewer`) with avatar, name, detail and an optional verified mark.
+- CardTeam (`ohmyui-card-team`): a card for a member of a team
+  (`CardTeamMember`), with avatar, name, role, an optional description and
+  projected content.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

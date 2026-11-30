@@ -1,0 +1,68 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file card-team.css
+ * @description Styles of CardTeamComponent (`ohmyui-card-team`): the header
+ * with avatar, name and role, and the description below it.
+ */
+
+/* Host */
+:host {
+  display: block;
+}
+
+/* Card */
+ohmyui-card {
+  height: 100%;
+}
+
+/* Base */
+.ohmyui-card-team {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-4);
+}
+
+/* Header */
+.ohmyui-card-team__header {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-3-5);
+}
+.ohmyui-card-team__header-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-0-5);
+  min-width: 0;
+}
+
+/* Name */
+.ohmyui-card-team__name {
+  font-size: var(--ohmyui-font-size-md);
+  font-weight: var(--ohmyui-font-weight-bold);
+  color: var(--ohmyui-color-text-default);
+}
+
+/* Role */
+.ohmyui-card-team__role {
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-color-text-muted);
+}
+
+/* Description */
+.ohmyui-card-team__description {
+  flex: 1;
+  margin: 0;
+  font-size: var(--ohmyui-font-size-sm);
+  line-height: var(--ohmyui-font-line-height-relaxed);
+  color: var(--ohmyui-color-text-muted);
+}
