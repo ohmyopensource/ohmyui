@@ -1,0 +1,73 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file card-review.html
+  @description Template of CardReviewComponent: a card with the star rating,
+  the quoted text and the reviewer.
+-->
+
+<ohmyui-card
+  [padding]="padding"
+  [shadow]="shadow"
+  [bordered]="bordered"
+  [hoverable]="hoverable"
+  [stretchHeight]="stretchHeight"
+>
+  <div class="ohmyui-card-review">
+    <!-- Rating -->
+    <div
+      class="ohmyui-card-review__rating"
+      role="img"
+      [attr.aria-label]="ratingLabel"
+    >
+      @for (star of stars; track $index) {
+      <span
+        class="ohmyui-card-review__star"
+        [ngClass]="'ohmyui-card-review__star--' + star"
+      >
+        <svg [lucideIcon]="starIcon"></svg>
+      </span>
+      } @if (showRatingNumber) {
+      <span class="ohmyui-card-review__rating-number">{{ clampedRating }}</span>
+      }
+    </div>
+
+    <!-- Body -->
+    <p class="ohmyui-card-review__body">
+      <q>{{ body }}</q>
+    </p>
+
+    <!-- Reviewer -->
+    <div class="ohmyui-card-review__reviewer">
+      <ohmyui-avatar
+        [name]="reviewer.name"
+        [src]="reviewer.avatarSrc ?? ''"
+        size="sm"
+        aria-hidden="true"
+      />
+      <div class="ohmyui-card-review__reviewer-info">
+        <span class="ohmyui-card-review__name">
+          {{ reviewer.name }} @if (verified) {
+          <svg
+            class="ohmyui-card-review__verified"
+            [lucideIcon]="verifiedIcon"
+            aria-hidden="true"
+          ></svg>
+          <span class="ohmyui-card-review__sr-only">{{ verifiedLabel }}</span>
+          }
+        </span>
+        @if (reviewer.detail) {
+        <span class="ohmyui-card-review__detail">{{ reviewer.detail }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</ohmyui-card>

@@ -11,6 +11,10 @@
     "remove": "Rimuovi {label}",
     "removeUnlabeled": "Rimuovi"
   },
+  "cardReview": {
+    "rating": "Valutazione: {rating} su 5",
+    "verified": "Verificato"
+  },
   "cardStat": {
     "trendUp": "In aumento",
     "trendDown": "In calo",

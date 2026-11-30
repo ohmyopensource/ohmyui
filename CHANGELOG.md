@@ -42,6 +42,9 @@ number.
   that follows the shape, a presence dot (`online`, `away`, `busy`,
   `offline`) that screen readers hear with the label, and a button mode that
   emits `clicked`.
+- CardReview (`ohmyui-card-review`): a card for a review, with a star rating
+  that screen readers read as text, the quoted text and the reviewer
+  (`CardReviewer`) with avatar, name, detail and an optional verified mark.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

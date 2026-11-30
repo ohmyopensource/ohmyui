@@ -29,6 +29,7 @@ export interface OhmyuiMessages {
     away: string;
   };
   badge: { remove: string; removeUnlabeled: string };
+  cardReview: { rating: string; verified: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
   email: { send: string };
   input: {
@@ -69,6 +70,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     badge: {
       remove: 'Remove {label}',
       removeUnlabeled: 'Remove',
+    },
+    cardReview: {
+      rating: 'Rated {rating} out of 5',
+      verified: 'Verified',
     },
     cardStat: {
       trendUp: 'Increase',
@@ -117,6 +122,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     badge: {
       remove: 'Rimuovi {label}',
       removeUnlabeled: 'Rimuovi',
+    },
+    cardReview: {
+      rating: 'Valutazione: {rating} su 5',
+      verified: 'Verificato',
     },
     cardStat: {
       trendUp: 'In aumento',
