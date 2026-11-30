@@ -66,6 +66,10 @@ number.
 - SkeletonIfDirective (`*ohmyuiSkeleton`): shows a skeleton template, or three
   lines of text, while a condition is true, and the element once it turns
   false.
+- SkeletonCard (`ohmyui-skeleton-card`), SkeletonListItem
+  (`ohmyui-skeleton-list-item`) and SkeletonStat (`ohmyui-skeleton-stat`):
+  loading placeholders in the shape of a simple card, of a row of a list with
+  an avatar and of a statistic card. Each is one status for screen readers.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

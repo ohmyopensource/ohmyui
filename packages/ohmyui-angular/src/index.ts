@@ -33,7 +33,10 @@ export * from './lib/link/link';
 export * from './lib/modal/modal';
 export * from './lib/pagination/pagination';
 export * from './lib/skeleton/skeleton';
+export * from './lib/skeleton/skeleton-card';
 export * from './lib/skeleton/skeleton-if';
+export * from './lib/skeleton/skeleton-list-item';
+export * from './lib/skeleton/skeleton-stat';
 export * from './lib/tabs/tabs';
 export * from './lib/text/text';
 export {

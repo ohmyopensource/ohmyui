@@ -1,0 +1,32 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file skeleton-card.html
+  @description Template of SkeletonCardComponent: a card with the loading
+  message for screen readers, the icon tile and the lines of text.
+-->
+
+<ohmyui-card [padding]="padding" [shadow]="shadow" [bordered]="bordered">
+  <div class="ohmyui-skeleton-card" role="status">
+    <span class="ohmyui-skeleton-card__label">{{ label }}</span>
+    @if (withIcon) {
+    <ohmyui-skeleton
+      variant="rect"
+      width="var(--ohmyui-skeleton-card-icon-box)"
+      height="var(--ohmyui-skeleton-card-icon-box)"
+      rounded="md"
+      aria-hidden="true"
+    />
+    }
+    <ohmyui-skeleton variant="text" size="lg" width="60%" aria-hidden="true" />
+    <ohmyui-skeleton variant="text" [count]="2" aria-hidden="true" />
+  </div>
+</ohmyui-card>
