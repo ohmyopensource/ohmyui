@@ -23,6 +23,15 @@
   "email": {
     "send": "Invia email a {email}"
   },
+  "filter": {
+    "label": "Filtri",
+    "search": "Cerca",
+    "searchPlaceholder": "Cerca…",
+    "clearSearch": "Cancella ricerca",
+    "reset": "Reimposta",
+    "all": "Tutti",
+    "activeCount": "Filtri attivi: {count}"
+  },
   "input": {
     "selectPlaceholder": "Seleziona",
     "showPassword": "Mostra password",

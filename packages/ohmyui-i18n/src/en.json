@@ -23,6 +23,15 @@
   "email": {
     "send": "Send an email to {email}"
   },
+  "filter": {
+    "label": "Filters",
+    "search": "Search",
+    "searchPlaceholder": "Search…",
+    "clearSearch": "Clear search",
+    "reset": "Reset",
+    "all": "All",
+    "activeCount": "Active filters: {count}"
+  },
   "input": {
     "selectPlaceholder": "Select",
     "showPassword": "Show password",

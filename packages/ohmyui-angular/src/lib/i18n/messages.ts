@@ -32,6 +32,15 @@ export interface OhmyuiMessages {
   cardReview: { rating: string; verified: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
   email: { send: string };
+  filter: {
+    label: string;
+    search: string;
+    searchPlaceholder: string;
+    clearSearch: string;
+    reset: string;
+    all: string;
+    activeCount: string;
+  };
   input: {
     selectPlaceholder: string;
     showPassword: string;
@@ -103,6 +112,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     email: {
       send: 'Send an email to {email}',
+    },
+    filter: {
+      label: 'Filters',
+      search: 'Search',
+      searchPlaceholder: 'Search…',
+      clearSearch: 'Clear search',
+      reset: 'Reset',
+      all: 'All',
+      activeCount: 'Active filters: {count}',
     },
     input: {
       selectPlaceholder: 'Select',
@@ -182,6 +200,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     email: {
       send: 'Invia email a {email}',
+    },
+    filter: {
+      label: 'Filtri',
+      search: 'Cerca',
+      searchPlaceholder: 'Cerca…',
+      clearSearch: 'Cancella ricerca',
+      reset: 'Reimposta',
+      all: 'Tutti',
+      activeCount: 'Filtri attivi: {count}',
     },
     input: {
       selectPlaceholder: 'Seleziona',

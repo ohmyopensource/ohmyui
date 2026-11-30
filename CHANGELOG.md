@@ -96,6 +96,13 @@ number.
   (`contentAlign`). It appears in four ways (`animation`) and closes with
   Escape, a click outside or when the focus leaves it; the arrow keys, Home
   and End move between its rows.
+- Filter (`ohmyui-filter`): a search form with a search field, select filters
+  (`FilterSelectConfig`) and chip groups with single or multiple choice
+  (`FilterChipConfig`), the search and reset actions and the number of active
+  filters, in seven colors and three sizes. It emits the whole state
+  (`FilterState`) on search, or at every change with `live`, the search text
+  after a pause; select and chip values keep their type and an empty select is
+  `null`. `initialState` sets the filters, also after the first render.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,
