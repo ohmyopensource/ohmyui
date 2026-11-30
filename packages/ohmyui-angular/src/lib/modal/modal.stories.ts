@@ -10,328 +10,359 @@
 
 /**
  * @file modal.stories.ts
- * @description Storybook stories of ModalComponent: predefined dialogs, custom
- * actions, positions, a fullscreen and a non-closable dialog, and a trigger
- * button.
+ * @description Storybook stories of ModalComponent: the confirmation, the
+ * custom footer, the informative modal, the drawers and the fullscreen layout,
+ * the widths, the persistent modal, long content, nested modals and the
+ * accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import { fn } from 'storybook/test';
 import { ModalComponent } from './modal';
 import { ButtonComponent } from '../button/button';
+import { InputComponent } from '../input/input';
+
+const modalInputs = `
+  [type]="type" [size]="size" [drawerSize]="drawerSize"
+  [sheetSize]="sheetSize" [title]="title" [subtitle]="subtitle"
+  [ariaLabel]="ariaLabel" [showCloseButton]="showCloseButton"
+  [closeOnBackdrop]="closeOnBackdrop" [closeOnEsc]="closeOnEsc"
+  [persistent]="persistent" [shakeOnPersist]="shakeOnPersist"
+  [lockScroll]="lockScroll" [confirmLabel]="confirmLabel"
+  [cancelLabel]="cancelLabel" [confirmVariant]="confirmVariant"
+  [closeOnConfirm]="closeOnConfirm"
+  [visible]="visible" (visibleChange)="visible = $event; visibleChange($event)"
+  (opened)="opened()" (closed)="closed($event)" (confirmed)="confirmed()"
+`;
+
+const trigger = `
+  <div style="display: inline-flex">
+    <ohmyui-button label="Open the modal" (clicked)="visible = true" />
+  </div>
+`;
+
+/** Renders a trigger and a modal with the given body. */
+function withBody(body: string): StoryObj<ModalComponent>['render'] {
+  return (args) => ({
+    props: args,
+    template: `${trigger}<ohmyui-modal ${modalInputs}>${body}</ohmyui-modal>`,
+  });
+}
+
+const paragraph = (text: string) =>
+  `<p style="margin: 0 0 12px; line-height: 1.6">${text}</p>`;
+
+const preview =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'><rect width='320' height='180' fill='%23cfe3ef'/><circle cx='240' cy='54' r='22' fill='%23f2c14e'/><path d='M0 180 L110 70 L190 150 L240 110 L320 180 Z' fill='%235ba8d4'/></svg>";
 
 const meta: Meta<ModalComponent> = {
   title: 'Components/Modal',
   component: ModalComponent,
+  decorators: [moduleMetadata({ imports: [ButtonComponent, InputComponent] })],
+  parameters: {
+    docs: { story: { inline: false, iframeHeight: 560 } },
+  },
   argTypes: {
-    open: { control: 'boolean' },
-    title: { control: 'text' },
-    size: {
+    type: {
       control: 'select',
-      options: ['sm', 'md', 'lg', 'xl', 'fullscreen'],
+      options: [
+        'center',
+        'drawer-right',
+        'drawer-left',
+        'drawer-bottom',
+        'drawer-top',
+        'fullscreen',
+      ],
     },
-    position: {
-      control: 'select',
-      options: ['center', 'top', 'bottom', 'left', 'right'],
-    },
-    closable: { control: 'boolean' },
-    closeOnOverlay: { control: 'boolean' },
-    closeOnEsc: { control: 'boolean' },
-    confirmLabel: { control: 'text' },
-    cancelLabel: { control: 'text' },
+    size: { control: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
     confirmVariant: {
       control: 'select',
-      options: ['primary', 'confirm', 'danger', 'warning', 'info'],
+      options: ['primary', 'secondary', 'success', 'warning', 'error', 'info'],
     },
+    drawerSize: { control: 'text' },
+    sheetSize: { control: 'text' },
+    title: { control: 'text' },
+    subtitle: { control: 'text' },
+    ariaLabel: { control: 'text' },
+    confirmLabel: { control: 'text' },
+    cancelLabel: { control: 'text' },
+    visible: { control: 'boolean' },
+    showCloseButton: { control: 'boolean' },
+    closeOnBackdrop: { control: 'boolean' },
+    closeOnEsc: { control: 'boolean' },
+    persistent: { control: 'boolean' },
+    shakeOnPersist: { control: 'boolean' },
+    lockScroll: { control: 'boolean' },
+    closeOnConfirm: { control: 'boolean' },
+    visibleChange: { action: 'visibleChange' },
+    opened: { action: 'opened' },
+    closed: { action: 'closed' },
+    confirmed: { action: 'confirmed' },
   },
+  args: {
+    visible: true,
+    type: 'center',
+    size: 'md',
+    drawerSize: 480,
+    sheetSize: 'auto',
+    title: 'Edit profile',
+    subtitle: 'The name and the role are visible to the whole team.',
+    ariaLabel: '',
+    showCloseButton: true,
+    closeOnBackdrop: true,
+    closeOnEsc: true,
+    persistent: false,
+    shakeOnPersist: true,
+    lockScroll: true,
+    confirmLabel: 'Save',
+    cancelLabel: '',
+    confirmVariant: 'primary',
+    closeOnConfirm: true,
+    visibleChange: fn(),
+    opened: fn(),
+    closed: fn(),
+    confirmed: fn(),
+  },
+  render: withBody(`
+    <div style="display: grid; gap: 16px">
+      <ohmyui-input label="Name" placeholder="Ada Lovelace" />
+      <ohmyui-input label="Role" placeholder="Engineer" />
+    </div>
+  `),
 };
-
 export default meta;
 type Story = StoryObj<ModalComponent>;
 
 /* Playground */
+export const Playground: Story = {};
 
-export const Playground: Story = {
+/* Patterns */
+export const Confirmation: Story = {
+  name: 'Patterns / Confirmation',
   args: {
-    open: true,
-    title: 'Modal title',
-    size: 'md',
-    position: 'center',
-    closable: true,
-    closeOnOverlay: true,
-    closeOnEsc: true,
-    confirmLabel: 'Confirm',
-    cancelLabel: 'Cancel',
-    confirmVariant: 'primary',
+    size: 'sm',
+    title: 'Delete the project?',
+    subtitle: '',
+    confirmLabel: 'Delete',
+    confirmVariant: 'error',
+  },
+  render: withBody(
+    paragraph(
+      'The project and its 24 files are deleted for every member. This cannot be undone.',
+    ),
+  ),
+};
+export const CustomFooter: Story = {
+  name: 'Patterns / Custom footer',
+  args: {
+    title: 'Publish the article',
+    subtitle: 'Step 3 of 3',
+    confirmLabel: '',
   },
   render: (args) => ({
-    props: {
-      ...args,
-      closed: () => console.log('closed'),
-      confirmed: () => console.log('confirmed'),
-    },
-    imports: [ModalComponent],
+    props: args,
     template: `
-      <ohmyui-modal
-        [open]="open"
-        [title]="title"
-        [size]="size"
-        [position]="position"
-        [closable]="closable"
-        [closeOnOverlay]="closeOnOverlay"
-        [closeOnEsc]="closeOnEsc"
-        [confirmLabel]="confirmLabel"
-        [cancelLabel]="cancelLabel"
-        [confirmVariant]="confirmVariant"
-        (closed)="closed()"
-        (confirmed)="confirmed()"
-      >
-        <div slot="body">
-          <p>This is the modal content. You can put any element here.</p>
-        </div>
+      ${trigger}
+      <ohmyui-modal ${modalInputs}>
+        ${paragraph('The article is ready. It can go live now or stay as a draft for a final review.')}
+        <span footer style="margin-right: auto">
+          <ohmyui-button variant="ghost" label="Back" />
+        </span>
+        <span footer>
+          <ohmyui-button variant="outline" label="Save draft"
+            (clicked)="visible = false" />
+        </span>
+        <span footer>
+          <ohmyui-button label="Publish" (clicked)="visible = false" />
+        </span>
       </ohmyui-modal>
     `,
   }),
 };
-
-/* Predefined patterns */
-
-export const InfoModal: Story = {
-  name: 'Pattern / Info',
-  render: () => ({
-    imports: [ModalComponent],
-    template: `
-      <ohmyui-modal
-        [open]="true"
-        title="Information"
-        size="sm"
-        position="center"
-        confirmLabel="Got it"
-        confirmVariant="primary"
-      >
-        <div slot="body">
-          <p>Your changes have been saved successfully.</p>
-        </div>
-      </ohmyui-modal>
-    `,
-  }),
+export const Information: Story = {
+  name: 'Patterns / Information',
+  args: {
+    size: 'sm',
+    title: 'What is new',
+    subtitle: 'Version 2.4',
+    confirmLabel: '',
+  },
+  render: withBody(`
+    <ul style="margin: 0; padding-left: 20px; line-height: 1.8">
+      <li>Shared folders</li>
+      <li>Comments on every file</li>
+      <li>Faster search</li>
+    </ul>
+  `),
 };
 
-export const ConfirmModal: Story = {
-  name: 'Pattern / Confirm',
-  render: () => ({
-    imports: [ModalComponent],
-    template: `
-      <ohmyui-modal
-        [open]="true"
-        title="Save changes?"
-        size="sm"
-        position="center"
-        confirmLabel="Save"
-        cancelLabel="Discard"
-        confirmVariant="confirm"
-      >
-        <div slot="body">
-          <p>You have unsaved changes. Do you want to save them before leaving?</p>
-        </div>
-      </ohmyui-modal>
-    `,
-  }),
+/* Types */
+export const DrawerRight: Story = {
+  name: 'Types / Drawer right',
+  args: {
+    type: 'drawer-right',
+    drawerSize: 360,
+    title: 'Filters',
+    subtitle: '',
+    confirmLabel: 'Apply',
+    cancelLabel: 'Reset',
+  },
+  render: withBody(`
+    <div style="display: grid; gap: 16px">
+      <ohmyui-input label="Author" placeholder="Any author" />
+      <ohmyui-input label="Tag" placeholder="Any tag" />
+    </div>
+  `),
 };
-
-export const DeleteModal: Story = {
-  name: 'Pattern / Delete',
-  render: () => ({
-    imports: [ModalComponent],
-    template: `
-      <ohmyui-modal
-        [open]="true"
-        title="Delete item"
-        size="sm"
-        position="center"
-        confirmLabel="Delete"
-        cancelLabel="Cancel"
-        confirmVariant="danger"
-      >
-        <div slot="body">
-          <p>Are you sure you want to delete this item? This action cannot be undone.</p>
-        </div>
-      </ohmyui-modal>
-    `,
-  }),
+export const DrawerLeft: Story = {
+  name: 'Types / Drawer left',
+  args: {
+    type: 'drawer-left',
+    drawerSize: 300,
+    title: 'Menu',
+    subtitle: '',
+    confirmLabel: '',
+  },
+  render: withBody(`
+    <ul style="margin: 0; padding-left: 20px; line-height: 2">
+      <li>Dashboard</li>
+      <li>Projects</li>
+      <li>Settings</li>
+    </ul>
+  `),
 };
-
-export const WarningModal: Story = {
-  name: 'Pattern / Warning',
-  render: () => ({
-    imports: [ModalComponent],
-    template: `
-      <ohmyui-modal
-        [open]="true"
-        title="Proceed with caution"
-        size="sm"
-        position="center"
-        confirmLabel="Proceed"
-        cancelLabel="Go back"
-        confirmVariant="warning"
-      >
-        <div slot="body">
-          <p>This operation may affect other users. Are you sure you want to continue?</p>
-        </div>
-      </ohmyui-modal>
-    `,
-  }),
+export const DrawerBottom: Story = {
+  name: 'Types / Drawer bottom',
+  args: {
+    type: 'drawer-bottom',
+    title: 'Share',
+    subtitle: 'Anyone with the link can view the file.',
+    confirmLabel: 'Copy link',
+  },
+  render: withBody(paragraph('https://example.com/files/annual-report')),
 };
-
-/* Custom slot actions */
-
-export const CustomActions: Story = {
-  name: 'Pattern / Custom actions',
-  render: () => ({
-    imports: [ModalComponent, ButtonComponent],
-    template: `
-      <ohmyui-modal [open]="true" title="New user" size="lg" position="center">
-        <div slot="body" style="display:flex;flex-direction:column;gap:16px;">
-          <div>
-            <label style="display:block;margin-bottom:4px;font-weight:600;font-size:13px;">Name</label>
-            <input type="text" placeholder="John" style="width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;box-sizing:border-box;" />
-          </div>
-          <div>
-            <label style="display:block;margin-bottom:4px;font-weight:600;font-size:13px;">Email</label>
-            <input type="email" placeholder="john@example.com" style="width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;box-sizing:border-box;" />
-          </div>
-        </div>
-        <div slot="actions">
-          <ohmyui-button variant="cancel"  size="md" label="Cancel" />
-          <ohmyui-button variant="confirm" size="md" label="Create user" />
-        </div>
-      </ohmyui-modal>
-    `,
-  }),
+export const DrawerTop: Story = {
+  name: 'Types / Drawer top',
+  args: {
+    type: 'drawer-top',
+    title: 'Maintenance tonight',
+    subtitle: '',
+    confirmLabel: '',
+  },
+  render: withBody(
+    paragraph('The service is offline from 22:00 to 23:00 for an update.'),
+  ),
 };
-
-/* Positions */
-
-export const PositionTop: Story = {
-  name: 'Position / Top',
-  render: () => ({
-    imports: [ModalComponent],
-    template: `
-      <ohmyui-modal [open]="true" title="Notification" size="md" position="top"
-        confirmLabel="OK" confirmVariant="primary">
-        <div slot="body"><p>Modal positioned at the top of the screen.</p></div>
-      </ohmyui-modal>
-    `,
-  }),
-};
-
-export const PositionBottom: Story = {
-  name: 'Position / Bottom (sheet)',
-  render: () => ({
-    imports: [ModalComponent],
-    template: `
-      <ohmyui-modal [open]="true" title="Actions" size="md" position="bottom"
-        confirmLabel="Confirm" cancelLabel="Cancel" confirmVariant="primary">
-        <div slot="body"><p>Bottom sheet — great for mobile action menus.</p></div>
-      </ohmyui-modal>
-    `,
-  }),
-};
-
-export const PositionLeft: Story = {
-  name: 'Position / Left (drawer)',
-  render: () => ({
-    imports: [ModalComponent],
-    template: `
-      <ohmyui-modal [open]="true" title="Navigation" size="sm" position="left">
-        <div slot="body"><p>Left drawer — useful for navigation or filters.</p></div>
-      </ohmyui-modal>
-    `,
-  }),
-};
-
-export const PositionRight: Story = {
-  name: 'Position / Right (drawer)',
-  render: () => ({
-    imports: [ModalComponent],
-    template: `
-      <ohmyui-modal [open]="true" title="Details" size="sm" position="right">
-        <div slot="body"><p>Right drawer — useful for details or settings panels.</p></div>
-      </ohmyui-modal>
-    `,
-  }),
-};
-
 export const Fullscreen: Story = {
-  name: 'Size / Fullscreen',
-  render: () => ({
-    imports: [ModalComponent],
+  name: 'Types / Fullscreen',
+  args: {
+    type: 'fullscreen',
+    title: 'Annual report',
+    subtitle: 'Last edited 2 minutes ago',
+    confirmLabel: 'Done',
+  },
+  render: withBody(
+    paragraph('The fullscreen layout suits editors and long previews.'),
+  ),
+};
+
+/* Sizes */
+export const Sizes: Story = {
+  args: { size: 'sm', title: 'Width sm', subtitle: '', confirmLabel: 'OK' },
+  render: (args) => ({
+    props: args,
     template: `
-      <ohmyui-modal [open]="true" title="Fullscreen" size="fullscreen" position="center"
-        confirmLabel="Close" confirmVariant="primary">
-        <div slot="body"><p>Fullscreen modal — takes up the entire viewport.</p></div>
+      <div style="display: flex; gap: 8px">
+        @for (option of ['xs', 'sm', 'md', 'lg', 'xl']; track option) {
+          <span>
+            <ohmyui-button variant="outline" [label]="option"
+              (clicked)="size = option; title = 'Width ' + option; visible = true" />
+          </span>
+        }
+      </div>
+      <ohmyui-modal ${modalInputs}>
+        ${paragraph('The widths are 320, 480, 600, 780 and 980 pixels. Below 480 pixels of screen the centered modal becomes a bottom sheet.')}
       </ohmyui-modal>
     `,
   }),
 };
 
 /* Behavior */
-
-export const NotClosable: Story = {
-  name: 'Behavior / Required action',
-  render: () => ({
-    imports: [ModalComponent],
+export const Persistent: Story = {
+  name: 'Behavior / Persistent',
+  args: {
+    size: 'sm',
+    persistent: true,
+    showCloseButton: false,
+    title: 'Terms of service updated',
+    subtitle: '',
+    confirmLabel: 'Accept',
+    cancelLabel: 'Decline',
+  },
+  render: withBody(
+    paragraph(
+      'A click on the backdrop or the Escape key leaves the modal open and shakes it. Only the buttons close it.',
+    ),
+  ),
+};
+export const LongContent: Story = {
+  name: 'Behavior / Long content',
+  args: {
+    title: 'Privacy policy',
+    subtitle: '',
+    confirmLabel: 'I understand',
+  },
+  render: withBody(
+    Array.from({ length: 12 }, (_, i) =>
+      paragraph(
+        `Section ${i + 1}. The header and the footer stay in place while the body scrolls, and the page under the modal does not scroll.`,
+      ),
+    ).join(''),
+  ),
+};
+export const Nested: Story = {
+  name: 'Behavior / Nested modals',
+  args: { title: 'Edit profile', subtitle: '', confirmLabel: '' },
+  render: (args) => ({
+    props: { ...args, inner: false },
     template: `
-      <ohmyui-modal
-        [open]="true"
-        title="Action required"
-        size="sm"
-        position="center"
-        [closable]="false"
-        [closeOnOverlay]="false"
-        [closeOnEsc]="false"
-        confirmLabel="Accept"
-        cancelLabel="Decline"
-        confirmVariant="primary"
-      >
-        <div slot="body">
-          <p>This modal requires an explicit choice — it cannot be dismissed any other way.</p>
-        </div>
+      ${trigger}
+      <ohmyui-modal ${modalInputs}>
+        ${paragraph('A modal can open another one. Escape closes the top one first.')}
+        <span footer>
+          <ohmyui-button variant="outline-error" label="Discard changes"
+            (clicked)="inner = true" />
+        </span>
+        <ohmyui-modal size="xs" title="Discard the changes?"
+          confirmLabel="Discard" confirmVariant="error"
+          [visible]="inner" (visibleChange)="inner = $event"
+          (confirmed)="visible = false">
+          ${paragraph('The edits made since the last save are lost.')}
+        </ohmyui-modal>
       </ohmyui-modal>
     `,
   }),
 };
 
-/* Trigger example */
-
-export const WithTrigger: Story = {
-  name: 'Usage / Opened by button',
-  render: () => ({
-    imports: [ModalComponent, ButtonComponent],
-    props: { isOpen: false },
-    template: `
-      <div style="padding: 40px;">
-        <ohmyui-button
-          variant="primary"
-          size="md"
-          label="Open modal"
-          (clicked)="isOpen = true"
-        />
-        <ohmyui-modal
-          [open]="isOpen"
-          title="Opened by button"
-          size="md"
-          position="center"
-          confirmLabel="Confirm"
-          cancelLabel="Cancel"
-          confirmVariant="primary"
-          (closed)="isOpen = false"
-          (confirmed)="isOpen = false"
-        >
-          <div slot="body">
-            <p>This modal was opened by clicking the button above. This is the standard usage pattern.</p>
-          </div>
-        </ohmyui-modal>
-      </div>
-    `,
-  }),
+/* Accessibility */
+export const WithoutTitle: Story = {
+  name: 'Accessibility / Without title',
+  args: {
+    size: 'sm',
+    title: '',
+    subtitle: '',
+    ariaLabel: 'Image preview',
+    confirmLabel: '',
+  },
+  render: withBody(
+    `<img src="${preview}" alt="Mountains under the sun" style="display: block; width: 100%; border-radius: 10px" />`,
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The modal is a dialog (`role="dialog"`, `aria-modal="true"`) named by its title and described by its subtitle; without a title it takes `ariaLabel`, or "Dialog" in the current language. On open the focus moves to the element with `autofocus`, the first focusable element or the dialog, Tab and Shift+Tab stay inside, and on close the focus goes back where it was. The close button is labeled in the current language.',
+      },
+    },
+  },
 };

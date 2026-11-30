@@ -32,6 +32,11 @@
   "link": {
     "opensInNewTab": "{label} (opens in a new tab)"
   },
+  "modal": {
+    "label": "Dialog",
+    "close": "Close",
+    "cancel": "Cancel"
+  },
   "pagination": {
     "label": "Pagination",
     "rows": "Rows",

@@ -48,6 +48,15 @@ number.
 - CardTeam (`ohmyui-card-team`): a card for a member of a team
   (`CardTeamMember`), with avatar, name, role, an optional description and
   projected content.
+- Modal (`ohmyui-modal`): a dialog over a backdrop, centered in five widths,
+  as a drawer on one side or fullscreen, opened with `[(visible)]` or with
+  `open()`, `close()` and `toggle()`. It closes with the close button, the
+  backdrop and Escape and emits `closed` with the reason (`ModalCloseReason`);
+  a `persistent` modal stays open and shakes instead. While it is open the
+  focus stays inside and the page does not scroll; on close the focus goes
+  back where it was. The footer takes projected content or confirm and cancel
+  buttons that emit `confirmed`. Below 480px the centered modal becomes a
+  bottom sheet.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

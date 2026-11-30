@@ -32,6 +32,11 @@
   "link": {
     "opensInNewTab": "{label} (si apre in una nuova scheda)"
   },
+  "modal": {
+    "label": "Finestra di dialogo",
+    "close": "Chiudi",
+    "cancel": "Annulla"
+  },
   "pagination": {
     "label": "Navigazione pagine",
     "rows": "Righe",

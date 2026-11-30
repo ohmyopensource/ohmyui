@@ -39,6 +39,7 @@ export interface OhmyuiMessages {
     clear: string;
   };
   link: { opensInNewTab: string };
+  modal: { label: string; close: string; cancel: string };
   pagination: {
     label: string;
     rows: string;
@@ -92,6 +93,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     link: {
       opensInNewTab: '{label} (opens in a new tab)',
     },
+    modal: {
+      label: 'Dialog',
+      close: 'Close',
+      cancel: 'Cancel',
+    },
     pagination: {
       label: 'Pagination',
       rows: 'Rows',
@@ -143,6 +149,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     link: {
       opensInNewTab: '{label} (si apre in una nuova scheda)',
+    },
+    modal: {
+      label: 'Finestra di dialogo',
+      close: 'Chiudi',
+      cancel: 'Annulla',
     },
     pagination: {
       label: 'Navigazione pagine',
