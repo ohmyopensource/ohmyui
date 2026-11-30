@@ -86,6 +86,16 @@ number.
   while its stack closes up, and each position keeps the five newest toasts.
   Screen readers hear each new toast, errors and warnings at once.
   `provideOhmyuiToast()` sets the default duration, position and limit.
+- AvatarProfilePanel (`ohmyui-avatar-profile-panel`): the avatar of the
+  current account (`ProfileAccount`), which opens a panel with that account,
+  the other accounts to switch to and the actions: custom actions
+  (`ProfilePanelAction`), add account, settings and sign out. The panel opens
+  on any side of the avatar (`side`) with three alignments (`align`), moves to
+  the opposite side or alignment when it does not fit (`flip`), and keeps the
+  current account next to the avatar, with its rows aligned toward it
+  (`contentAlign`). It appears in four ways (`animation`) and closes with
+  Escape, a click outside or when the focus leaves it; the arrow keys, Home
+  and End move between its rows.
 - Badge, Input, Pagination and Text expose the colors that change in the dark
   theme as custom properties of the component, like the other components
   already do (for example `--ohmyui-badge-ghost-text`,

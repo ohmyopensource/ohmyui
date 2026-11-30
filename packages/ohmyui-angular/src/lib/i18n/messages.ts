@@ -54,6 +54,16 @@ export interface OhmyuiMessages {
     of: string;
     noResults: string;
   };
+  profilePanel: {
+    label: string;
+    trigger: string;
+    current: string;
+    otherAccounts: string;
+    switchTo: string;
+    addAccount: string;
+    settings: string;
+    logout: string;
+  };
   skeleton: { label: string };
   tabs: { label: string };
   toast: {
@@ -121,6 +131,16 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       goToPage: 'Go to page',
       of: 'of',
       noResults: 'No results',
+    },
+    profilePanel: {
+      label: 'Account menu',
+      trigger: '{name}, account menu',
+      current: 'Current account',
+      otherAccounts: 'Other accounts',
+      switchTo: 'Switch to',
+      addAccount: 'Add account',
+      settings: 'Profile settings',
+      logout: 'Sign out',
     },
     skeleton: {
       label: 'Loading content',
@@ -190,6 +210,16 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       goToPage: 'Vai alla pagina',
       of: 'di',
       noResults: 'Nessun risultato',
+    },
+    profilePanel: {
+      label: "Menu dell'account",
+      trigger: "{name}, menu dell'account",
+      current: 'Account in uso',
+      otherAccounts: 'Altri account',
+      switchTo: 'Passa a',
+      addAccount: 'Aggiungi account',
+      settings: 'Impostazioni profilo',
+      logout: 'Esci',
     },
     skeleton: {
       label: 'Caricamento contenuto in corso',

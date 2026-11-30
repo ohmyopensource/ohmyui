@@ -51,6 +51,16 @@
     "of": "di",
     "noResults": "Nessun risultato"
   },
+  "profilePanel": {
+    "label": "Menu dell'account",
+    "trigger": "{name}, menu dell'account",
+    "current": "Account in uso",
+    "otherAccounts": "Altri account",
+    "switchTo": "Passa a",
+    "addAccount": "Aggiungi account",
+    "settings": "Impostazioni profilo",
+    "logout": "Esci"
+  },
   "skeleton": {
     "label": "Caricamento contenuto in corso"
   },

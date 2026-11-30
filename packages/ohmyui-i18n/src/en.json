@@ -51,6 +51,16 @@
     "of": "of",
     "noResults": "No results"
   },
+  "profilePanel": {
+    "label": "Account menu",
+    "trigger": "{name}, account menu",
+    "current": "Current account",
+    "otherAccounts": "Other accounts",
+    "switchTo": "Switch to",
+    "addAccount": "Add account",
+    "settings": "Profile settings",
+    "logout": "Sign out"
+  },
   "skeleton": {
     "label": "Loading content"
   },
