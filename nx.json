@@ -3,19 +3,6 @@
   "neverConnectToCloud": true,
   "analytics": false,
   "targetDefaults": {
-    "@nx/vitest:test": {
-      "cache": true,
-      "inputs": ["default", "^default"]
-    },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.mjs"
-      ]
-    },
     "build-storybook": {
       "cache": true,
       "dependsOn": [
@@ -59,6 +46,22 @@
         "buildDepsTargetName": "build-deps",
         "watchDepsTargetName": "watch-deps"
       }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testMode": "run",
+        "cwd": "workspaceRoot",
+        "testTargetName": "test"
+      }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": ["packages/ohmyui-angular/**/*"]
     }
   ],
   "release": {

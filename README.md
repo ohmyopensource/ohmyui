@@ -18,7 +18,7 @@ No package is published to a registry yet. The user documentation is written in 
 
 ## Getting started
 
-Requirements: Node.js 24, pnpm 10 and, only for the Flutter package, Flutter 3.44.
+Requirements: Node.js 26, pnpm 12 and, only for the Flutter package, Flutter 3.44.
 
 ```bash
 pnpm install

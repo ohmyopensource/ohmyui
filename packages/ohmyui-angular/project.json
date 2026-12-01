@@ -23,18 +23,9 @@
       },
       "defaultConfiguration": "production"
     },
-    "test": {
-      "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
-      "options": {
-        "reportsDirectory": "coverage/packages/ohmyui-angular"
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
     "storybook": {
       "executor": "@storybook/angular:start-storybook",
+      "continuous": true,
       "options": {
         "port": 4400,
         "configDir": "packages/ohmyui-angular/.storybook",
@@ -45,6 +36,10 @@
         "ci": {
           "quiet": true
         }
+      },
+      "readyWhen": {
+        "port": "{env.SBCONFIG_PORT ?? options.port ?? 9009}",
+        "host": "{env.SBCONFIG_HOSTNAME ?? options.host ?? localhost}"
       }
     },
     "build-storybook": {

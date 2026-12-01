@@ -40,8 +40,8 @@ Open an issue using the **Feature request** template. Describe the component, wh
 
 ### Requirements
 
-- Node.js 24
-- pnpm 10 (the exact version is set in the `packageManager` field of `package.json`)
+- Node.js 26
+- pnpm 12 (the exact version is set in the `packageManager` field of `package.json`)
 - Flutter 3.44, only to work on `packages/ohmyui_flutter`
 - Google Chrome, only for the accessibility check of Storybook (the `CHROME_PATH` variable sets another Chrome executable)
 

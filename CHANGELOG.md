@@ -224,6 +224,10 @@ number.
 
 ### Changed
 
+- The Angular library requires Angular 22: its peer dependencies on
+  `@angular/common`, `@angular/core`, `@angular/forms` and `@angular/router`
+  are `^22.0.0` (were `^21.0.0 || ^22.0.0`), and it is built with Angular 22
+  and TypeScript 6.0.
 - The tokens package is renamed from `@ohmyopensource/tokens` to
   `@ohmyopensource/ohmyui-tokens`, following the package names of the other
   OhMyOpenSource! libraries, and moves to `packages/ohmyui-tokens`.
