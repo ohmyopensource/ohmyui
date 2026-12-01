@@ -11,13 +11,13 @@ number.
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-01
+## [0.2.1] - 2026-12-01
 
-Second development release. No package is published to a registry yet. Every
-component of the Angular library is in the public API, the components write
-their texts in English or Italian, every CSS custom property has the
-`--ohmyui-` prefix, and the colors meet the contrast levels of WCAG 2.2 AA. The
-Angular library requires Angular 22.
+Second development release, in place of 0.2.0. No package is published to a
+registry yet. Every component of the Angular library is in the public API, the
+components write their texts in English or Italian, every CSS custom property
+has the `--ohmyui-` prefix, and the colors meet the contrast levels of
+WCAG 2.2 AA. The Angular library requires Angular 22.
 
 ### Added
 
@@ -408,6 +408,11 @@ Angular library requires Angular 22.
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
+## [0.2.0] - 2026-12-01 [YANKED]
+
+Tagged on the commit of 0.1.0 by mistake, so it contains the same code as
+0.1.0. The changes planned for 0.2.0 are released in 0.2.1.
+
 ## [0.1.0] - 2026-11-24
 
 First release. No package is published to a registry yet. The project is
@@ -469,6 +474,7 @@ repository, never released, were under the GNU Affero General Public License
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
-[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.1.0
