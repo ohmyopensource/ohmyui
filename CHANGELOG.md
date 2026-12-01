@@ -11,6 +11,14 @@ number.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
+Second development release. No package is published to a registry yet. Every
+component of the Angular library is in the public API, the components write
+their texts in English or Italian, every CSS custom property has the
+`--ohmyui-` prefix, and the colors meet the contrast levels of WCAG 2.2 AA. The
+Angular library requires Angular 22.
+
 ### Added
 
 - Card (`ohmyui-card`): a surface for grouped content in nine color variants
@@ -387,6 +395,19 @@ number.
 - Pagination: on touch devices the buttons do not stay raised after a tap,
   like Button.
 
+### Known issues
+
+- `@ohmyopensource/ohmyui-angular` does not declare its dependency on
+  `@ohmyopensource/ohmyui-tokens`, whose stylesheets define the custom
+  properties that the components read.
+- The Dart output of the tokens, `build/dart/tokens.dart`, is not usable yet:
+  the dimensions in pixels are multiplied by 16, the values in `em` are
+  converted as if they were in `rem`, and the font families and shadows are not
+  valid Dart.
+- The React and Flutter packages have only Button and Badge, and are not part
+  of the release. The Flutter tokens are written by hand with an earlier
+  palette, not generated from the token sources.
+
 ## [0.1.0] - 2026-11-24
 
 First release. No package is published to a registry yet. The project is
@@ -448,5 +469,6 @@ repository, never released, were under the GNU Affero General Public License
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
-[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.1.0
