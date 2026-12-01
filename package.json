@@ -15,7 +15,7 @@
     "@angular/language-service": "~22.3.0",
     "@angular/platform-browser-dynamic": "~22.3.0",
     "@babel/core": "^7.14.5",
-    "@babel/preset-react": "^7.14.5",
+    "@babel/preset-react": "^8.0.1",
     "@eslint/js": "^10.0.1",
     "@nx/angular": "24.1.0",
     "@nx/eslint": "24.1.0",
