@@ -140,6 +140,7 @@ export const Variants: Story = {
             [variant]="variant"
             [chips]="chips"
             [initialState]="state"
+            [ariaLabel]="'Filters, ' + variant"
           />
         }
       </div>
@@ -159,7 +160,12 @@ export const Sizes: Story = {
     template: `
       <div style="display: flex; flex-direction: column; gap: 32px">
         @for (size of sizes; track size) {
-          <ohmyui-filter [size]="size" [selects]="selects" [initialState]="state" />
+          <ohmyui-filter
+            [size]="size"
+            [selects]="selects"
+            [initialState]="state"
+            [ariaLabel]="'Filters, size ' + size"
+          />
         }
       </div>
     `,

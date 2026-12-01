@@ -174,7 +174,7 @@ export const AccessibleDotOnly: Story = {
     docs: {
       description: {
         story:
-          'A dot-only badge has no visible text. The component sets `aria-label` to `ariaLabel || label || null`, so without an explicit `ariaLabel` a screen reader has nothing to announce. Always set `ariaLabel` when you use `dot` without `label`.',
+          'A dot-only badge has no visible text: without `ariaLabel` a screen reader has nothing to announce. With `ariaLabel` the badge becomes an image (`role="img"`) named by it. Always set `ariaLabel` when you use `dot` without `label`.',
       },
     },
   },
@@ -198,7 +198,7 @@ export const AccessibleCount: Story = {
     docs: {
       description: {
         story:
-          'In count mode the visible text is only the number ("12"), which is not always clear out of context. A descriptive `ariaLabel`, such as "12 unread notifications", makes the screen reader announcement self-explanatory.',
+          'In count mode the visible text is only the number ("12"), which is not always clear out of context. A descriptive `ariaLabel`, such as "12 unread notifications", makes the badge an image named by it, so the screen reader announcement is self-explanatory.',
       },
     },
   },

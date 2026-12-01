@@ -11,8 +11,8 @@
 /**
  * @file tabs.spec.ts
  * @description Unit tests of TabsComponent: the defaults, tab selection, the
- * active tab, the rendering of the tabs, the roving tabindex, keyboard
- * navigation and the tab classes.
+ * active tab, the rendering of the tabs, the accessible names, the roving
+ * tabindex, keyboard navigation and the tab classes.
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -93,6 +93,17 @@ describe('TabsComponent', () => {
       fixture.detectChanges();
       const list = fixture.nativeElement.querySelector('[role="tablist"]');
       expect(list.getAttribute('aria-label')).toBe('Account sections');
+    });
+    it('should name each tab by its text, badge included', () => {
+      component.tabs = [{ id: 'a', label: 'Inbox', badge: 3 }];
+      fixture.detectChanges();
+      const tab: HTMLElement =
+        fixture.nativeElement.querySelector('[role="tab"]');
+      expect(tab.getAttribute('aria-label')).toBeNull();
+      expect(tab.querySelector('.ohmyui-tabs__label')?.textContent).toBe(
+        'Inbox',
+      );
+      expect(tab.querySelector('.ohmyui-tabs__badge')?.textContent).toBe('3');
     });
   });
 

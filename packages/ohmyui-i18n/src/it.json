@@ -11,6 +11,9 @@
     "remove": "Rimuovi {label}",
     "removeUnlabeled": "Rimuovi"
   },
+  "card": {
+    "newTab": "(si apre in una nuova scheda)"
+  },
   "cardReview": {
     "rating": "Valutazione: {rating} su 5",
     "verified": "Verificato"
@@ -21,7 +24,8 @@
     "trendNeutral": "Invariato"
   },
   "email": {
-    "send": "Invia email a {email}"
+    "send": "Invia email a {email}",
+    "sendLabeled": "{label}, invia email a {email}"
   },
   "embed": {
     "title": "Contenuto incorporato",

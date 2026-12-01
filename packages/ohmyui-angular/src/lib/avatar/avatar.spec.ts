@@ -62,7 +62,10 @@ describe('AvatarComponent', () => {
     query('.ohmyui-avatar__img')?.dispatchEvent(new Event('error'));
     fixture.detectChanges();
     expect(query('.ohmyui-avatar__img')).toBeNull();
-    expect(query('.ohmyui-avatar__initials')?.textContent?.trim()).toBe('AL');
+    expect(
+      query('.ohmyui-avatar__initials')?.getAttribute('data-initials'),
+    ).toBe('AL');
+    expect(query('.ohmyui-avatar__initials')?.textContent).toBe('');
   });
 
   it('should try a new src again after an error', () => {

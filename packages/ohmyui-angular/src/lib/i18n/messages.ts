@@ -29,9 +29,10 @@ export interface OhmyuiMessages {
     away: string;
   };
   badge: { remove: string; removeUnlabeled: string };
+  card: { newTab: string };
   cardReview: { rating: string; verified: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
-  email: { send: string };
+  email: { send: string; sendLabeled: string };
   embed: { title: string; loading: string; unavailable: string; open: string };
   filter: {
     label: string;
@@ -112,6 +113,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       remove: 'Remove {label}',
       removeUnlabeled: 'Remove',
     },
+    card: {
+      newTab: '(opens in a new tab)',
+    },
     cardReview: {
       rating: 'Rated {rating} out of 5',
       verified: 'Verified',
@@ -123,6 +127,7 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     email: {
       send: 'Send an email to {email}',
+      sendLabeled: '{label}, send an email to {email}',
     },
     embed: {
       title: 'Embedded content',
@@ -218,6 +223,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       remove: 'Rimuovi {label}',
       removeUnlabeled: 'Rimuovi',
     },
+    card: {
+      newTab: '(si apre in una nuova scheda)',
+    },
     cardReview: {
       rating: 'Valutazione: {rating} su 5',
       verified: 'Verificato',
@@ -229,6 +237,7 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     email: {
       send: 'Invia email a {email}',
+      sendLabeled: '{label}, invia email a {email}',
     },
     embed: {
       title: 'Contenuto incorporato',

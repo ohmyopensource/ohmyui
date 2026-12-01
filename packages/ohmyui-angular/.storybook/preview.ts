@@ -11,17 +11,19 @@
 /**
  * @file preview.ts
  * @description Storybook preview parameters of the Angular library: the control
- * matchers, the order of the sidebar sections, Components before Drafts, and
- * the language selector of the toolbar.
+ * matchers, the order of the sidebar sections, Components before Drafts, the
+ * rules of the Accessibility panel, and the language and theme selectors of the
+ * toolbar.
  */
 
 import type { Preview } from '@storybook/angular';
 import { localeDecorators, localeGlobalTypes } from './locale';
+import { themeDecorators, themeGlobalTypes } from './theme';
 
 const preview: Preview = {
-  globalTypes: localeGlobalTypes,
-  initialGlobals: { locale: 'en' },
-  decorators: localeDecorators,
+  globalTypes: { ...localeGlobalTypes, ...themeGlobalTypes },
+  initialGlobals: { locale: 'en', theme: 'light' },
+  decorators: [...themeDecorators, ...localeDecorators],
   parameters: {
     controls: {
       matchers: {
@@ -32,6 +34,22 @@ const preview: Preview = {
     options: {
       storySort: {
         order: ['Components', 'Drafts'],
+      },
+    },
+    a11y: {
+      // Same rules as tools/storybook-a11y.mjs, the check of the CI.
+      options: {
+        runOnly: {
+          type: 'tag',
+          values: [
+            'wcag2a',
+            'wcag2aa',
+            'wcag21a',
+            'wcag21aa',
+            'wcag22aa',
+            'best-practice',
+          ],
+        },
       },
     },
   },

@@ -52,7 +52,9 @@ describe('CardTeamComponent', () => {
     expect(query('.ohmyui-card-team__role')?.textContent?.trim()).toBe(
       'Product designer',
     );
-    expect(query('.ohmyui-avatar__initials')?.textContent?.trim()).toBe('GH');
+    expect(
+      query('.ohmyui-avatar__initials')?.getAttribute('data-initials'),
+    ).toBe('GH');
     expect(query('ohmyui-avatar')?.getAttribute('aria-hidden')).toBe('true');
   });
 

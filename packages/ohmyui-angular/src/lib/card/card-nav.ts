@@ -72,7 +72,10 @@ export class CardNavComponent {
   @Input() href = '';
   /** Browsing context of an external link. */
   @Input() target: '_self' | '_blank' = '_self';
-  /** Accessible label. When empty, the title and the subtitle are used. */
+  /**
+   * Accessible label, in place of the title and the subtitle: it must contain
+   * them. When empty, the title and the subtitle are used.
+   */
   @Input() ariaLabel = '';
 
   /** Emitted on click and on Enter or Space when `mode` is `default`. */

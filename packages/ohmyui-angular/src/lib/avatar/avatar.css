@@ -11,9 +11,9 @@
 /**
  * @file avatar.css
  * @description Styles of AvatarComponent (`ohmyui-avatar`): the face with the
- * image, the initials or the icon on a gradient of the variant, in six sizes
- * and three shapes, the ring that follows the shape, the presence dot and the
- * hover of a clickable avatar.
+ * image, the initials drawn by the style or the icon on a gradient of the
+ * variant, in six sizes and three shapes, the ring that follows the shape, the
+ * presence dot and the hover of a clickable avatar.
  */
 
 /* Host */
@@ -124,6 +124,10 @@
   font-weight: var(--ohmyui-font-weight-bold);
   letter-spacing: 0.03em;
   line-height: var(--ohmyui-font-line-height-none);
+}
+/* Drawn by the style: part of the picture, not of the accessible name. */
+.ohmyui-avatar__initials::before {
+  content: attr(data-initials);
 }
 
 /* Icon */

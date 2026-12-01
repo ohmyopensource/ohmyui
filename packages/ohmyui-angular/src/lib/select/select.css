@@ -191,8 +191,15 @@
 }
 .ohmyui-select__clear {
   display: flex;
-  margin: -0.2em;
-  padding: 0.2em;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  /* Minimum pointer target that takes the room of the icon only. */
+  margin: calc(
+    (var(--ohmyui-select-icon-size) - var(--ohmyui-control-target-min)) / 2
+  );
+  padding: 0;
   border: none;
   border-radius: var(--ohmyui-radius-xs);
   background: transparent;

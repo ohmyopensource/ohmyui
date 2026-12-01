@@ -13,7 +13,8 @@
  * @description ModalComponent (`ohmyui-modal`): a dialog over a backdrop,
  * centered, as a drawer on one side or fullscreen, opened with the `visible`
  * input or with `open()`, with focus kept inside while it is open, a header
- * with title, subtitle and close button, and a projected or predefined footer.
+ * with title, subtitle and close button, a body that takes the focus when it
+ * scrolls, and a projected or predefined footer.
  */
 
 import {
@@ -160,6 +161,8 @@ export class ModalComponent implements OnChanges, OnDestroy {
   @Output() confirmed = new EventEmitter<void>();
 
   @ViewChild('container') private container?: ElementRef<HTMLElement>;
+  @ViewChild('body') private body?: ElementRef<HTMLElement>;
+  @ViewChild('content') private content?: ElementRef<HTMLElement>;
 
   /** Whether the modal is in the page. */
   rendered = false;
@@ -173,6 +176,7 @@ export class ModalComponent implements OnChanges, OnDestroy {
   private previousFocus: HTMLElement | null = null;
   private closeTimer: ReturnType<typeof setTimeout> | undefined;
   private shakeTimer: ReturnType<typeof setTimeout> | undefined;
+  private bodyObserver: ResizeObserver | undefined;
 
   /** Whether the user asks the system to reduce motion. */
   private get reducesMotion(): boolean {
@@ -236,6 +240,7 @@ export class ModalComponent implements OnChanges, OnDestroy {
   ngOnDestroy(): void {
     clearTimeout(this.closeTimer);
     clearTimeout(this.shakeTimer);
+    this.unobserveBody();
     this.unlockPageScroll();
     if (this.active) this.restoreFocus();
   }
@@ -336,11 +341,13 @@ export class ModalComponent implements OnChanges, OnDestroy {
     if (!container.contains(this.document.activeElement)) {
       this.focusInitial(container);
     }
+    this.observeBody();
     this.opened.emit();
   }
 
   /** Removes the modal from the page and emits `closed`. */
   private leave(reason: ModalCloseReason): void {
+    this.unobserveBody();
     this.rendered = false;
     this.unlockPageScroll();
     this.restoreFocus();
@@ -362,6 +369,37 @@ export class ModalComponent implements OnChanges, OnDestroy {
       this.shaking = false;
       this.cdr.markForCheck();
     }, SHAKE_MS);
+  }
+
+  /**
+   * Watches the sizes of the body and of its content while the modal is open,
+   * so that the body takes the focus whenever it scrolls.
+   */
+  private observeBody(): void {
+    const view = this.document.defaultView;
+    const body = this.body?.nativeElement;
+    const content = this.content?.nativeElement;
+    if (!view?.ResizeObserver || !body || !content) return;
+    this.unobserveBody();
+    this.bodyObserver = new view.ResizeObserver(() => this.updateBodyFocus());
+    this.bodyObserver.observe(body);
+    this.bodyObserver.observe(content);
+  }
+
+  private unobserveBody(): void {
+    this.bodyObserver?.disconnect();
+    this.bodyObserver = undefined;
+  }
+
+  /** Puts the body in the Tab order while its content overflows it. */
+  private updateBodyFocus(): void {
+    const body = this.body?.nativeElement;
+    if (!body) return;
+    if (body.scrollHeight > body.clientHeight) {
+      body.setAttribute('tabindex', '0');
+    } else {
+      body.removeAttribute('tabindex');
+    }
   }
 
   /** Focuses the `autofocus` element, the first focusable one or the dialog. */

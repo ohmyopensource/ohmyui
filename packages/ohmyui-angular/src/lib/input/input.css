@@ -132,9 +132,16 @@
   color: inherit;
 }
 .ohmyui-input-wrapper__icon--btn {
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  /* Minimum pointer target, centered where the icon sits with a 0.2em padding. */
+  margin-right: calc(
+    0.2em + (var(--ohmyui-input-icon-size) - var(--ohmyui-control-target-min)) /
+      2
+  );
   pointer-events: all;
   cursor: pointer;
-  padding: 0.2em;
+  padding: 0;
   border-radius: var(--ohmyui-radius-none);
   border: none;
   background: transparent;

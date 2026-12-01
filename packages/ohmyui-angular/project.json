@@ -62,6 +62,13 @@
         }
       }
     },
+    "a11y": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build-storybook"],
+      "options": {
+        "command": "node tools/storybook-a11y.mjs dist/storybook/ohmyui-angular"
+      }
+    },
     "test-storybook": {
       "executor": "nx:run-commands",
       "options": {

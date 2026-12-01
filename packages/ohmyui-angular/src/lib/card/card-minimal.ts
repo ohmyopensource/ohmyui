@@ -69,7 +69,10 @@ export class CardMinimalComponent {
   @Input() href = '';
   /** Browsing context of an external link. */
   @Input() target: '_self' | '_blank' = '_self';
-  /** Accessible label of a clickable card or a link. */
+  /**
+   * Accessible label of a clickable card or a link, in place of its text for
+   * screen readers: it must contain the visible text.
+   */
   @Input() ariaLabel = '';
 
   /** Emitted on click and on Enter or Space when the card is clickable. */

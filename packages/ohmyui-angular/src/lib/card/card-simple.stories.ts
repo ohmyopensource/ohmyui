@@ -158,6 +158,5 @@ export const ExternalLink: Story = {
     mode: 'link-external',
     href: 'https://github.com/ohmyopensource',
     target: '_blank',
-    ariaLabel: 'Notifications guide, opens in a new tab',
   },
 };

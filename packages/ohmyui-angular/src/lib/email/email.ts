@@ -31,8 +31,8 @@ export type EmailVariant = 'primary' | 'secondary' | 'neutral' | 'ghost';
 export type EmailSize = 'sm' | 'md' | 'lg';
 
 /**
- * Mailto link. Its accessible label always contains the full address, even
- * with a custom label.
+ * Mailto link. Its accessible label always contains the full address; with a
+ * custom label, it starts with that label.
  */
 @Component({
   selector: 'ohmyui-email',
@@ -70,9 +70,15 @@ export class EmailComponent {
     return this.label || this.email;
   }
 
-  /** Accessible label with the full address, in the current language. */
+  /**
+   * Accessible label with the full address, in the current language, after the
+   * custom label when it is set.
+   */
   get accessibleLabel(): string {
-    return interpolate(this.i18n.messages().email.send, { email: this.email });
+    const texts = this.i18n.messages().email;
+    return this.label
+      ? interpolate(texts.sendLabeled, { label: this.label, email: this.email })
+      : interpolate(texts.send, { email: this.email });
   }
 
   /** `mailto:` URL with the subject and body, if set. */

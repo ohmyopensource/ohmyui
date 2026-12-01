@@ -11,9 +11,9 @@
 /**
  * @file pagination.spec.ts
  * @description Unit tests of PaginationComponent: the defaults, the number of
- * pages, the range of the current page, the ellipses of the page list, page
- * navigation, the page size change, the correction of a page past the last one
- * and the jump-to-page field.
+ * pages, the range of the current page, the list of the pages and its
+ * ellipses, page navigation, the page size change, the correction of a page
+ * past the last one and the jump-to-page field.
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -172,6 +172,24 @@ describe('PaginationComponent', () => {
       component.goTo(10);
       expect(emitSpy).not.toHaveBeenCalled();
     });
+  });
+
+  it('should put each page button in an item of the page list', () => {
+    component.totalItems = 50;
+    component.pageSize = 10;
+    fixture.detectChanges();
+    const list: HTMLElement = fixture.nativeElement.querySelector(
+      '.ohmyui-pagination__pages',
+    );
+    const buttons = Array.from(
+      list.querySelectorAll<HTMLElement>('.ohmyui-pagination__btn--page'),
+    );
+    expect(list.getAttribute('role')).toBe('list');
+    expect(buttons).toHaveLength(5);
+    for (const button of buttons) {
+      expect(button.getAttribute('role')).toBeNull();
+      expect(button.parentElement?.getAttribute('role')).toBe('listitem');
+    }
   });
 
   it('should navigate first/prev/next/last correctly', () => {

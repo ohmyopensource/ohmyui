@@ -11,7 +11,8 @@
 /**
  * @file main.ts
  * @description Storybook configuration of the Angular library: the story files,
- * the framework and the token stylesheets served under /tokens.
+ * the Accessibility addon, the framework and the token stylesheets served
+ * under /tokens.
  */
 
 import { fileURLToPath } from 'node:url';
@@ -20,7 +21,7 @@ import type { StorybookConfig } from '@storybook/angular';
 
 const config: StorybookConfig = {
   stories: ['../**/*.@(mdx|stories.@(js|jsx|ts|tsx))'],
-  addons: [],
+  addons: [getAbsolutePath('@storybook/addon-a11y')],
   framework: {
     name: getAbsolutePath('@storybook/angular'),
     options: {},

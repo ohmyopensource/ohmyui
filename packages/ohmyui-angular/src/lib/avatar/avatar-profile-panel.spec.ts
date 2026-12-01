@@ -110,6 +110,9 @@ describe('AvatarProfilePanelComponent', () => {
     expect(trigger().getAttribute('aria-label')).toBe(
       'Ada Lovelace, account menu',
     );
+    expect(
+      trigger().querySelector('ohmyui-avatar')?.getAttribute('aria-hidden'),
+    ).toBe('true');
     expect(panel().getAttribute('role')).toBe('dialog');
     expect(panel().getAttribute('aria-label')).toBe('Account menu');
     expect(panel().hasAttribute('inert')).toBe(true);

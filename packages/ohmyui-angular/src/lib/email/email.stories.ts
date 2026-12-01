@@ -105,7 +105,7 @@ export const AccessibleAriaLabel: Story = {
     docs: {
       description: {
         story:
-          'The `aria-label` always includes the full email address, also when the visible text is a generic `label` such as "Contact us": screen readers announce who you are writing to, not only the action.',
+          'The `aria-label` always includes the full email address. With a generic `label` such as "Contact us" it starts with the label: "Contact us, send an email to support@example.com". Voice control users say the words they see, and screen readers announce who you are writing to, not only the action.',
       },
     },
   },

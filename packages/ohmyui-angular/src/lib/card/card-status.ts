@@ -79,7 +79,10 @@ export class CardStatusComponent {
   @Input() hoverable = false;
   /** Whether the card acts as a button and emits `clicked`. */
   @Input() clickable = false;
-  /** Accessible label of a clickable card. */
+  /**
+   * Accessible label of a clickable card, in place of its text for screen
+   * readers: it must contain the visible text.
+   */
   @Input() ariaLabel = '';
 
   /** Emitted on click and on Enter or Space when the card is clickable. */

@@ -150,7 +150,10 @@ export class FilterComponent implements OnChanges {
   @Input() searchLabel = '';
   /** Text of the reset action. "Reset" when empty. */
   @Input() resetLabel = '';
-  /** Accessible name of the form. "Filters" when empty. */
+  /**
+   * Accessible name of the search landmark. "Filters" when empty; each filter
+   * of a page needs a name of its own.
+   */
   @Input() ariaLabel = '';
   /** Whether the number of active filters is shown. */
   @Input() showActiveCount = true;

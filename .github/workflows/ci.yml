@@ -37,6 +37,10 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=6144
 
+      - run: pnpm nx run-many -t a11y --output-style=static
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+
   flutter:
     name: Flutter (analyze, test)
     runs-on: ubuntu-latest

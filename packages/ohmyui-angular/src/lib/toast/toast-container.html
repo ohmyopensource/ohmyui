@@ -10,19 +10,26 @@
 
 <!--
   @file toast-container.html
-  @description Template of ToastContainerComponent: a stack for each screen
-  position with toasts, and the polite and urgent live regions.
+  @description Template of ToastContainerComponent: one labeled region with a
+  stack for each screen position with toasts, and the polite and urgent live
+  regions.
 -->
 
-@for (position of activePositions(); track position) {
+@if (activePositions().length) {
 <div
-  class="ohmyui-toast-container__stack"
-  [ngClass]="'ohmyui-toast-container__stack--' + position"
+  class="ohmyui-toast-container__region"
   role="region"
   [attr.aria-label]="label"
 >
-  @for (toast of stacks()[position]; track toast.id) {
-  <ohmyui-toast-item [toast]="toast" />
+  @for (position of activePositions(); track position) {
+  <div
+    class="ohmyui-toast-container__stack"
+    [ngClass]="'ohmyui-toast-container__stack--' + position"
+  >
+    @for (toast of stacks()[position]; track toast.id) {
+    <ohmyui-toast-item [toast]="toast" />
+    }
+  </div>
   }
 </div>
 }

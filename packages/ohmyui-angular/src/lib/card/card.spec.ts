@@ -12,7 +12,8 @@
  * @file card.spec.ts
  * @description Unit tests of CardComponent: classes, the element rendered for
  * each mode, the button behavior of a clickable card with mouse and keyboard,
- * the accessible label and the link attributes.
+ * the accessible label, the link attributes and the hidden note of a link
+ * that opens a new tab.
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -157,6 +158,19 @@ describe('CardComponent', () => {
     );
     expect(card().getAttribute('role')).toBeNull();
     expect(card().classList).toContain('ohmyui-card--clickable');
+  });
+
+  it('should add a hidden note to a link that opens a new tab', () => {
+    fixture.componentRef.setInput('mode', 'link-external');
+    fixture.componentRef.setInput('href', 'https://example.com');
+    fixture.detectChanges();
+    expect(card().querySelector('.ohmyui-card__hint')).toBeNull();
+    fixture.componentRef.setInput('target', '_blank');
+    fixture.detectChanges();
+    expect(card().getAttribute('aria-label')).toBeNull();
+    expect(card().querySelector('.ohmyui-card__hint')?.textContent).toBe(
+      '(opens in a new tab)',
+    );
   });
 
   it('should render an internal link with the query string as params', () => {

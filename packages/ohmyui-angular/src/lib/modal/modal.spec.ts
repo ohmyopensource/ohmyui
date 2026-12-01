@@ -12,7 +12,8 @@
  * @file modal.spec.ts
  * @description Unit tests of ModalComponent: opening and closing with the
  * input and the methods, the close reasons, the persistent modal, the dialog
- * semantics, the focus, the scroll lock and the predefined footer.
+ * semantics, the focus, the body that scrolls, the scroll lock and the
+ * predefined footer.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -70,6 +71,7 @@ describe('ModalComponent', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
     document.body.style.overflow = '';
   });
 
@@ -209,6 +211,42 @@ describe('ModalComponent', () => {
     fixture.componentRef.setInput('showCloseButton', false);
     await openModal();
     expect(query('.ohmyui-modal__header')).toBeNull();
+  });
+
+  it('should put the body in the Tab order while it scrolls', async () => {
+    let resize: () => void = () => undefined;
+    const disconnect = vi.fn();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = vi.fn();
+        disconnect = disconnect;
+        constructor(callback: () => void) {
+          resize = callback;
+        }
+      },
+    );
+    await openModal();
+    const body = query('.ohmyui-modal__body') as HTMLElement;
+    const setHeights = (scroll: number, client: number) => {
+      Object.defineProperty(body, 'scrollHeight', {
+        configurable: true,
+        value: scroll,
+      });
+      Object.defineProperty(body, 'clientHeight', {
+        configurable: true,
+        value: client,
+      });
+    };
+    setHeights(600, 200);
+    resize();
+    expect(body.getAttribute('tabindex')).toBe('0');
+    setHeights(200, 200);
+    resize();
+    expect(body.getAttribute('tabindex')).toBeNull();
+    component.close();
+    finishClose();
+    expect(disconnect).toHaveBeenCalled();
   });
 
   it('should lock the page scroll while open', async () => {

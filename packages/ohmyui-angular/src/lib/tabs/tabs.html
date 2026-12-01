@@ -29,7 +29,6 @@
     [attr.aria-selected]="isActive(tab)"
     [attr.aria-disabled]="tab.disabled ? 'true' : null"
     [attr.tabindex]="isTabStop(tab) ? 0 : -1"
-    [attr.aria-label]="tab.label"
     (click)="selectTab(tab)"
     (keydown)="onKeydown($event, $index)"
   >

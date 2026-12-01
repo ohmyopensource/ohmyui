@@ -68,18 +68,19 @@
     <div class="ohmyui-pagination__pages" role="list">
       @for (item of pageItems; track trackByItem($index, item)) { @if
       (isPageItem(item)) {
-      <button
-        class="ohmyui-pagination__btn ohmyui-pagination__btn--page"
-        [class.ohmyui-pagination__btn--active]="item.value === currentPage"
-        type="button"
-        role="listitem"
-        [disabled]="disabled"
-        [attr.aria-label]="pageLabel(item.value)"
-        [attr.aria-current]="item.value === currentPage ? 'page' : null"
-        (click)="goTo(item.value)"
-      >
-        {{ item.value }}
-      </button>
+      <span class="ohmyui-pagination__item" role="listitem">
+        <button
+          class="ohmyui-pagination__btn ohmyui-pagination__btn--page"
+          [class.ohmyui-pagination__btn--active]="item.value === currentPage"
+          type="button"
+          [disabled]="disabled"
+          [attr.aria-label]="pageLabel(item.value)"
+          [attr.aria-current]="item.value === currentPage ? 'page' : null"
+          (click)="goTo(item.value)"
+        >
+          {{ item.value }}
+        </button>
+      </span>
       } @if (isEllipsis(item)) {
       <span
         class="ohmyui-pagination__ellipsis"

@@ -11,7 +11,8 @@
 <!--
   @file modal.html
   @description Template of ModalComponent: the backdrop and the dialog with
-  header, body and footer, projected or with confirm and cancel buttons.
+  header, body around the projected content, and footer, projected or with
+  confirm and cancel buttons.
 -->
 
 @if (rendered) {
@@ -62,8 +63,10 @@
   </div>
   }
 
-  <div class="ohmyui-modal__body">
-    <ng-content />
+  <div #body class="ohmyui-modal__body">
+    <div #content class="ohmyui-modal__content">
+      <ng-content />
+    </div>
   </div>
 
   <div class="ohmyui-modal__footer">

@@ -12,7 +12,7 @@
   @file card.html
   @description Template of CardComponent: a container, which acts as a button
   when clickable, an internal router link or an external link, around the
-  projected content.
+  projected content, and the hidden note of a link that opens a new tab.
 -->
 
 <!-- Container -->
@@ -52,6 +52,9 @@
   [attr.aria-label]="ariaLabel || null"
 >
   <ng-container *ngTemplateOutlet="cardContent" />
+  @if (target === '_blank') {
+  <span class="ohmyui-card__hint">{{ newTabText }}</span>
+  }
 </a>
 }
 

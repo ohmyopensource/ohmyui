@@ -36,7 +36,10 @@
       (error)="onImageError()"
     />
     } @else if (showInitials) {
-    <span class="ohmyui-avatar__initials">{{ initials }}</span>
+    <span
+      class="ohmyui-avatar__initials"
+      [attr.data-initials]="initials"
+    ></span>
     } @else {
     <span class="ohmyui-avatar__icon">
       <svg [lucideIcon]="userIcon"></svg>

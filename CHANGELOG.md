@@ -206,6 +206,21 @@ number.
   `--ohmyui-color-<role>-on-strong`, for content on a `strong` fill, for the
   seven color roles; `--ohmyui-color-border-control` (at least 3:1) and
   `--ohmyui-color-border-control-hover`, for the borders of form controls.
+- `--ohmyui-control-target-min` (24px): the minimum size of a pointer target
+  in WCAG 2.2 AA.
+- Card: a link that opens a new tab (`target="_blank"`) ends with a note for
+  screen readers, hidden on screen: "(opens in a new tab)" in the current
+  language. CardMinimal, CardSimple and CardNav have it too.
+- Modal: when the content is taller than the body, the body takes the focus
+  with Tab, so the keyboard can scroll it. The projected content is inside
+  `.ohmyui-modal__content`.
+- Storybook of the Angular library: a theme selector in the toolbar shows
+  every story in the light or in the dark theme, and the Accessibility panel
+  checks the open story with axe.
+- CI: every story of the Angular Storybook is checked with axe against WCAG
+  2.2 AA and the axe best practices, in the light and in the dark theme. The
+  check runs locally with `pnpm nx run ohmyui-angular:a11y` and needs Google
+  Chrome.
 
 ### Changed
 
@@ -299,6 +314,26 @@ number.
     the background, and `--ohmyui-color-outline-*` and `--ohmyui-color-flat-*`
     use the primary `strong` and focus colors;
   - in the dark theme the `code` variant of Text has a dark background.
+- Components pass the axe checks of WCAG 2.2 AA and of the axe best practices:
+  - Pagination: each page button is inside an item of the page list
+    (`.ohmyui-pagination__item`), instead of being the item itself;
+  - Avatar draws its initials with the style, from the `data-initials`
+    attribute of `.ohmyui-avatar__initials`, so they are part of the picture
+    and not of the accessible name, and AvatarProfilePanel hides the avatar
+    inside its button, which has its own label;
+  - Tabs: a tab is named by its text, badge included, instead of an
+    `aria-label` with the label only;
+  - Badge: with `ariaLabel` the badge is an image (`role="img"`) named by it;
+    without `ariaLabel` and not removable, it has no `aria-label` and screen
+    readers read its text;
+  - Email: with a `label`, the accessible label starts with it, as in "Contact
+    support, send an email to support@example.com", instead of "Send an email
+    to support@example.com";
+  - Toast: the stacks of the positions in use are inside one region named
+    "Notifications" (`.ohmyui-toast-container__region`), instead of one
+    region each;
+  - the clear buttons of Filter, Select and Input and the password button of
+    Input are at least 24px wide and high, with the icon in the same place.
 
 ### Removed
 

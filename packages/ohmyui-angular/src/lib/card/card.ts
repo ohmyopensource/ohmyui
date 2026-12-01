@@ -13,6 +13,7 @@
  * @description CardComponent (`ohmyui-card`): a surface for grouped content,
  * static, clickable, or a link to a router path or an external URL, in nine
  * color variants with padding, shadow, radius, border and accent bar options.
+ * A link that opens a new tab says so to screen readers.
  */
 
 import {
@@ -21,9 +22,11 @@ import {
   Output,
   EventEmitter,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { OhmyuiI18n } from '../i18n/i18n';
 
 /** Color variant of a card. */
 export type CardVariant =
@@ -61,6 +64,8 @@ export type CardMode = 'default' | 'link-internal' | 'link-external';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardComponent {
+  private readonly i18n = inject(OhmyuiI18n);
+
   /** Color variant: background, border and accent bar. */
   @Input() variant: CardVariant = 'default';
   /** Inner padding. */
@@ -79,8 +84,7 @@ export class CardComponent {
   @Input() mode: CardMode = 'default';
   /**
    * Whether the card acts as a button and emits `clicked`, when `mode` is
-   * `default`. Set `ariaLabel` too when the content does not describe the
-   * action.
+   * `default`. Its accessible name is the text of its content.
    */
   @Input() clickable = false;
   /** Whether the card rises on hover even when it is not interactive. */
@@ -92,11 +96,20 @@ export class CardComponent {
   @Input() href = '';
   /** Browsing context of an external link. */
   @Input() target: '_self' | '_blank' = '_self';
-  /** Accessible label of a clickable card or a link. */
+  /**
+   * Accessible label of a clickable card or a link whose content has no text.
+   * It takes the place of the content for screen readers: when the content
+   * has text, the label must contain it.
+   */
   @Input() ariaLabel = '';
 
   /** Emitted on click and on Enter or Space when the card is clickable. */
   @Output() clicked = new EventEmitter<MouseEvent>();
+
+  /** Hidden note after the content of a link that opens a new tab. */
+  get newTabText(): string {
+    return this.i18n.messages().card.newTab;
+  }
 
   /** Whether the card is clickable or a link. */
   get isInteractive(): boolean {

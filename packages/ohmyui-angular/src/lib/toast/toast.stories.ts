@@ -323,7 +323,7 @@ export const Accessibility: Story = {
     docs: {
       description: {
         story:
-          'The container holds two live regions that read each new toast with the name of its variant, its title and its message: errors and warnings at once, the other toasts when the screen reader is free. The icon has the name of the variant, and each stack is a region named "Notifications". The time stops while the focus is inside a toast, so its action and its close button can be reached with Tab; Escape closes the toast. The time bar is hidden from screen readers. With reduced motion the toasts appear and leave without animation.',
+          'The container holds two live regions that read each new toast with the name of its variant, its title and its message: errors and warnings at once, the other toasts when the screen reader is free. The icon has the name of the variant, and the stacks are inside one region named "Notifications". The time stops while the focus is inside a toast, so its action and its close button can be reached with Tab; Escape closes the toast. The time bar is hidden from screen readers. With reduced motion the toasts appear and leave without animation.',
       },
     },
   },

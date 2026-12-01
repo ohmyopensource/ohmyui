@@ -183,11 +183,7 @@ export const Hoverable: Story = {
 };
 export const Clickable: Story = {
   name: 'Interaction / Clickable',
-  args: {
-    variant: 'primary',
-    clickable: true,
-    ariaLabel: 'Open the monthly report',
-  },
+  args: { variant: 'primary', clickable: true },
 };
 export const ExternalLink: Story = {
   name: 'Interaction / External link',
@@ -215,15 +211,12 @@ export const InternalLink: Story = {
 /* Accessibility */
 export const AccessibleClickable: Story = {
   name: 'Accessibility / Clickable card is a button',
-  args: {
-    clickable: true,
-    ariaLabel: 'Open the monthly report',
-  },
+  args: { clickable: true },
   parameters: {
     docs: {
       description: {
         story:
-          'A clickable card gets `role="button"` and `tabindex="0"`, so it is reachable with Tab and activated with Enter or Space, like a native button. A button exposes its content as plain text, without headings: set `ariaLabel` to describe the action when the content does not.',
+          'A clickable card gets `role="button"` and `tabindex="0"`, so it is reachable with Tab and activated with Enter or Space, like a native button. Its accessible name is its text, read as plain text without headings. Set `ariaLabel` only when the content has no text: a label that leaves out the visible text fails voice control users, who say the words they see.',
       },
     },
   },
@@ -234,13 +227,12 @@ export const AccessibleLink: Story = {
     mode: 'link-external',
     href: 'https://github.com/ohmyopensource',
     target: '_blank',
-    ariaLabel: 'OhMyOpenSource on GitHub, opens in a new tab',
   },
   parameters: {
     docs: {
       description: {
         story:
-          'A link card renders a real `<a>`, so it keeps the link semantics, the context menu and middle-click. With `target="_blank"` it gets `rel="noopener noreferrer"`. Mention the new tab in `ariaLabel`: screen readers do not announce it.',
+          'A link card renders a real `<a>`, so it keeps the link semantics, the context menu and middle-click. With `target="_blank"` it gets `rel="noopener noreferrer"` and, after its text, a note hidden on screen that screen readers read: "(opens in a new tab)".',
       },
     },
   },

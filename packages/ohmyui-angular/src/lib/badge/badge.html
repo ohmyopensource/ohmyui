@@ -16,8 +16,8 @@
 
 <span
   [ngClass]="classes"
-  [attr.aria-label]="ariaLabel || label || null"
-  [attr.role]="removable ? 'status' : null"
+  [attr.role]="role"
+  [attr.aria-label]="role ? ariaLabel || label || null : null"
 >
   <!-- Status dot (standalone) -->
   @if (isDotOnly) {

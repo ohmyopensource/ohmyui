@@ -312,6 +312,14 @@ export const LongContent: Story = {
     subtitle: '',
     confirmLabel: 'I understand',
   },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'When the content is taller than the body, the body scrolls and takes the focus with Tab, so the arrow keys can scroll it too.',
+      },
+    },
+  },
   render: withBody(
     Array.from({ length: 12 }, (_, i) =>
       paragraph(

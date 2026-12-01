@@ -78,12 +78,20 @@ describe('EmailComponent', () => {
     expect(anchor.getAttribute('href')).toBe('mailto:ciao@ohmyopensource.dev');
   });
 
-  it('should include the full email address in aria-label even with a custom label', () => {
-    component.label = 'Contattaci';
+  it('should name the link with the full email address', () => {
     fixture.detectChanges();
     const anchor: HTMLAnchorElement = fixture.nativeElement.querySelector('a');
     expect(anchor.getAttribute('aria-label')).toBe(
       'Send an email to ciao@ohmyopensource.dev',
+    );
+  });
+
+  it('should start the aria-label with the custom label and add the full address', () => {
+    component.label = 'Contattaci';
+    fixture.detectChanges();
+    const anchor: HTMLAnchorElement = fixture.nativeElement.querySelector('a');
+    expect(anchor.getAttribute('aria-label')).toBe(
+      'Contattaci, send an email to ciao@ohmyopensource.dev',
     );
   });
 

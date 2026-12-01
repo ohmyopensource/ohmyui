@@ -11,9 +11,9 @@
 /**
  * @file toast-container.ts
  * @description ToastContainerComponent (`ohmyui-toast-container`): the stacks
- * of the toasts of ToastService, one for each screen position in use, and the
- * live regions that read each new toast to screen readers, politely or, for
- * errors and warnings, at once.
+ * of the toasts of ToastService, one for each screen position in use, inside
+ * one region named "Notifications", and the live regions that read each new
+ * toast to screen readers, politely or, for errors and warnings, at once.
  */
 
 import {
@@ -75,7 +75,7 @@ export class ToastContainerComponent {
     this.toastService.toasts().filter((t) => URGENT_VARIANTS.has(t.variant)),
   );
 
-  /** Accessible name of each stack. */
+  /** Accessible name of the region of the stacks. */
   get label(): string {
     return this.i18n.messages().toast.label;
   }

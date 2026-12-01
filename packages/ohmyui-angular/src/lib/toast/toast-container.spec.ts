@@ -48,6 +48,7 @@ describe('ToastContainerComponent', () => {
   });
 
   it('should render no stack without toasts, and both live regions', () => {
+    expect(queryAll('.ohmyui-toast-container__region')).toHaveLength(0);
     expect(queryAll('.ohmyui-toast-container__stack')).toHaveLength(0);
     const regions = queryAll('.ohmyui-toast-container__announcer');
     expect(regions.map((el) => el.getAttribute('aria-live'))).toEqual([
@@ -56,7 +57,7 @@ describe('ToastContainerComponent', () => {
     ]);
   });
 
-  it('should render a labeled stack for each position in use', () => {
+  it('should render a stack for each position in use, in one labeled region', () => {
     service.show('One');
     service.show('Two');
     service.show('Three', 'info', { position: 'bottom-center' });
@@ -69,8 +70,12 @@ describe('ToastContainerComponent', () => {
     expect(stacks[1].classList).toContain(
       'ohmyui-toast-container__stack--bottom-center',
     );
-    expect(stacks[0].getAttribute('role')).toBe('region');
-    expect(stacks[0].getAttribute('aria-label')).toBe('Notifications');
+    const regions = queryAll('.ohmyui-toast-container__region');
+    expect(regions).toHaveLength(1);
+    expect(regions[0].getAttribute('role')).toBe('region');
+    expect(regions[0].getAttribute('aria-label')).toBe('Notifications');
+    expect(stacks.every((stack) => regions[0].contains(stack))).toBe(true);
+    expect(stacks[0].getAttribute('role')).toBeNull();
     expect(
       texts('.ohmyui-toast-container__stack--top-right .ohmyui-toast__message'),
     ).toEqual(['One', 'Two']);
@@ -85,6 +90,7 @@ describe('ToastContainerComponent', () => {
     vi.advanceTimersByTime(350);
     fixture.detectChanges();
     expect(queryAll('.ohmyui-toast-container__stack')).toHaveLength(0);
+    expect(queryAll('.ohmyui-toast-container__region')).toHaveLength(0);
   });
 
   it('should read errors and warnings at once and the others politely', () => {
@@ -113,7 +119,7 @@ describe('ToastContainerComponent', () => {
     service.info('Nuova versione disponibile.');
     fixture.detectChanges();
     expect(
-      queryAll('.ohmyui-toast-container__stack')[0].getAttribute('aria-label'),
+      queryAll('.ohmyui-toast-container__region')[0].getAttribute('aria-label'),
     ).toBe('Notifiche');
     expect(texts('.ohmyui-toast-container__announcer p')).toEqual([
       'Informazione: Nuova versione disponibile.',

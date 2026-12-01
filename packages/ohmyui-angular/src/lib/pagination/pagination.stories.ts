@@ -173,7 +173,7 @@ export const AccessibleCurrentPage: Story = {
     docs: {
       description: {
         story:
-          'The button of the current page has `aria-current="page"`, so screen readers announce the current page without relying on its look. The controls form a `role="group"` with its own `aria-label`, and every icon button has an `aria-label` that names its action.',
+          'The button of the current page has `aria-current="page"`, so screen readers announce the current page without relying on its look. The controls form a `role="group"` with its own `aria-label`, the page buttons are items of a `role="list"`, and every icon button has an `aria-label` that names its action.',
       },
     },
   },

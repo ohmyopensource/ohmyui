@@ -124,8 +124,7 @@ export const Playground: Story = {};
 export const Variants: Story = {
   render: () => ({
     props: {
-      item: [{ title: 'Open item', content: 'The accent of the variant.' }],
-      variants: [
+      accordions: [
         'primary',
         'secondary',
         'tertiary',
@@ -134,12 +133,20 @@ export const Variants: Story = {
         'error',
         'info',
         'neutral',
-      ],
+      ].map((variant) => ({
+        variant,
+        items: [
+          {
+            title: variant.charAt(0).toUpperCase() + variant.slice(1),
+            content: 'The accent of the variant.',
+          },
+        ],
+      })),
     },
     template: `
       <div style="display: grid; grid-template-columns: repeat(2, 280px); gap: 16px">
-        @for (variant of variants; track variant) {
-          <ohmyui-accordion [items]="item" [defaultOpenIndex]="0" [variant]="variant" size="sm" />
+        @for (accordion of accordions; track accordion.variant) {
+          <ohmyui-accordion [items]="accordion.items" [defaultOpenIndex]="0" [variant]="accordion.variant" size="sm" />
         }
       </div>
     `,

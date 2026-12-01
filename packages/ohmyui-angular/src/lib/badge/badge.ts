@@ -87,7 +87,8 @@ export class BadgeComponent {
   @Input() removable = false;
   /**
    * Accessible label. When empty, the label is used: set it for a badge
-   * without text, such as a dot or a counter.
+   * without text, such as a dot or a counter. With `ariaLabel` the badge is
+   * an image named by it.
    */
   @Input() ariaLabel = '';
 
@@ -115,6 +116,15 @@ export class BadgeComponent {
   /** Whether the badge is only a status dot. */
   get isDotOnly(): boolean {
     return this.dot && !this.label && !this.isCountMode;
+  }
+
+  /**
+   * ARIA role of the badge: `status` when removable, `img` when `ariaLabel`
+   * names it, none when its text names it.
+   */
+  get role(): 'status' | 'img' | null {
+    if (this.removable) return 'status';
+    return this.ariaLabel ? 'img' : null;
   }
 
   /** CSS classes of the badge element. */

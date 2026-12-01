@@ -12,8 +12,8 @@
  * @file card.css
  * @description Styles of CardComponent (`ohmyui-card`): a surface for grouped
  * content in nine color variants, four paddings, four shadows and three radii,
- * with an optional border and accent bar, and a lift on hover when it is
- * interactive.
+ * with an optional border and accent bar, a lift on hover when it is
+ * interactive, and the hidden note of a link that opens a new tab.
  */
 
 /* Host */
@@ -254,6 +254,19 @@
   outline: var(--ohmyui-card-focus-ring-width) solid
     var(--ohmyui-color-primary-focus);
   outline-offset: var(--ohmyui-card-focus-ring-offset);
+}
+
+/* Hidden note */
+.ohmyui-card__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Touch devices */
