@@ -29,6 +29,6 @@
     "@lucide/angular": "^1.16.0"
   },
   "dependencies": {
-    "tslib": "^2.3.0"
+    "tslib": "^2.9.1"
   }
 }
