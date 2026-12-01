@@ -67,7 +67,6 @@
   "release": {
     "projects": ["ohmyui-angular", "ohmyui-tokens"],
     "projectsRelationship": "fixed",
-    "releaseTagPattern": "v{version}",
     "version": {
       "conventionalCommits": true
     },
@@ -76,7 +75,11 @@
       "projectChangelogs": false
     },
     "git": {
-      "commitMessage": "chore(release): v{version}"
+      "commitMessage": "chore(release): v{version}",
+      "tag": false
+    },
+    "releaseTag": {
+      "pattern": "v{version}"
     }
   }
 }
