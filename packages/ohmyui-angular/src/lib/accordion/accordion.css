@@ -1,327 +1,283 @@
-/* ─────────────────────────────────────────────
-   OhMyUI — Accordion
-   ───────────────────────────────────────────── */
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
 
+/**
+ * @file accordion.css
+ * @description Styles of AccordionComponent (`ohmyui-accordion`): the column
+ * of items, the header with title, badge and chevron, the panel that opens to
+ * the height of its content, the accent of an open item in eight colors, three
+ * sizes and three radii.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-accordion-surface: var(--ohmyui-color-neutral-0);
+  --ohmyui-accordion-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-accordion-border-width: 1.5px;
+  --ohmyui-accordion-divider: var(--ohmyui-color-neutral-100);
+  --ohmyui-accordion-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --ohmyui-accordion-hover-bg: var(--ohmyui-color-neutral-50);
+  --ohmyui-accordion-chevron-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-accordion-chevron-color: var(--ohmyui-color-text-muted);
+  --ohmyui-accordion-chevron-size: var(--ohmyui-spacing-7);
+  --ohmyui-accordion-radius-sm: 8px;
+  --ohmyui-accordion-radius-md: var(--ohmyui-radius-lg);
+  --ohmyui-accordion-radius-lg: 20px;
+  --ohmyui-accordion-primary-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-accordion-secondary-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-accordion-tertiary-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-accordion-success-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-accordion-warning-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-accordion-error-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-accordion-info-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-accordion-neutral-accent: var(--ohmyui-color-neutral-400);
+  --ohmyui-accordion-neutral-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --ohmyui-accordion-duration: var(--ohmyui-transition-duration-normal);
+  --ohmyui-accordion-motion-duration: var(--ohmyui-transition-duration-normal);
+  --ohmyui-accordion-panel-duration: var(--ohmyui-transition-duration-slow);
+  --ohmyui-accordion-easing: var(--ohmyui-transition-easing-ease-in-out);
+  --ohmyui-accordion-focus-ring-width: 3px;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-accordion-surface: var(--ohmyui-color-neutral-100);
+  --ohmyui-accordion-border: var(--ohmyui-color-neutral-300);
+  --ohmyui-accordion-divider: var(--ohmyui-color-neutral-200);
+  --ohmyui-accordion-hover-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-accordion-chevron-bg: var(--ohmyui-color-neutral-200);
+}
+
+/* Base */
 .ohmyui-accordion {
+  --ohmyui-accordion-open-title: var(--ohmyui-accordion-accent);
+  --ohmyui-accordion-open-chevron-bg: var(--ohmyui-accordion-accent);
+  --ohmyui-accordion-open-chevron-color: var(--ohmyui-accordion-on-accent);
+  --ohmyui-accordion-open-shadow: 0 8px 24px
+    color-mix(in srgb, var(--ohmyui-accordion-accent) 18%, transparent);
   display: flex;
   flex-direction: column;
-  width: 100%;
+  gap: var(--ohmyui-spacing-2-5);
 }
 
+/* Item */
 .ohmyui-accordion__item {
   overflow: hidden;
+  background: var(--ohmyui-accordion-surface);
+  color: var(--ohmyui-color-text-default);
+  border: var(--ohmyui-accordion-border-width) solid
+    var(--ohmyui-accordion-border);
+  border-radius: var(--ohmyui-accordion-radius);
+  box-shadow: var(--ohmyui-accordion-shadow);
+  transition:
+    border-color var(--ohmyui-accordion-duration) var(--ohmyui-accordion-easing),
+    box-shadow var(--ohmyui-accordion-duration) var(--ohmyui-accordion-easing);
 }
 
-.ohmyui-accordion__item--disabled {
-  opacity: 0.45;
-  pointer-events: none;
+/* Heading */
+.ohmyui-accordion__heading {
+  margin: 0;
 }
 
-/* ── Trigger ─────────────────────────────────── */
-
+/* Trigger */
 .ohmyui-accordion__trigger {
   display: flex;
   align-items: center;
-  gap: var(--spacing-3);
+  gap: var(--ohmyui-spacing-4);
   width: 100%;
-  background: none;
+  padding: var(--ohmyui-accordion-pad-y) var(--ohmyui-accordion-pad-x);
   border: none;
-  cursor: pointer;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--ohmyui-accordion-font-size);
+  font-weight: var(--ohmyui-font-weight-bold);
+  color: var(--ohmyui-color-text-default);
   text-align: left;
-  font-family: var(--font-family-body);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-neutral-800);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    background-color var(--transition-duration-fast)
-      var(--transition-easing-ease-out),
-    color var(--transition-duration-fast) var(--transition-easing-ease-out);
+    color var(--ohmyui-accordion-duration) var(--ohmyui-accordion-easing),
+    background var(--ohmyui-accordion-duration) var(--ohmyui-accordion-easing);
 }
 
-.ohmyui-accordion__trigger:focus-visible {
-  outline: none;
-  box-shadow: var(--shadow-focus-primary);
-}
-
+/* Title */
 .ohmyui-accordion__title {
   flex: 1;
-  line-height: var(--font-line-height-tight);
+  min-width: 0;
+  line-height: var(--ohmyui-font-line-height-snug);
 }
 
-/* ── Chevron ─────────────────────────────────── */
-
+/* Chevron */
 .ohmyui-accordion__chevron {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  color: var(--color-neutral-500);
-  transition: transform var(--transition-duration-normal)
-    var(--transition-easing-spring);
+  width: var(--ohmyui-accordion-chevron-size);
+  height: var(--ohmyui-accordion-chevron-size);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-accordion-chevron-bg);
+  color: var(--ohmyui-accordion-chevron-color);
+  transition:
+    transform var(--ohmyui-accordion-motion-duration)
+      var(--ohmyui-accordion-easing),
+    background var(--ohmyui-accordion-duration) var(--ohmyui-accordion-easing),
+    color var(--ohmyui-accordion-duration) var(--ohmyui-accordion-easing);
+}
+.ohmyui-accordion__chevron svg {
+  width: var(--ohmyui-icon-size-md);
+  height: var(--ohmyui-icon-size-md);
 }
 
-.ohmyui-accordion__item--open .ohmyui-accordion__chevron {
-  transform: rotate(180deg);
-}
-
-/* ── Panel ───────────────────────────────────── */
-
+/* Panel */
 .ohmyui-accordion__panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: grid-template-rows var(--ohmyui-accordion-panel-duration)
+    var(--ohmyui-accordion-easing);
 }
-
-.ohmyui-accordion__panel--open {
-  grid-template-rows: 1fr;
-}
-
-.ohmyui-accordion__content {
+.ohmyui-accordion__clip {
   min-height: 0;
   overflow: hidden;
 }
 
-.ohmyui-accordion__content-inner {
-  font-family: var(--font-family-body);
-  color: var(--color-neutral-600);
-  line-height: var(--font-line-height-normal);
+/* Body */
+.ohmyui-accordion__body {
+  padding: var(--ohmyui-accordion-body-pad-top) var(--ohmyui-accordion-pad-x)
+    var(--ohmyui-accordion-body-pad-bottom);
+  border-top: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-accordion-divider);
 }
 
-/* ── Sizes ───────────────────────────────────── */
-
-.ohmyui-accordion--sm .ohmyui-accordion__trigger {
-  padding: var(--spacing-2-5) var(--spacing-3);
-  font-size: var(--font-size-sm);
-}
-.ohmyui-accordion--sm .ohmyui-accordion__content-inner {
-  padding: var(--spacing-1) var(--spacing-3) var(--spacing-2-5);
-  font-size: var(--font-size-sm);
+/* Text */
+.ohmyui-accordion__text {
+  margin: 0;
+  font-size: var(--ohmyui-font-size-md);
+  line-height: var(--ohmyui-font-line-height-relaxed);
+  color: var(--ohmyui-color-text-muted);
 }
 
-.ohmyui-accordion--md .ohmyui-accordion__trigger {
-  padding: var(--spacing-3-5) var(--spacing-4);
-  font-size: var(--font-size-md);
+/* Variants */
+.ohmyui-accordion--primary {
+  --ohmyui-accordion-accent: var(--ohmyui-accordion-primary-accent);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-primary-on-strong);
 }
-.ohmyui-accordion--md .ohmyui-accordion__content-inner {
-  padding: var(--spacing-1) var(--spacing-4) var(--spacing-3-5);
-  font-size: var(--font-size-md);
+.ohmyui-accordion--secondary {
+  --ohmyui-accordion-accent: var(--ohmyui-accordion-secondary-accent);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-secondary-on-strong);
 }
-
-.ohmyui-accordion--lg .ohmyui-accordion__trigger {
-  padding: var(--spacing-5) var(--spacing-6);
-  font-size: var(--font-size-lg);
+.ohmyui-accordion--tertiary {
+  --ohmyui-accordion-accent: var(--ohmyui-accordion-tertiary-accent);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-tertiary-on-strong);
 }
-.ohmyui-accordion--lg .ohmyui-accordion__content-inner {
-  padding: var(--spacing-1) var(--spacing-6) var(--spacing-5);
-  font-size: var(--font-size-lg);
+.ohmyui-accordion--success {
+  --ohmyui-accordion-accent: var(--ohmyui-accordion-success-accent);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-success-on-strong);
 }
-
-/* ════════════════════════════════════════════════
-   VARIANT — Default
-   ════════════════════════════════════════════════ */
-
-.ohmyui-accordion--default .ohmyui-accordion__item {
-  border-bottom: var(--border-width-xs) solid var(--color-neutral-200);
+.ohmyui-accordion--warning {
+  --ohmyui-accordion-accent: var(--ohmyui-accordion-warning-accent);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-warning-on-strong);
 }
-.ohmyui-accordion--default .ohmyui-accordion__item:first-child {
-  border-top: var(--border-width-xs) solid var(--color-neutral-200);
+.ohmyui-accordion--error {
+  --ohmyui-accordion-accent: var(--ohmyui-accordion-error-accent);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-error-on-strong);
 }
-.ohmyui-accordion--default .ohmyui-accordion__trigger:hover {
-  background-color: var(--color-neutral-50);
+.ohmyui-accordion--info {
+  --ohmyui-accordion-accent: var(--ohmyui-accordion-info-accent);
+  --ohmyui-accordion-on-accent: var(--ohmyui-color-info-on-strong);
 }
-.ohmyui-accordion--default
-  .ohmyui-accordion__item--open
-  .ohmyui-accordion__trigger {
-  color: var(--color-primary-700);
-}
-
-/* ════════════════════════════════════════════════
-   VARIANT — Bordered
-   Single block with border — items are glued together,
-   only first and last get rounded corners.
-   ════════════════════════════════════════════════ */
-
-.ohmyui-accordion--bordered {
-  border: var(--border-width-xs) solid var(--color-neutral-200);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+.ohmyui-accordion--neutral {
+  --ohmyui-accordion-accent: var(--ohmyui-accordion-neutral-accent);
+  --ohmyui-accordion-open-title: var(--ohmyui-color-text-default);
+  --ohmyui-accordion-open-chevron-bg: var(--ohmyui-accordion-chevron-bg);
+  --ohmyui-accordion-open-chevron-color: var(--ohmyui-accordion-chevron-color);
+  --ohmyui-accordion-open-shadow: var(--ohmyui-accordion-neutral-shadow);
 }
 
-.ohmyui-accordion--bordered .ohmyui-accordion__item {
-  border-bottom: var(--border-width-xs) solid var(--color-neutral-200);
+/* Sizes */
+.ohmyui-accordion--sm {
+  --ohmyui-accordion-pad-y: var(--ohmyui-spacing-3-5);
+  --ohmyui-accordion-pad-x: var(--ohmyui-spacing-4);
+  --ohmyui-accordion-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-accordion-body-pad-top: var(--ohmyui-spacing-3);
+  --ohmyui-accordion-body-pad-bottom: var(--ohmyui-spacing-3-5);
+}
+.ohmyui-accordion--md {
+  --ohmyui-accordion-pad-y: var(--ohmyui-spacing-4);
+  --ohmyui-accordion-pad-x: var(--ohmyui-spacing-5);
+  --ohmyui-accordion-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-accordion-body-pad-top: var(--ohmyui-spacing-3-5);
+  --ohmyui-accordion-body-pad-bottom: var(--ohmyui-spacing-4);
+}
+.ohmyui-accordion--lg {
+  --ohmyui-accordion-pad-y: var(--ohmyui-spacing-5);
+  --ohmyui-accordion-pad-x: var(--ohmyui-spacing-6);
+  --ohmyui-accordion-font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-accordion-body-pad-top: var(--ohmyui-spacing-4);
+  --ohmyui-accordion-body-pad-bottom: var(--ohmyui-spacing-5);
 }
 
-.ohmyui-accordion--bordered .ohmyui-accordion__item:last-child {
-  border-bottom: none;
+/* Radii */
+.ohmyui-accordion--radius-sm {
+  --ohmyui-accordion-radius: var(--ohmyui-accordion-radius-sm);
+}
+.ohmyui-accordion--radius-md {
+  --ohmyui-accordion-radius: var(--ohmyui-accordion-radius-md);
+}
+.ohmyui-accordion--radius-lg {
+  --ohmyui-accordion-radius: var(--ohmyui-accordion-radius-lg);
 }
 
-.ohmyui-accordion--bordered .ohmyui-accordion__trigger:hover {
-  background-color: var(--color-neutral-50);
+/* States */
+.ohmyui-accordion__trigger:hover:not(:disabled) {
+  background: var(--ohmyui-accordion-hover-bg);
+}
+.ohmyui-accordion__trigger:focus-visible {
+  outline: var(--ohmyui-accordion-focus-ring-width) solid
+    var(--ohmyui-color-primary-focus);
+  outline-offset: calc(-1 * var(--ohmyui-accordion-focus-ring-width));
+}
+.ohmyui-accordion__item--open {
+  border-color: var(--ohmyui-accordion-accent);
+  box-shadow: var(--ohmyui-accordion-open-shadow);
+}
+.ohmyui-accordion__item--open .ohmyui-accordion__trigger {
+  color: var(--ohmyui-accordion-open-title);
+}
+.ohmyui-accordion__item--open .ohmyui-accordion__chevron {
+  transform: rotate(180deg);
+  background: var(--ohmyui-accordion-open-chevron-bg);
+  color: var(--ohmyui-accordion-open-chevron-color);
+}
+.ohmyui-accordion__item--open .ohmyui-accordion__panel {
+  grid-template-rows: 1fr;
+}
+.ohmyui-accordion__item--disabled {
+  opacity: 0.45;
+}
+.ohmyui-accordion__trigger:disabled {
+  cursor: not-allowed;
 }
 
-.ohmyui-accordion--bordered .ohmyui-accordion__item--open {
-  box-shadow: inset 3px 0 0 0 var(--color-primary-500);
-}
-
-.ohmyui-accordion--bordered
-  .ohmyui-accordion__item--open
-  .ohmyui-accordion__trigger {
-  color: var(--color-primary-700);
-}
-
-.ohmyui-accordion--bordered .ohmyui-accordion__panel--open {
-  border-top: var(--border-width-xs) solid var(--color-neutral-200);
-}
-
-/* ════════════════════════════════════════════════
-   VARIANT — Filled
-   Same as bordered — one block, glued together.
-   ════════════════════════════════════════════════ */
-
-.ohmyui-accordion--filled {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background-color: var(--color-neutral-100);
-}
-
-.ohmyui-accordion--filled .ohmyui-accordion__item {
-  border-bottom: var(--border-width-xs) solid var(--color-neutral-200);
-}
-
-.ohmyui-accordion--filled .ohmyui-accordion__item:last-child {
-  border-bottom: none;
-}
-
-.ohmyui-accordion--filled .ohmyui-accordion__trigger:hover {
-  background-color: var(--color-neutral-200);
-}
-
-.ohmyui-accordion--filled .ohmyui-accordion__item--open {
-  background-color: var(--color-primary-50);
-}
-
-.ohmyui-accordion--filled
-  .ohmyui-accordion__item--open
-  .ohmyui-accordion__trigger {
-  color: var(--color-primary-700);
-}
-
-.ohmyui-accordion--filled
-  .ohmyui-accordion__item--open
-  .ohmyui-accordion__content-inner {
-  color: var(--color-primary-800);
-}
-
-/* ════════════════════════════════════════════════
-   VARIANT — Ghost
-   ════════════════════════════════════════════════ */
-
-.ohmyui-accordion--ghost .ohmyui-accordion__trigger:hover {
-  color: var(--color-primary-600);
-}
-.ohmyui-accordion--ghost
-  .ohmyui-accordion__trigger:hover
-  .ohmyui-accordion__chevron {
-  color: var(--color-primary-500);
-}
-.ohmyui-accordion--ghost
-  .ohmyui-accordion__item--open
-  .ohmyui-accordion__trigger {
-  color: var(--color-primary-600);
-}
-.ohmyui-accordion--ghost
-  .ohmyui-accordion__item--open
-  .ohmyui-accordion__chevron {
-  color: var(--color-primary-500);
-}
-
-/* ════════════════════════════════════════════════
-   DARK MODE
-   ════════════════════════════════════════════════ */
-
-@media (prefers-color-scheme: dark) {
-  .ohmyui-accordion__trigger {
-    color: var(--color-neutral-100);
+/* Touch devices */
+@media (hover: none) {
+  :host {
+    --ohmyui-accordion-hover-bg: transparent;
   }
-  .ohmyui-accordion__chevron {
-    color: var(--color-neutral-400);
-  }
-  .ohmyui-accordion__content-inner {
-    color: var(--color-neutral-400);
-  }
+}
 
-  /* Default */
-  .ohmyui-accordion--default .ohmyui-accordion__item {
-    border-color: var(--color-neutral-700);
-  }
-  .ohmyui-accordion--default .ohmyui-accordion__trigger:hover {
-    background-color: var(--color-neutral-800);
-  }
-  .ohmyui-accordion--default
-    .ohmyui-accordion__item--open
-    .ohmyui-accordion__trigger {
-    color: var(--color-primary-300);
-  }
-
-  /* Bordered */
-  .ohmyui-accordion--bordered {
-    border-color: var(--color-neutral-700);
-    background-color: var(--color-neutral-800);
-  }
-  .ohmyui-accordion--bordered .ohmyui-accordion__item {
-    border-color: var(--color-neutral-700);
-  }
-  .ohmyui-accordion--bordered .ohmyui-accordion__trigger:hover {
-    background-color: var(--color-neutral-700);
-  }
-  .ohmyui-accordion--bordered .ohmyui-accordion__item--open {
-    box-shadow: inset 3px 0 0 0 var(--color-primary-400);
-  }
-  .ohmyui-accordion--bordered
-    .ohmyui-accordion__item--open
-    .ohmyui-accordion__trigger {
-    color: var(--color-primary-300);
-  }
-  .ohmyui-accordion--bordered .ohmyui-accordion__panel--open {
-    border-color: var(--color-neutral-700);
-  }
-
-  /* Filled */
-  .ohmyui-accordion--filled {
-    background-color: var(--color-neutral-700);
-  }
-  .ohmyui-accordion--filled .ohmyui-accordion__item {
-    border-color: var(--color-neutral-600);
-  }
-  .ohmyui-accordion--filled .ohmyui-accordion__trigger:hover {
-    background-color: var(--color-neutral-600);
-  }
-  .ohmyui-accordion--filled .ohmyui-accordion__item--open {
-    background-color: var(--color-primary-900);
-  }
-  .ohmyui-accordion--filled
-    .ohmyui-accordion__item--open
-    .ohmyui-accordion__trigger {
-    color: var(--color-primary-200);
-    background-color: var(--color-primary-900);
-  }
-  .ohmyui-accordion--filled
-    .ohmyui-accordion__item--open
-    .ohmyui-accordion__content-inner {
-    color: var(--color-primary-300);
-  }
-
-  /* Ghost */
-  .ohmyui-accordion--ghost .ohmyui-accordion__trigger:hover {
-    color: var(--color-primary-300);
-  }
-  .ohmyui-accordion--ghost
-    .ohmyui-accordion__item--open
-    .ohmyui-accordion__trigger {
-    color: var(--color-primary-300);
-  }
-  .ohmyui-accordion--ghost
-    .ohmyui-accordion__item--open
-    .ohmyui-accordion__chevron {
-    color: var(--color-primary-400);
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-accordion-motion-duration: 0ms;
+    --ohmyui-accordion-panel-duration: 0ms;
   }
 }

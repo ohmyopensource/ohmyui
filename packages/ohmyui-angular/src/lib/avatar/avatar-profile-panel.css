@@ -1,0 +1,431 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file avatar-profile-panel.css
+ * @description Styles of AvatarProfilePanelComponent
+ * (`ohmyui-avatar-profile-panel`): the avatar button, the panel on the four
+ * sides of the avatar with three alignments, its four ways of appearing from
+ * the corner next to the avatar, the current account, the other accounts and
+ * the actions, and the content aligned at the start, at the center or at the
+ * end.
+ */
+
+/* Host */
+:host {
+  display: inline-block;
+  vertical-align: middle;
+  --ohmyui-profile-panel-surface: var(--ohmyui-color-neutral-0);
+  --ohmyui-profile-panel-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-profile-panel-divider: var(--ohmyui-color-neutral-100);
+  --ohmyui-profile-panel-shadow: var(--ohmyui-shadow-2xl);
+  --ohmyui-profile-panel-radius: var(--ohmyui-radius-lg);
+  --ohmyui-profile-panel-hover-bg: var(--ohmyui-color-neutral-50);
+  --ohmyui-profile-panel-caption-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-profile-panel-danger: var(--ohmyui-color-error-700);
+  --ohmyui-profile-panel-danger-hover-bg: color-mix(
+    in srgb,
+    var(--ohmyui-profile-panel-danger) 8%,
+    transparent
+  );
+  --ohmyui-profile-panel-offset: var(--ohmyui-spacing-2);
+  --ohmyui-profile-panel-max-width: calc(100vw - 2 * var(--ohmyui-spacing-4));
+  --ohmyui-profile-panel-badge-width: var(--ohmyui-spacing-12);
+  --ohmyui-profile-panel-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-profile-panel-focus-ring-width: 3px;
+  --ohmyui-profile-panel-trigger-focus-offset: 2px;
+  --ohmyui-profile-panel-ios-scale: 0.75;
+  --ohmyui-profile-panel-scale: 0.9;
+  --ohmyui-profile-panel-slide: var(--ohmyui-spacing-3);
+  --ohmyui-profile-panel-disabled-opacity: 0.45;
+  --ohmyui-profile-panel-duration: var(--ohmyui-transition-duration-normal);
+  --ohmyui-profile-panel-row-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-profile-panel-easing: var(--ohmyui-transition-easing-ease-out);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-profile-panel-surface: var(--ohmyui-color-neutral-100);
+  --ohmyui-profile-panel-border: var(--ohmyui-color-neutral-300);
+  --ohmyui-profile-panel-divider: var(--ohmyui-color-neutral-200);
+  --ohmyui-profile-panel-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  --ohmyui-profile-panel-hover-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-profile-panel-caption-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-profile-panel-danger: var(--ohmyui-color-error-400);
+}
+
+/* Base */
+.ohmyui-profile-panel {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Trigger */
+.ohmyui-profile-panel__trigger {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Panel */
+.ohmyui-profile-panel__panel {
+  --ohmyui-profile-panel-origin-x: left;
+  --ohmyui-profile-panel-origin-y: top;
+  --ohmyui-profile-panel-slide-x: 0px;
+  --ohmyui-profile-panel-slide-y: 0px;
+  --ohmyui-profile-panel-row-direction: row;
+  --ohmyui-profile-panel-text-align: start;
+  --ohmyui-profile-panel-info-align: flex-start;
+  --ohmyui-profile-panel-badge-justify: flex-end;
+  --ohmyui-profile-panel-current-direction: var(
+    --ohmyui-profile-panel-row-direction
+  );
+  --ohmyui-profile-panel-current-align: flex-start;
+  --ohmyui-profile-panel-current-text-align: var(
+    --ohmyui-profile-panel-text-align
+  );
+  --ohmyui-profile-panel-current-info-align: var(
+    --ohmyui-profile-panel-info-align
+  );
+  --ohmyui-profile-panel-current-info-self: auto;
+  --ohmyui-profile-panel-current-badge-justify: var(
+    --ohmyui-profile-panel-badge-justify
+  );
+  position: absolute;
+  z-index: var(--ohmyui-z-dropdown);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--ohmyui-profile-panel-max-width);
+  overflow: hidden;
+  border: var(--ohmyui-border-width-xs) solid var(--ohmyui-profile-panel-border);
+  border-radius: var(--ohmyui-profile-panel-radius);
+  background: var(--ohmyui-profile-panel-surface);
+  color: var(--ohmyui-color-text-default);
+  box-shadow: var(--ohmyui-profile-panel-shadow);
+  font-family: var(--ohmyui-font-family-body);
+  opacity: 0;
+  visibility: hidden;
+  transform: var(--ohmyui-profile-panel-closed-transform, none);
+  transform-origin: var(--ohmyui-profile-panel-origin-x)
+    var(--ohmyui-profile-panel-origin-y);
+  transition:
+    opacity var(--ohmyui-profile-panel-duration)
+      var(--ohmyui-profile-panel-easing),
+    transform var(--ohmyui-profile-panel-duration)
+      var(--ohmyui-profile-panel-easing),
+    visibility 0s linear var(--ohmyui-profile-panel-duration);
+}
+.ohmyui-profile-panel__panel:focus {
+  outline: none;
+}
+
+/* Sides */
+.ohmyui-profile-panel__panel--bottom {
+  --ohmyui-profile-panel-origin-y: top;
+  --ohmyui-profile-panel-slide-y: calc(-1 * var(--ohmyui-profile-panel-slide));
+  top: calc(100% + var(--ohmyui-profile-panel-offset));
+}
+.ohmyui-profile-panel__panel--top {
+  --ohmyui-profile-panel-origin-y: bottom;
+  --ohmyui-profile-panel-slide-y: var(--ohmyui-profile-panel-slide);
+  bottom: calc(100% + var(--ohmyui-profile-panel-offset));
+}
+.ohmyui-profile-panel__panel--right {
+  --ohmyui-profile-panel-origin-x: left;
+  --ohmyui-profile-panel-slide-x: calc(-1 * var(--ohmyui-profile-panel-slide));
+  left: calc(100% + var(--ohmyui-profile-panel-offset));
+}
+.ohmyui-profile-panel__panel--left {
+  --ohmyui-profile-panel-origin-x: right;
+  --ohmyui-profile-panel-slide-x: var(--ohmyui-profile-panel-slide);
+  right: calc(100% + var(--ohmyui-profile-panel-offset));
+}
+
+/* Alignments */
+.ohmyui-profile-panel__panel--vertical.ohmyui-profile-panel__panel--align-start {
+  --ohmyui-profile-panel-origin-x: left;
+  left: 0;
+}
+.ohmyui-profile-panel__panel--vertical.ohmyui-profile-panel__panel--align-end {
+  --ohmyui-profile-panel-origin-x: right;
+  right: 0;
+}
+.ohmyui-profile-panel__panel--vertical.ohmyui-profile-panel__panel--align-center {
+  --ohmyui-profile-panel-origin-x: center;
+  left: 50%;
+  translate: -50% 0;
+}
+.ohmyui-profile-panel__panel--horizontal.ohmyui-profile-panel__panel--align-start {
+  --ohmyui-profile-panel-origin-y: top;
+  top: 0;
+}
+.ohmyui-profile-panel__panel--horizontal.ohmyui-profile-panel__panel--align-end {
+  --ohmyui-profile-panel-origin-y: bottom;
+  bottom: 0;
+}
+.ohmyui-profile-panel__panel--horizontal.ohmyui-profile-panel__panel--align-center {
+  --ohmyui-profile-panel-origin-y: center;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+/* Animations */
+.ohmyui-profile-panel__panel--ios {
+  --ohmyui-profile-panel-closed-transform: scale(
+    var(--ohmyui-profile-panel-ios-scale)
+  );
+}
+.ohmyui-profile-panel__panel--scale {
+  --ohmyui-profile-panel-closed-transform: scale(
+    var(--ohmyui-profile-panel-scale)
+  );
+}
+.ohmyui-profile-panel__panel--gmail {
+  --ohmyui-profile-panel-closed-transform: translate(
+    var(--ohmyui-profile-panel-slide-x),
+    var(--ohmyui-profile-panel-slide-y)
+  );
+}
+.ohmyui-profile-panel__panel--fade {
+  --ohmyui-profile-panel-closed-transform: none;
+}
+
+/* Content alignment */
+.ohmyui-profile-panel__panel--content-end {
+  --ohmyui-profile-panel-row-direction: row-reverse;
+  --ohmyui-profile-panel-text-align: end;
+  --ohmyui-profile-panel-info-align: flex-end;
+  --ohmyui-profile-panel-badge-justify: flex-start;
+}
+.ohmyui-profile-panel__panel--content-center {
+  --ohmyui-profile-panel-current-direction: column;
+  --ohmyui-profile-panel-current-align: center;
+  --ohmyui-profile-panel-current-text-align: center;
+  --ohmyui-profile-panel-current-info-align: center;
+  --ohmyui-profile-panel-current-info-self: stretch;
+  --ohmyui-profile-panel-current-badge-justify: center;
+}
+
+/* Sections */
+.ohmyui-profile-panel__section + .ohmyui-profile-panel__section {
+  border-top: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-profile-panel-divider);
+}
+.ohmyui-profile-panel__heading {
+  margin: 0;
+  padding: var(--ohmyui-spacing-2-5) var(--ohmyui-spacing-4)
+    var(--ohmyui-spacing-1);
+  color: var(--ohmyui-color-text-muted);
+  font-size: var(--ohmyui-font-size-2xs);
+  font-weight: var(--ohmyui-font-weight-bold);
+  letter-spacing: var(--ohmyui-font-letter-spacing-widest);
+  text-align: var(--ohmyui-profile-panel-text-align);
+  text-transform: uppercase;
+}
+.ohmyui-profile-panel__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ohmyui-profile-panel__list--actions {
+  padding-block: var(--ohmyui-spacing-1);
+}
+
+/* Rows */
+.ohmyui-profile-panel__row {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: var(--ohmyui-profile-panel-row-direction);
+  align-items: center;
+  gap: var(--ohmyui-spacing-3);
+  width: 100%;
+  margin: 0;
+  padding: var(--ohmyui-spacing-2) var(--ohmyui-spacing-4);
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: var(--ohmyui-profile-panel-text-align);
+  cursor: pointer;
+  transition: background-color var(--ohmyui-profile-panel-row-duration)
+    var(--ohmyui-profile-panel-easing);
+}
+.ohmyui-profile-panel__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ohmyui-profile-panel__avatar {
+  display: flex;
+  flex-shrink: 0;
+}
+.ohmyui-profile-panel__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: var(--ohmyui-profile-panel-info-align);
+  min-width: 0;
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-profile-panel__name,
+.ohmyui-profile-panel__email,
+.ohmyui-profile-panel__description,
+.ohmyui-profile-panel__caption {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-profile-panel__email,
+.ohmyui-profile-panel__description,
+.ohmyui-profile-panel__caption {
+  color: var(--ohmyui-color-text-muted);
+}
+.ohmyui-profile-panel__badge {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: var(--ohmyui-profile-panel-badge-justify);
+  min-width: var(--ohmyui-profile-panel-badge-width);
+}
+
+/* Current account */
+.ohmyui-profile-panel__current {
+  flex-direction: var(--ohmyui-profile-panel-current-direction);
+  align-items: var(--ohmyui-profile-panel-current-align);
+  padding: var(--ohmyui-spacing-4) var(--ohmyui-spacing-4)
+    var(--ohmyui-spacing-3);
+  text-align: var(--ohmyui-profile-panel-current-text-align);
+}
+.ohmyui-profile-panel__current .ohmyui-profile-panel__info {
+  align-self: var(--ohmyui-profile-panel-current-info-self);
+  align-items: var(--ohmyui-profile-panel-current-info-align);
+  gap: var(--ohmyui-spacing-0-5);
+}
+.ohmyui-profile-panel__current .ohmyui-profile-panel__name {
+  font-size: var(--ohmyui-font-size-md);
+  font-weight: var(--ohmyui-font-weight-bold);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+.ohmyui-profile-panel__current .ohmyui-profile-panel__email,
+.ohmyui-profile-panel__current .ohmyui-profile-panel__description {
+  font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-profile-panel__current .ohmyui-profile-panel__caption {
+  align-self: stretch;
+  margin-top: var(--ohmyui-spacing-1);
+  padding: var(--ohmyui-spacing-0-5) var(--ohmyui-spacing-2);
+  border-radius: var(--ohmyui-radius-sm);
+  background: var(--ohmyui-profile-panel-caption-bg);
+  font-size: var(--ohmyui-font-size-2xs);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  text-align: center;
+}
+.ohmyui-profile-panel__current .ohmyui-profile-panel__badge {
+  justify-content: var(--ohmyui-profile-panel-current-badge-justify);
+}
+div.ohmyui-profile-panel__current {
+  cursor: default;
+}
+
+/* Other accounts */
+.ohmyui-profile-panel__account .ohmyui-profile-panel__name {
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+}
+.ohmyui-profile-panel__account .ohmyui-profile-panel__email {
+  font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-profile-panel__account .ohmyui-profile-panel__description,
+.ohmyui-profile-panel__account .ohmyui-profile-panel__caption {
+  font-size: var(--ohmyui-font-size-2xs);
+}
+
+/* Actions */
+.ohmyui-profile-panel__action {
+  gap: var(--ohmyui-spacing-2-5);
+  padding: var(--ohmyui-spacing-2-5) var(--ohmyui-spacing-4);
+  color: var(--ohmyui-color-text-muted);
+  font-size: var(--ohmyui-font-size-md);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-profile-panel__action-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+.ohmyui-profile-panel__action-icon svg {
+  width: var(--ohmyui-profile-panel-icon-size);
+  height: var(--ohmyui-profile-panel-icon-size);
+}
+.ohmyui-profile-panel__action-label {
+  flex: 1;
+  min-width: 0;
+}
+.ohmyui-profile-panel__action--danger {
+  color: var(--ohmyui-profile-panel-danger);
+}
+
+/* States */
+.ohmyui-profile-panel__panel--open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--ohmyui-profile-panel-duration)
+      var(--ohmyui-profile-panel-easing),
+    transform var(--ohmyui-profile-panel-duration)
+      var(--ohmyui-profile-panel-easing),
+    visibility 0s;
+}
+.ohmyui-profile-panel__trigger:focus-visible {
+  outline: var(--ohmyui-profile-panel-focus-ring-width) solid
+    var(--ohmyui-color-primary-focus);
+  outline-offset: var(--ohmyui-profile-panel-trigger-focus-offset);
+}
+button.ohmyui-profile-panel__row:hover:not(:disabled) {
+  background: var(--ohmyui-profile-panel-hover-bg);
+}
+button.ohmyui-profile-panel__action--danger:hover:not(:disabled) {
+  background: var(--ohmyui-profile-panel-danger-hover-bg);
+}
+.ohmyui-profile-panel__row:focus-visible {
+  outline: var(--ohmyui-profile-panel-focus-ring-width) solid
+    var(--ohmyui-color-primary-focus);
+  outline-offset: calc(-1 * var(--ohmyui-profile-panel-focus-ring-width));
+}
+.ohmyui-profile-panel__row:disabled {
+  opacity: var(--ohmyui-profile-panel-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Touch screens */
+@media (hover: none) {
+  :host {
+    --ohmyui-profile-panel-hover-bg: transparent;
+    --ohmyui-profile-panel-danger-hover-bg: transparent;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-profile-panel-duration: 0ms;
+    --ohmyui-profile-panel-row-duration: 0ms;
+  }
+}

@@ -1,253 +1,330 @@
-/* ─────────────────────────────────────────────
-   OhMyUI — Avatar
-   ───────────────────────────────────────────── */
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
 
-/* ── Outer wrapper ───────────────────────────── */
-/* Handles relative positioning for the status dot.
-   overflow:hidden lives only on the inner avatar. */
+/**
+ * @file avatar.css
+ * @description Styles of AvatarComponent (`ohmyui-avatar`): the face with the
+ * image, the initials drawn by the style or the icon on a gradient of the
+ * variant, in six sizes and three shapes, the ring that follows the shape, the
+ * presence dot and the hover of a clickable avatar.
+ */
 
-.ohmyui-avatar__wrapper {
+/* Host */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  --ohmyui-avatar-surface: var(--ohmyui-color-neutral-0);
+  --ohmyui-avatar-box-xs: var(--ohmyui-spacing-6);
+  --ohmyui-avatar-box-sm: var(--ohmyui-spacing-8);
+  --ohmyui-avatar-box-md: var(--ohmyui-spacing-10);
+  --ohmyui-avatar-box-lg: 52px;
+  --ohmyui-avatar-box-xl: 68px;
+  --ohmyui-avatar-box-2xl: 88px;
+  --ohmyui-avatar-icon-size-xs: var(--ohmyui-icon-size-xs);
+  --ohmyui-avatar-icon-size-sm: var(--ohmyui-icon-size-md);
+  --ohmyui-avatar-icon-size-md: var(--ohmyui-icon-size-xl);
+  --ohmyui-avatar-icon-size-lg: 26px;
+  --ohmyui-avatar-icon-size-xl: 32px;
+  --ohmyui-avatar-icon-size-2xl: 40px;
+  --ohmyui-avatar-dot-size-xs: var(--ohmyui-spacing-1-5);
+  --ohmyui-avatar-dot-size-sm: var(--ohmyui-spacing-2);
+  --ohmyui-avatar-dot-size-md: var(--ohmyui-spacing-2-5);
+  --ohmyui-avatar-dot-size-lg: 13px;
+  --ohmyui-avatar-dot-size-xl: var(--ohmyui-spacing-4);
+  --ohmyui-avatar-dot-size-2xl: var(--ohmyui-spacing-5);
+  --ohmyui-avatar-dot-online: var(--ohmyui-color-success-strong);
+  --ohmyui-avatar-dot-offline: var(--ohmyui-color-border-control);
+  --ohmyui-avatar-dot-busy: var(--ohmyui-color-error-strong);
+  --ohmyui-avatar-dot-away: var(--ohmyui-color-warning-strong);
+  --ohmyui-avatar-primary-accent: var(--ohmyui-color-primary-dark);
+  --ohmyui-avatar-secondary-accent: var(--ohmyui-color-secondary-dark);
+  --ohmyui-avatar-tertiary-accent: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-avatar-success-accent: var(--ohmyui-color-success-dark);
+  --ohmyui-avatar-warning-accent: var(--ohmyui-color-warning-dark);
+  --ohmyui-avatar-error-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-avatar-info-accent: var(--ohmyui-color-info-dark);
+  --ohmyui-avatar-neutral-accent: var(--ohmyui-color-neutral-400);
+  --ohmyui-avatar-ring-md-width: 3px;
+  --ohmyui-avatar-ring-md-gap: 3px;
+  --ohmyui-avatar-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --ohmyui-avatar-hover-transform: scale(1.06);
+  --ohmyui-avatar-active-transform: scale(0.97);
+  --ohmyui-avatar-focus-ring-width: 3px;
+  --ohmyui-avatar-focus-ring-offset: 3px;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-avatar-surface: var(--ohmyui-color-neutral-100);
+  --ohmyui-avatar-primary-accent: var(--ohmyui-color-primary-light);
+  --ohmyui-avatar-secondary-accent: var(--ohmyui-color-secondary-light);
+  --ohmyui-avatar-tertiary-accent: var(--ohmyui-color-tertiary-light);
+  --ohmyui-avatar-success-accent: var(--ohmyui-color-success-light);
+  --ohmyui-avatar-warning-accent: var(--ohmyui-color-warning-light);
+  --ohmyui-avatar-error-accent: var(--ohmyui-color-error-light);
+  --ohmyui-avatar-info-accent: var(--ohmyui-color-info-light);
+}
+
+/* Base */
+.ohmyui-avatar {
+  --ohmyui-avatar-ring-width: 0px;
+  --ohmyui-avatar-ring-gap: 0px;
+  --ohmyui-avatar-ring-color: var(--ohmyui-avatar-accent);
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
-  vertical-align: middle;
+  padding: var(--ohmyui-avatar-ring-gap);
+  border: var(--ohmyui-avatar-ring-width) solid var(--ohmyui-avatar-ring-color);
+  border-radius: calc(
+    var(--ohmyui-avatar-radius) + var(--ohmyui-avatar-ring-gap) +
+      var(--ohmyui-avatar-ring-width)
+  );
+  user-select: none;
+  transition:
+    box-shadow var(--ohmyui-transition-duration-fast),
+    transform var(--ohmyui-transition-duration-fast);
 }
 
-.ohmyui-avatar__wrapper--xs {
-  width: 24px;
-  height: 24px;
-}
-.ohmyui-avatar__wrapper--sm {
-  width: 32px;
-  height: 32px;
-}
-.ohmyui-avatar__wrapper--md {
-  width: 40px;
-  height: 40px;
-}
-.ohmyui-avatar__wrapper--lg {
-  width: 48px;
-  height: 48px;
-}
-.ohmyui-avatar__wrapper--xl {
-  width: 64px;
-  height: 64px;
-}
-
-/* ── Inner avatar ────────────────────────────── */
-
-.ohmyui-avatar {
+/* Face */
+.ohmyui-avatar__face {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  font-family: var(--font-family-body);
-  font-weight: var(--font-weight-semibold);
-  transition:
-    box-shadow var(--transition-duration-fast) var(--transition-easing-ease-out),
-    border-color var(--transition-duration-fast)
-      var(--transition-easing-ease-out);
+  width: var(--ohmyui-avatar-box);
+  height: var(--ohmyui-avatar-box);
+  border-radius: var(--ohmyui-avatar-radius);
+  background: linear-gradient(
+    135deg,
+    var(--ohmyui-avatar-g1),
+    var(--ohmyui-avatar-g2)
+  );
+  color: var(--ohmyui-avatar-text);
+  font-size: var(--ohmyui-avatar-font-size);
 }
 
-/* ── Shapes ──────────────────────────────────── */
-
-.ohmyui-avatar--circle {
-  border-radius: var(--radius-full);
-}
-.ohmyui-avatar--square {
-  border-radius: var(--radius-md);
-}
-
-/* ── Sizes ───────────────────────────────────── */
-
-.ohmyui-avatar--xs {
-  font-size: var(--font-size-xs);
-}
-.ohmyui-avatar--sm {
-  font-size: var(--font-size-xs);
-}
-.ohmyui-avatar--md {
-  font-size: var(--font-size-sm);
-}
-.ohmyui-avatar--lg {
-  font-size: var(--font-size-md);
-}
-.ohmyui-avatar--xl {
-  font-size: var(--font-size-lg);
-}
-
-/* ── Colors ──────────────────────────────────── */
-
-.ohmyui-avatar--color-primary {
-  background-color: var(--color-primary-200);
-  color: var(--color-primary-800);
-}
-.ohmyui-avatar--color-teal {
-  background-color: var(--color-teal-200);
-  color: var(--color-teal-800);
-}
-.ohmyui-avatar--color-success {
-  background-color: var(--color-success-200);
-  color: var(--color-success-800);
-}
-.ohmyui-avatar--color-warning {
-  background-color: var(--color-warning-200);
-  color: var(--color-warning-800);
-}
-.ohmyui-avatar--color-error {
-  background-color: var(--color-error-200);
-  color: var(--color-error-800);
-}
-.ohmyui-avatar--color-neutral {
-  background-color: var(--color-neutral-200);
-  color: var(--color-neutral-700);
-}
-
-/* ── Ring (outer border) ─────────────────────── */
-
-.ohmyui-avatar--ring-primary {
-  box-shadow: 0 0 0 3px var(--color-primary-500);
-}
-.ohmyui-avatar--ring-teal {
-  box-shadow: 0 0 0 3px var(--color-teal-500);
-}
-.ohmyui-avatar--ring-success {
-  box-shadow: 0 0 0 3px var(--color-success-500);
-}
-.ohmyui-avatar--ring-warning {
-  box-shadow: 0 0 0 3px var(--color-warning-500);
-}
-.ohmyui-avatar--ring-error {
-  box-shadow: 0 0 0 3px var(--color-error-500);
-}
-.ohmyui-avatar--ring-neutral {
-  box-shadow: 0 0 0 3px var(--color-neutral-400);
-}
-.ohmyui-avatar--ring-white {
-  box-shadow: 0 0 0 3px var(--color-neutral-0);
-}
-
-/* ── Image ───────────────────────────────────── */
-
+/* Image */
 .ohmyui-avatar__img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  border-radius: inherit;
 }
 
-/* ── Initials ────────────────────────────────── */
-
+/* Initials */
 .ohmyui-avatar__initials {
-  line-height: 1;
-  user-select: none;
+  font-weight: var(--ohmyui-font-weight-bold);
+  letter-spacing: 0.03em;
+  line-height: var(--ohmyui-font-line-height-none);
+}
+/* Drawn by the style: part of the picture, not of the accessible name. */
+.ohmyui-avatar__initials::before {
+  content: attr(data-initials);
 }
 
-/* ── Icon (lucide) ───────────────────────────── */
-
+/* Icon */
 .ohmyui-avatar__icon {
   display: flex;
   align-items: center;
-  justify-content: center;
+  opacity: 0.7;
+}
+.ohmyui-avatar__icon svg {
+  width: var(--ohmyui-avatar-icon-size);
+  height: var(--ohmyui-avatar-icon-size);
 }
 
-.ohmyui-avatar--xs .ohmyui-avatar__icon svg {
-  width: 12px;
-  height: 12px;
-}
-.ohmyui-avatar--sm .ohmyui-avatar__icon svg {
-  width: 16px;
-  height: 16px;
-}
-.ohmyui-avatar--md .ohmyui-avatar__icon svg {
-  width: 20px;
-  height: 20px;
-}
-.ohmyui-avatar--lg .ohmyui-avatar__icon svg {
-  width: 24px;
-  height: 24px;
-}
-.ohmyui-avatar--xl .ohmyui-avatar__icon svg {
-  width: 32px;
-  height: 32px;
-}
-
-/* ── Status dot ──────────────────────────────── */
-/* Lives on the wrapper — never clipped by overflow:hidden */
-
-.ohmyui-avatar__status {
+/* Presence dot */
+.ohmyui-avatar__dot {
   position: absolute;
-  bottom: 1px;
-  right: 1px;
-  border-radius: var(--radius-full);
-  border: 2px solid var(--color-neutral-0);
-  z-index: 1;
+  right: var(--ohmyui-avatar-dot-offset);
+  bottom: var(--ohmyui-avatar-dot-offset);
+  width: var(--ohmyui-avatar-dot-size);
+  height: var(--ohmyui-avatar-dot-size);
+  border: var(--ohmyui-avatar-dot-border) solid var(--ohmyui-avatar-surface);
+  border-radius: var(--ohmyui-radius-full);
+}
+.ohmyui-avatar__dot--online {
+  background: var(--ohmyui-avatar-dot-online);
+}
+.ohmyui-avatar__dot--offline {
+  background: var(--ohmyui-avatar-dot-offline);
+}
+.ohmyui-avatar__dot--busy {
+  background: var(--ohmyui-avatar-dot-busy);
+}
+.ohmyui-avatar__dot--away {
+  background: var(--ohmyui-avatar-dot-away);
 }
 
-.ohmyui-avatar__wrapper--xs .ohmyui-avatar__status {
-  width: 7px;
-  height: 7px;
+/* Sizes */
+.ohmyui-avatar--xs {
+  --ohmyui-avatar-box: var(--ohmyui-avatar-box-xs);
+  --ohmyui-avatar-font-size: var(--ohmyui-font-size-2xs);
+  --ohmyui-avatar-icon-size: var(--ohmyui-avatar-icon-size-xs);
+  --ohmyui-avatar-dot-size: var(--ohmyui-avatar-dot-size-xs);
+  --ohmyui-avatar-dot-border: 1.5px;
+  --ohmyui-avatar-dot-offset: calc(-1 * var(--ohmyui-spacing-px));
 }
-.ohmyui-avatar__wrapper--sm .ohmyui-avatar__status {
-  width: 9px;
-  height: 9px;
+.ohmyui-avatar--sm {
+  --ohmyui-avatar-box: var(--ohmyui-avatar-box-sm);
+  --ohmyui-avatar-font-size: var(--ohmyui-font-size-xs);
+  --ohmyui-avatar-icon-size: var(--ohmyui-avatar-icon-size-sm);
+  --ohmyui-avatar-dot-size: var(--ohmyui-avatar-dot-size-sm);
+  --ohmyui-avatar-dot-border: var(--ohmyui-border-width-sm);
+  --ohmyui-avatar-dot-offset: 0px;
 }
-.ohmyui-avatar__wrapper--md .ohmyui-avatar__status {
-  width: 11px;
-  height: 11px;
+.ohmyui-avatar--md {
+  --ohmyui-avatar-box: var(--ohmyui-avatar-box-md);
+  --ohmyui-avatar-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-avatar-icon-size: var(--ohmyui-avatar-icon-size-md);
+  --ohmyui-avatar-dot-size: var(--ohmyui-avatar-dot-size-md);
+  --ohmyui-avatar-dot-border: var(--ohmyui-border-width-sm);
+  --ohmyui-avatar-dot-offset: 0px;
 }
-.ohmyui-avatar__wrapper--lg .ohmyui-avatar__status {
-  width: 13px;
-  height: 13px;
+.ohmyui-avatar--lg {
+  --ohmyui-avatar-box: var(--ohmyui-avatar-box-lg);
+  --ohmyui-avatar-font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-avatar-icon-size: var(--ohmyui-avatar-icon-size-lg);
+  --ohmyui-avatar-dot-size: var(--ohmyui-avatar-dot-size-lg);
+  --ohmyui-avatar-dot-border: var(--ohmyui-border-width-sm);
+  --ohmyui-avatar-dot-offset: 0px;
 }
-.ohmyui-avatar__wrapper--xl .ohmyui-avatar__status {
-  width: 15px;
-  height: 15px;
+.ohmyui-avatar--xl {
+  --ohmyui-avatar-box: var(--ohmyui-avatar-box-xl);
+  --ohmyui-avatar-font-size: var(--ohmyui-font-size-xl);
+  --ohmyui-avatar-icon-size: var(--ohmyui-avatar-icon-size-xl);
+  --ohmyui-avatar-dot-size: var(--ohmyui-avatar-dot-size-xl);
+  --ohmyui-avatar-dot-border: 2.5px;
+  --ohmyui-avatar-dot-offset: 0px;
+}
+.ohmyui-avatar--2xl {
+  --ohmyui-avatar-box: var(--ohmyui-avatar-box-2xl);
+  --ohmyui-avatar-font-size: var(--ohmyui-font-size-3xl);
+  --ohmyui-avatar-icon-size: var(--ohmyui-avatar-icon-size-2xl);
+  --ohmyui-avatar-dot-size: var(--ohmyui-avatar-dot-size-2xl);
+  --ohmyui-avatar-dot-border: 3px;
+  --ohmyui-avatar-dot-offset: 0px;
 }
 
-.ohmyui-avatar__status--online {
-  background-color: var(--color-success-500);
+/* Shapes */
+.ohmyui-avatar--circle {
+  --ohmyui-avatar-radius: var(--ohmyui-radius-full);
 }
-.ohmyui-avatar__status--offline {
-  background-color: var(--color-neutral-400);
+.ohmyui-avatar--rounded {
+  --ohmyui-avatar-radius: var(--ohmyui-radius-md);
 }
-.ohmyui-avatar__status--busy {
-  background-color: var(--color-error-500);
+.ohmyui-avatar--square {
+  --ohmyui-avatar-radius: var(--ohmyui-radius-sm);
 }
 
-/* ════════════════════════════════════════════════
-   DARK MODE
-   ════════════════════════════════════════════════ */
+/* Variants */
+.ohmyui-avatar--primary {
+  --ohmyui-avatar-g1: var(--ohmyui-color-primary-light);
+  --ohmyui-avatar-g2: var(--ohmyui-color-primary-dark);
+  --ohmyui-avatar-text: var(--ohmyui-color-primary-text);
+  --ohmyui-avatar-accent: var(--ohmyui-avatar-primary-accent);
+}
+.ohmyui-avatar--secondary {
+  --ohmyui-avatar-g1: var(--ohmyui-color-secondary-light);
+  --ohmyui-avatar-g2: var(--ohmyui-color-secondary-dark);
+  --ohmyui-avatar-text: var(--ohmyui-color-secondary-text);
+  --ohmyui-avatar-accent: var(--ohmyui-avatar-secondary-accent);
+}
+.ohmyui-avatar--tertiary {
+  --ohmyui-avatar-g1: var(--ohmyui-color-tertiary-light);
+  --ohmyui-avatar-g2: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-avatar-text: var(--ohmyui-color-tertiary-text);
+  --ohmyui-avatar-accent: var(--ohmyui-avatar-tertiary-accent);
+}
+.ohmyui-avatar--success {
+  --ohmyui-avatar-g1: var(--ohmyui-color-success-light);
+  --ohmyui-avatar-g2: var(--ohmyui-color-success-dark);
+  --ohmyui-avatar-text: var(--ohmyui-color-success-text);
+  --ohmyui-avatar-accent: var(--ohmyui-avatar-success-accent);
+}
+.ohmyui-avatar--warning {
+  --ohmyui-avatar-g1: var(--ohmyui-color-warning-light);
+  --ohmyui-avatar-g2: var(--ohmyui-color-warning-dark);
+  --ohmyui-avatar-text: var(--ohmyui-color-warning-text);
+  --ohmyui-avatar-accent: var(--ohmyui-avatar-warning-accent);
+}
+.ohmyui-avatar--error {
+  --ohmyui-avatar-g1: var(--ohmyui-color-error-light);
+  --ohmyui-avatar-g2: var(--ohmyui-color-error-dark);
+  --ohmyui-avatar-text: var(--ohmyui-color-error-text);
+  --ohmyui-avatar-accent: var(--ohmyui-avatar-error-accent);
+}
+.ohmyui-avatar--info {
+  --ohmyui-avatar-g1: var(--ohmyui-color-info-light);
+  --ohmyui-avatar-g2: var(--ohmyui-color-info-dark);
+  --ohmyui-avatar-text: var(--ohmyui-color-info-text);
+  --ohmyui-avatar-accent: var(--ohmyui-avatar-info-accent);
+}
+.ohmyui-avatar--neutral {
+  --ohmyui-avatar-g1: var(--ohmyui-color-neutral-200);
+  --ohmyui-avatar-g2: var(--ohmyui-color-neutral-300);
+  --ohmyui-avatar-text: var(--ohmyui-color-neutral-500);
+  --ohmyui-avatar-accent: var(--ohmyui-avatar-neutral-accent);
+}
 
-@media (prefers-color-scheme: dark) {
-  .ohmyui-avatar--color-primary {
-    background-color: var(--color-primary-800);
-    color: var(--color-primary-200);
-  }
-  .ohmyui-avatar--color-teal {
-    background-color: var(--color-teal-800);
-    color: var(--color-teal-200);
-  }
-  .ohmyui-avatar--color-success {
-    background-color: var(--color-success-800);
-    color: var(--color-success-200);
-  }
-  .ohmyui-avatar--color-warning {
-    background-color: var(--color-warning-800);
-    color: var(--color-warning-200);
-  }
-  .ohmyui-avatar--color-error {
-    background-color: var(--color-error-800);
-    color: var(--color-error-200);
-  }
-  .ohmyui-avatar--color-neutral {
-    background-color: var(--color-neutral-700);
-    color: var(--color-neutral-200);
-  }
+/* Ring sizes */
+.ohmyui-avatar--ring-sm {
+  --ohmyui-avatar-ring-width: var(--ohmyui-border-width-sm);
+  --ohmyui-avatar-ring-gap-size: var(--ohmyui-spacing-0-5);
+}
+.ohmyui-avatar--ring-md {
+  --ohmyui-avatar-ring-width: var(--ohmyui-avatar-ring-md-width);
+  --ohmyui-avatar-ring-gap-size: var(--ohmyui-avatar-ring-md-gap);
+}
+.ohmyui-avatar--ring-lg {
+  --ohmyui-avatar-ring-width: var(--ohmyui-border-width-md);
+  --ohmyui-avatar-ring-gap-size: var(--ohmyui-avatar-ring-md-gap);
+}
 
-  .ohmyui-avatar__status {
-    border-color: var(--color-neutral-800);
+/* Ring gap */
+.ohmyui-avatar--ring-gap {
+  --ohmyui-avatar-ring-gap: var(--ohmyui-avatar-ring-gap-size);
+  background: var(--ohmyui-avatar-surface);
+}
+
+/* Clickable */
+.ohmyui-avatar--clickable {
+  cursor: pointer;
+}
+
+/* States */
+.ohmyui-avatar--clickable:hover {
+  transform: var(--ohmyui-avatar-hover-transform);
+  box-shadow: var(--ohmyui-avatar-hover-shadow);
+}
+.ohmyui-avatar--clickable:active {
+  transform: var(--ohmyui-avatar-active-transform);
+}
+.ohmyui-avatar--clickable:focus-visible {
+  outline: var(--ohmyui-avatar-focus-ring-width) solid
+    var(--ohmyui-color-primary-focus);
+  outline-offset: var(--ohmyui-avatar-focus-ring-offset);
+}
+
+/* Touch devices */
+@media (hover: none) {
+  :host {
+    --ohmyui-avatar-hover-transform: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-avatar-hover-transform: none;
+    --ohmyui-avatar-active-transform: none;
   }
 }

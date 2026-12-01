@@ -1,0 +1,48 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file card-status.html
+  @description Template of CardStatusComponent: a card with the accent bar,
+  the icon tile of the state, the title, the description and the projected
+  content.
+-->
+
+<ohmyui-card
+  [variant]="variant"
+  [padding]="padding"
+  [shadow]="shadow"
+  [bordered]="bordered"
+  [accentBar]="true"
+  [stretchHeight]="stretchHeight"
+  [hoverable]="hoverable"
+  [clickable]="clickable"
+  [ariaLabel]="ariaLabel"
+  (clicked)="clicked.emit($event)"
+>
+  <div class="ohmyui-card-status">
+    <!-- Icon -->
+    <ohmyui-card-icon
+      class="ohmyui-card-status__icon"
+      [icon]="tileIcon"
+      [variant]="variant"
+    />
+
+    <!-- Content -->
+    <div class="ohmyui-card-status__content">
+      @if (title) {
+      <span class="ohmyui-card-status__title">{{ title }}</span>
+      } @if (description) {
+      <span class="ohmyui-card-status__description">{{ description }}</span>
+      }
+      <ng-content />
+    </div>
+  </div>
+</ohmyui-card>

@@ -1,206 +1,250 @@
-/* ─────────────────────────────────────────────
-   OhMyUI — Switch
-   ───────────────────────────────────────────── */
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
 
+/**
+ * @file switch.css
+ * @description Styles of SwitchComponent (`ohmyui-switch`): the track and
+ * its thumb, the label with the text of the state, and the message below, in
+ * eight colors and four sizes. The native input stays interactive and
+ * transparent above the track; the colors and the focus ring match
+ * CheckboxComponent.
+ */
+
+/* Host */
+:host {
+  display: inline-block;
+  --ohmyui-switch-track-off: var(--ohmyui-color-border-control);
+  --ohmyui-switch-track-off-hover: var(--ohmyui-color-border-control-hover);
+  --ohmyui-switch-thumb-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-switch-thumb-shadow: var(--ohmyui-shadow-sm);
+  --ohmyui-switch-error-text: var(--ohmyui-color-error-strong);
+  --ohmyui-switch-success-text: var(--ohmyui-color-success-strong);
+  --ohmyui-switch-ring-width: 1.5px;
+  --ohmyui-switch-gap: 0.6em;
+  --ohmyui-switch-height-sm: 18px;
+  --ohmyui-switch-height-lg: 30px;
+  --ohmyui-switch-inset-md: 3px;
+  --ohmyui-switch-disabled-opacity: 0.6;
+  --ohmyui-switch-duration: var(--ohmyui-transition-duration-normal);
+  --ohmyui-switch-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Base */
 .ohmyui-switch {
-  display: inline-flex;
+  --ohmyui-switch-track: var(--ohmyui-switch-track-off);
+  --ohmyui-switch-track-hover: var(--ohmyui-switch-track-off-hover);
+  --ohmyui-switch-message-start: calc(
+    var(--ohmyui-switch-width) + var(--ohmyui-switch-gap)
+  );
+  display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  align-items: flex-start;
+  gap: 0.35em;
+  font-family: inherit;
 }
 
-.ohmyui-switch--disabled {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* ── Row ─────────────────────────────────────── */
-
-.ohmyui-switch__row {
+/* Control */
+.ohmyui-switch__control {
   display: inline-flex;
+  flex-direction: var(--ohmyui-switch-direction, row);
   align-items: center;
-  gap: var(--spacing-3);
+  gap: var(--ohmyui-switch-gap);
+  font-size: var(--ohmyui-switch-font-size);
   cursor: pointer;
-  user-select: none;
 }
-
-/* ── Hidden native input ─────────────────────── */
-
+.ohmyui-switch__toggle {
+  position: relative;
+  display: flex;
+  flex: none;
+}
 .ohmyui-switch__input {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
-  width: 0;
-  height: 0;
-  pointer-events: none;
+  cursor: inherit;
 }
 
-/* ── Track ───────────────────────────────────── */
-
+/* Track */
 .ohmyui-switch__track {
-  position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  flex-shrink: 0;
-  border-radius: var(--radius-full);
-  background-color: var(--color-neutral-300);
-  transition:
-    background-color var(--transition-duration-normal)
-      var(--transition-easing-ease-out),
-    box-shadow var(--transition-duration-fast) var(--transition-easing-ease-out);
+  width: var(--ohmyui-switch-width);
+  height: var(--ohmyui-switch-height);
+  box-sizing: border-box;
+  padding: var(--ohmyui-switch-inset);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-switch-track);
+  box-shadow: var(--ohmyui-switch-track-ring, none);
+  transition: background-color var(--ohmyui-switch-duration)
+    var(--ohmyui-switch-easing);
 }
-
-/* ── Thumb ───────────────────────────────────── */
-
 .ohmyui-switch__thumb {
-  position: absolute;
-  border-radius: var(--radius-full);
-  background-color: var(--color-neutral-0);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-duration-normal)
-    var(--transition-easing-spring);
+  width: calc(var(--ohmyui-switch-height) - 2 * var(--ohmyui-switch-inset));
+  height: calc(var(--ohmyui-switch-height) - 2 * var(--ohmyui-switch-inset));
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-switch-thumb-bg);
+  box-shadow: var(--ohmyui-switch-thumb-shadow);
+  transform: translateX(var(--ohmyui-switch-travel, 0));
+  transition: transform var(--ohmyui-switch-duration)
+    var(--ohmyui-switch-easing);
 }
 
-/* ── Sizes ───────────────────────────────────── */
-
-.ohmyui-switch--sm .ohmyui-switch__track {
-  width: 32px;
-  height: 18px;
+/* Text */
+.ohmyui-switch__text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4em;
+  line-height: var(--ohmyui-font-line-height-snug);
 }
-.ohmyui-switch--sm .ohmyui-switch__thumb {
-  width: 12px;
-  height: 12px;
-  left: 3px;
-}
-.ohmyui-switch--sm .ohmyui-switch__label {
-  font-size: var(--font-size-sm);
-}
-
-.ohmyui-switch--md .ohmyui-switch__track {
-  width: 44px;
-  height: 24px;
-}
-.ohmyui-switch--md .ohmyui-switch__thumb {
-  width: 18px;
-  height: 18px;
-  left: 3px;
-}
-.ohmyui-switch--md .ohmyui-switch__label {
-  font-size: var(--font-size-md);
-}
-
-.ohmyui-switch--lg .ohmyui-switch__track {
-  width: 56px;
-  height: 30px;
-}
-.ohmyui-switch--lg .ohmyui-switch__thumb {
-  width: 22px;
-  height: 22px;
-  left: 4px;
-}
-.ohmyui-switch--lg .ohmyui-switch__label {
-  font-size: var(--font-size-lg);
-}
-
-/* ── Checked state — thumb slides right ──────── */
-
-.ohmyui-switch--sm
-  .ohmyui-switch__input:checked
-  ~ .ohmyui-switch__track
-  .ohmyui-switch__thumb {
-  transform: translateX(14px);
-}
-.ohmyui-switch--md
-  .ohmyui-switch__input:checked
-  ~ .ohmyui-switch__track
-  .ohmyui-switch__thumb {
-  transform: translateX(20px);
-}
-.ohmyui-switch--lg
-  .ohmyui-switch__input:checked
-  ~ .ohmyui-switch__track
-  .ohmyui-switch__thumb {
-  transform: translateX(26px);
-}
-
-.ohmyui-switch__input:checked ~ .ohmyui-switch__track {
-  background-color: var(--color-primary-500);
-}
-
-/* ── Focus ───────────────────────────────────── */
-
-.ohmyui-switch__input:focus-visible ~ .ohmyui-switch__track {
-  box-shadow: var(--shadow-focus-primary);
-}
-
-/* ── Hover ───────────────────────────────────── */
-
-.ohmyui-switch__row:hover .ohmyui-switch__track {
-  background-color: var(--color-neutral-400);
-}
-.ohmyui-switch__row:hover
-  .ohmyui-switch__input:checked
-  ~ .ohmyui-switch__track {
-  background-color: var(--color-primary-600);
-}
-
-/* ── Status: error ───────────────────────────── */
-
-.ohmyui-switch--error .ohmyui-switch__input:checked ~ .ohmyui-switch__track {
-  background-color: var(--color-error-500);
-}
-.ohmyui-switch--error
-  .ohmyui-switch__input:focus-visible
-  ~ .ohmyui-switch__track {
-  box-shadow: var(--shadow-focus-error);
-}
-
-/* ── Status: success ─────────────────────────── */
-
-.ohmyui-switch--success .ohmyui-switch__input:checked ~ .ohmyui-switch__track {
-  background-color: var(--color-success-600);
-}
-.ohmyui-switch--success
-  .ohmyui-switch__input:focus-visible
-  ~ .ohmyui-switch__track {
-  box-shadow: var(--shadow-focus-success);
-}
-
-/* ── Label & hint ────────────────────────────── */
-
 .ohmyui-switch__label {
-  font-family: var(--font-family-body);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-neutral-700);
-  line-height: var(--font-line-height-tight);
+  color: var(--ohmyui-color-text-default);
+}
+.ohmyui-switch__state {
+  color: var(--ohmyui-color-text-muted);
+  font-size: 0.9em;
+  font-weight: var(--ohmyui-font-weight-medium);
 }
 
+/* Message */
 .ohmyui-switch__hint {
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-xs);
-  color: var(--color-neutral-500);
+  padding-inline: var(--ohmyui-switch-message-start, 0)
+    var(--ohmyui-switch-message-end, 0);
+  color: var(--ohmyui-color-text-muted);
+  font-size: var(--ohmyui-font-size-sm);
+  line-height: var(--ohmyui-font-line-height-snug);
 }
 .ohmyui-switch__hint--error {
-  color: var(--color-error-600);
+  color: var(--ohmyui-switch-error-text);
+  font-weight: var(--ohmyui-font-weight-medium);
 }
 .ohmyui-switch__hint--success {
-  color: var(--color-success-700);
+  color: var(--ohmyui-switch-success-text);
+  font-weight: var(--ohmyui-font-weight-medium);
 }
 
-/* ── Dark mode ───────────────────────────────── */
+/* Sizes */
+.ohmyui-switch--xs {
+  --ohmyui-switch-width: var(--ohmyui-spacing-7);
+  --ohmyui-switch-height: var(--ohmyui-spacing-4);
+  --ohmyui-switch-inset: var(--ohmyui-spacing-0-5);
+  --ohmyui-switch-font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-switch--sm {
+  --ohmyui-switch-width: var(--ohmyui-spacing-8);
+  --ohmyui-switch-height: var(--ohmyui-switch-height-sm);
+  --ohmyui-switch-inset: var(--ohmyui-spacing-0-5);
+  --ohmyui-switch-font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-switch--md {
+  --ohmyui-switch-width: var(--ohmyui-spacing-11);
+  --ohmyui-switch-height: var(--ohmyui-spacing-6);
+  --ohmyui-switch-inset: var(--ohmyui-switch-inset-md);
+  --ohmyui-switch-font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-switch--lg {
+  --ohmyui-switch-width: var(--ohmyui-spacing-14);
+  --ohmyui-switch-height: var(--ohmyui-switch-height-lg);
+  --ohmyui-switch-inset: var(--ohmyui-spacing-1);
+  --ohmyui-switch-font-size: var(--ohmyui-font-size-lg);
+}
 
-@media (prefers-color-scheme: dark) {
-  .ohmyui-switch__track {
-    background-color: var(--color-neutral-600);
-  }
-  .ohmyui-switch__thumb {
-    background-color: var(--color-neutral-200);
-  }
-  .ohmyui-switch__label {
-    color: var(--color-neutral-200);
-  }
-  .ohmyui-switch__hint {
-    color: var(--color-neutral-400);
-  }
-  .ohmyui-switch__row:hover .ohmyui-switch__track {
-    background-color: var(--color-neutral-500);
+/* Variants */
+.ohmyui-switch--primary {
+  --ohmyui-switch-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-switch--secondary {
+  --ohmyui-switch-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-switch--tertiary {
+  --ohmyui-switch-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-switch--success {
+  --ohmyui-switch-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-success-on-strong);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-switch--warning {
+  --ohmyui-switch-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-switch--error {
+  --ohmyui-switch-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-error-on-strong);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-switch--info {
+  --ohmyui-switch-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-info-on-strong);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-info-focus);
+}
+.ohmyui-switch--neutral {
+  --ohmyui-switch-accent: var(--ohmyui-color-neutral-700);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-neutral-50);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-border-control-hover);
+}
+
+/* Label positions */
+.ohmyui-switch--label-left {
+  --ohmyui-switch-direction: row-reverse;
+  --ohmyui-switch-message-start: 0;
+  --ohmyui-switch-message-end: calc(
+    var(--ohmyui-switch-width) + var(--ohmyui-switch-gap)
+  );
+}
+
+/* States */
+.ohmyui-switch__control:hover {
+  --ohmyui-switch-track: var(--ohmyui-switch-track-hover);
+}
+.ohmyui-switch__input:focus-visible ~ .ohmyui-switch__track {
+  outline: var(--ohmyui-border-width-sm) solid var(--ohmyui-switch-focus-color);
+  outline-offset: var(--ohmyui-spacing-0-5);
+}
+.ohmyui-switch--checked {
+  --ohmyui-switch-track: var(--ohmyui-switch-accent);
+  --ohmyui-switch-track-hover: var(--ohmyui-switch-accent);
+  --ohmyui-switch-thumb-bg: var(--ohmyui-switch-thumb-on);
+  --ohmyui-switch-travel: calc(
+    var(--ohmyui-switch-width) - var(--ohmyui-switch-height)
+  );
+}
+/* Keep after the variants: the error color wins over the variant. */
+.ohmyui-switch--invalid {
+  --ohmyui-switch-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-switch-thumb-on: var(--ohmyui-color-error-on-strong);
+  --ohmyui-switch-focus-color: var(--ohmyui-color-error-focus);
+  --ohmyui-switch-track-ring: inset 0 0 0 var(--ohmyui-switch-ring-width)
+    var(--ohmyui-color-error-strong);
+}
+.ohmyui-switch--disabled {
+  --ohmyui-switch-track-hover: var(--ohmyui-switch-track);
+}
+.ohmyui-switch--disabled .ohmyui-switch__control {
+  opacity: var(--ohmyui-switch-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-switch-duration: 0ms;
   }
 }

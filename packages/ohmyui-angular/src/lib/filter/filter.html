@@ -1,0 +1,142 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file filter.html
+  @description Template of FilterComponent: the search form with the search
+  field, the search and reset actions, the active filter count, the select
+  filters and the chip groups.
+-->
+
+<form
+  class="ohmyui-filter"
+  role="search"
+  novalidate
+  [ngClass]="classes"
+  [attr.aria-label]="formLabel"
+  (submit)="onSubmit($event)"
+>
+  <div class="ohmyui-filter__main">
+    @if (searchable) {
+    <div class="ohmyui-filter__search">
+      <span class="ohmyui-filter__search-icon" aria-hidden="true">
+        <svg [lucideIcon]="searchIcon"></svg>
+      </span>
+      <input
+        #searchInput
+        class="ohmyui-filter__field ohmyui-filter__search-input"
+        type="search"
+        autocomplete="off"
+        enterkeyhint="search"
+        [value]="searchValue()"
+        [placeholder]="placeholderText"
+        [attr.aria-label]="searchText"
+        (input)="onSearchInput($event)"
+      />
+      @if (searchValue()) {
+      <button
+        class="ohmyui-filter__clear"
+        type="button"
+        [attr.aria-label]="texts.clearSearch"
+        (click)="clearSearch()"
+      >
+        <svg [lucideIcon]="clearIcon" aria-hidden="true"></svg>
+      </button>
+      }
+    </div>
+    @if (!live) {
+    <span class="ohmyui-filter__action ohmyui-filter__action--search">
+      <ohmyui-button
+        type="submit"
+        [variant]="variant"
+        [size]="size"
+        [icon]="searchIcon"
+        [label]="searchText"
+      />
+    </span>
+    } } @if (hasAnyFilter()) {
+    <span class="ohmyui-filter__action">
+      <ohmyui-button
+        variant="ghost"
+        [size]="size"
+        [icon]="resetIcon"
+        [label]="resetText"
+        (clicked)="reset()"
+      />
+    </span>
+    } @if (showActiveCount && activeFilterCount() > 0) {
+    <span class="ohmyui-filter__count" aria-hidden="true">
+      <svg [lucideIcon]="filterIcon"></svg>
+      {{ activeFilterCount() }}
+    </span>
+    }
+    <span class="ohmyui-filter__hidden" role="status">{{ countText }}</span>
+  </div>
+
+  @if (selects.length > 0) {
+  <div class="ohmyui-filter__selects">
+    @for (select of selects; track select.key) {
+    <label class="ohmyui-filter__select">
+      <span class="ohmyui-filter__label">{{ select.label }}</span>
+      <span class="ohmyui-filter__select-field">
+        <select
+          class="ohmyui-filter__field ohmyui-filter__select-input"
+          (change)="onSelectChange(select, $event)"
+        >
+          <option value="" [selected]="isSelected(select.key, null)">
+            {{ select.placeholder || texts.all }}
+          </option>
+          @for (option of select.options; track option.value; let i = $index) {
+          <option
+            [value]="i"
+            [selected]="isSelected(select.key, option.value)"
+            [disabled]="option.disabled"
+          >
+            {{ option.label }}
+          </option>
+          }
+        </select>
+        <span class="ohmyui-filter__chevron" aria-hidden="true">
+          <svg [lucideIcon]="chevronIcon"></svg>
+        </span>
+      </span>
+    </label>
+    }
+  </div>
+  } @if (chips.length > 0) {
+  <div class="ohmyui-filter__chips">
+    @for (group of chips; track group.key) {
+    <div
+      class="ohmyui-filter__chip-group"
+      role="group"
+      [attr.aria-labelledby]="groupId(group)"
+    >
+      <span class="ohmyui-filter__label" [id]="groupId(group)">
+        {{ group.label }}
+      </span>
+      <div class="ohmyui-filter__chip-row">
+        @for (option of group.options; track option.value) {
+        <button
+          class="ohmyui-filter__chip"
+          type="button"
+          [class.ohmyui-filter__chip--active]="isChipActive(group.key, option.value)"
+          [attr.aria-pressed]="isChipActive(group.key, option.value)"
+          [disabled]="option.disabled"
+          (click)="toggleChip(group, option)"
+        >
+          {{ option.label }}
+        </button>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  }
+</form>

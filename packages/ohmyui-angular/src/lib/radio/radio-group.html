@@ -1,54 +1,99 @@
-<div [class]="groupClass">
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file radio-group.html
+  @description Template of RadioGroupComponent: the fieldset with the legend,
+  the options with their radio buttons and descriptions, and the message
+  below.
+-->
+
+<fieldset
+  class="ohmyui-radio-group"
+  role="radiogroup"
+  [class]="classes"
+  [disabled]="disabled"
+  [attr.aria-labelledby]="label ? groupId + '-label' : null"
+  [attr.aria-label]="label ? null : ariaLabel || null"
+  [attr.aria-required]="required || null"
+  [attr.aria-invalid]="status === 'error' ? 'true' : null"
+  [attr.aria-describedby]="describedById"
+>
+  <!-- Legend -->
   @if (label) {
-  <span class="ohmyui-radio-group__label">{{ label }}</span>
+  <legend class="ohmyui-radio-group__legend" [id]="groupId + '-label'">
+    {{ label }} @if (required) {
+    <span class="ohmyui-radio-group__required" aria-hidden="true">*</span>
+    }
+  </legend>
   }
 
-  <div
-    class="ohmyui-radio-group__options"
-    role="radiogroup"
-    [attr.aria-labelledby]="label ? groupId + '-label' : null"
-    [attr.aria-describedby]="hint ? hintId : null"
-  >
-    @for (option of options; track trackByValue($index, option)) {
+  <!-- Options -->
+  <div class="ohmyui-radio-group__options">
+    @for (option of options; track option.value; let i = $index) {
     <label
       class="ohmyui-radio-group__option"
-      [class.ohmyui-radio-group__option--selected]="isSelected(option)"
-      [class.ohmyui-radio-group__option--disabled]="option.disabled || disabled"
-      [attr.for]="optionId(option)"
+      [class.ohmyui-radio-group__option--checked]="isChecked(option)"
+      [class.ohmyui-radio-group__option--disabled]="disabled || option.disabled"
+      [for]="optionId(i)"
     >
-      <input
-        [id]="optionId(option)"
-        class="ohmyui-radio__input"
-        type="radio"
-        [name]="groupId"
-        [value]="option.value"
-        [checked]="isSelected(option)"
-        [disabled]="option.disabled || disabled"
-        (change)="select(option)"
-      />
-
-      <span class="ohmyui-radio__dot" aria-hidden="true">
-        <span class="ohmyui-radio__dot-inner"></span>
+      <span class="ohmyui-radio-group__control">
+        <input
+          class="ohmyui-radio-group__input"
+          type="radio"
+          [id]="optionId(i)"
+          [name]="groupName"
+          [value]="option.value"
+          [checked]="isChecked(option)"
+          [disabled]="option.disabled ?? false"
+          [required]="required"
+          [attr.aria-describedby]="
+            option.description ? optionId(i) + '-description' : null
+          "
+          (change)="choose(option)"
+        />
+        <span class="ohmyui-radio-group__dot" aria-hidden="true"></span>
       </span>
-
-      <span class="ohmyui-radio__content">
-        <span class="ohmyui-radio__label">{{ option.label }}</span>
-        @if (option.hint) {
-        <span class="ohmyui-radio__hint">{{ option.hint }}</span>
+      <span class="ohmyui-radio-group__content">
+        <span class="ohmyui-radio-group__label">{{ option.label }}</span>
+        @if (option.description) {
+        <span
+          class="ohmyui-radio-group__description"
+          [id]="optionId(i) + '-description'"
+          >{{ option.description }}</span
+        >
         }
       </span>
     </label>
     }
   </div>
 
-  @if (hint) {
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
   <span
-    [id]="hintId"
-    class="ohmyui-radio-group__hint"
-    [class.ohmyui-radio-group__hint--error]="status === 'error'"
-    [class.ohmyui-radio-group__hint--success]="status === 'success'"
+    class="ohmyui-radio-group__hint ohmyui-radio-group__hint--error"
+    role="alert"
+    [id]="groupId + '-hint'"
   >
-    {{ hint }}
+    {{ errorMessage }}
   </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-radio-group__hint ohmyui-radio-group__hint--success"
+    [id]="groupId + '-hint'"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-radio-group__hint" [id]="groupId + '-hint'"
+    >{{ hint }}</span
+  >
   }
-</div>
+</fieldset>

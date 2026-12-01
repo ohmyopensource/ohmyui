@@ -1,56 +1,120 @@
-/* ─────────────────────────────────────────────
-   OhMyUI — Toast Container
-   ───────────────────────────────────────────── */
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
 
-.ohmyui-toast-container {
+/**
+ * @file toast-container.css
+ * @description Styles of ToastContainerComponent (`ohmyui-toast-container`):
+ * the fixed stacks of toasts in six screen positions, each with the side from
+ * which its toasts slide in, and the hidden live regions. Clicks pass through
+ * the empty parts of a stack. Below 480px the stacks take the whole width and
+ * the toasts slide in from the top or the bottom edge.
+ */
+
+/* Host */
+:host {
+  display: contents;
+  --ohmyui-toast-width: 380px;
+  --ohmyui-toast-gap: var(--ohmyui-spacing-2);
+  --ohmyui-toast-edge: var(--ohmyui-spacing-4);
+  --ohmyui-toast-enter-distance: var(--ohmyui-spacing-6);
+}
+
+/* Stack */
+.ohmyui-toast-container__stack {
   position: fixed;
-  z-index: var(--z-toast);
+  z-index: var(--ohmyui-z-toast);
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
+  width: calc(var(--ohmyui-toast-width) + 2 * var(--ohmyui-toast-edge));
+  max-width: 100%;
+  padding: calc(var(--ohmyui-toast-edge) - var(--ohmyui-toast-gap) / 2)
+    var(--ohmyui-toast-edge);
   pointer-events: none;
-  padding: var(--spacing-4);
 }
 
-/* ── Positions ───────────────────────────────── */
+/* Live regions */
+.ohmyui-toast-container__announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-.ohmyui-toast-container--top-right {
+/* Positions */
+.ohmyui-toast-container__stack--top-right {
+  --ohmyui-toast-enter-x: var(--ohmyui-toast-enter-distance);
+  --ohmyui-toast-enter-y: 0px;
   top: 0;
   right: 0;
-  align-items: flex-end;
 }
-
-.ohmyui-toast-container--top-left {
+.ohmyui-toast-container__stack--top-left {
+  --ohmyui-toast-enter-x: calc(-1 * var(--ohmyui-toast-enter-distance));
+  --ohmyui-toast-enter-y: 0px;
   top: 0;
   left: 0;
-  align-items: flex-start;
 }
-
-.ohmyui-toast-container--top-center {
+.ohmyui-toast-container__stack--top-center {
+  --ohmyui-toast-enter-x: 0px;
+  --ohmyui-toast-enter-y: calc(-1 * var(--ohmyui-toast-enter-distance));
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  align-items: center;
+  inset-inline: 0;
+  margin-inline: auto;
 }
-
-.ohmyui-toast-container--bottom-right {
+.ohmyui-toast-container__stack--bottom-right {
+  --ohmyui-toast-enter-x: var(--ohmyui-toast-enter-distance);
+  --ohmyui-toast-enter-y: 0px;
   bottom: 0;
   right: 0;
-  align-items: flex-end;
   flex-direction: column-reverse;
 }
-
-.ohmyui-toast-container--bottom-left {
+.ohmyui-toast-container__stack--bottom-left {
+  --ohmyui-toast-enter-x: calc(-1 * var(--ohmyui-toast-enter-distance));
+  --ohmyui-toast-enter-y: 0px;
   bottom: 0;
   left: 0;
-  align-items: flex-start;
+  flex-direction: column-reverse;
+}
+.ohmyui-toast-container__stack--bottom-center {
+  --ohmyui-toast-enter-x: 0px;
+  --ohmyui-toast-enter-y: var(--ohmyui-toast-enter-distance);
+  bottom: 0;
+  inset-inline: 0;
+  margin-inline: auto;
   flex-direction: column-reverse;
 }
 
-.ohmyui-toast-container--bottom-center {
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  align-items: center;
-  flex-direction: column-reverse;
+/* Responsive */
+@media (max-width: 480px) {
+  :host {
+    --ohmyui-toast-edge: var(--ohmyui-spacing-2);
+  }
+  .ohmyui-toast-container__stack {
+    inset-inline: 0;
+    width: 100%;
+  }
+  .ohmyui-toast-container__stack--top-right,
+  .ohmyui-toast-container__stack--top-left,
+  .ohmyui-toast-container__stack--top-center {
+    --ohmyui-toast-enter-x: 0px;
+    --ohmyui-toast-enter-y: calc(-1 * var(--ohmyui-toast-enter-distance));
+  }
+  .ohmyui-toast-container__stack--bottom-right,
+  .ohmyui-toast-container__stack--bottom-left,
+  .ohmyui-toast-container__stack--bottom-center {
+    --ohmyui-toast-enter-x: 0px;
+    --ohmyui-toast-enter-y: var(--ohmyui-toast-enter-distance);
+  }
 }

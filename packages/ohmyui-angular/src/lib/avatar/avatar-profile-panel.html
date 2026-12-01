@@ -1,0 +1,209 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file avatar-profile-panel.html
+  @description Template of AvatarProfilePanelComponent: the avatar button and
+  the panel with the current account, the other accounts and the actions, in
+  the order of the placement.
+-->
+
+<div class="ohmyui-profile-panel">
+  <button
+    #trigger
+    class="ohmyui-profile-panel__trigger"
+    type="button"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="visible"
+    [attr.aria-controls]="panelId"
+    [attr.aria-label]="triggerLabel"
+    (click)="toggle()"
+    (keydown)="onTriggerKeydown($event)"
+  >
+    <ohmyui-avatar
+      aria-hidden="true"
+      size="md"
+      ringSize="lg"
+      [src]="currentAccount?.avatarSrc ?? ''"
+      [name]="currentAccount?.name ?? ''"
+      [variant]="currentAccount?.variant ?? 'primary'"
+      [showRing]="!!currentAccount"
+      [dotStatus]="currentAccount?.presence ?? 'none'"
+    />
+  </button>
+
+  <div
+    #panel
+    class="ohmyui-profile-panel__panel"
+    role="dialog"
+    tabindex="-1"
+    [id]="panelId"
+    [ngClass]="panelClasses"
+    [style.width]="panelWidthValue"
+    [attr.aria-label]="panelLabel"
+    [attr.inert]="visible ? null : ''"
+    (keydown)="onPanelKeydown($event)"
+    (focusout)="onFocusOut($event)"
+  >
+    @for (section of sections; track section) {
+    <ng-container [ngTemplateOutlet]="sectionTemplate(section)" />
+    }
+  </div>
+</div>
+
+<ng-template #currentContent let-account>
+  <span class="ohmyui-profile-panel__hidden">{{ texts.current }}</span>
+  <span class="ohmyui-profile-panel__avatar" aria-hidden="true">
+    <ohmyui-avatar
+      size="lg"
+      ringSize="lg"
+      [src]="account.avatarSrc ?? ''"
+      [name]="account.name"
+      [variant]="account.variant ?? 'primary'"
+      [showRing]="true"
+      [dotStatus]="account.presence ?? 'none'"
+    />
+  </span>
+  <span class="ohmyui-profile-panel__info">
+    <span class="ohmyui-profile-panel__name">{{ account.name }}</span>
+    @if (account.email) {
+    <span class="ohmyui-profile-panel__email">{{ account.email }}</span>
+    } @if (account.description) {
+    <span class="ohmyui-profile-panel__description">
+      {{ account.description }}
+    </span>
+    } @if (account.caption) {
+    <span class="ohmyui-profile-panel__caption">{{ account.caption }}</span>
+    }
+  </span>
+  @if (account.badge) {
+  <span class="ohmyui-profile-panel__badge">
+    <ohmyui-badge
+      size="xs"
+      [label]="account.badge"
+      [variant]="account.badgeVariant ?? 'neutral'"
+    />
+  </span>
+  }
+</ng-template>
+
+<ng-template #currentSection>
+  @if (currentAccount; as account) {
+  <div class="ohmyui-profile-panel__section">
+    @if (currentAccountClickable) {
+    <button
+      class="ohmyui-profile-panel__row ohmyui-profile-panel__current"
+      type="button"
+      (click)="onCurrentAccount(account)"
+    >
+      <ng-container
+        [ngTemplateOutlet]="currentContent"
+        [ngTemplateOutletContext]="{ $implicit: account }"
+      />
+    </button>
+    } @else {
+    <div class="ohmyui-profile-panel__row ohmyui-profile-panel__current">
+      <ng-container
+        [ngTemplateOutlet]="currentContent"
+        [ngTemplateOutletContext]="{ $implicit: account }"
+      />
+    </div>
+    }
+  </div>
+  }
+</ng-template>
+
+<ng-template #accountsSection>
+  @if (otherAccounts.length > 0) {
+  <div class="ohmyui-profile-panel__section">
+    <p class="ohmyui-profile-panel__heading">{{ texts.otherAccounts }}</p>
+    <ul class="ohmyui-profile-panel__list">
+      @for (account of otherAccounts; track account.id) {
+      <li>
+        <button
+          class="ohmyui-profile-panel__row ohmyui-profile-panel__account"
+          type="button"
+          (click)="onAccount(account)"
+        >
+          <span class="ohmyui-profile-panel__hidden">
+            {{ texts.switchTo }}
+          </span>
+          <span class="ohmyui-profile-panel__avatar" aria-hidden="true">
+            <ohmyui-avatar
+              size="sm"
+              ringSize="sm"
+              [src]="account.avatarSrc ?? ''"
+              [name]="account.name"
+              [variant]="account.variant ?? 'primary'"
+              [showRing]="true"
+              [dotStatus]="account.presence ?? 'none'"
+            />
+          </span>
+          <span class="ohmyui-profile-panel__info">
+            <span class="ohmyui-profile-panel__name">{{ account.name }}</span>
+            @if (account.email) {
+            <span class="ohmyui-profile-panel__email">
+              {{ account.email }}
+            </span>
+            } @if (account.description) {
+            <span class="ohmyui-profile-panel__description">
+              {{ account.description }}
+            </span>
+            } @if (account.caption) {
+            <span class="ohmyui-profile-panel__caption">
+              {{ account.caption }}
+            </span>
+            }
+          </span>
+          @if (account.badge) {
+          <span class="ohmyui-profile-panel__badge">
+            <ohmyui-badge
+              size="xs"
+              [label]="account.badge"
+              [variant]="account.badgeVariant ?? 'neutral'"
+            />
+          </span>
+          }
+        </button>
+      </li>
+      }
+    </ul>
+  </div>
+  }
+</ng-template>
+
+<ng-template #actionsSection>
+  @if (actionRows.length > 0) {
+  <div class="ohmyui-profile-panel__section">
+    <ul class="ohmyui-profile-panel__list ohmyui-profile-panel__list--actions">
+      @for (row of actionRows; track row.key) {
+      <li>
+        <button
+          class="ohmyui-profile-panel__row ohmyui-profile-panel__action"
+          type="button"
+          [class.ohmyui-profile-panel__action--danger]="row.danger"
+          [disabled]="row.disabled"
+          (click)="onAction(row)"
+        >
+          @if (row.icon) {
+          <span class="ohmyui-profile-panel__action-icon" aria-hidden="true">
+            <svg [lucideIcon]="row.icon"></svg>
+          </span>
+          }
+          <span class="ohmyui-profile-panel__action-label">
+            {{ row.label }}
+          </span>
+        </button>
+      </li>
+      }
+    </ul>
+  </div>
+  }
+</ng-template>

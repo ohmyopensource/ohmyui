@@ -1,12 +1,46 @@
-@for (position of positions; track position) { @if
-(toastsForPosition(position).length > 0) {
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file toast-container.html
+  @description Template of ToastContainerComponent: one labeled region with a
+  stack for each screen position with toasts, and the polite and urgent live
+  regions.
+-->
+
+@if (activePositions().length) {
 <div
-  [class]="'ohmyui-toast-container ohmyui-toast-container--' + position"
-  aria-live="polite"
-  aria-atomic="false"
+  class="ohmyui-toast-container__region"
+  role="region"
+  [attr.aria-label]="label"
 >
-  @for (toast of toastsForPosition(position); track trackById($index, toast)) {
-  <ohmyui-toast-item [toast]="toast" (dismiss)="dismiss($event)" />
+  @for (position of activePositions(); track position) {
+  <div
+    class="ohmyui-toast-container__stack"
+    [ngClass]="'ohmyui-toast-container__stack--' + position"
+  >
+    @for (toast of stacks()[position]; track toast.id) {
+    <ohmyui-toast-item [toast]="toast" />
+    }
+  </div>
   }
 </div>
-} }
+}
+
+<div class="ohmyui-toast-container__announcer" aria-live="polite">
+  @for (toast of politeToasts(); track toast.id) {
+  <p>{{ announcement(toast) }}</p>
+  }
+</div>
+<div class="ohmyui-toast-container__announcer" aria-live="assertive">
+  @for (toast of urgentToasts(); track toast.id) {
+  <p>{{ announcement(toast) }}</p>
+  }
+</div>

@@ -1,0 +1,285 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file card.css
+ * @description Styles of CardComponent (`ohmyui-card`): a surface for grouped
+ * content in nine color variants, four paddings, four shadows and three radii,
+ * with an optional border and accent bar, a lift on hover when it is
+ * interactive, and the hidden note of a link that opens a new tab.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-card-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-card-text: var(--ohmyui-color-text-default);
+  --ohmyui-card-border-color: var(--ohmyui-color-neutral-200);
+  --ohmyui-card-neutral-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-card-neutral-accent: var(--ohmyui-color-neutral-400);
+  --ohmyui-card-primary-accent: var(--ohmyui-color-primary-dark);
+  --ohmyui-card-secondary-accent: var(--ohmyui-color-secondary-dark);
+  --ohmyui-card-tertiary-accent: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-card-success-accent: var(--ohmyui-color-success-dark);
+  --ohmyui-card-warning-accent: var(--ohmyui-color-warning-dark);
+  --ohmyui-card-error-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-card-info-accent: var(--ohmyui-color-info-dark);
+  --ohmyui-card-tint-amount: 30%;
+  --ohmyui-card-border-width: 1.5px;
+  --ohmyui-card-accent-bar-width: var(--ohmyui-border-width-md);
+  --ohmyui-card-shadow-sm:
+    0 1px 4px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ohmyui-card-shadow-md:
+    0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --ohmyui-card-shadow-lg:
+    0 8px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --ohmyui-card-shadow-hover:
+    0 12px 36px rgba(0, 0, 0, 0.12), 0 3px 10px rgba(0, 0, 0, 0.06);
+  --ohmyui-card-shadow-active: 0 6px 20px rgba(0, 0, 0, 0.09);
+  --ohmyui-card-shadow-geometry-hover: 0 12px 36px;
+  --ohmyui-card-hover-transform: translateY(-3px);
+  --ohmyui-card-active-transform: translateY(
+    calc(-1 * var(--ohmyui-spacing-px))
+  );
+  --ohmyui-card-focus-ring-width: 3px;
+  --ohmyui-card-focus-ring-offset: 3px;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-card-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-card-border-color: var(--ohmyui-color-neutral-300);
+  --ohmyui-card-neutral-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-card-primary-accent: var(--ohmyui-color-primary-light);
+  --ohmyui-card-secondary-accent: var(--ohmyui-color-secondary-light);
+  --ohmyui-card-tertiary-accent: var(--ohmyui-color-tertiary-light);
+  --ohmyui-card-success-accent: var(--ohmyui-color-success-light);
+  --ohmyui-card-warning-accent: var(--ohmyui-color-warning-light);
+  --ohmyui-card-error-accent: var(--ohmyui-color-error-light);
+  --ohmyui-card-info-accent: var(--ohmyui-color-info-light);
+  --ohmyui-card-tint-amount: 20%;
+  --ohmyui-card-shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.4);
+}
+
+/* Base */
+.ohmyui-card {
+  --ohmyui-card-surface: var(--ohmyui-card-bg);
+  --ohmyui-card-tint: var(--ohmyui-card-surface);
+  --ohmyui-card-border: var(--ohmyui-card-border-color);
+  --ohmyui-card-border-hover: var(--ohmyui-card-border);
+  --ohmyui-card-accent: var(--ohmyui-card-primary-accent);
+  --ohmyui-card-hover-shadow: var(--ohmyui-card-shadow-hover);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    color-mix(
+      in srgb,
+      var(--ohmyui-card-tint) var(--ohmyui-card-tint-amount),
+      var(--ohmyui-card-surface)
+    ),
+    var(--ohmyui-card-surface)
+  );
+  border: var(--ohmyui-card-border-width) solid transparent;
+  border-radius: var(--ohmyui-card-radius);
+  box-shadow: var(--ohmyui-card-shadow);
+  color: var(--ohmyui-card-text);
+  font-family: inherit;
+  text-decoration: none;
+  transition:
+    box-shadow var(--ohmyui-transition-duration-normal)
+      var(--ohmyui-transition-easing-ease-in-out),
+    transform var(--ohmyui-transition-duration-normal)
+      var(--ohmyui-transition-easing-ease-in-out),
+    border-color var(--ohmyui-transition-duration-normal)
+      var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Variants */
+.ohmyui-card--primary {
+  --ohmyui-card-tint: var(--ohmyui-color-primary-light);
+  --ohmyui-card-border: var(--ohmyui-color-primary-light);
+  --ohmyui-card-border-hover: var(--ohmyui-card-primary-accent);
+  --ohmyui-card-accent: var(--ohmyui-card-primary-accent);
+  --ohmyui-card-hover-shadow: var(--ohmyui-card-shadow-geometry-hover)
+    var(--ohmyui-color-primary-shadow);
+}
+.ohmyui-card--secondary {
+  --ohmyui-card-tint: var(--ohmyui-color-secondary-light);
+  --ohmyui-card-border: var(--ohmyui-color-secondary-light);
+  --ohmyui-card-border-hover: var(--ohmyui-card-secondary-accent);
+  --ohmyui-card-accent: var(--ohmyui-card-secondary-accent);
+  --ohmyui-card-hover-shadow: var(--ohmyui-card-shadow-geometry-hover)
+    var(--ohmyui-color-secondary-shadow);
+}
+.ohmyui-card--tertiary {
+  --ohmyui-card-tint: var(--ohmyui-color-tertiary-light);
+  --ohmyui-card-border: var(--ohmyui-color-tertiary-light);
+  --ohmyui-card-border-hover: var(--ohmyui-card-tertiary-accent);
+  --ohmyui-card-accent: var(--ohmyui-card-tertiary-accent);
+  --ohmyui-card-hover-shadow: var(--ohmyui-card-shadow-geometry-hover)
+    var(--ohmyui-color-tertiary-shadow);
+}
+.ohmyui-card--success {
+  --ohmyui-card-tint: var(--ohmyui-color-success-light);
+  --ohmyui-card-border: var(--ohmyui-color-success-light);
+  --ohmyui-card-border-hover: var(--ohmyui-card-success-accent);
+  --ohmyui-card-accent: var(--ohmyui-card-success-accent);
+  --ohmyui-card-hover-shadow: var(--ohmyui-card-shadow-geometry-hover)
+    var(--ohmyui-color-success-shadow);
+}
+.ohmyui-card--warning {
+  --ohmyui-card-tint: var(--ohmyui-color-warning-light);
+  --ohmyui-card-border: var(--ohmyui-color-warning-light);
+  --ohmyui-card-border-hover: var(--ohmyui-card-warning-accent);
+  --ohmyui-card-accent: var(--ohmyui-card-warning-accent);
+  --ohmyui-card-hover-shadow: var(--ohmyui-card-shadow-geometry-hover)
+    var(--ohmyui-color-warning-shadow);
+}
+.ohmyui-card--error {
+  --ohmyui-card-tint: var(--ohmyui-color-error-light);
+  --ohmyui-card-border: var(--ohmyui-color-error-light);
+  --ohmyui-card-border-hover: var(--ohmyui-card-error-accent);
+  --ohmyui-card-accent: var(--ohmyui-card-error-accent);
+  --ohmyui-card-hover-shadow: var(--ohmyui-card-shadow-geometry-hover)
+    var(--ohmyui-color-error-shadow);
+}
+.ohmyui-card--info {
+  --ohmyui-card-tint: var(--ohmyui-color-info-light);
+  --ohmyui-card-border: var(--ohmyui-color-info-light);
+  --ohmyui-card-border-hover: var(--ohmyui-card-info-accent);
+  --ohmyui-card-accent: var(--ohmyui-card-info-accent);
+  --ohmyui-card-hover-shadow: var(--ohmyui-card-shadow-geometry-hover)
+    var(--ohmyui-color-info-shadow);
+}
+.ohmyui-card--neutral {
+  --ohmyui-card-surface: var(--ohmyui-card-neutral-bg);
+  --ohmyui-card-accent: var(--ohmyui-card-neutral-accent);
+}
+
+/* Paddings */
+.ohmyui-card--pad-none {
+  padding: 0;
+}
+.ohmyui-card--pad-sm {
+  padding: var(--ohmyui-spacing-3);
+}
+.ohmyui-card--pad-md {
+  padding: var(--ohmyui-spacing-5);
+}
+.ohmyui-card--pad-lg {
+  padding: var(--ohmyui-spacing-8);
+}
+
+/* Shadows */
+.ohmyui-card--shadow-none {
+  --ohmyui-card-shadow: none;
+}
+.ohmyui-card--shadow-sm {
+  --ohmyui-card-shadow: var(--ohmyui-card-shadow-sm);
+}
+.ohmyui-card--shadow-md {
+  --ohmyui-card-shadow: var(--ohmyui-card-shadow-md);
+}
+.ohmyui-card--shadow-lg {
+  --ohmyui-card-shadow: var(--ohmyui-card-shadow-lg);
+}
+
+/* Radii */
+.ohmyui-card--radius-sm {
+  --ohmyui-card-radius: var(--ohmyui-radius-sm);
+}
+.ohmyui-card--radius-md {
+  --ohmyui-card-radius: var(--ohmyui-radius-md);
+}
+.ohmyui-card--radius-lg {
+  --ohmyui-card-radius: var(--ohmyui-radius-lg);
+}
+
+/* Stretch height */
+.ohmyui-card--stretch {
+  height: 100%;
+}
+
+/* Bordered */
+.ohmyui-card--bordered {
+  border-color: var(--ohmyui-card-border);
+}
+
+/* Accent bar */
+.ohmyui-card--accent-bar::before {
+  --ohmyui-card-accent-bar-radius: calc(
+    var(--ohmyui-card-radius) - var(--ohmyui-card-border-width)
+  );
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--ohmyui-card-accent-bar-width);
+  border-radius: var(--ohmyui-card-accent-bar-radius) 0 0
+    var(--ohmyui-card-accent-bar-radius);
+  background: var(--ohmyui-card-accent);
+}
+
+/* Clickable */
+.ohmyui-card--clickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* States */
+.ohmyui-card--hoverable:hover {
+  transform: var(--ohmyui-card-hover-transform);
+  box-shadow: var(--ohmyui-card-hover-shadow);
+}
+.ohmyui-card--hoverable.ohmyui-card--bordered:hover {
+  border-color: var(--ohmyui-card-border-hover);
+}
+.ohmyui-card--hoverable:active {
+  transform: var(--ohmyui-card-active-transform);
+  box-shadow: var(--ohmyui-card-shadow-active);
+  transition-duration: var(--ohmyui-transition-duration-instant);
+}
+.ohmyui-card--clickable:focus-visible {
+  outline: var(--ohmyui-card-focus-ring-width) solid
+    var(--ohmyui-color-primary-focus);
+  outline-offset: var(--ohmyui-card-focus-ring-offset);
+}
+
+/* Hidden note */
+.ohmyui-card__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Touch devices */
+@media (hover: none) {
+  :host {
+    --ohmyui-card-hover-transform: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-card-hover-transform: none;
+    --ohmyui-card-active-transform: none;
+  }
+}

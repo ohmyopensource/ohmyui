@@ -1,84 +1,145 @@
-import { Component, Input, OnChanges } from '@angular/core';
-import { LucideLoader, LucideImageOff } from '@lucide/angular';
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
 
-export type ImageVariant =
-  | 'flat'
-  | 'bordered'
-  | 'shadow'
-  | 'shadow-md'
-  | 'shadow-lg';
+/**
+ * @file image.ts
+ * @description ImageComponent (`ohmyui-image`): an image in a frame with an
+ * aspect ratio, a shape, a border and a shadow, a caption and a long
+ * description, that shows a spinner while it loads and a placeholder when it
+ * cannot load.
+ */
+
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+  inject,
+  signal,
+} from '@angular/core';
+import {
+  LucideDynamicIcon,
+  LucideIconData,
+  LucideImageOff,
+  LucideLoaderCircle,
+} from '@lucide/angular';
+import { OhmyuiI18n } from '../i18n/i18n';
+
+/** Shape of the frame. */
 export type ImageShape = 'square' | 'rounded' | 'circle';
-export type ImageRatio = '1/1' | '4/3' | '16/9' | '3/4' | 'auto';
+
+/** Aspect ratio of the frame; `auto` follows the image. */
+export type ImageRatio = '1/1' | '4/3' | '3/2' | '16/9' | '3/4' | 'auto';
+
+/** How the image fills the frame. */
 export type ImageFit = 'cover' | 'contain';
+
+/** Shadow of the frame. */
+export type ImageShadow = 'none' | 'sm' | 'md' | 'lg';
+
+/** Loading state of the image. */
 export type ImageState = 'loading' | 'loaded' | 'error';
 
+let nextImageId = 0;
+
+/**
+ * Image in a frame that keeps its aspect ratio while the image loads, with a
+ * spinner during loading and a placeholder when the image cannot load. The
+ * image fades in once loaded and loads lazily by default. Without `alt` the
+ * image is decorative and screen readers skip it. It fills the width of its
+ * container.
+ */
 @Component({
   selector: 'ohmyui-image',
   standalone: true,
-  imports: [LucideLoader, LucideImageOff],
+  imports: [LucideDynamicIcon],
   templateUrl: './image.html',
   styleUrl: './image.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImageComponent implements OnChanges {
-  /** Image source URL */
+  private readonly i18n = inject(OhmyuiI18n);
+
+  /** Icon of the loading state. */
+  readonly loaderIcon: LucideIconData = LucideLoaderCircle.icon;
+  /** Icon of the placeholder. */
+  readonly placeholderIcon: LucideIconData = LucideImageOff.icon;
+  /** Id of the long description. */
+  readonly descriptionId = `ohmyui-image-${++nextImageId}-description`;
+
+  /** URL of the image. */
   @Input() src = '';
-  /** Alt text — required for accessibility and SEO */
+  /** Text alternative. Empty for a decorative image. */
   @Input() alt = '';
-  /** Longer description for screen readers (maps to aria-describedby content) */
+  /** Longer description for screen readers. */
   @Input() description = '';
-  /** Caption shown below the image */
+  /** Caption below the image. */
   @Input() caption = '';
-  /** Visual style */
-  @Input() variant: ImageVariant = 'flat';
-  /** Border radius style */
+  /** Shape of the frame. */
   @Input() shape: ImageShape = 'rounded';
-  /** Aspect ratio */
+  /** Aspect ratio of the frame. */
   @Input() ratio: ImageRatio = '16/9';
-  /** Object-fit strategy */
+  /** How the image fills the frame. */
   @Input() fit: ImageFit = 'cover';
-  /** Lazy load (default true — always recommended) */
+  /** Shadow of the frame. */
+  @Input() shadow: ImageShadow = 'none';
+  /** Whether the frame has a border. */
+  @Input() bordered = false;
+  /** Whether the browser loads the image only when it nears the viewport. */
   @Input() lazy = true;
-  /** Width hint for the browser (e.g. '800px', '100%') */
+  /** Intrinsic width for the browser, such as `800`. */
   @Input() width = '';
-  /** Height hint for the browser */
+  /** Intrinsic height for the browser, such as `600`. */
   @Input() height = '';
 
-  state: ImageState = 'loading';
-  descriptionId = `ohmyui-img-desc-${Math.random().toString(36).slice(2, 7)}`;
+  /** Emits when the image has loaded. */
+  @Output() loaded = new EventEmitter<void>();
+  /** Emits when the image cannot load. */
+  @Output() failed = new EventEmitter<void>();
 
-  ngOnChanges(): void {
-    if (this.src) {
-      this.state = 'loading';
-    } else {
-      this.state = 'error';
-    }
+  /** Loading state of the image. */
+  readonly state = signal<ImageState>('error');
+
+  /** Text of the placeholder. */
+  get unavailableText(): string {
+    return this.i18n.messages().image.unavailable;
   }
 
+  /** Classes of the frame. */
+  get classes(): Record<string, boolean> {
+    return {
+      [`ohmyui-image--${this.shape}`]: true,
+      [`ohmyui-image--ratio-${this.ratio.replace('/', '-')}`]: true,
+      [`ohmyui-image--shadow-${this.shadow}`]: true,
+      [`ohmyui-image--${this.fit}`]: true,
+      [`ohmyui-image--${this.state()}`]: true,
+      'ohmyui-image--bordered': this.bordered,
+    };
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['src']) this.state.set(this.src ? 'loading' : 'error');
+  }
+
+  /** Shows the image once it has loaded. */
   onLoad(): void {
-    this.state = 'loaded';
+    this.state.set('loaded');
+    this.loaded.emit();
   }
 
+  /** Shows the placeholder when the image cannot load. */
   onError(): void {
-    this.state = 'error';
-  }
-
-  get wrapperClass(): string {
-    return [
-      'ohmyui-image',
-      `ohmyui-image--${this.variant}`,
-      `ohmyui-image--${this.shape}`,
-      `ohmyui-image--ratio-${this.ratio.replace('/', '-')}`,
-      `ohmyui-image--${this.state}`,
-    ].join(' ');
-  }
-
-  get imgClass(): string {
-    return [
-      'ohmyui-image__img',
-      `ohmyui-image__img--${this.fit}`,
-      this.state === 'loaded' ? 'ohmyui-image__img--visible' : '',
-    ]
-      .filter(Boolean)
-      .join(' ');
+    this.state.set('error');
+    this.failed.emit();
   }
 }

@@ -1,55 +1,92 @@
-@if (isVisible) {
-<div [class]="overlayClass" (click)="onOverlayClick()" aria-hidden="true"></div>
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file modal.html
+  @description Template of ModalComponent: the backdrop and the dialog with
+  header, body around the projected content, and footer, projected or with
+  confirm and cancel buttons.
+-->
+
+@if (rendered) {
+<div
+  class="ohmyui-modal__backdrop"
+  [ngClass]="backdropClasses"
+  aria-hidden="true"
+  (mousedown)="onBackdropMousedown($event)"
+  (click)="onBackdropClick()"
+></div>
 
 <div
-  class="ohmyui-modal__wrapper"
+  #container
+  class="ohmyui-modal"
+  [ngClass]="containerClasses"
+  [style.--ohmyui-modal-drawer-size]="drawerSizeValue"
+  [style.--ohmyui-modal-sheet-size]="sheetSizeValue"
   role="dialog"
   aria-modal="true"
-  [attr.aria-label]="title || 'Dialog'"
-  (keydown.tab)="onKeydownTab($event)"
+  tabindex="-1"
+  [attr.aria-label]="dialogLabel"
+  [attr.aria-labelledby]="title ? titleId : null"
+  [attr.aria-describedby]="title && subtitle ? subtitleId : null"
+  (keydown)="onKeydown($event)"
 >
-  <div #modalPanel [class]="panelClass">
-    @if (title || closable) {
-    <div class="ohmyui-modal__header">
+  @if (hasHeader) {
+  <div
+    class="ohmyui-modal__header"
+    [class.ohmyui-modal__header--bare]="!title && !subtitle"
+  >
+    <div class="ohmyui-modal__heading">
       @if (title) {
-      <h2 class="ohmyui-modal__title">{{ title }}</h2>
-      } @if (closable) {
-      <button
-        class="ohmyui-modal__close"
-        type="button"
-        aria-label="Close"
-        (click)="requestClose()"
-      >
-        <svg lucideX [size]="18" aria-hidden="true"></svg>
-      </button>
+      <h2 class="ohmyui-modal__title" [id]="titleId">{{ title }}</h2>
+      } @if (subtitle) {
+      <p class="ohmyui-modal__subtitle" [id]="subtitleId">{{ subtitle }}</p>
       }
     </div>
+    @if (showCloseButton) {
+    <button
+      class="ohmyui-modal__close"
+      type="button"
+      [attr.aria-label]="closeLabel"
+      (click)="onCloseButton()"
+    >
+      <svg [lucideIcon]="closeIcon" aria-hidden="true"></svg>
+    </button>
     }
+  </div>
+  }
 
-    <div class="ohmyui-modal__body">
-      <ng-content select="[slot=body]" />
+  <div #body class="ohmyui-modal__body">
+    <div #content class="ohmyui-modal__content">
+      <ng-content />
     </div>
+  </div>
 
-    <!-- Custom footer via slot -->
-    <div class="ohmyui-modal__footer ohmyui-modal__footer--slot">
-      <ng-content select="[slot=actions]" />
-    </div>
-
-    <!-- Predefined footer when confirmLabel is set -->
-    @if (hasFooter) {
-    <div class="ohmyui-modal__footer">
-      <ohmyui-button
-        [variant]="'cancel'"
-        size="md"
-        [label]="cancelLabel"
-        (clicked)="requestClose()"
-      />
-      <ohmyui-button
-        [variant]="confirmVariant"
-        size="md"
-        [label]="confirmLabel"
-        (clicked)="onConfirm()"
-      />
+  <div class="ohmyui-modal__footer">
+    <ng-content select="[footer]" />
+    @if (confirmLabel) {
+    <div class="ohmyui-modal__actions">
+      <span class="ohmyui-modal__action">
+        <ohmyui-button
+          variant="ghost"
+          [label]="cancelText"
+          (clicked)="onCancel()"
+        />
+      </span>
+      <span class="ohmyui-modal__action">
+        <ohmyui-button
+          [variant]="confirmVariant"
+          [label]="confirmLabel"
+          (clicked)="onConfirm()"
+        />
+      </span>
     </div>
     }
   </div>

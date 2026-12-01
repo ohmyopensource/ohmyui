@@ -1,104 +1,72 @@
-/* ─────────────────────────────────────────────
-   OhMyUI — Image
-   ───────────────────────────────────────────── */
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
 
-/* ── Base ────────────────────────────────────── */
+/**
+ * @file image.css
+ * @description Styles of ImageComponent (`ohmyui-image`): the frame with
+ * its aspect ratio, shape, border and shadow, the image that fades in, the
+ * spinner, the placeholder and the caption.
+ */
 
-.ohmyui-image {
-  position: relative;
+/* Host */
+:host {
   display: block;
+  --ohmyui-image-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-image-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-image-icon-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-image-placeholder-text: var(--ohmyui-color-text-muted);
+  --ohmyui-image-caption-color: var(--ohmyui-color-text-muted);
+  --ohmyui-image-spinner-size: var(--ohmyui-spacing-7);
+  --ohmyui-image-placeholder-icon-size: var(--ohmyui-spacing-8);
+  --ohmyui-image-duration: var(--ohmyui-transition-duration-normal);
+  --ohmyui-image-spin-duration: 0.8s;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-image-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-image-border: var(--ohmyui-color-neutral-300);
+}
+
+/* Base */
+.ohmyui-image {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-2);
   margin: 0;
+}
+
+/* Frame */
+.ohmyui-image__frame {
+  position: relative;
   overflow: hidden;
-  background-color: var(--color-neutral-100);
-  width: 100%;
-  transition:
-    box-shadow var(--transition-duration-normal)
-      var(--transition-easing-ease-out),
-    border-color var(--transition-duration-normal)
-      var(--transition-easing-ease-out);
+  aspect-ratio: var(--ohmyui-image-ratio);
+  min-height: var(--ohmyui-image-min-height, 0);
+  border: var(--ohmyui-image-border-width, 0) solid var(--ohmyui-image-border);
+  border-radius: var(--ohmyui-image-radius);
+  background: var(--ohmyui-image-bg);
+  box-shadow: var(--ohmyui-image-shadow);
 }
 
-/* ── Shapes ──────────────────────────────────── */
-
-.ohmyui-image--square {
-  border-radius: var(--radius-none);
-}
-.ohmyui-image--rounded {
-  border-radius: var(--radius-lg);
-}
-.ohmyui-image--circle {
-  border-radius: var(--radius-full);
-}
-
-/* ── Aspect ratios ───────────────────────────── */
-
-.ohmyui-image--ratio-1-1 {
-  aspect-ratio: 1 / 1;
-}
-.ohmyui-image--ratio-4-3 {
-  aspect-ratio: 4 / 3;
-}
-.ohmyui-image--ratio-16-9 {
-  aspect-ratio: 16 / 9;
-}
-.ohmyui-image--ratio-3-4 {
-  aspect-ratio: 3 / 4;
-}
-.ohmyui-image--ratio-auto {
-  aspect-ratio: auto;
-}
-
-/* ── Variants ────────────────────────────────── */
-
-.ohmyui-image--flat {
-  box-shadow: none;
-  border: none;
-}
-
-.ohmyui-image--bordered {
-  border: var(--border-width-xs) solid var(--color-neutral-200);
-  box-shadow: none;
-}
-
-.ohmyui-image--shadow {
-  box-shadow: var(--shadow-sm);
-  border: none;
-}
-
-.ohmyui-image--shadow-md {
-  box-shadow: var(--shadow-md);
-  border: none;
-}
-
-.ohmyui-image--shadow-lg {
-  box-shadow: var(--shadow-lg);
-  border: none;
-}
-
-/* ── Image element ───────────────────────────── */
-
+/* Image */
 .ohmyui-image__img {
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  transition: opacity var(--transition-duration-normal)
-    var(--transition-easing-ease-out);
+  object-fit: var(--ohmyui-image-fit);
+  opacity: var(--ohmyui-image-opacity, 0);
+  transition: opacity var(--ohmyui-image-duration)
+    var(--ohmyui-transition-easing-ease-out);
 }
 
-.ohmyui-image__img--visible {
-  opacity: 1;
-}
-
-.ohmyui-image__img--cover {
-  object-fit: cover;
-}
-.ohmyui-image__img--contain {
-  object-fit: contain;
-}
-
-/* ── Overlay (loading + error) ───────────────── */
-
+/* Overlay */
 .ohmyui-image__overlay {
   position: absolute;
   inset: 0;
@@ -106,86 +74,28 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-2);
-  background-color: var(--color-neutral-100);
-}
-
-/* ── Loading spinner ─────────────────────────── */
-
-.ohmyui-image__spinner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-neutral-400);
-}
-
-.ohmyui-image__spinner svg {
-  width: 28px;
-  height: 28px;
-  animation: ohmyui-spin var(--transition-duration-slower, 1000ms)
-    var(--transition-easing-linear) infinite;
-}
-
-@keyframes ohmyui-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ── Error placeholder ───────────────────────── */
-
-.ohmyui-image__placeholder {
-  color: var(--color-neutral-400);
-  gap: var(--spacing-2);
-}
-
-.ohmyui-image__placeholder svg {
-  width: 32px;
-  height: 32px;
-}
-
-.ohmyui-image__placeholder-text {
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-neutral-400);
-}
-
-/* ── Caption ─────────────────────────────────── */
-
-.ohmyui-image__caption {
-  display: block;
-  padding: var(--spacing-2) var(--spacing-1) 0;
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-sm);
-  color: var(--color-neutral-500);
-  line-height: var(--font-line-height-normal);
+  gap: var(--ohmyui-spacing-2);
+  padding: var(--ohmyui-spacing-2);
+  color: var(--ohmyui-image-icon-color);
   text-align: center;
-
-  /* caption lives outside the overflow:hidden figure */
-  position: relative;
-  z-index: 1;
-  background-color: transparent;
-  margin-top: var(--spacing-2);
+}
+.ohmyui-image__spinner {
+  width: var(--ohmyui-image-spinner-size);
+  height: var(--ohmyui-image-spinner-size);
+  animation: ohmyui-image-spin var(--ohmyui-image-spin-duration) linear infinite;
+}
+.ohmyui-image__placeholder svg {
+  width: var(--ohmyui-image-placeholder-icon-size);
+  height: var(--ohmyui-image-placeholder-icon-size);
+}
+.ohmyui-image__placeholder-text {
+  color: var(--ohmyui-image-placeholder-text);
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-medium);
 }
 
-/* caption needs figure to not clip it */
-.ohmyui-image:has(.ohmyui-image__caption) {
-  overflow: visible;
-}
-
-.ohmyui-image:has(.ohmyui-image__caption) .ohmyui-image__overlay,
-.ohmyui-image:has(.ohmyui-image__caption) .ohmyui-image__img {
-  /* keep media clipped, not the caption */
-  border-radius: inherit;
-}
-
-/* ── Screen reader only ──────────────────────── */
-
-.ohmyui-image__sr-only {
+/* Description */
+.ohmyui-image__description {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -197,36 +107,88 @@
   border: 0;
 }
 
-/* ════════════════════════════════════════════════
-   DARK MODE
-   ════════════════════════════════════════════════ */
+/* Caption */
+.ohmyui-image__caption {
+  color: var(--ohmyui-image-caption-color);
+  font-size: var(--ohmyui-font-size-sm);
+  line-height: var(--ohmyui-font-line-height-normal);
+  text-align: center;
+}
 
-@media (prefers-color-scheme: dark) {
-  .ohmyui-image {
-    background-color: var(--color-neutral-700);
+/* Shapes */
+.ohmyui-image--square {
+  --ohmyui-image-radius: var(--ohmyui-radius-none);
+}
+.ohmyui-image--rounded {
+  --ohmyui-image-radius: var(--ohmyui-radius-md);
+}
+.ohmyui-image--circle {
+  --ohmyui-image-radius: var(--ohmyui-radius-full);
+}
+
+/* Ratios */
+.ohmyui-image--ratio-1-1 {
+  --ohmyui-image-ratio: 1 / 1;
+}
+.ohmyui-image--ratio-4-3 {
+  --ohmyui-image-ratio: 4 / 3;
+}
+.ohmyui-image--ratio-3-2 {
+  --ohmyui-image-ratio: 3 / 2;
+}
+.ohmyui-image--ratio-16-9 {
+  --ohmyui-image-ratio: 16 / 9;
+}
+.ohmyui-image--ratio-3-4 {
+  --ohmyui-image-ratio: 3 / 4;
+}
+.ohmyui-image--ratio-auto {
+  --ohmyui-image-ratio: auto;
+  --ohmyui-image-min-height: var(--ohmyui-spacing-32);
+}
+
+/* Fits */
+.ohmyui-image--cover {
+  --ohmyui-image-fit: cover;
+}
+.ohmyui-image--contain {
+  --ohmyui-image-fit: contain;
+}
+
+/* Shadows */
+.ohmyui-image--shadow-none {
+  --ohmyui-image-shadow: none;
+}
+.ohmyui-image--shadow-sm {
+  --ohmyui-image-shadow: var(--ohmyui-shadow-sm);
+}
+.ohmyui-image--shadow-md {
+  --ohmyui-image-shadow: var(--ohmyui-shadow-md);
+}
+.ohmyui-image--shadow-lg {
+  --ohmyui-image-shadow: var(--ohmyui-shadow-lg);
+}
+
+/* States */
+.ohmyui-image--bordered {
+  --ohmyui-image-border-width: var(--ohmyui-border-width-xs);
+}
+.ohmyui-image--loaded {
+  --ohmyui-image-opacity: 1;
+  --ohmyui-image-min-height: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-image-duration: 0ms;
+    --ohmyui-image-spin-duration: 1.6s;
   }
+}
 
-  .ohmyui-image--bordered {
-    border-color: var(--color-neutral-600);
-  }
-
-  .ohmyui-image__overlay {
-    background-color: var(--color-neutral-700);
-  }
-
-  .ohmyui-image__spinner {
-    color: var(--color-neutral-500);
-  }
-
-  .ohmyui-image__placeholder {
-    color: var(--color-neutral-500);
-  }
-
-  .ohmyui-image__placeholder-text {
-    color: var(--color-neutral-500);
-  }
-
-  .ohmyui-image__caption {
-    color: var(--color-neutral-400);
+/* Animations */
+@keyframes ohmyui-image-spin {
+  to {
+    transform: rotate(360deg);
   }
 }

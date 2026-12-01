@@ -5,10 +5,413 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Versions 0.x are development releases: the public API can change from one minor
-version to the next. `@ohmyopensource/ohmyui-angular` and `@ohmyopensource/tokens`
-are released together and share one version number.
+version to the next. `@ohmyopensource/ohmyui-angular` and
+`@ohmyopensource/ohmyui-tokens` are released together and share one version
+number.
 
 ## [Unreleased]
+
+## [0.2.1] - 2026-12-01
+
+Second development release, in place of 0.2.0. No package is published to a
+registry yet. Every component of the Angular library is in the public API, the
+components write their texts in English or Italian, every CSS custom property
+has the `--ohmyui-` prefix, and the colors meet the contrast levels of
+WCAG 2.2 AA. The Angular library requires Angular 22.
+
+### Added
+
+- Card (`ohmyui-card`): a surface for grouped content in nine color variants
+  (`default`, the seven color roles and `neutral`), with `padding`, `shadow`
+  and `radius` sizes, an optional border and accent bar, and `stretchHeight`.
+  It renders a container, which acts as a button with `clickable` and emits
+  `clicked` on click, Enter and Space, an internal router link or an external
+  link. It rises on hover when it is interactive or `hoverable`, follows the
+  dark theme and `prefers-reduced-motion`, and exposes its colors, shadows and
+  measures as `--ohmyui-card-*` custom properties.
+- CardSimple (`ohmyui-card-simple`): a card with an icon tile, a title, a body
+  text and projected content, stacked vertically. Like the other card variants,
+  it takes the color, padding, shadow, border and height inputs of Card, and
+  its `title` shows no browser tooltip.
+- CardMinimal (`ohmyui-card-minimal`): a compact card with an icon tile next to
+  a title, a subtitle and projected content, for dense layouts.
+- CardStat (`ohmyui-card-stat`): a card for a single figure, with an icon
+  tile, a prefix and a suffix, a label and a trend (`CardStatTrend`). Screen
+  readers announce the direction of the trend in English or Italian.
+- CardStatus (`ohmyui-card-status`): a card for a state (`success`,
+  `warning`, `error`, `info` or `neutral`) with an accent bar, the icon of the
+  state or a custom one, a title, a description and projected content.
+- CardNav (`ohmyui-card-nav`): a navigation card with an icon tile, a title,
+  a subtitle and an arrow that moves on hover and on keyboard focus. It is a
+  button that emits `clicked`, a router link or an external link.
+- Avatar (`ohmyui-avatar`): an image of a person or an entity, with the
+  initials of the name or a user icon when there is no image or it fails to
+  load, in six sizes, three shapes and eight colors. It has an optional ring
+  that follows the shape, a presence dot (`online`, `away`, `busy`,
+  `offline`) that screen readers hear with the label, and a button mode that
+  emits `clicked`.
+- CardReview (`ohmyui-card-review`): a card for a review, with a star rating
+  that screen readers read as text, the quoted text and the reviewer
+  (`CardReviewer`) with avatar, name, detail and an optional verified mark.
+- CardTeam (`ohmyui-card-team`): a card for a member of a team
+  (`CardTeamMember`), with avatar, name, role, an optional description and
+  projected content.
+- Modal (`ohmyui-modal`): a dialog over a backdrop, centered in five widths,
+  as a drawer on one side or fullscreen, opened with `[(visible)]` or with
+  `open()`, `close()` and `toggle()`. It closes with the close button, the
+  backdrop and Escape and emits `closed` with the reason (`ModalCloseReason`);
+  a `persistent` modal stays open and shakes instead. While it is open the
+  focus stays inside and the page does not scroll; on close the focus goes
+  back where it was. The footer takes projected content or confirm and cancel
+  buttons that emit `confirmed`. Below 480px the centered modal becomes a
+  bottom sheet.
+- Skeleton (`ohmyui-skeleton`): placeholders in the shape of the content that
+  is loading (lines of text with a shorter last line, circles, rectangles,
+  buttons and badges) in four sizes and five radii, in a column or a row. They
+  animate with a shimmer, a pulse or a wave, or give way to a spinner, and
+  screen readers hear one loading message in the current language. With
+  reduced motion the shimmer and the wave become a slow pulse.
+- SkeletonIfDirective (`*ohmyuiSkeleton`): shows a skeleton template, or three
+  lines of text, while a condition is true, and the element once it turns
+  false.
+- SkeletonCard (`ohmyui-skeleton-card`), SkeletonListItem
+  (`ohmyui-skeleton-list-item`) and SkeletonStat (`ohmyui-skeleton-stat`):
+  loading placeholders in the shape of a simple card, of a row of a list with
+  an avatar and of a statistic card. Each is one status for screen readers.
+- Accordion (`ohmyui-accordion`): a list of collapsible items, each a button
+  inside a heading with a region for its panel, in eight accent colors, three
+  sizes and three radii. One or several items stay open (`multiple`),
+  `defaultOpenIndex` opens items at start, items can be disabled or carry a
+  badge, and a template can render the panels. The arrow keys, Home and End
+  move between the headers, and a closed panel is out of the tab order.
+- Toast (`ToastService`, `ohmyui-toast-container`, `ohmyui-toast-item`):
+  notifications in five variants (`success`, `error`, `warning`, `info`,
+  `neutral`) shown with `ToastService.show()` or its shortcuts in one of six
+  screen positions, with an optional title, an action and a close button. A
+  bar shows the time left; the time stops while the mouse is over the toast,
+  while it has the focus and while it is dragged, and starts again from where
+  it stopped. A swipe sideways or Escape closes a toast, which slides out
+  while its stack closes up, and each position keeps the five newest toasts.
+  Screen readers hear each new toast, errors and warnings at once.
+  `provideOhmyuiToast()` sets the default duration, position and limit.
+- AvatarProfilePanel (`ohmyui-avatar-profile-panel`): the avatar of the
+  current account (`ProfileAccount`), which opens a panel with that account,
+  the other accounts to switch to and the actions: custom actions
+  (`ProfilePanelAction`), add account, settings and sign out. The panel opens
+  on any side of the avatar (`side`) with three alignments (`align`), moves to
+  the opposite side or alignment when it does not fit (`flip`), and keeps the
+  current account next to the avatar, with its rows aligned toward it
+  (`contentAlign`). It appears in four ways (`animation`) and closes with
+  Escape, a click outside or when the focus leaves it; the arrow keys, Home
+  and End move between its rows.
+- Filter (`ohmyui-filter`): a search form with a search field, select filters
+  (`FilterSelectConfig`) and chip groups with single or multiple choice
+  (`FilterChipConfig`), the search and reset actions and the number of active
+  filters, in seven colors and three sizes. It emits the whole state
+  (`FilterState`) on search, or at every change with `live`, the search text
+  after a pause; select and chip values keep their type and an empty select is
+  `null`. `initialState` sets the filters, also after the first render.
+- Select (`ohmyui-select`): a field that opens a list of options, with the
+  same field as Input, a label, a hint, error and success messages, a search
+  that ignores case and accents, option groups (`SelectOption`), single or
+  multiple choice, a clear button and a loading state, in seven colors, three
+  appearances (`outline`, `filled`, `ghost`) and five sizes. It follows the
+  WAI-ARIA select-only combobox pattern, with the arrow keys, Home, End and
+  typed letters, and the list opens above the field when it does not fit
+  below. It works with Angular forms and `[(value)]`, and values keep their
+  type.
+- RadioGroup (`ohmyui-radio-group`): a group of native radio buttons in a
+  `fieldset` with a legend, a description for each option (`RadioOption`), a
+  hint and error or success messages, in eight colors and four sizes, vertical
+  or horizontal, as plain options or as cards (`appearance`), with the label
+  on either side. It works with Angular forms and `[(value)]`, and values keep
+  their type.
+- Switch (`ohmyui-switch`): an on/off switch built on a native checkbox with
+  `role="switch"`, with a label, an optional text for each state (`labelOn`,
+  `labelOff`), a hint and error or success messages, in eight colors and four
+  sizes, with the label on either side. It works with Angular forms and
+  `[(checked)]`.
+- Image (`ohmyui-image`): an image in a frame that keeps its aspect ratio
+  while it loads, with a shape, a border and a shadow, a caption and a long
+  description, a spinner during loading and a placeholder when the image
+  cannot load, which keeps the text alternative. It loads lazily by default,
+  fades in once loaded and emits `loaded` and `failed`.
+- Embed (`ohmyui-embed`): an external page, such as a map or a video, in an
+  iframe with a title for screen readers, in a frame with an aspect ratio or
+  a fixed height, a shape, a border and a shadow. It embeds only `http` and
+  `https` addresses, runs the page in a sandbox with six levels and asks for
+  the camera, the microphone, fullscreen and autoplay separately. It shows a
+  spinner while the page loads and a message with a link that opens the page
+  in a new tab when it cannot load, and emits `loaded` and `failed`.
+- Badge, Input, Pagination and Text expose the colors that change in the dark
+  theme as custom properties of the component, like the other components
+  already do (for example `--ohmyui-badge-ghost-text`,
+  `--ohmyui-input-select-arrow`, `--ohmyui-text-code-bg`), so they can be
+  customized for each theme.
+- `--ohmyui-font-weight-extrabold` (800) completes the font weight scale.
+- Translations of the texts that the Angular components write themselves, such
+  as the labels for screen readers and the texts of Pagination, in English and
+  Italian. The texts are in English by default;
+  `provideOhmyuiI18n({ locale: 'it' })` in the providers of the application
+  switches them to Italian, its `messages` option replaces single texts for
+  each language, and `OhmyuiI18n.setLocale()` changes the language while the
+  application runs.
+- `--ohmyui-font-size-2xs` (`0.625rem`, that is 10px) extends the font size
+  scale below `xs`.
+- Badge exposes its own measures as custom properties:
+  `--ohmyui-badge-height-xs` to `--ohmyui-badge-height-lg`,
+  `--ohmyui-badge-dot-size-xs` to `--ohmyui-badge-dot-size-lg`,
+  `--ohmyui-badge-border-width`, `--ohmyui-badge-shadow-geometry`,
+  `--ohmyui-badge-neutral-shadow`, `--ohmyui-badge-icon-size` and
+  `--ohmyui-badge-remove-icon-size`.
+- `--ohmyui-control-height-xs` to `--ohmyui-control-height-lg` (28, 34, 42 and
+  52px) give the heights of the controls, and `--ohmyui-icon-size-2xs` to
+  `--ohmyui-icon-size-xl` (from 10 to 20px, in steps of 2px) the sizes of the
+  icons inside the components.
+- Button exposes its own measures as custom properties:
+  `--ohmyui-button-border-width`, `--ohmyui-button-shadow-geometry`,
+  `--ohmyui-button-shadow-geometry-hover`,
+  `--ohmyui-button-shadow-geometry-subtle`,
+  `--ohmyui-button-focus-ring-width`, `--ohmyui-button-focus-ring-offset`,
+  `--ohmyui-button-ripple-color`, `--ohmyui-button-ripple-color-subtle` and
+  `--ohmyui-button-spinner-duration`.
+- `--ohmyui-typescale-*` give each style of Text, from `display` to
+  `blockquote`, its size range (`size-min` and `size-max`, or `size` for
+  `code`, relative to the surrounding text), weight, line height and letter
+  spacing, so that every platform can share the same type scale.
+- Text exposes `--ohmyui-text-gradient-start`, `--ohmyui-text-gradient-end`,
+  `--ohmyui-text-underline-offset` and `--ohmyui-text-blockquote-border-width`.
+- Tabs has an `ariaLabel` input for the label of the tab list, which
+  otherwise is the generic label of the current language, and exposes
+  `--ohmyui-tabs-border-width`, `--ohmyui-tabs-line-border-width`,
+  `--ohmyui-tabs-underline-border-width`, `--ohmyui-tabs-indicator-height`,
+  `--ohmyui-tabs-indicator-radius`, `--ohmyui-tabs-shadow-geometry` and
+  `--ohmyui-tabs-pill-badge-active-bg`.
+- Pagination exposes `--ohmyui-pagination-border-width`,
+  `--ohmyui-pagination-shadow-geometry` and
+  `--ohmyui-pagination-focus-ring-width`.
+- Link exposes `--ohmyui-link-icon-size`.
+- Email exposes `--ohmyui-email-icon-size`.
+- Checkbox exposes `--ohmyui-checkbox-border-width`,
+  `--ohmyui-checkbox-box-size-xs` to `--ohmyui-checkbox-box-size-lg` and the
+  colors of the empty box: `--ohmyui-checkbox-box-border`,
+  `--ohmyui-checkbox-box-border-hover` and `--ohmyui-checkbox-box-bg`.
+- Input exposes `--ohmyui-input-border-width`,
+  `--ohmyui-input-focus-ring-width` and `--ohmyui-input-textarea-min-height`.
+- Button, Pagination and Tabs follow `prefers-reduced-motion: reduce`: Button
+  and Pagination do not move on hover and press, Button has no ripple and no
+  entrance animation for the succeeded state, and the indicator of the
+  `underline` tabs changes without growing. Color, shadow and opacity
+  transitions and the loading spinner stay.
+- Button exposes `--ohmyui-button-hover-transform`,
+  `--ohmyui-button-hover-transform-subtle` and
+  `--ohmyui-button-active-transform`, and Pagination exposes
+  `--ohmyui-pagination-hover-transform` and
+  `--ohmyui-pagination-active-transform`.
+- Semantic color tokens that meet the contrast levels of WCAG 2.2 AA in the
+  light and in the dark theme: `--ohmyui-color-<role>-strong`, for colored
+  text, icons and small controls on neutral surfaces (at least 4.5:1), and
+  `--ohmyui-color-<role>-on-strong`, for content on a `strong` fill, for the
+  seven color roles; `--ohmyui-color-border-control` (at least 3:1) and
+  `--ohmyui-color-border-control-hover`, for the borders of form controls.
+- `--ohmyui-control-target-min` (24px): the minimum size of a pointer target
+  in WCAG 2.2 AA.
+- Card: a link that opens a new tab (`target="_blank"`) ends with a note for
+  screen readers, hidden on screen: "(opens in a new tab)" in the current
+  language. CardMinimal, CardSimple and CardNav have it too.
+- Modal: when the content is taller than the body, the body takes the focus
+  with Tab, so the keyboard can scroll it. The projected content is inside
+  `.ohmyui-modal__content`.
+- Storybook of the Angular library: a theme selector in the toolbar shows
+  every story in the light or in the dark theme, and the Accessibility panel
+  checks the open story with axe.
+- CI: every story of the Angular Storybook is checked with axe against WCAG
+  2.2 AA and the axe best practices, in the light and in the dark theme. The
+  check runs locally with `pnpm nx run ohmyui-angular:a11y` and needs Google
+  Chrome.
+
+### Changed
+
+- The Angular library requires Angular 22: its peer dependencies on
+  `@angular/common`, `@angular/core`, `@angular/forms` and `@angular/router`
+  are `^22.0.0` (were `^21.0.0 || ^22.0.0`), and it is built with Angular 22
+  and TypeScript 6.0.
+- The tokens package is renamed from `@ohmyopensource/tokens` to
+  `@ohmyopensource/ohmyui-tokens`, following the package names of the other
+  OhMyOpenSource! libraries, and moves to `packages/ohmyui-tokens`.
+- Every CSS custom property has the `--ohmyui-` prefix, so it cannot collide
+  with the variables of other libraries in the same page: the design tokens
+  (`--color-primary-300` becomes `--ohmyui-color-primary-300`) and the custom
+  properties declared by the components, which take the name of the component
+  (`--btn-*` becomes `--ohmyui-button-*`, `--pagination-btn-*` becomes
+  `--ohmyui-pagination-button-*`).
+- The two radius scales are merged into one, `--ohmyui-radius-*`: `none` (0),
+  `xs` (4px), `sm` (6px), `md` (10px), `lg` (16px), `xl` (24px) and `full`.
+  `--border-radius-*` and `--radius-*` no longer exist.
+- The font size tokens, from `--ohmyui-font-size-xs` to
+  `--ohmyui-font-size-6xl`, are in `rem` instead of `px`, so text follows the
+  font size set in the browser. With the default root font size of 16px the
+  sizes do not change (`xs` is `0.6875rem`, that is 11px).
+- Badge, Email, Input, Link, Pagination and Tabs write their own texts in
+  English by default instead of Italian: the labels for screen readers, the
+  placeholder of the select of Input and the texts of Pagination. The
+  `selectPlaceholder` input of Input is empty by default, so the text of the
+  current language is used.
+- `--ohmyui-font-family-mono` is the monospace font of the operating system
+  (`ui-monospace`, SF Mono, Menlo, Consolas or Liberation Mono, with
+  `monospace` as the last fallback) instead of JetBrains Mono, which the
+  package does not bundle.
+- Badge takes its font sizes from the type scale: 10px (`2xs`), 11px (`xs`),
+  13px (`sm`) and 15px (`md`) for the sizes `xs`, `sm`, `md` and `lg`, instead
+  of 9.6, 11.2, 12 and 13.6px. Padding and spacing follow, as they are
+  proportional to the text. The shadow of the `neutral` variant uses
+  `--ohmyui-color-ghost-shadow`, so it is slightly lighter in the light theme
+  and follows the dark theme.
+- Badge sizes its icons in proportion to the text: `1em` for the icon and
+  `0.85em` for the remove icon. The icons of the sizes `md` and `lg` are 13
+  and 15px instead of 12 and 14px, and the remove icons stay within a pixel of
+  their previous size.
+- Button takes its font sizes from the type scale: 11px (`xs`), 13px (`sm`),
+  15px (`md`) and 17px (`lg`) for the sizes of the same name, instead of 11.2,
+  12.8, 14.4 and 16px. On screens up to 480px wide the text no longer shrinks
+  (`md` and `lg` were 13.6 and 15.2px there), and only the padding does.
+  Padding and spacing follow the text; the heights do not change. The ripple
+  lasts 500ms instead of 550ms, and the press feedback 50ms instead of 80ms.
+- Tabs takes its font sizes from the type scale: 13, 15 and 17px for `sm`,
+  `md` and `lg`, instead of 12.48, 14 and 16px. The padding follows the text,
+  so the tabs are 1 to 2.5px taller.
+- Pagination takes its font sizes from the type scale: 11, 13, 15 and 17px
+  for `xs` to `lg`, instead of 11.2, 12.8, 14 and 16px, and 13px for its labels
+  and texts, instead of 12.8 or 13.6px (13.12px on screens up to 768px wide).
+  The gaps take the nearest step of the spacing scale, for example 6px instead
+  of 6.4px.
+- Link takes its font sizes from the type scale: 13, 15 and 17px for `sm`,
+  `md` and `lg`, instead of 12, 14 and 16px, and sizes its icon in proportion
+  to the text (`0.875em`).
+- Email takes its font sizes from the type scale: 13, 15 and 17px for `sm`,
+  `md` and `lg`, instead of 12, 14 and 16px, and sizes its icon as the text
+  (`1em`), so the icon grows with it by 1px.
+- Checkbox takes its font sizes from the type scale: 11, 13, 15 and 17px for
+  the label of the sizes `xs` to `lg`, instead of 12, 12.8, 14 and 16px, and
+  13px for the description and the error, instead of 12.8px. CheckboxGroup has
+  a 15px legend and a 13px description and error, instead of 14 and 12.8px.
+  The error state of Checkbox has the class `ohmyui-checkbox--invalid`:
+  `ohmyui-checkbox--error` is now only the class of the `error` variant.
+- Input takes its heights from `--ohmyui-control-height-*` and its font sizes
+  from the type scale: 13, 15 and 17px for `sm`, `md` and `lg`, instead of
+  12.8, 14 and 16px, and 13px for the label, the prefix, the suffix and the
+  hint, instead of 13.12 or 12px. The validation state has the classes
+  `ohmyui-input-wrapper__field--invalid` and
+  `ohmyui-input-wrapper__field--valid`: `--error` and `--success` are now only
+  the classes of the variants.
+- Colors follow the contrast levels of WCAG 2.2 AA in the light and in the
+  dark theme, so automated audits such as Lighthouse and axe report no
+  contrast issue:
+  - colored text uses the `strong` tokens: links, email links, Text colors and
+    gradients, messages and required marks of the form controls, outline and
+    flat Button and Badge, active Tabs, Accordion titles, minimal Pagination,
+    the trend of CardStat, the stars and the verified mark of CardReview, the
+    arrow of CardNav, the accents of Toast and the presence dots of Avatar;
+  - `--ohmyui-color-text-subtle` is `#686f80` in the light theme and `#9097a5`
+    in the dark theme instead of `--ohmyui-color-neutral-400`; hints,
+    placeholders, captions, overlines and the icons of Input, Select, Filter,
+    Image and Embed use it;
+  - Checkbox, RadioGroup, Switch, Input, Select, Filter and the page size
+    select of Pagination have borders of `--ohmyui-color-border-control`, and
+    a checked Checkbox, RadioGroup or Switch is filled with the `strong` color
+    of its variant, with the check mark, the dot or the thumb in the
+    `on-strong` color;
+  - the focus colors `--ohmyui-color-<role>-focus` and
+    `--ohmyui-color-ghost-focus` are stronger, so focus rings reach 3:1 against
+    the background, and `--ohmyui-color-outline-*` and `--ohmyui-color-flat-*`
+    use the primary `strong` and focus colors;
+  - in the dark theme the `code` variant of Text has a dark background.
+- Components pass the axe checks of WCAG 2.2 AA and of the axe best practices:
+  - Pagination: each page button is inside an item of the page list
+    (`.ohmyui-pagination__item`), instead of being the item itself;
+  - Avatar draws its initials with the style, from the `data-initials`
+    attribute of `.ohmyui-avatar__initials`, so they are part of the picture
+    and not of the accessible name, and AvatarProfilePanel hides the avatar
+    inside its button, which has its own label;
+  - Tabs: a tab is named by its text, badge included, instead of an
+    `aria-label` with the label only;
+  - Badge: with `ariaLabel` the badge is an image (`role="img"`) named by it;
+    without `ariaLabel` and not removable, it has no `aria-label` and screen
+    readers read its text;
+  - Email: with a `label`, the accessible label starts with it, as in "Contact
+    support, send an email to support@example.com", instead of "Send an email
+    to support@example.com";
+  - Toast: the stacks of the positions in use are inside one region named
+    "Notifications" (`.ohmyui-toast-container__region`), instead of one
+    region each;
+  - the clear buttons of Filter, Select and Input and the password button of
+    Input are at least 24px wide and high, with the icon in the same place.
+
+### Removed
+
+- The `iconSize` getters of Button, Checkbox, Email, Input, Link, Pagination
+  and Tabs and the `iconSize` and `closeSize` getters of Badge: the icons take
+  their size from the styles of the components.
+
+### Fixed
+
+- Text: in the dark theme, the `code` variant with the `gradient` option shows
+  the gradient, as in the light theme. Before, the dark background of the
+  variant covered it.
+- The focus shadows `--ohmyui-shadow-focus-primary`,
+  `--ohmyui-shadow-focus-error` and `--ohmyui-shadow-focus-success` use the
+  focus colors of the semantic tokens (`--ohmyui-color-primary-focus`,
+  `--ohmyui-color-error-focus` and `--ohmyui-color-success-focus`), also in the
+  dark theme. Before, they kept the colors of an earlier palette.
+- Dark theme: the semantic tokens that point to the palette, such as
+  `--ohmyui-color-text-default` and `--ohmyui-color-border-default`, take the
+  dark value also when the `dark-theme` class is on an element other than the
+  root, such as `<body>`. Before, they kept the light value there: for example,
+  the labels of Checkbox stayed dark on the dark background.
+- Button turns off the hover lift on devices that cannot hover, such as phones
+  and tablets, instead of on screens up to 480px wide. Before, a tap on a
+  wider touch screen left the button lifted, and a narrow desktop window lost
+  the effect.
+- Text with `gradient` and the color `warning`, `error` or `info` fills the
+  text with the gradient of that color instead of the primary one.
+- Badge shows the status dot next to the text (`dot`) at the size of the
+  badge: 5, 6, 7 and 8px for the sizes `xs` to `lg`. Before, the dot had no
+  size and did not show.
+- Tabs colors the active tab with every variant in every style. Before, the
+  indicator of `line` and `underline` was always primary, the text of
+  `underline` ignored `tertiary`, the badge of `line` ignored `tertiary` and
+  `warning`, and the badge of `card` was always primary. The hover colors of
+  the inactive tabs, which never applied, now apply.
+- Pagination: the page size select of the sizes `md` and `lg` takes the font
+  size of its label instead of the default size of the browser.
+- Checkbox: the `error` variant colors the checked box. Before, the class of
+  the error state replaced the class of the variant, and the box stayed gray.
+  The description and the error line up with the box of every size, instead
+  of the box of `md`, and the box keeps its color on hover when it is checked
+  or in the error state.
+- Input: the `success` and `error` variants color the field only when it has
+  the focus, like the other variants. Before, the field looked validated. A
+  field with an error or a success message keeps its border color on hover.
+- Pagination: on touch devices the buttons do not stay raised after a tap,
+  like Button.
+
+### Known issues
+
+- `@ohmyopensource/ohmyui-angular` does not declare its dependency on
+  `@ohmyopensource/ohmyui-tokens`, whose stylesheets define the custom
+  properties that the components read.
+- The Dart output of the tokens, `build/dart/tokens.dart`, is not usable yet:
+  the dimensions in pixels are multiplied by 16, the values in `em` are
+  converted as if they were in `rem`, and the font families and shadows are not
+  valid Dart.
+- The React and Flutter packages have only Button and Badge, and are not part
+  of the release. The Flutter tokens are written by hand with an earlier
+  palette, not generated from the token sources.
+
+## [0.2.0] - 2026-12-01 [YANKED]
+
+Tagged on the commit of 0.1.0 by mistake, so it contains the same code as
+0.1.0. The changes planned for 0.2.0 are released in 0.2.1.
 
 ## [0.1.0] - 2026-11-24
 
@@ -71,5 +474,7 @@ repository, never released, were under the GNU Affero General Public License
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
-[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.1
+[0.2.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.1.0

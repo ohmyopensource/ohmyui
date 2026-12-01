@@ -1,0 +1,121 @@
+{
+  "color": {
+    "primary": {
+      "light": { "value": "{color.primary.300}", "type": "color" },
+      "dark": { "value": "{color.primary.600}", "type": "color" },
+      "strong": { "value": "{color.primary.700}", "type": "color" },
+      "on-strong": { "value": "{color.neutral.0}", "type": "color" },
+      "text": { "value": "#1a3a4a", "type": "color" },
+      "shadow": { "value": "rgba(91, 168, 212, 0.35)", "type": "color" },
+      "focus": { "value": "rgba(22, 104, 151, 0.75)", "type": "color" }
+    },
+    "secondary": {
+      "light": { "value": "{color.secondary.300}", "type": "color" },
+      "dark": { "value": "{color.secondary.600}", "type": "color" },
+      "strong": { "value": "{color.secondary.700}", "type": "color" },
+      "on-strong": { "value": "{color.neutral.0}", "type": "color" },
+      "text": { "value": "#2a1a4a", "type": "color" },
+      "shadow": { "value": "rgba(155, 130, 212, 0.35)", "type": "color" },
+      "focus": { "value": "rgba(66, 33, 140, 0.75)", "type": "color" }
+    },
+    "tertiary": {
+      "light": { "value": "{color.tertiary.300}", "type": "color" },
+      "dark": { "value": "{color.tertiary.600}", "type": "color" },
+      "strong": { "value": "{color.tertiary.700}", "type": "color" },
+      "on-strong": { "value": "{color.neutral.0}", "type": "color" },
+      "text": { "value": "#4a1a2a", "type": "color" },
+      "shadow": { "value": "rgba(212, 122, 155, 0.35)", "type": "color" },
+      "focus": { "value": "rgba(140, 33, 72, 0.75)", "type": "color" }
+    },
+    "success": {
+      "light": { "value": "{color.success.300}", "type": "color" },
+      "dark": { "value": "{color.success.600}", "type": "color" },
+      "strong": { "value": "{color.success.800}", "type": "color" },
+      "on-strong": { "value": "{color.neutral.0}", "type": "color" },
+      "text": { "value": "#1a4a30", "type": "color" },
+      "shadow": { "value": "rgba(93, 196, 144, 0.35)", "type": "color" },
+      "focus": { "value": "rgba(19, 103, 61, 0.75)", "type": "color" }
+    },
+    "warning": {
+      "light": { "value": "{color.warning.300}", "type": "color" },
+      "dark": { "value": "{color.warning.600}", "type": "color" },
+      "strong": { "value": "{color.warning.800}", "type": "color" },
+      "on-strong": { "value": "{color.neutral.0}", "type": "color" },
+      "text": { "value": "#4a2e00", "type": "color" },
+      "shadow": { "value": "rgba(212, 168, 74, 0.35)", "type": "color" },
+      "focus": { "value": "rgba(107, 78, 16, 0.75)", "type": "color" }
+    },
+    "error": {
+      "light": { "value": "{color.error.300}", "type": "color" },
+      "dark": { "value": "{color.error.600}", "type": "color" },
+      "strong": { "value": "{color.error.700}", "type": "color" },
+      "on-strong": { "value": "{color.neutral.0}", "type": "color" },
+      "text": { "value": "#4a1010", "type": "color" },
+      "shadow": { "value": "rgba(212, 92, 92, 0.35)", "type": "color" },
+      "focus": { "value": "rgba(146, 27, 27, 0.75)", "type": "color" }
+    },
+    "info": {
+      "light": { "value": "{color.info.300}", "type": "color" },
+      "dark": { "value": "{color.info.600}", "type": "color" },
+      "strong": { "value": "{color.info.700}", "type": "color" },
+      "on-strong": { "value": "{color.neutral.0}", "type": "color" },
+      "text": { "value": "#1a2a4a", "type": "color" },
+      "shadow": { "value": "rgba(92, 124, 212, 0.35)", "type": "color" },
+      "focus": { "value": "rgba(27, 59, 146, 0.75)", "type": "color" }
+    },
+    "ghost": {
+      "text": { "value": "{color.neutral.500}", "type": "color" },
+      "border": { "value": "{color.neutral.300}", "type": "color" },
+      "hover-bg": { "value": "rgba(100, 110, 130, 0.08)", "type": "color" },
+      "shadow": { "value": "rgba(100, 110, 130, 0.12)", "type": "color" },
+      "focus": { "value": "rgba(85, 94, 110, 0.75)", "type": "color" }
+    },
+    "outline": {
+      "text": { "value": "{color.primary.strong}", "type": "color" },
+      "border": { "value": "{color.primary.strong}", "type": "color" },
+      "hover-bg": { "value": "rgba(91, 168, 212, 0.08)", "type": "color" },
+      "shadow": { "value": "rgba(91, 168, 212, 0.2)", "type": "color" },
+      "focus": { "value": "{color.primary.focus}", "type": "color" }
+    },
+    "flat": {
+      "text": { "value": "{color.primary.strong}", "type": "color" },
+      "hover-bg": { "value": "rgba(91, 168, 212, 0.08)", "type": "color" },
+      "focus": { "value": "{color.primary.focus}", "type": "color" }
+    },
+    "disabled": {
+      "g1": { "value": "{color.neutral.200}", "type": "color" },
+      "g2": { "value": "{color.neutral.300}", "type": "color" },
+      "text": { "value": "{color.neutral.400}", "type": "color" }
+    },
+    "text": {
+      "default": { "value": "{color.neutral.900}", "type": "color" },
+      "muted": { "value": "{color.neutral.500}", "type": "color" },
+      "subtle": { "value": "#686f80", "type": "color" },
+      "inverse": { "value": "{color.neutral.0}", "type": "color" }
+    },
+    "surface": {
+      "default": { "value": "{color.neutral.100}", "type": "color" },
+      "subtle": { "value": "{color.neutral.50}", "type": "color" }
+    },
+    "border": {
+      "default": { "value": "{color.neutral.200}", "type": "color" },
+      "strong": { "value": "{color.neutral.300}", "type": "color" },
+      "control": { "value": "#868d9d", "type": "color" },
+      "control-hover": { "value": "{color.neutral.500}", "type": "color" }
+    }
+  },
+  "shadow": {
+    "focus-primary": {
+      "value": "0 0 0 3px {color.primary.focus}",
+      "type": "shadow"
+    },
+    "focus-error": {
+      "value": "0 0 0 3px {color.error.focus}",
+      "type": "shadow"
+    },
+    "focus-success": {
+      "value": "0 0 0 3px {color.success.focus}",
+      "type": "shadow"
+    }
+  }
+}

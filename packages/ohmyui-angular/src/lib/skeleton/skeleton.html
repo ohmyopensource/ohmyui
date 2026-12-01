@@ -1,0 +1,39 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file skeleton.html
+  @description Template of SkeletonComponent: a status region with the loading
+  message for screen readers and the placeholders or the spinner.
+-->
+
+<div
+  class="ohmyui-skeleton"
+  [ngClass]="classes"
+  [style.gap]="gap || null"
+  role="status"
+>
+  <span class="ohmyui-skeleton__label">{{ label }}</span>
+  @if (isSpinner) {
+  <span
+    class="ohmyui-skeleton__spinner"
+    aria-hidden="true"
+    [style.width]="itemWidth(0)"
+    [style.height]="itemHeight"
+  ></span>
+  } @else { @for (item of items; track item) {
+  <span
+    class="ohmyui-skeleton__item"
+    aria-hidden="true"
+    [style.width]="itemWidth(item)"
+    [style.height]="itemHeight"
+  ></span>
+  } }
+</div>

@@ -1,236 +1,348 @@
-/* ─────────────────────────────────────────────
-   OhMyUI — Toast Item
-   ───────────────────────────────────────────── */
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
 
+/**
+ * @file toast-item.css
+ * @description Styles of ToastItemComponent (`ohmyui-toast-item`): the toast
+ * in five variants, tinted with the color of its variant, with the icon, the
+ * title and the message, the action, the close button and the bar of the
+ * time left, which stops with the time. The toast slides in from the side of
+ * its stack, rises on hover, follows a drag and leaves with a slide while its
+ * row closes up. With reduced motion only the time bar moves.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-toast-surface: var(--ohmyui-color-neutral-0);
+  --ohmyui-toast-tint-mix: 25%;
+  --ohmyui-toast-success-tint: var(--ohmyui-color-success-light);
+  --ohmyui-toast-success-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-toast-error-tint: var(--ohmyui-color-error-light);
+  --ohmyui-toast-error-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-toast-warning-tint: var(--ohmyui-color-warning-light);
+  --ohmyui-toast-warning-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-toast-info-tint: var(--ohmyui-color-info-light);
+  --ohmyui-toast-info-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-toast-neutral-tint: var(--ohmyui-color-neutral-100);
+  --ohmyui-toast-neutral-accent: var(--ohmyui-color-neutral-300);
+  --ohmyui-toast-neutral-bar: var(--ohmyui-color-neutral-400);
+  --ohmyui-toast-neutral-text: var(--ohmyui-color-neutral-600);
+  --ohmyui-toast-border-width: 1.5px;
+  --ohmyui-toast-radius: var(--ohmyui-radius-md);
+  --ohmyui-toast-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.12), 0 1px 6px rgba(0, 0, 0, 0.06);
+  --ohmyui-toast-shadow-hover:
+    0 8px 30px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --ohmyui-toast-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-toast-close-size: var(--ohmyui-spacing-6);
+  --ohmyui-toast-close-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-toast-close-opacity: 0.7;
+  --ohmyui-toast-close-hover-bg: rgba(0, 0, 0, 0.08);
+  --ohmyui-toast-action-opacity: 0.85;
+  --ohmyui-toast-action-underline-offset: 2px;
+  --ohmyui-toast-progress-height: 3px;
+  --ohmyui-toast-progress-track: rgba(0, 0, 0, 0.08);
+  --ohmyui-toast-focus-ring-width: 2px;
+  --ohmyui-toast-focus-ring-offset: 2px;
+  --ohmyui-toast-duration: var(--ohmyui-transition-duration-normal);
+  --ohmyui-toast-hover-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-toast-collapse-delay: var(--ohmyui-transition-duration-fast);
+  --ohmyui-toast-easing: var(--ohmyui-transition-easing-ease-in-out);
+  --ohmyui-toast-enter-scale: 0.97;
+  --ohmyui-toast-hover-lift: -1px;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-toast-surface: var(--ohmyui-color-neutral-100);
+  --ohmyui-toast-success-tint: var(--ohmyui-color-success-dark);
+  --ohmyui-toast-error-tint: var(--ohmyui-color-error-dark);
+  --ohmyui-toast-warning-tint: var(--ohmyui-color-warning-dark);
+  --ohmyui-toast-info-tint: var(--ohmyui-color-info-dark);
+  --ohmyui-toast-neutral-tint: var(--ohmyui-color-neutral-200);
+  --ohmyui-toast-neutral-accent: var(--ohmyui-color-neutral-400);
+  --ohmyui-toast-neutral-bar: var(--ohmyui-color-neutral-500);
+  --ohmyui-toast-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.35), 0 1px 6px rgba(0, 0, 0, 0.2);
+  --ohmyui-toast-shadow-hover:
+    0 8px 30px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --ohmyui-toast-close-hover-bg: rgba(255, 255, 255, 0.12);
+  --ohmyui-toast-progress-track: rgba(255, 255, 255, 0.1);
+}
+
+/* Row */
+.ohmyui-toast-item {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--ohmyui-toast-duration)
+    var(--ohmyui-toast-easing) var(--ohmyui-toast-collapse-delay);
+}
+.ohmyui-toast-item__clip {
+  min-height: 0;
+}
+
+/* Base */
 .ohmyui-toast {
   position: relative;
+  box-sizing: border-box;
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-3);
-  width: 360px;
-  max-width: calc(100vw - var(--spacing-8));
-  padding: var(--spacing-3-5) var(--spacing-4);
-  padding-bottom: calc(var(--spacing-3-5) + 4px); /* space for progress bar */
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  gap: var(--ohmyui-spacing-2-5);
+  margin-block: calc(var(--ohmyui-toast-gap, var(--ohmyui-spacing-2)) / 2);
+  padding: var(--ohmyui-spacing-3-5) var(--ohmyui-spacing-4)
+    var(--ohmyui-spacing-5);
   overflow: hidden;
-  font-family: var(--font-family-body);
-  pointer-events: all;
+  border: var(--ohmyui-toast-border-width) solid var(--ohmyui-toast-accent);
+  border-radius: var(--ohmyui-toast-radius);
+  background: linear-gradient(
+    135deg,
+    var(--ohmyui-toast-tint),
+    color-mix(
+      in srgb,
+      var(--ohmyui-toast-tint) var(--ohmyui-toast-tint-mix),
+      var(--ohmyui-toast-surface)
+    )
+  );
+  color: var(--ohmyui-toast-text);
+  box-shadow: var(--ohmyui-toast-shadow);
+  font-family: var(--ohmyui-font-family-body);
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+  animation: ohmyui-toast-enter var(--ohmyui-toast-duration)
+    var(--ohmyui-toast-easing);
+  transition:
+    box-shadow var(--ohmyui-toast-hover-duration) var(--ohmyui-toast-easing),
+    transform var(--ohmyui-toast-hover-duration) var(--ohmyui-toast-easing),
+    translate var(--ohmyui-toast-duration) var(--ohmyui-toast-easing),
+    opacity var(--ohmyui-toast-duration) var(--ohmyui-toast-easing);
 }
 
-/* ── Animations ──────────────────────────────── */
-
-.ohmyui-toast--in {
-  animation: ohmyui-toast-in 320ms var(--transition-easing-spring) forwards;
-}
-
-.ohmyui-toast--out {
-  animation: ohmyui-toast-out 300ms var(--transition-easing-ease-in) forwards;
-}
-
-@keyframes ohmyui-toast-in {
-  from {
-    opacity: 0;
-    transform: translateX(24px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-}
-
-@keyframes ohmyui-toast-out {
-  from {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    max-height: 200px;
-    margin-bottom: var(--spacing-2);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(24px) scale(0.96);
-    max-height: 0;
-    margin-bottom: 0;
-    padding: 0;
-  }
-}
-
-/* ── Type variants ───────────────────────────── */
-
-.ohmyui-toast--success {
-  background-color: var(--color-neutral-0);
-  border-left: 4px solid var(--color-success-500);
-  color: var(--color-neutral-800);
-}
-.ohmyui-toast--success .ohmyui-toast__icon {
-  color: var(--color-success-600);
-}
-.ohmyui-toast--success .ohmyui-toast__progress-bar {
-  background-color: var(--color-success-500);
-}
-
-.ohmyui-toast--error {
-  background-color: var(--color-neutral-0);
-  border-left: 4px solid var(--color-error-500);
-  color: var(--color-neutral-800);
-}
-.ohmyui-toast--error .ohmyui-toast__icon {
-  color: var(--color-error-500);
-}
-.ohmyui-toast--error .ohmyui-toast__progress-bar {
-  background-color: var(--color-error-500);
-}
-
-.ohmyui-toast--warning {
-  background-color: var(--color-neutral-0);
-  border-left: 4px solid var(--color-warning-500);
-  color: var(--color-neutral-800);
-}
-.ohmyui-toast--warning .ohmyui-toast__icon {
-  color: var(--color-warning-600);
-}
-.ohmyui-toast--warning .ohmyui-toast__progress-bar {
-  background-color: var(--color-warning-500);
-}
-
-.ohmyui-toast--info {
-  background-color: var(--color-neutral-0);
-  border-left: 4px solid var(--color-teal-600);
-  color: var(--color-neutral-800);
-}
-.ohmyui-toast--info .ohmyui-toast__icon {
-  color: var(--color-teal-600);
-}
-.ohmyui-toast--info .ohmyui-toast__progress-bar {
-  background-color: var(--color-teal-600);
-}
-
-.ohmyui-toast--neutral {
-  background-color: var(--color-neutral-0);
-  border-left: 4px solid var(--color-neutral-400);
-  color: var(--color-neutral-800);
-}
-.ohmyui-toast--neutral .ohmyui-toast__icon {
-  color: var(--color-neutral-500);
-}
-.ohmyui-toast--neutral .ohmyui-toast__progress-bar {
-  background-color: var(--color-neutral-400);
-}
-
-/* ── Icon ────────────────────────────────────── */
-
+/* Icon */
 .ohmyui-toast__icon {
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  margin-top: 1px;
+  align-items: center;
 }
-
 .ohmyui-toast__icon svg {
-  width: 20px;
-  height: 20px;
+  width: var(--ohmyui-toast-icon-size);
+  height: var(--ohmyui-toast-icon-size);
 }
 
-.ohmyui-toast__close svg {
-  width: 16px;
-  height: 16px;
-}
-
-/* ── Content ─────────────────────────────────── */
-
+/* Content */
 .ohmyui-toast__content {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ohmyui-spacing-0-5);
   min-width: 0;
 }
-
 .ohmyui-toast__title {
   margin: 0;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--font-line-height-tight);
-  color: inherit;
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-bold);
+  line-height: var(--ohmyui-font-line-height-tight);
+  overflow-wrap: anywhere;
 }
-
 .ohmyui-toast__message {
-  margin: var(--spacing-0-5) 0 0;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--font-line-height-normal);
-  color: var(--color-neutral-600);
+  margin: 0;
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-regular);
+  line-height: var(--ohmyui-font-line-height-snug);
+  overflow-wrap: anywhere;
 }
 
-/* ── Close button ────────────────────────────── */
+/* Action */
+.ohmyui-toast__action {
+  margin-top: var(--ohmyui-spacing-1-5);
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-xs);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-bold);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: var(--ohmyui-toast-action-underline-offset);
+  opacity: var(--ohmyui-toast-action-opacity);
+  cursor: pointer;
+  transition: opacity var(--ohmyui-toast-hover-duration)
+    var(--ohmyui-toast-easing);
+}
 
+/* Close button */
 .ohmyui-toast__close {
-  display: inline-flex;
+  display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
+  width: var(--ohmyui-toast-close-size);
+  height: var(--ohmyui-toast-close-size);
+  margin-block-start: calc(-1 * var(--ohmyui-spacing-1));
+  margin-inline-end: calc(-1 * var(--ohmyui-spacing-1));
+  padding: 0;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--ohmyui-radius-xs);
   background: transparent;
-  color: var(--color-neutral-400);
+  color: inherit;
+  opacity: var(--ohmyui-toast-close-opacity);
   cursor: pointer;
   transition:
-    background-color var(--transition-duration-fast)
-      var(--transition-easing-ease-out),
-    color var(--transition-duration-fast) var(--transition-easing-ease-out);
+    opacity var(--ohmyui-toast-hover-duration) var(--ohmyui-toast-easing),
+    background-color var(--ohmyui-toast-hover-duration)
+      var(--ohmyui-toast-easing);
+}
+.ohmyui-toast__close svg {
+  width: var(--ohmyui-toast-close-icon-size);
+  height: var(--ohmyui-toast-close-icon-size);
 }
 
-.ohmyui-toast__close:hover {
-  background-color: var(--color-neutral-100);
-  color: var(--color-neutral-700);
-}
-
-.ohmyui-toast__close:focus-visible {
-  outline: none;
-  box-shadow: var(--shadow-focus-primary);
-}
-
-/* ── Progress bar ────────────────────────────── */
-
+/* Time bar */
 .ohmyui-toast__progress {
   position: absolute;
+  inset-inline: 0;
   bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background-color: var(--color-neutral-100);
+  height: var(--ohmyui-toast-progress-height);
+  background: var(--ohmyui-toast-progress-track);
 }
-
 .ohmyui-toast__progress-bar {
   height: 100%;
-  transition: width 50ms linear;
-  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  background: var(--ohmyui-toast-bar, var(--ohmyui-toast-accent));
+  transform-origin: left center;
+  animation: ohmyui-toast-progress linear both;
 }
 
-/* ════════════════════════════════════════════════
-   DARK MODE
-   ════════════════════════════════════════════════ */
+/* Variants */
+.ohmyui-toast--success {
+  --ohmyui-toast-tint: var(--ohmyui-toast-success-tint);
+  --ohmyui-toast-accent: var(--ohmyui-toast-success-accent);
+  --ohmyui-toast-text: var(--ohmyui-color-success-text);
+}
+.ohmyui-toast--error {
+  --ohmyui-toast-tint: var(--ohmyui-toast-error-tint);
+  --ohmyui-toast-accent: var(--ohmyui-toast-error-accent);
+  --ohmyui-toast-text: var(--ohmyui-color-error-text);
+}
+.ohmyui-toast--warning {
+  --ohmyui-toast-tint: var(--ohmyui-toast-warning-tint);
+  --ohmyui-toast-accent: var(--ohmyui-toast-warning-accent);
+  --ohmyui-toast-text: var(--ohmyui-color-warning-text);
+}
+.ohmyui-toast--info {
+  --ohmyui-toast-tint: var(--ohmyui-toast-info-tint);
+  --ohmyui-toast-accent: var(--ohmyui-toast-info-accent);
+  --ohmyui-toast-text: var(--ohmyui-color-info-text);
+}
+.ohmyui-toast--neutral {
+  --ohmyui-toast-tint: var(--ohmyui-toast-neutral-tint);
+  --ohmyui-toast-accent: var(--ohmyui-toast-neutral-accent);
+  --ohmyui-toast-bar: var(--ohmyui-toast-neutral-bar);
+  --ohmyui-toast-text: var(--ohmyui-toast-neutral-text);
+}
 
-@media (prefers-color-scheme: dark) {
-  .ohmyui-toast--success,
-  .ohmyui-toast--error,
-  .ohmyui-toast--warning,
-  .ohmyui-toast--info,
-  .ohmyui-toast--neutral {
-    background-color: var(--color-neutral-800);
-    color: var(--color-neutral-100);
+/* States */
+.ohmyui-toast:hover {
+  box-shadow: var(--ohmyui-toast-shadow-hover);
+  transform: translateY(var(--ohmyui-toast-hover-lift));
+}
+.ohmyui-toast__action:hover {
+  opacity: 1;
+}
+.ohmyui-toast__close:hover {
+  opacity: 1;
+  background-color: var(--ohmyui-toast-close-hover-bg);
+}
+.ohmyui-toast__action:focus-visible,
+.ohmyui-toast__close:focus-visible {
+  opacity: 1;
+  outline: var(--ohmyui-toast-focus-ring-width) solid currentColor;
+  outline-offset: var(--ohmyui-toast-focus-ring-offset);
+}
+.ohmyui-toast--paused .ohmyui-toast__progress-bar {
+  animation-play-state: paused;
+}
+.ohmyui-toast--dismissible {
+  cursor: grab;
+}
+.ohmyui-toast--dragging {
+  cursor: grabbing;
+  transition:
+    box-shadow var(--ohmyui-toast-hover-duration) var(--ohmyui-toast-easing),
+    transform var(--ohmyui-toast-hover-duration) var(--ohmyui-toast-easing);
+}
+.ohmyui-toast-item--leaving {
+  grid-template-rows: 0fr;
+}
+.ohmyui-toast-item--leaving .ohmyui-toast-item__clip {
+  overflow: hidden;
+}
+.ohmyui-toast-item--leaving .ohmyui-toast {
+  pointer-events: none;
+  animation: ohmyui-toast-leave var(--ohmyui-toast-duration)
+    var(--ohmyui-toast-easing) forwards;
+}
+.ohmyui-toast-item--leaving .ohmyui-toast--swiped {
+  animation: none;
+}
+
+/* Touch screens */
+@media (hover: none) {
+  :host {
+    --ohmyui-toast-hover-lift: 0px;
+    --ohmyui-toast-shadow-hover: var(--ohmyui-toast-shadow);
   }
+}
 
-  .ohmyui-toast__message {
-    color: var(--color-neutral-400);
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-toast-duration: 0ms;
+    --ohmyui-toast-hover-duration: 0ms;
+    --ohmyui-toast-collapse-delay: 0ms;
+    --ohmyui-toast-hover-lift: 0px;
   }
-
-  .ohmyui-toast__close:hover {
-    background-color: var(--color-neutral-700);
-    color: var(--color-neutral-200);
+  .ohmyui-toast {
+    animation: none;
   }
+}
 
-  .ohmyui-toast__progress {
-    background-color: var(--color-neutral-700);
+/* Animations */
+@keyframes ohmyui-toast-enter {
+  from {
+    opacity: 0;
+    transform: translate(
+        var(--ohmyui-toast-enter-x, var(--ohmyui-spacing-6)),
+        var(--ohmyui-toast-enter-y, 0px)
+      )
+      scale(var(--ohmyui-toast-enter-scale));
+  }
+}
+@keyframes ohmyui-toast-leave {
+  to {
+    opacity: 0;
+    transform: translate(
+        var(--ohmyui-toast-enter-x, var(--ohmyui-spacing-6)),
+        var(--ohmyui-toast-enter-y, 0px)
+      )
+      scale(var(--ohmyui-toast-enter-scale));
+  }
+}
+@keyframes ohmyui-toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
   }
 }

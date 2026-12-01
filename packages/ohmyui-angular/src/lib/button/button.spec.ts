@@ -1,4 +1,22 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file button.spec.ts
+ * @description Unit tests of ButtonComponent: the defaults, the label, the
+ * inert states (disabled, loading, succeeded), the clicked event, the succeeded
+ * label, the query params of router links, the rel of external links and the
+ * ripple.
+ */
+
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ButtonComponent } from './button';
@@ -109,5 +127,42 @@ describe('ButtonComponent', () => {
     Object.defineProperty(event, 'currentTarget', { value: button });
     component.onRipple(event);
     expect(button.querySelector('.ohmyui-btn__ripple')).toBeNull();
+  });
+
+  describe('ripple and reduced motion', () => {
+    const view = document.defaultView as Window;
+
+    function clickRipple(): HTMLButtonElement {
+      fixture.detectChanges();
+      const button: HTMLButtonElement =
+        fixture.nativeElement.querySelector('button');
+      const event = new MouseEvent('click', { clientX: 10, clientY: 10 });
+      Object.defineProperty(event, 'currentTarget', { value: button });
+      component.onRipple(event);
+      return button;
+    }
+
+    function stubReducedMotion(matches: boolean): void {
+      Object.defineProperty(view, 'matchMedia', {
+        configurable: true,
+        value: vi.fn().mockReturnValue({ matches }),
+      });
+    }
+
+    afterEach(() => {
+      Reflect.deleteProperty(view, 'matchMedia');
+    });
+
+    it('should create a ripple on click', () => {
+      stubReducedMotion(false);
+      const button = clickRipple();
+      expect(button.querySelector('.ohmyui-btn__ripple')).not.toBeNull();
+    });
+
+    it('should not create a ripple when the user reduces motion', () => {
+      stubReducedMotion(true);
+      const button = clickRipple();
+      expect(button.querySelector('.ohmyui-btn__ripple')).toBeNull();
+    });
   });
 });

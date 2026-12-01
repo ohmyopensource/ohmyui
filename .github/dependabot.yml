@@ -7,11 +7,13 @@ updates:
       interval: 'weekly'
       day: 'monday'
     open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3
     labels:
       - 'dependencies'
       - 'chore'
     commit-message:
-      prefix: 'build'
+      prefix: 'chore'
       include: 'scope'
     groups:
       nx:
@@ -58,7 +60,8 @@ updates:
       - dependency-name: 'ng-packagr'
         update-types: ['version-update:semver-major']
       - dependency-name: 'typescript'
-        update-types: ['version-update:semver-major']
+        update-types:
+          ['version-update:semver-major', 'version-update:semver-minor']
 
   - package-ecosystem: 'pub'
     directory: '/packages/ohmyui_flutter'
@@ -70,7 +73,7 @@ updates:
       - 'dependencies'
       - 'chore'
     commit-message:
-      prefix: 'build'
+      prefix: 'chore'
       include: 'scope'
 
   - package-ecosystem: 'github-actions'
@@ -79,6 +82,42 @@ updates:
     schedule:
       interval: 'weekly'
       day: 'monday'
+    labels:
+      - 'dependencies'
+      - 'chore'
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'
+
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    labels:
+      - 'dependencies'
+      - 'chore'
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+
+  - package-ecosystem: 'pub'
+    directory: '/packages/ohmyui_flutter'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    labels:
+      - 'dependencies'
+      - 'chore'
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
     labels:
       - 'dependencies'
       - 'chore'

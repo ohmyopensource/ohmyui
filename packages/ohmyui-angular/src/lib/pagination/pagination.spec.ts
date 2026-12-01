@@ -1,3 +1,21 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file pagination.spec.ts
+ * @description Unit tests of PaginationComponent: the defaults, the number of
+ * pages, the range of the current page, the list of the pages and its
+ * ellipses, page navigation, the page size change, the correction of a page
+ * past the last one and the jump-to-page field.
+ */
+
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PaginationComponent } from './pagination';
@@ -67,7 +85,9 @@ describe('PaginationComponent', () => {
       component.currentPage = 2;
       component.maxVisiblePages = 5;
       const items = component.pageItems;
-      expect(items.map((i) => (component.isPageItem(i) ? i.value : 'ellipsis'))).toEqual([1, 2, 3, 4]);
+      expect(
+        items.map((i) => (component.isPageItem(i) ? i.value : 'ellipsis')),
+      ).toEqual([1, 2, 3, 4]);
     });
 
     it('should show only a right ellipsis when near the start', () => {
@@ -76,7 +96,9 @@ describe('PaginationComponent', () => {
       component.currentPage = 2;
       component.maxVisiblePages = 5;
       const items = component.pageItems;
-      expect(items.map((i) => (component.isPageItem(i) ? i.value : 'ellipsis'))).toEqual([1, 2, 3, 4, 'ellipsis', 20]);
+      expect(
+        items.map((i) => (component.isPageItem(i) ? i.value : 'ellipsis')),
+      ).toEqual([1, 2, 3, 4, 'ellipsis', 20]);
     });
 
     it('should show only a left ellipsis when near the end', () => {
@@ -85,7 +107,9 @@ describe('PaginationComponent', () => {
       component.currentPage = 19;
       component.maxVisiblePages = 5;
       const items = component.pageItems;
-      expect(items.map((i) => (component.isPageItem(i) ? i.value : 'ellipsis'))).toEqual([1, 'ellipsis', 17, 18, 19, 20]);
+      expect(
+        items.map((i) => (component.isPageItem(i) ? i.value : 'ellipsis')),
+      ).toEqual([1, 'ellipsis', 17, 18, 19, 20]);
     });
 
     it('should show both ellipses when in the middle of a long range', () => {
@@ -94,15 +118,9 @@ describe('PaginationComponent', () => {
       component.currentPage = 10;
       component.maxVisiblePages = 5;
       const items = component.pageItems;
-      expect(items.map((i) => (component.isPageItem(i) ? i.value : 'ellipsis'))).toEqual([
-        1,
-        'ellipsis',
-        9,
-        10,
-        11,
-        'ellipsis',
-        20,
-      ]);
+      expect(
+        items.map((i) => (component.isPageItem(i) ? i.value : 'ellipsis')),
+      ).toEqual([1, 'ellipsis', 9, 10, 11, 'ellipsis', 20]);
     });
 
     it('should always include the first and last page', () => {
@@ -154,6 +172,24 @@ describe('PaginationComponent', () => {
       component.goTo(10);
       expect(emitSpy).not.toHaveBeenCalled();
     });
+  });
+
+  it('should put each page button in an item of the page list', () => {
+    component.totalItems = 50;
+    component.pageSize = 10;
+    fixture.detectChanges();
+    const list: HTMLElement = fixture.nativeElement.querySelector(
+      '.ohmyui-pagination__pages',
+    );
+    const buttons = Array.from(
+      list.querySelectorAll<HTMLElement>('.ohmyui-pagination__btn--page'),
+    );
+    expect(list.getAttribute('role')).toBe('list');
+    expect(buttons).toHaveLength(5);
+    for (const button of buttons) {
+      expect(button.getAttribute('role')).toBeNull();
+      expect(button.parentElement?.getAttribute('role')).toBe('listitem');
+    }
   });
 
   it('should navigate first/prev/next/last correctly', () => {

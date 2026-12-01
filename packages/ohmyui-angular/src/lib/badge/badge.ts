@@ -1,18 +1,33 @@
 /**
- * @file badge.ts
- * @description Reusable badge component supporting semantic variants,
- * sizes, icons, counters, removable actions, and status indicators.
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
  */
+
+/**
+ * @file badge.ts
+ * @description BadgeComponent (`ohmyui-badge`): a short label, a counter or a
+ * status dot, with an optional icon and remove button, in eleven variants,
+ * four sizes and three shapes.
+ */
+
 import {
   Component,
   Input,
   Output,
   EventEmitter,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LucideDynamicIcon, LucideIconData, LucideX } from '@lucide/angular';
+import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 
+/** Color variant of a badge. */
 export type BadgeVariant =
   | 'primary'
   | 'secondary'
@@ -25,10 +40,14 @@ export type BadgeVariant =
   | 'outline'
   | 'flat'
   | 'neutral';
+/** Size of a badge. */
 export type BadgeSize = 'xs' | 'sm' | 'md' | 'lg';
+/** Shape of a badge. */
 export type BadgeShape = 'pill' | 'rounded' | 'square';
+/** Side of the content where the icon sits. */
 export type BadgeIconPosition = 'left' | 'right';
 
+/** Badge with a label, a counter or a status dot. */
 @Component({
   selector: 'ohmyui-badge',
   standalone: true,
@@ -38,63 +57,77 @@ export type BadgeIconPosition = 'left' | 'right';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgeComponent {
-  /** Internal icon used by removable badges. */
-  readonly closeIcon = LucideX;
+  private readonly i18n = inject(OhmyuiI18n);
 
-  /** Badge label. */
+  /** Icon of the remove button. */
+  readonly closeIcon: LucideIconData = LucideX.icon;
+
+  /** Text of the badge. */
   @Input() label = '';
-  /** Numeric counter displayed instead of the label when greater than zero. */
+  /** Number shown instead of the label when greater than zero. */
   @Input() count = 0;
-  /** Maximum counter value before displaying a capped representation. */
+  /** Highest number shown: a larger count appears as `maxCount+`. */
   @Input() maxCount = 99;
-  /** Visual variant applied to the badge. */
+  /** Color variant. */
   @Input() variant: BadgeVariant = 'primary';
-  /** Badge size. */
+  /** Size of the badge. */
   @Input() size: BadgeSize = 'md';
-  /** Badge shape. */
+  /** Shape of the badge. */
   @Input() shape: BadgeShape = 'pill';
-  /** Optional Lucide icon displayed inside the badge. */
+  /** Lucide icon shown next to the content. */
   @Input() icon: LucideIconData | null = null;
-  /** Position of the icon relative to the content. */
+  /** Side of the content where the icon sits. */
   @Input() iconPosition: BadgeIconPosition = 'left';
-  /** Displays the badge as a status dot without textual content. */
+  /**
+   * Whether a status dot is shown. Without label and count, the badge is
+   * only the dot.
+   */
   @Input() dot = false;
-  /** Enables badge removal through a dedicated action button. */
+  /** Whether the badge has a remove button. */
   @Input() removable = false;
-  /** Accessible label announced by screen readers. */
+  /**
+   * Accessible label. When empty, the label is used: set it for a badge
+   * without text, such as a dot or a counter. With `ariaLabel` the badge is
+   * an image named by it.
+   */
   @Input() ariaLabel = '';
 
-  /** Emitted when the remove action is triggered. */
+  /** Emitted when the remove button is clicked. */
   @Output() removed = new EventEmitter<void>();
 
-  /** Returns the icon size associated with the current badge size. */
-  get iconSize(): number {
-    const map: Record<BadgeSize, number> = { xs: 10, sm: 11, md: 12, lg: 14 };
-    return map[this.size];
+  /** Accessible label of the remove button, in the current language. */
+  get removeLabel(): string {
+    const texts = this.i18n.messages().badge;
+    return this.label
+      ? interpolate(texts.remove, { label: this.label })
+      : texts.removeUnlabeled;
   }
 
-  /** Returns the remove icon size associated with the current badge size. */
-  get closeSize(): number {
-    const map: Record<BadgeSize, number> = { xs: 9, sm: 10, md: 11, lg: 12 };
-    return map[this.size];
-  }
-
-  /** Returns the formatted counter value. */
+  /** Text of the counter, capped at `maxCount+`. */
   get displayCount(): string {
     return this.count > this.maxCount ? `${this.maxCount}+` : `${this.count}`;
   }
 
-  /** Indicates whether the badge is displaying a counter. */
+  /** Whether the badge shows a counter. */
   get isCountMode(): boolean {
     return this.count > 0;
   }
 
-  /** Indicates whether the badge is rendered as a standalone status dot. */
+  /** Whether the badge is only a status dot. */
   get isDotOnly(): boolean {
     return this.dot && !this.label && !this.isCountMode;
   }
 
-  /** Returns the CSS classes required for the current badge configuration. */
+  /**
+   * ARIA role of the badge: `status` when removable, `img` when `ariaLabel`
+   * names it, none when its text names it.
+   */
+  get role(): 'status' | 'img' | null {
+    if (this.removable) return 'status';
+    return this.ariaLabel ? 'img' : null;
+  }
+
+  /** CSS classes of the badge element. */
   get classes(): Record<string, boolean> {
     return {
       'ohmyui-badge': true,
@@ -110,9 +143,9 @@ export class BadgeComponent {
   }
 
   /**
-   * Handles the badge removal action.
+   * Emits `removed` without passing the click on to the parent elements.
    *
-   * @param event Mouse event generated by the remove button.
+   * @param event Click on the remove button.
    */
   onRemove(event: MouseEvent): void {
     event.stopPropagation();

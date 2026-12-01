@@ -1,0 +1,44 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file skeleton-stat.css
+ * @description Styles of SkeletonStatComponent (`ohmyui-skeleton-stat`): the
+ * column of placeholders, with an icon tile as large as the one of a
+ * statistic card and a value line as tall as its value.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-skeleton-stat-icon-box: var(--ohmyui-spacing-10);
+  --ohmyui-skeleton-stat-value-height: var(--ohmyui-spacing-9);
+}
+
+/* Base */
+.ohmyui-skeleton-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-2);
+}
+
+/* Label */
+.ohmyui-skeleton-stat__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

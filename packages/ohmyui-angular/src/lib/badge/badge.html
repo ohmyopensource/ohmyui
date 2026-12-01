@@ -1,12 +1,23 @@
 <!--
-@file badge.html
-@description Template for BadgeComponent supporting label, count,
-icons, dot mode, and removable action.
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
 -->
+
+<!--
+  @file badge.html
+  @description Template of BadgeComponent: the status dot, the icon on either
+  side, the label or the counter, and the remove button.
+-->
+
 <span
   [ngClass]="classes"
-  [attr.aria-label]="ariaLabel || label || null"
-  [attr.role]="removable ? 'status' : null"
+  [attr.role]="role"
+  [attr.aria-label]="role ? ariaLabel || label || null : null"
 >
   <!-- Status dot (standalone) -->
   @if (isDotOnly) {
@@ -19,7 +30,7 @@ icons, dot mode, and removable action.
   <!-- Left icon -->
   @if (icon && iconPosition === 'left' && !isCountMode) {
   <span class="ohmyui-badge__icon ohmyui-badge__icon--left" aria-hidden="true">
-    <svg [lucideIcon]="icon" [size]="iconSize"></svg>
+    <svg [lucideIcon]="icon"></svg>
   </span>
   }
   <!-- Content -->
@@ -31,7 +42,7 @@ icons, dot mode, and removable action.
   <!-- Right icon -->
   @if (icon && iconPosition === 'right' && !isCountMode) {
   <span class="ohmyui-badge__icon ohmyui-badge__icon--right" aria-hidden="true">
-    <svg [lucideIcon]="icon" [size]="iconSize"></svg>
+    <svg [lucideIcon]="icon"></svg>
   </span>
   }
   <!-- Remove action -->
@@ -39,10 +50,10 @@ icons, dot mode, and removable action.
   <button
     class="ohmyui-badge__remove"
     type="button"
-    [attr.aria-label]="'Rimuovi ' + (label || 'badge')"
+    [attr.aria-label]="removeLabel"
     (click)="onRemove($event)"
   >
-    <svg [lucideIcon]="closeIcon" [size]="closeSize"></svg>
+    <svg [lucideIcon]="closeIcon"></svg>
   </button>
   }
 </span>

@@ -1,4 +1,23 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file pagination.stories.ts
+ * @description Storybook stories of PaginationComponent: variants, emphasis
+ * styles, sizes, the ellipses of long page lists, the jump-to-page field, the
+ * optional controls, the disabled and empty states, and the accessibility
+ * notes.
+ */
+
 import type { Meta, StoryObj } from '@storybook/angular';
+import { useArgs } from 'storybook/preview-api';
 import { PaginationComponent } from './pagination';
 
 const meta: Meta<PaginationComponent> = {
@@ -7,7 +26,15 @@ const meta: Meta<PaginationComponent> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'tertiary', 'success', 'warning', 'error', 'info'],
+      options: [
+        'primary',
+        'secondary',
+        'tertiary',
+        'success',
+        'warning',
+        'error',
+        'info',
+      ],
     },
     emphasis: { control: 'select', options: ['filled', 'soft', 'minimal'] },
     size: { control: 'select', options: ['xs', 'sm', 'md', 'lg'] },
@@ -20,17 +47,31 @@ const meta: Meta<PaginationComponent> = {
     showFirstLast: { control: 'boolean' },
     showJumpToPage: { control: 'boolean' },
     disabled: { control: 'boolean' },
+    showFirstLastOnMobile: { control: 'boolean' },
+  },
+  render: (args) => {
+    // Update the page and the page size from the events: the component does
+    // not change them itself.
+    const [, updateArgs] = useArgs();
+    return {
+      props: {
+        ...args,
+        pageChange: (page: number) => updateArgs({ currentPage: page }),
+        pageSizeChange: (size: number) =>
+          updateArgs({ pageSize: size, currentPage: 1 }),
+      },
+    };
   },
 };
 export default meta;
 type Story = StoryObj<PaginationComponent>;
 
-/* ── Playground ──────────────────────────────── */
+/* Playground */
 export const Playground: Story = {
   args: { totalItems: 237, pageSize: 10, currentPage: 4 },
 };
 
-/* ── Variants ────────────────────────────────── */
+/* Variants */
 export const Primary: Story = {
   args: { totalItems: 237, currentPage: 4, variant: 'primary' },
 };
@@ -44,7 +85,7 @@ export const Error: Story = {
   args: { totalItems: 237, currentPage: 4, variant: 'error' },
 };
 
-/* ── Emphasis ────────────────────────────────── */
+/* Emphasis */
 export const EmphasisFilled: Story = {
   name: 'Emphasis / Filled',
   args: { totalItems: 237, currentPage: 4, emphasis: 'filled' },
@@ -58,7 +99,7 @@ export const EmphasisMinimal: Story = {
   args: { totalItems: 237, currentPage: 4, emphasis: 'minimal' },
 };
 
-/* ── Sizes ───────────────────────────────────── */
+/* Sizes */
 export const SizeXs: Story = {
   name: 'Size / XS',
   args: { totalItems: 237, currentPage: 4, size: 'xs' },
@@ -68,10 +109,15 @@ export const SizeLg: Story = {
   args: { totalItems: 237, currentPage: 4, size: 'lg' },
 };
 
-/* ── Ellipsis behavior ───────────────────────── */
+/* Ellipsis */
 export const ManyPages: Story = {
   name: 'Many pages (ellipsis in the middle)',
-  args: { totalItems: 5000, pageSize: 10, currentPage: 250, maxVisiblePages: 7 },
+  args: {
+    totalItems: 5000,
+    pageSize: 10,
+    currentPage: 250,
+    maxVisiblePages: 7,
+  },
 };
 export const NearStart: Story = {
   name: 'Near start (ellipsis only on the right)',
@@ -79,17 +125,27 @@ export const NearStart: Story = {
 };
 export const NearEnd: Story = {
   name: 'Near end (ellipsis only on the left)',
-  args: { totalItems: 5000, pageSize: 10, currentPage: 499, maxVisiblePages: 7 },
+  args: {
+    totalItems: 5000,
+    pageSize: 10,
+    currentPage: 499,
+    maxVisiblePages: 7,
+  },
 };
 export const FewPages: Story = {
   name: 'Few pages (no ellipsis needed)',
   args: { totalItems: 35, pageSize: 10, currentPage: 2 },
 };
 
-/* ── Features ────────────────────────────────── */
+/* Features */
 export const WithJumpToPage: Story = {
   name: 'With jump-to-page',
-  args: { totalItems: 5000, pageSize: 10, currentPage: 250, showJumpToPage: true },
+  args: {
+    totalItems: 5000,
+    pageSize: 10,
+    currentPage: 250,
+    showJumpToPage: true,
+  },
 };
 export const NoPageSizeSelector: Story = {
   name: 'Without page size selector',
@@ -100,7 +156,7 @@ export const NoFirstLast: Story = {
   args: { totalItems: 237, currentPage: 4, showFirstLast: false },
 };
 
-/* ── States ──────────────────────────────────── */
+/* States */
 export const Disabled: Story = {
   args: { totalItems: 237, currentPage: 4, disabled: true },
 };
@@ -109,7 +165,7 @@ export const EmptyResults: Story = {
   args: { totalItems: 0, currentPage: 1 },
 };
 
-/* ── Accessibility ────────────────────────────── */
+/* Accessibility */
 export const AccessibleCurrentPage: Story = {
   name: 'Accessibility / Current page is announced',
   args: { totalItems: 237, currentPage: 4 },
@@ -117,19 +173,7 @@ export const AccessibleCurrentPage: Story = {
     docs: {
       description: {
         story:
-          'Il bottone della pagina corrente riceve `aria-current="page"` — uno screen reader annuncia qual è la pagina attiva senza dover dedurlo dallo stile visivo. Il gruppo di controlli ha `role="group"` con `aria-label` proprio, e ogni bottone icona ha un `aria-label` descrittivo ("Pagina precedente", non solo un\'icona muta).',
-      },
-    },
-  },
-};
-export const AccessibleTypeSafety: Story = {
-  name: 'Accessibility / Type restricted to visually supported variants',
-  args: { totalItems: 237, currentPage: 4, variant: 'primary' },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "L'originale importava il tipo `ButtonVariant` (11 valori) dal componente Button, ma il CSS di Pagination implementa lo stile \"active\" solo per 7 di quei valori — impostare `variant=\"ghost\"` avrebbe compilato senza errori ma senza alcun effetto visivo. Il tipo `PaginationVariant`, locale a questo componente, espone solo le varianti realmente supportate dal CSS.",
+          'The button of the current page has `aria-current="page"`, so screen readers announce the current page without relying on its look. The controls form a `role="group"` with its own `aria-label`, the page buttons are items of a `role="list"`, and every icon button has an `aria-label` that names its action.',
       },
     },
   },

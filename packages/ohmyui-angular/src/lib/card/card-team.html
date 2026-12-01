@@ -1,0 +1,46 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file card-team.html
+  @description Template of CardTeamComponent: a card with the avatar, the name
+  and the role of the member, the description and the projected content.
+-->
+
+<ohmyui-card
+  [padding]="padding"
+  [shadow]="shadow"
+  [bordered]="bordered"
+  [hoverable]="hoverable"
+  [stretchHeight]="stretchHeight"
+>
+  <div class="ohmyui-card-team">
+    <!-- Header -->
+    <div class="ohmyui-card-team__header">
+      <ohmyui-avatar
+        [name]="member.name"
+        [src]="member.avatarSrc ?? ''"
+        size="md"
+        aria-hidden="true"
+      />
+      <div class="ohmyui-card-team__header-info">
+        <span class="ohmyui-card-team__name">{{ member.name }}</span>
+        <span class="ohmyui-card-team__role">{{ member.role }}</span>
+      </div>
+    </div>
+
+    <!-- Description -->
+    @if (description) {
+    <p class="ohmyui-card-team__description">{{ description }}</p>
+    }
+
+    <ng-content />
+  </div>
+</ohmyui-card>

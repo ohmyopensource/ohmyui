@@ -1,244 +1,232 @@
-import type { Meta, StoryObj } from '@storybook/angular';
-import { AccordionComponent, AccordionItem } from './accordion';
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
 
-const meta: Meta<AccordionComponent> = {
-  title: 'Components/Accordion',
-  component: AccordionComponent,
-  argTypes: {
-    variant: {
-      control: 'select',
-      options: ['default', 'bordered', 'filled', 'ghost'],
-    },
-    size: { control: 'select', options: ['sm', 'md', 'lg'] },
-    multi: { control: 'boolean' },
-  },
-};
+/**
+ * @file accordion.stories.ts
+ * @description Storybook stories of AccordionComponent: the accent colors, the
+ * sizes and radii, multiple open items, disabled items and badges, a panel
+ * template and the accessibility notes.
+ */
 
-export default meta;
-type Story = StoryObj<AccordionComponent>;
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import { fn } from 'storybook/test';
+import { AccordionComponent } from './accordion';
+import type { AccordionItem } from './accordion';
+import { ButtonComponent } from '../button/button';
 
-const baseItems: AccordionItem[] = [
+const faq: AccordionItem[] = [
   {
-    id: '1',
-    title: 'What is OhMyUI?',
+    title: 'What is OhMyUI!?',
     content:
-      'OhMyUI is an open-source component library built for Angular, React, and Flutter. It provides a consistent design system with tokens, theming, and fully accessible components.',
+      'The design system of OhMyOpenSource: design tokens and components for Angular, with Flutter and React to follow.',
   },
   {
-    id: '2',
     title: 'Is it free to use?',
     content:
-      'Yes. OhMyUI is free and open source under the Mozilla Public License 2.0, so you can use it in personal and commercial projects.',
+      'Yes. It is open source under the Mozilla Public License 2.0, also in commercial projects.',
   },
   {
-    id: '3',
-    title: 'Does it support dark mode?',
+    title: 'Does it support a dark theme?',
     content:
-      'Dark mode is built-in and automatic via CSS custom properties and @media (prefers-color-scheme: dark). No extra configuration needed.',
+      'Yes. The dark-theme class on an ancestor switches every component to the dark tokens.',
   },
   {
-    id: '4',
-    title: 'How do I customize the tokens?',
+    title: 'How are the tokens customized?',
     content:
-      'All design tokens (colors, spacing, typography, shadows) are defined in JSON files and compiled with Style Dictionary. Change the values, rebuild, and all components update automatically.',
+      'Every token is a CSS custom property with the --ohmyui- prefix, so a stylesheet can redefine it.',
   },
 ];
 
-const itemsWithBadges: AccordionItem[] = [
+const withExtras: AccordionItem[] = [
   {
-    id: '1',
-    title: 'Installation',
-    content: 'Run npm install @ohmyopensource/angular to get started.',
-    badge: 'New',
-    badgeVariant: 'primary',
+    title: 'Profile',
+    content: 'Name, photo and contact details.',
+    badge: 'Complete',
+    badgeVariant: 'success',
   },
   {
-    id: '2',
-    title: 'Configuration',
-    content: 'Import the tokens CSS and add the components to your module.',
-    badge: 'Required',
-    badgeVariant: 'warning',
+    title: 'Billing',
+    content: 'This section opens after the first payment.',
+    disabled: true,
   },
   {
-    id: '3',
-    title: 'Advanced usage',
-    content:
-      'Learn how to extend tokens, create custom variants, and contribute.',
-    badge: 'Pro',
+    title: 'Notifications',
+    content: 'Emails and push notifications for new messages.',
+    badge: '3 new',
     badgeVariant: 'info',
   },
 ];
 
-const itemsWithDisabled: AccordionItem[] = [
-  {
-    id: '1',
-    title: 'Available feature',
-    content: 'This section is fully available and can be expanded.',
+const meta: Meta<AccordionComponent> = {
+  title: 'Components/Accordion',
+  component: AccordionComponent,
+  decorators: [moduleMetadata({ imports: [ButtonComponent] })],
+  argTypes: {
+    variant: {
+      control: 'select',
+      options: [
+        'primary',
+        'secondary',
+        'tertiary',
+        'success',
+        'warning',
+        'error',
+        'info',
+        'neutral',
+      ],
+    },
+    size: { control: 'select', options: ['sm', 'md', 'lg'] },
+    radius: { control: 'select', options: ['sm', 'md', 'lg'] },
+    items: { control: 'object' },
+    defaultOpenIndex: { control: 'object' },
+    multiple: { control: 'boolean' },
+    headingLevel: { control: { type: 'number', min: 2, max: 6 } },
+    toggled: { action: 'toggled' },
   },
-  {
-    id: '2',
-    title: 'Disabled feature',
-    content: 'This content cannot be seen.',
-    disabled: true,
-  },
-  {
-    id: '3',
-    title: 'Another available feature',
-    content: 'This section is also fully available.',
-  },
-];
-
-/* ── Playground ──────────────────────────────── */
-
-export const Playground: Story = {
   args: {
-    items: baseItems,
-    variant: 'default',
+    items: faq,
+    defaultOpenIndex: 0,
+    variant: 'primary',
     size: 'md',
-    multi: false,
-    defaultOpen: ['1'],
+    radius: 'md',
+    multiple: false,
+    headingLevel: 3,
+    toggled: fn(),
   },
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="max-width: 560px">
+        <ohmyui-accordion
+          [items]="items" [defaultOpenIndex]="defaultOpenIndex"
+          [variant]="variant" [size]="size" [radius]="radius"
+          [multiple]="multiple" [headingLevel]="headingLevel"
+          (toggled)="toggled($event)"
+        ></ohmyui-accordion>
+      </div>
+    `,
+  }),
+};
+export default meta;
+type Story = StoryObj<AccordionComponent>;
+
+/* Playground */
+export const Playground: Story = {};
+
+/* Variants */
+export const Variants: Story = {
+  render: () => ({
+    props: {
+      accordions: [
+        'primary',
+        'secondary',
+        'tertiary',
+        'success',
+        'warning',
+        'error',
+        'info',
+        'neutral',
+      ].map((variant) => ({
+        variant,
+        items: [
+          {
+            title: variant.charAt(0).toUpperCase() + variant.slice(1),
+            content: 'The accent of the variant.',
+          },
+        ],
+      })),
+    },
+    template: `
+      <div style="display: grid; grid-template-columns: repeat(2, 280px); gap: 16px">
+        @for (accordion of accordions; track accordion.variant) {
+          <ohmyui-accordion [items]="accordion.items" [defaultOpenIndex]="0" [variant]="accordion.variant" size="sm" />
+        }
+      </div>
+    `,
+  }),
 };
 
-/* ── Variants ────────────────────────────────── */
-
-export const Default: Story = {
-  name: 'Variant / Default',
-  args: {
-    items: baseItems,
-    variant: 'default',
-    size: 'md',
-    defaultOpen: ['1'],
-  },
+/* Sizes */
+export const Sizes: Story = {
+  render: () => ({
+    props: { items: faq.slice(0, 2) },
+    template: `
+      <div style="display: grid; gap: 24px; max-width: 560px">
+        <ohmyui-accordion [items]="items" size="sm" />
+        <ohmyui-accordion [items]="items" size="md" />
+        <ohmyui-accordion [items]="items" size="lg" />
+      </div>
+    `,
+  }),
 };
 
-export const Bordered: Story = {
-  name: 'Variant / Bordered',
-  args: {
-    items: baseItems,
-    variant: 'bordered',
-    size: 'md',
-    defaultOpen: ['1'],
-  },
+/* Radii */
+export const Radii: Story = {
+  render: () => ({
+    props: { items: faq.slice(0, 2) },
+    template: `
+      <div style="display: grid; gap: 24px; max-width: 560px">
+        <ohmyui-accordion [items]="items" radius="sm" />
+        <ohmyui-accordion [items]="items" radius="md" />
+        <ohmyui-accordion [items]="items" radius="lg" />
+      </div>
+    `,
+  }),
 };
 
-export const Filled: Story = {
-  name: 'Variant / Filled',
-  args: { items: baseItems, variant: 'filled', size: 'md', defaultOpen: ['1'] },
+/* Behavior */
+export const Multiple: Story = {
+  name: 'Behavior / Multiple open items',
+  args: { multiple: true, defaultOpenIndex: [0, 2] },
+};
+export const DisabledAndBadges: Story = {
+  name: 'Behavior / Disabled items and badges',
+  args: { items: withExtras, defaultOpenIndex: -1, variant: 'secondary' },
 };
 
-export const Ghost: Story = {
-  name: 'Variant / Ghost',
-  args: { items: baseItems, variant: 'ghost', size: 'md', defaultOpen: ['1'] },
+/* Content */
+export const PanelTemplate: Story = {
+  name: 'Content / Panel template',
+  render: () => ({
+    props: {
+      items: [
+        { title: 'Exam session', content: '' },
+        { title: 'Thesis', content: '' },
+      ],
+      dates: ['12 January, 9:00', '3 March, 15:00'],
+    },
+    template: `
+      <div style="max-width: 560px">
+        <ohmyui-accordion [items]="items" [defaultOpenIndex]="0" [contentTemplate]="panel" />
+        <ng-template #panel let-item let-index="index">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <span style="flex: 1">{{ item.title }}: {{ dates[index] }}</span>
+            <div style="display: inline-flex">
+              <ohmyui-button label="Book" size="sm" />
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    `,
+  }),
 };
 
-/* ── Sizes ───────────────────────────────────── */
-
-export const SizeSm: Story = {
-  name: 'Size / SM',
-  args: {
-    items: baseItems,
-    variant: 'bordered',
-    size: 'sm',
-    defaultOpen: ['1'],
-  },
-};
-
-export const SizeMd: Story = {
-  name: 'Size / MD',
-  args: {
-    items: baseItems,
-    variant: 'bordered',
-    size: 'md',
-    defaultOpen: ['1'],
-  },
-};
-
-export const SizeLg: Story = {
-  name: 'Size / LG',
-  args: {
-    items: baseItems,
-    variant: 'bordered',
-    size: 'lg',
-    defaultOpen: ['1'],
-  },
-};
-
-/* ── Behavior ────────────────────────────────── */
-
-export const SingleOpen: Story = {
-  name: 'Behavior / Single open',
-  args: {
-    items: baseItems,
-    variant: 'default',
-    size: 'md',
-    multi: false,
-    defaultOpen: ['1'],
-  },
-};
-
-export const MultiOpen: Story = {
-  name: 'Behavior / Multi open',
-  args: {
-    items: baseItems,
-    variant: 'default',
-    size: 'md',
-    multi: true,
-    defaultOpen: ['1', '2'],
-  },
-};
-
-export const AllClosed: Story = {
-  name: 'Behavior / All closed',
-  args: { items: baseItems, variant: 'bordered', size: 'md', defaultOpen: [] },
-};
-
-export const WithDisabled: Story = {
-  name: 'Behavior / Disabled item',
-  args: {
-    items: itemsWithDisabled,
-    variant: 'bordered',
-    size: 'md',
-    defaultOpen: ['1'],
-  },
-};
-
-/* ── Features ────────────────────────────────── */
-
-export const WithBadges: Story = {
-  name: 'Feature / With badges',
-  args: {
-    items: itemsWithBadges,
-    variant: 'bordered',
-    size: 'md',
-    defaultOpen: ['1'],
-  },
-};
-
-/* ── Combined ────────────────────────────────── */
-
-export const FilledMulti: Story = {
-  name: 'Combined / Filled + Multi',
-  args: {
-    items: baseItems,
-    variant: 'filled',
-    size: 'md',
-    multi: true,
-    defaultOpen: ['1', '3'],
-  },
-};
-
-export const GhostSm: Story = {
-  name: 'Combined / Ghost + SM',
-  args: { items: baseItems, variant: 'ghost', size: 'sm', defaultOpen: ['2'] },
-};
-
-export const BorderedLg: Story = {
-  name: 'Combined / Bordered + LG',
-  args: {
-    items: itemsWithBadges,
-    variant: 'bordered',
-    size: 'lg',
-    defaultOpen: ['1'],
+/* Accessibility */
+export const Accessibility: Story = {
+  name: 'Accessibility / Headings and keyboard',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Each header is a button inside a heading (`role="heading"` with `headingLevel`, 3 by default), with `aria-expanded` and `aria-controls`. Its panel is a region labeled by the button, and a closed panel is `inert`, so its content is out of the tab order. Enter and Space open and close an item; the arrow keys, Home and End move between the headers, skipping disabled items.',
+      },
+    },
   },
 };

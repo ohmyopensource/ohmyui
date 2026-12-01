@@ -1,0 +1,64 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file card.html
+  @description Template of CardComponent: a container, which acts as a button
+  when clickable, an internal router link or an external link, around the
+  projected content, and the hidden note of a link that opens a new tab.
+-->
+
+<!-- Container -->
+@if (mode === 'default') {
+<div
+  [ngClass]="classes"
+  [attr.role]="clickable ? 'button' : null"
+  [attr.tabindex]="clickable ? 0 : null"
+  [attr.aria-label]="clickable && ariaLabel ? ariaLabel : null"
+  (click)="onClick($event)"
+  (keydown)="onKeydown($event)"
+  (keyup)="onKeyup($event)"
+>
+  <ng-container *ngTemplateOutlet="cardContent" />
+</div>
+}
+
+<!-- Internal router link -->
+@if (mode === 'link-internal') {
+<a
+  [routerLink]="routerPath"
+  [queryParams]="routerQueryParams"
+  [ngClass]="classes"
+  [attr.aria-label]="ariaLabel || null"
+>
+  <ng-container *ngTemplateOutlet="cardContent" />
+</a>
+}
+
+<!-- External link -->
+@if (mode === 'link-external') {
+<a
+  [href]="href"
+  [target]="target"
+  [rel]="externalRel"
+  [ngClass]="classes"
+  [attr.aria-label]="ariaLabel || null"
+>
+  <ng-container *ngTemplateOutlet="cardContent" />
+  @if (target === '_blank') {
+  <span class="ohmyui-card__hint">{{ newTabText }}</span>
+  }
+</a>
+}
+
+<!-- Content -->
+<ng-template #cardContent>
+  <ng-content />
+</ng-template>

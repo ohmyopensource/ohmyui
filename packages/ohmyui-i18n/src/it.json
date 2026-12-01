@@ -1,0 +1,110 @@
+{
+  "avatar": {
+    "label": "Avatar",
+    "labelWithStatus": "{label}, {status}",
+    "online": "online",
+    "offline": "offline",
+    "busy": "occupato",
+    "away": "assente"
+  },
+  "badge": {
+    "remove": "Rimuovi {label}",
+    "removeUnlabeled": "Rimuovi"
+  },
+  "card": {
+    "newTab": "(si apre in una nuova scheda)"
+  },
+  "cardReview": {
+    "rating": "Valutazione: {rating} su 5",
+    "verified": "Verificato"
+  },
+  "cardStat": {
+    "trendUp": "In aumento",
+    "trendDown": "In calo",
+    "trendNeutral": "Invariato"
+  },
+  "email": {
+    "send": "Invia email a {email}",
+    "sendLabeled": "{label}, invia email a {email}"
+  },
+  "embed": {
+    "title": "Contenuto incorporato",
+    "loading": "Caricamento contenuto in corso",
+    "unavailable": "Impossibile caricare questo contenuto.",
+    "open": "Apri in una nuova scheda"
+  },
+  "filter": {
+    "label": "Filtri",
+    "search": "Cerca",
+    "searchPlaceholder": "Cerca…",
+    "clearSearch": "Cancella ricerca",
+    "reset": "Reimposta",
+    "all": "Tutti",
+    "activeCount": "Filtri attivi: {count}"
+  },
+  "image": {
+    "unavailable": "Immagine non disponibile"
+  },
+  "input": {
+    "selectPlaceholder": "Seleziona",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password",
+    "clear": "Svuota campo"
+  },
+  "link": {
+    "opensInNewTab": "{label} (si apre in una nuova scheda)"
+  },
+  "modal": {
+    "label": "Finestra di dialogo",
+    "close": "Chiudi",
+    "cancel": "Annulla"
+  },
+  "pagination": {
+    "label": "Navigazione pagine",
+    "rows": "Righe",
+    "controls": "Controlli pagina",
+    "firstPage": "Prima pagina",
+    "previousPage": "Pagina precedente",
+    "page": "Pagina {page}",
+    "nextPage": "Pagina successiva",
+    "lastPage": "Ultima pagina",
+    "goTo": "Vai a",
+    "goToPage": "Vai alla pagina",
+    "of": "di",
+    "noResults": "Nessun risultato"
+  },
+  "profilePanel": {
+    "label": "Menu dell'account",
+    "trigger": "{name}, menu dell'account",
+    "current": "Account in uso",
+    "otherAccounts": "Altri account",
+    "switchTo": "Passa a",
+    "addAccount": "Aggiungi account",
+    "settings": "Impostazioni profilo",
+    "logout": "Esci"
+  },
+  "select": {
+    "placeholder": "Seleziona un'opzione",
+    "search": "Cerca tra le opzioni",
+    "searchPlaceholder": "Cerca…",
+    "clear": "Cancella selezione",
+    "selected": "{count} selezionate",
+    "results": "Opzioni trovate: {count}",
+    "noResults": "Nessuna opzione trovata"
+  },
+  "skeleton": {
+    "label": "Caricamento contenuto in corso"
+  },
+  "tabs": {
+    "label": "Navigazione tab"
+  },
+  "toast": {
+    "label": "Notifiche",
+    "close": "Chiudi notifica",
+    "success": "Successo",
+    "error": "Errore",
+    "warning": "Avviso",
+    "info": "Informazione",
+    "neutral": "Notifica"
+  }
+}

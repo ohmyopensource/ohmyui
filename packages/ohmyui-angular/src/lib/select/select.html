@@ -1,123 +1,201 @@
-<div class="ohmyui-select">
-  <!-- Label — uses span to avoid label-has-associated-control since trigger is a div -->
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file select.html
+  @description Template of SelectComponent: the label, the field with the
+  chosen value and its icons, the list with the search field, the groups and
+  the options, the status region of the search and the message below.
+-->
+
+<div class="ohmyui-select" [class]="classes">
+  <!-- Label -->
   @if (label) {
-  <span
-    [id]="labelId"
+  <label
     class="ohmyui-select__label"
-    [class.ohmyui-select__label--disabled]="disabled"
+    [class.ohmyui-select__label--required]="required"
+    [id]="labelId"
+    [for]="selectId"
   >
     {{ label }}
-  </span>
+  </label>
   }
 
-  <!-- Trigger -->
-  <div
-    [class]="triggerClass"
-    role="combobox"
-    [attr.aria-expanded]="isOpen"
-    [attr.aria-controls]="listboxId"
-    [attr.aria-labelledby]="label ? labelId : null"
-    [attr.aria-describedby]="hint ? hintId : null"
-    [attr.aria-disabled]="disabled || null"
-    [attr.aria-busy]="loading || null"
-    [tabindex]="disabled ? -1 : 0"
-    (click)="toggle()"
-    (keydown.enter)="toggle()"
-    (keydown.space)="toggle()"
-  >
-    <span class="ohmyui-select__display">{{ displayLabel }}</span>
-
-    <span class="ohmyui-select__icons">
-      @if (loading) {
-      <span
-        class="ohmyui-select__icon ohmyui-select__icon--spin"
-        aria-hidden="true"
-      >
-        <svg lucideLoader></svg>
-      </span>
-      } @else { @if (clearable && hasValue && !disabled) {
+  <div class="ohmyui-select__control">
+    <!-- Field -->
+    <div class="ohmyui-select__field">
       <button
-        class="ohmyui-select__clear"
+        #trigger
+        class="ohmyui-select__trigger"
         type="button"
-        aria-label="Clear selection"
-        (click)="clear($event)"
+        role="combobox"
+        aria-haspopup="listbox"
+        [id]="selectId"
+        [disabled]="disabled"
+        [attr.aria-label]="fieldLabel"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="isOpen() ? listboxId : null"
+        [attr.aria-activedescendant]="searchable ? null : activeId"
+        [attr.aria-required]="required || null"
+        [attr.aria-invalid]="status === 'error' ? 'true' : null"
+        [attr.aria-describedby]="describedById"
+        [attr.aria-busy]="loading || null"
+        (click)="toggle()"
+        (keydown)="onTriggerKeydown($event)"
+        (focus)="onTriggerFocus()"
+        (blur)="onTriggerBlur()"
       >
-        <svg lucideX></svg>
+        <span
+          class="ohmyui-select__value"
+          [class.ohmyui-select__value--placeholder]="!hasValue"
+          >{{ displayLabel }}</span
+        >
       </button>
-      }
-      <span
-        class="ohmyui-select__icon ohmyui-select__icon--chevron"
-        [class.ohmyui-select__icon--open]="isOpen"
-        aria-hidden="true"
-      >
-        <svg lucideChevronDown></svg>
+
+      <!-- Icons -->
+      <span class="ohmyui-select__icons">
+        @if (showClear) {
+        <button
+          class="ohmyui-select__clear"
+          type="button"
+          [attr.aria-label]="texts.clear"
+          (click)="clear()"
+        >
+          <svg [lucideIcon]="clearIcon"></svg>
+        </button>
+        } @if (showStatusIcon) {
+        <span
+          class="ohmyui-select__icon ohmyui-select__status"
+          aria-hidden="true"
+        >
+          <svg
+            [lucideIcon]="status === 'error' ? errorIcon : successIcon"
+          ></svg>
+        </span>
+        } @if (loading) {
+        <span
+          class="ohmyui-select__icon ohmyui-select__spinner"
+          aria-hidden="true"
+        >
+          <svg [lucideIcon]="loaderIcon"></svg>
+        </span>
+        } @else {
+        <span
+          class="ohmyui-select__icon ohmyui-select__chevron"
+          aria-hidden="true"
+        >
+          <svg [lucideIcon]="chevronIcon"></svg>
+        </span>
+        }
       </span>
+    </div>
+
+    <!-- List -->
+    @if (isOpen()) {
+    <div #panel class="ohmyui-select__panel">
+      @if (searchable) {
+      <div class="ohmyui-select__search">
+        <span class="ohmyui-select__search-icon" aria-hidden="true">
+          <svg [lucideIcon]="searchIcon"></svg>
+        </span>
+        <input
+          #search
+          class="ohmyui-select__search-input"
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          autocomplete="off"
+          spellcheck="false"
+          [attr.aria-label]="texts.search"
+          [attr.aria-controls]="listboxId"
+          [attr.aria-activedescendant]="activeId"
+          [placeholder]="searchPlaceholderText"
+          [value]="query()"
+          (input)="onSearchInput($event)"
+          (keydown)="onSearchKeydown($event)"
+        />
+      </div>
       }
-    </span>
+      <div
+        #list
+        class="ohmyui-select__list"
+        role="listbox"
+        [id]="listboxId"
+        [attr.aria-labelledby]="label ? labelId : null"
+        [attr.aria-label]="fieldLabel"
+        [attr.aria-multiselectable]="multiple || null"
+        [style.max-height.px]="maxHeight"
+      >
+        @for (group of groups(); track group.label; let g = $index) {
+        <div
+          class="ohmyui-select__group"
+          [attr.role]="group.label ? 'group' : null"
+          [attr.aria-labelledby]="group.label ? groupId(g) : null"
+        >
+          @if (group.label) {
+          <div class="ohmyui-select__group-label" [id]="groupId(g)">
+            {{ group.label }}
+          </div>
+          } @for (item of group.items; track item.option.value) {
+          <div
+            class="ohmyui-select__option"
+            role="option"
+            [id]="optionId(item.index)"
+            [attr.data-index]="item.index"
+            [class.ohmyui-select__option--active]="item.index === activeIndex()"
+            [class.ohmyui-select__option--selected]="isSelected(item.option)"
+            [class.ohmyui-select__option--disabled]="item.option.disabled"
+            [attr.aria-selected]="isSelected(item.option)"
+            [attr.aria-disabled]="item.option.disabled || null"
+          >
+            <span class="ohmyui-select__option-label"
+              >{{ item.option.label }}</span
+            >
+            <span class="ohmyui-select__check" aria-hidden="true">
+              @if (isSelected(item.option)) {
+              <svg [lucideIcon]="checkIcon"></svg>
+              }
+            </span>
+          </div>
+          }
+        </div>
+        }
+      </div>
+      @if (visibleOptions().length === 0) {
+      <div class="ohmyui-select__empty">{{ texts.noResults }}</div>
+      }
+    </div>
+    }
   </div>
 
-  <!-- Dropdown -->
-  @if (isOpen) {
-  <div
-    [id]="listboxId"
-    class="ohmyui-select__dropdown"
-    [style.max-height.px]="maxHeight"
-    role="listbox"
-    [attr.aria-multiselectable]="multiple || null"
-    [attr.aria-labelledby]="label ? labelId : null"
-  >
-    @if (searchable) {
-    <div class="ohmyui-select__search-wrap">
-      <span class="ohmyui-select__search-icon" aria-hidden="true">
-        <svg lucideSearch></svg>
-      </span>
-      <input
-        class="ohmyui-select__search"
-        type="text"
-        placeholder="Search..."
-        [(ngModel)]="searchQuery"
-        (click)="$event.stopPropagation()"
-        aria-label="Search options"
-        autocomplete="off"
-      />
-    </div>
-    } @if (filteredOptions.length === 0) {
-    <div class="ohmyui-select__empty" role="status">No options found</div>
-    } @else { @for (group of groups; track group) { @if (group) {
-    <div class="ohmyui-select__group-label" role="presentation">
-      {{ group }}
-    </div>
-    } @for (option of optionsForGroup(group); track trackByValue($index,
-    option)) {
-    <div
-      class="ohmyui-select__option"
-      [class.ohmyui-select__option--selected]="isSelected(option)"
-      [class.ohmyui-select__option--disabled]="option.disabled"
-      role="option"
-      [attr.aria-selected]="isSelected(option)"
-      [attr.aria-disabled]="option.disabled || null"
-      [tabindex]="option.disabled ? -1 : 0"
-      (click)="select(option)"
-      (keydown.enter)="select(option)"
-      (keydown.space)="select(option)"
-    >
-      <span class="ohmyui-select__option-label">{{ option.label }}</span>
-      @if (isSelected(option)) {
-      <span class="ohmyui-select__option-check" aria-hidden="true">
-        <svg lucideCheck></svg>
-      </span>
-      }
-    </div>
-    } } }
-  </div>
-  } @if (hint) {
+  <!-- Search results, for screen readers -->
+  <span class="ohmyui-select__hidden" role="status">{{ resultsText }}</span>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
   <span
-    [id]="hintId"
-    class="ohmyui-select__hint"
-    [class.ohmyui-select__hint--error]="status === 'error'"
-    [class.ohmyui-select__hint--success]="status === 'success'"
+    class="ohmyui-select__hint ohmyui-select__hint--error"
+    role="alert"
+    [id]="selectId + '-hint'"
   >
-    {{ hint }}
+    {{ errorMessage }}
   </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-select__hint ohmyui-select__hint--success"
+    [id]="selectId + '-hint'"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-select__hint" [id]="selectId + '-hint'">{{ hint }}</span>
   }
 </div>

@@ -24,7 +24,7 @@ build/Release/
 # ================================
 # Style Dictionary
 # ================================
-packages/tokens/build/
+packages/ohmyui-tokens/build/
 
 # ================================
 # Storybook
@@ -80,6 +80,7 @@ coverage/
 # ================================
 .nx/cache
 .nx/workspace-data
+.nx/migrate-runs
 .angular/
 
 

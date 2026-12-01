@@ -1,0 +1,53 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file card-simple.css
+ * @description Styles of CardSimpleComponent (`ohmyui-card-simple`): the
+ * vertical layout of the icon tile, the title and the body text.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-card-icon-box: var(--ohmyui-spacing-12);
+  --ohmyui-card-icon-radius: var(--ohmyui-radius-md);
+  --ohmyui-card-icon-size: var(--ohmyui-icon-size-xl);
+}
+
+/* Card */
+ohmyui-card {
+  height: 100%;
+}
+
+/* Base */
+.ohmyui-card-simple {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-3);
+}
+
+/* Title */
+.ohmyui-card-simple__title {
+  margin: 0;
+  font-size: var(--ohmyui-font-size-lg);
+  font-weight: var(--ohmyui-font-weight-bold);
+  line-height: var(--ohmyui-font-line-height-tight);
+  color: var(--ohmyui-color-text-default);
+}
+
+/* Body */
+.ohmyui-card-simple__body {
+  margin: 0;
+  font-size: var(--ohmyui-font-size-md);
+  line-height: var(--ohmyui-font-line-height-relaxed);
+  color: var(--ohmyui-color-text-muted);
+}

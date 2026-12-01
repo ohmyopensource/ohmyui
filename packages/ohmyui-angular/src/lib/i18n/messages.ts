@@ -1,0 +1,323 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file messages.ts
+ * @description Texts of the components in every language. Generated from
+ * packages/ohmyui-i18n/src by `pnpm nx run ohmyui-i18n:generate`: edit the
+ * JSON files there, not this file.
+ */
+
+/** Language of the texts of the components. */
+export type OhmyuiLocale = 'en' | 'it';
+
+/** Texts of the components, grouped by component. */
+export interface OhmyuiMessages {
+  avatar: {
+    label: string;
+    labelWithStatus: string;
+    online: string;
+    offline: string;
+    busy: string;
+    away: string;
+  };
+  badge: { remove: string; removeUnlabeled: string };
+  card: { newTab: string };
+  cardReview: { rating: string; verified: string };
+  cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
+  email: { send: string; sendLabeled: string };
+  embed: { title: string; loading: string; unavailable: string; open: string };
+  filter: {
+    label: string;
+    search: string;
+    searchPlaceholder: string;
+    clearSearch: string;
+    reset: string;
+    all: string;
+    activeCount: string;
+  };
+  image: { unavailable: string };
+  input: {
+    selectPlaceholder: string;
+    showPassword: string;
+    hidePassword: string;
+    clear: string;
+  };
+  link: { opensInNewTab: string };
+  modal: { label: string; close: string; cancel: string };
+  pagination: {
+    label: string;
+    rows: string;
+    controls: string;
+    firstPage: string;
+    previousPage: string;
+    page: string;
+    nextPage: string;
+    lastPage: string;
+    goTo: string;
+    goToPage: string;
+    of: string;
+    noResults: string;
+  };
+  profilePanel: {
+    label: string;
+    trigger: string;
+    current: string;
+    otherAccounts: string;
+    switchTo: string;
+    addAccount: string;
+    settings: string;
+    logout: string;
+  };
+  select: {
+    placeholder: string;
+    search: string;
+    searchPlaceholder: string;
+    clear: string;
+    selected: string;
+    results: string;
+    noResults: string;
+  };
+  skeleton: { label: string };
+  tabs: { label: string };
+  toast: {
+    label: string;
+    close: string;
+    success: string;
+    error: string;
+    warning: string;
+    info: string;
+    neutral: string;
+  };
+}
+
+/** Texts of the components in every language. */
+export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
+  en: {
+    avatar: {
+      label: 'Avatar',
+      labelWithStatus: '{label}, {status}',
+      online: 'online',
+      offline: 'offline',
+      busy: 'busy',
+      away: 'away',
+    },
+    badge: {
+      remove: 'Remove {label}',
+      removeUnlabeled: 'Remove',
+    },
+    card: {
+      newTab: '(opens in a new tab)',
+    },
+    cardReview: {
+      rating: 'Rated {rating} out of 5',
+      verified: 'Verified',
+    },
+    cardStat: {
+      trendUp: 'Increase',
+      trendDown: 'Decrease',
+      trendNeutral: 'No change',
+    },
+    email: {
+      send: 'Send an email to {email}',
+      sendLabeled: '{label}, send an email to {email}',
+    },
+    embed: {
+      title: 'Embedded content',
+      loading: 'Loading content',
+      unavailable: 'This content could not be loaded.',
+      open: 'Open in a new tab',
+    },
+    filter: {
+      label: 'Filters',
+      search: 'Search',
+      searchPlaceholder: 'Search…',
+      clearSearch: 'Clear search',
+      reset: 'Reset',
+      all: 'All',
+      activeCount: 'Active filters: {count}',
+    },
+    image: {
+      unavailable: 'Image unavailable',
+    },
+    input: {
+      selectPlaceholder: 'Select',
+      showPassword: 'Show password',
+      hidePassword: 'Hide password',
+      clear: 'Clear field',
+    },
+    link: {
+      opensInNewTab: '{label} (opens in a new tab)',
+    },
+    modal: {
+      label: 'Dialog',
+      close: 'Close',
+      cancel: 'Cancel',
+    },
+    pagination: {
+      label: 'Pagination',
+      rows: 'Rows',
+      controls: 'Page controls',
+      firstPage: 'First page',
+      previousPage: 'Previous page',
+      page: 'Page {page}',
+      nextPage: 'Next page',
+      lastPage: 'Last page',
+      goTo: 'Go to',
+      goToPage: 'Go to page',
+      of: 'of',
+      noResults: 'No results',
+    },
+    profilePanel: {
+      label: 'Account menu',
+      trigger: '{name}, account menu',
+      current: 'Current account',
+      otherAccounts: 'Other accounts',
+      switchTo: 'Switch to',
+      addAccount: 'Add account',
+      settings: 'Profile settings',
+      logout: 'Sign out',
+    },
+    select: {
+      placeholder: 'Select an option',
+      search: 'Search options',
+      searchPlaceholder: 'Search…',
+      clear: 'Clear selection',
+      selected: '{count} selected',
+      results: 'Options found: {count}',
+      noResults: 'No options found',
+    },
+    skeleton: {
+      label: 'Loading content',
+    },
+    tabs: {
+      label: 'Tabs',
+    },
+    toast: {
+      label: 'Notifications',
+      close: 'Dismiss notification',
+      success: 'Success',
+      error: 'Error',
+      warning: 'Warning',
+      info: 'Information',
+      neutral: 'Notification',
+    },
+  },
+  it: {
+    avatar: {
+      label: 'Avatar',
+      labelWithStatus: '{label}, {status}',
+      online: 'online',
+      offline: 'offline',
+      busy: 'occupato',
+      away: 'assente',
+    },
+    badge: {
+      remove: 'Rimuovi {label}',
+      removeUnlabeled: 'Rimuovi',
+    },
+    card: {
+      newTab: '(si apre in una nuova scheda)',
+    },
+    cardReview: {
+      rating: 'Valutazione: {rating} su 5',
+      verified: 'Verificato',
+    },
+    cardStat: {
+      trendUp: 'In aumento',
+      trendDown: 'In calo',
+      trendNeutral: 'Invariato',
+    },
+    email: {
+      send: 'Invia email a {email}',
+      sendLabeled: '{label}, invia email a {email}',
+    },
+    embed: {
+      title: 'Contenuto incorporato',
+      loading: 'Caricamento contenuto in corso',
+      unavailable: 'Impossibile caricare questo contenuto.',
+      open: 'Apri in una nuova scheda',
+    },
+    filter: {
+      label: 'Filtri',
+      search: 'Cerca',
+      searchPlaceholder: 'Cerca…',
+      clearSearch: 'Cancella ricerca',
+      reset: 'Reimposta',
+      all: 'Tutti',
+      activeCount: 'Filtri attivi: {count}',
+    },
+    image: {
+      unavailable: 'Immagine non disponibile',
+    },
+    input: {
+      selectPlaceholder: 'Seleziona',
+      showPassword: 'Mostra password',
+      hidePassword: 'Nascondi password',
+      clear: 'Svuota campo',
+    },
+    link: {
+      opensInNewTab: '{label} (si apre in una nuova scheda)',
+    },
+    modal: {
+      label: 'Finestra di dialogo',
+      close: 'Chiudi',
+      cancel: 'Annulla',
+    },
+    pagination: {
+      label: 'Navigazione pagine',
+      rows: 'Righe',
+      controls: 'Controlli pagina',
+      firstPage: 'Prima pagina',
+      previousPage: 'Pagina precedente',
+      page: 'Pagina {page}',
+      nextPage: 'Pagina successiva',
+      lastPage: 'Ultima pagina',
+      goTo: 'Vai a',
+      goToPage: 'Vai alla pagina',
+      of: 'di',
+      noResults: 'Nessun risultato',
+    },
+    profilePanel: {
+      label: "Menu dell'account",
+      trigger: "{name}, menu dell'account",
+      current: 'Account in uso',
+      otherAccounts: 'Altri account',
+      switchTo: 'Passa a',
+      addAccount: 'Aggiungi account',
+      settings: 'Impostazioni profilo',
+      logout: 'Esci',
+    },
+    select: {
+      placeholder: "Seleziona un'opzione",
+      search: 'Cerca tra le opzioni',
+      searchPlaceholder: 'Cerca…',
+      clear: 'Cancella selezione',
+      selected: '{count} selezionate',
+      results: 'Opzioni trovate: {count}',
+      noResults: 'Nessuna opzione trovata',
+    },
+    skeleton: {
+      label: 'Caricamento contenuto in corso',
+    },
+    tabs: {
+      label: 'Navigazione tab',
+    },
+    toast: {
+      label: 'Notifiche',
+      close: 'Chiudi notifica',
+      success: 'Successo',
+      error: 'Errore',
+      warning: 'Avviso',
+      info: 'Informazione',
+      neutral: 'Notifica',
+    },
+  },
+};

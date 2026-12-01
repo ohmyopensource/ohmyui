@@ -1,41 +1,75 @@
-<div [class]="getWrapperClass()">
-  @for (item of items; track trackById($index, item)) {
-  <div [class]="getItemClass(item)">
-    <button
-      class="ohmyui-accordion__trigger"
-      type="button"
-      [attr.aria-expanded]="isOpen(item.id)"
-      [attr.aria-disabled]="item.disabled || null"
-      [disabled]="item.disabled"
-      (click)="toggle(item)"
-      (keydown)="onKeydown($event, item)"
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file accordion.html
+  @description Template of AccordionComponent: for each item a heading with
+  the header button, and the panel with the text or the template.
+-->
+
+<div class="ohmyui-accordion" [ngClass]="classes">
+  @for (item of items; track $index; let i = $index) {
+  <div
+    class="ohmyui-accordion__item"
+    [class.ohmyui-accordion__item--open]="isOpen(i)"
+    [class.ohmyui-accordion__item--disabled]="item.disabled"
+  >
+    <!-- Header -->
+    <div
+      class="ohmyui-accordion__heading"
+      role="heading"
+      [attr.aria-level]="headingLevel"
     >
-      <span class="ohmyui-accordion__title">{{ item.title }}</span>
+      <button
+        #trigger
+        class="ohmyui-accordion__trigger"
+        type="button"
+        [id]="triggerId(i)"
+        [attr.aria-expanded]="isOpen(i)"
+        [attr.aria-controls]="panelId(i)"
+        [disabled]="item.disabled"
+        (click)="toggle(i)"
+        (keydown)="onKeydown($event)"
+      >
+        <span class="ohmyui-accordion__title">{{ item.title }}</span>
+        @if (item.badge) {
+        <ohmyui-badge
+          [label]="item.badge"
+          [variant]="item.badgeVariant ?? 'neutral'"
+          size="sm"
+        />
+        }
+        <span class="ohmyui-accordion__chevron" aria-hidden="true">
+          <svg [lucideIcon]="chevronIcon"></svg>
+        </span>
+      </button>
+    </div>
 
-      @if (item.badge) {
-      <ohmyui-badge
-        class="ohmyui-accordion__badge"
-        [variant]="item.badgeVariant ?? 'neutral'"
-        size="sm"
-        shape="pill"
-        [label]="item.badge"
-      />
-      }
-
-      <span class="ohmyui-accordion__chevron" aria-hidden="true">
-        <svg lucideChevronDown [size]="iconSize"></svg>
-      </span>
-    </button>
-
+    <!-- Panel -->
     <div
       class="ohmyui-accordion__panel"
-      [class.ohmyui-accordion__panel--open]="isOpen(item.id)"
       role="region"
-      [attr.aria-hidden]="!isOpen(item.id)"
+      [id]="panelId(i)"
+      [attr.aria-labelledby]="triggerId(i)"
+      [attr.inert]="isOpen(i) ? null : ''"
     >
-      <!-- inner div carries padding so grid can collapse to true 0 -->
-      <div class="ohmyui-accordion__content">
-        <div class="ohmyui-accordion__content-inner">{{ item.content }}</div>
+      <div class="ohmyui-accordion__clip">
+        <div class="ohmyui-accordion__body">
+          @if (contentTemplate) {
+          <ng-container
+            *ngTemplateOutlet="contentTemplate; context: { $implicit: item, index: i }"
+          />
+          } @else {
+          <p class="ohmyui-accordion__text">{{ item.content }}</p>
+          }
+        </div>
       </div>
     </div>
   </div>

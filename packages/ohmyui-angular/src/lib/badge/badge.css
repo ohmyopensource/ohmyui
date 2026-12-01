@@ -1,8 +1,48 @@
-/*
- * @file badge.css
- * @description Component-specific styles for BadgeComponent.
- * Consuma i design token generati da packages/tokens (variables.css + theme-dark.css).
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
  */
+
+/**
+ * @file badge.css
+ * @description Styles of BadgeComponent (`ohmyui-badge`): a short label, a
+ * counter or a status dot, with an optional icon and remove button, in eleven
+ * variants, four sizes and three shapes.
+ */
+
+/* Host */
+:host {
+  --ohmyui-badge-ghost-text: var(--ohmyui-color-neutral-500);
+  --ohmyui-badge-ghost-border: var(--ohmyui-color-neutral-300);
+  --ohmyui-badge-outline-color: var(--ohmyui-color-primary-strong);
+  --ohmyui-badge-flat-color: var(--ohmyui-color-primary-strong);
+  --ohmyui-badge-remove-hover-bg: rgba(0, 0, 0, 0.1);
+  --ohmyui-badge-border-width: 1.5px;
+  --ohmyui-badge-shadow-geometry: 0 2px 8px;
+  --ohmyui-badge-neutral-shadow: 0 2px 6px var(--ohmyui-color-ghost-shadow);
+  --ohmyui-badge-height-xs: 18px;
+  --ohmyui-badge-height-sm: 22px;
+  --ohmyui-badge-height-md: 26px;
+  --ohmyui-badge-height-lg: var(--ohmyui-spacing-8);
+  --ohmyui-badge-dot-size-xs: 5px;
+  --ohmyui-badge-dot-size-sm: var(--ohmyui-spacing-1-5);
+  --ohmyui-badge-dot-size-md: 7px;
+  --ohmyui-badge-dot-size-lg: var(--ohmyui-spacing-2);
+  --ohmyui-badge-icon-size: 1em;
+  --ohmyui-badge-remove-icon-size: 0.85em;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-badge-ghost-text: var(--ohmyui-color-text-subtle);
+  --ohmyui-badge-ghost-border: var(--ohmyui-color-neutral-600);
+  --ohmyui-badge-remove-hover-bg: rgba(255, 255, 255, 0.12);
+}
 
 /* Base */
 .ohmyui-badge {
@@ -11,130 +51,44 @@
   justify-content: center;
   gap: 0.3em;
   font-family: inherit;
-  font-weight: 700;
+  font-weight: var(--ohmyui-font-weight-bold);
   letter-spacing: 0.03em;
   white-space: nowrap;
-  line-height: 1;
-  border: 1.5px solid transparent;
+  line-height: var(--ohmyui-font-line-height-none);
+  border: var(--ohmyui-badge-border-width) solid transparent;
   cursor: default;
   user-select: none;
-  transition:
-    box-shadow var(--transition-duration-normal)
-      var(--transition-easing-ease-in-out),
-    transform var(--transition-duration-normal)
-      var(--transition-easing-ease-in-out);
+  transition: box-shadow var(--ohmyui-transition-duration-normal)
+    var(--ohmyui-transition-easing-ease-in-out);
 }
 
-/* Shapes */
-.ohmyui-badge--pill {
-  border-radius: var(--border-radius-full);
-}
-.ohmyui-badge--rounded {
-  border-radius: var(--border-radius-md);
-}
-.ohmyui-badge--square {
-  border-radius: var(--border-radius-sm);
-}
-
-/* Sizes */
-.ohmyui-badge--xs {
-  padding: 0.2em 0.55em;
-  font-size: 0.6rem;
-  min-height: 18px;
-}
-.ohmyui-badge--sm {
-  padding: 0.25em 0.65em;
-  font-size: 0.7rem;
-  min-height: 22px;
-}
-.ohmyui-badge--md {
-  padding: 0.3em 0.8em;
-  font-size: 0.75rem;
-  min-height: 26px;
-}
-.ohmyui-badge--lg {
-  padding: 0.4em 1em;
-  font-size: 0.85rem;
-  min-height: 32px;
-}
-
-/* Dot-only state (status indicator only) */
-.ohmyui-badge--dot-only {
-  padding: 0;
-  border: none;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-.ohmyui-badge--dot-only.ohmyui-badge--xs {
-  width: 8px;
-  height: 8px;
-}
-.ohmyui-badge--dot-only.ohmyui-badge--sm {
-  width: 10px;
-  height: 10px;
-}
-.ohmyui-badge--dot-only.ohmyui-badge--md {
-  width: 12px;
-  height: 12px;
-}
-.ohmyui-badge--dot-only.ohmyui-badge--lg {
-  width: 16px;
-  height: 16px;
-}
-
-/* Dot element */
+/* Dot */
 .ohmyui-badge__dot {
   display: inline-block;
+  width: var(--ohmyui-badge-dot-size);
+  height: var(--ohmyui-badge-dot-size);
   border-radius: 50%;
   flex-shrink: 0;
 }
-.ohmyui-badge--dot-only .ohmyui-badge__dot {
-  width: 100%;
-  height: 100%;
-}
-.ohmyui-badge--xs
-  .ohmyui-badge__dot:not(.ohmyui-badge--dot-only .ohmyui-badge__dot) {
-  width: 5px;
-  height: 5px;
-}
-.ohmyui-badge--sm
-  .ohmyui-badge__dot:not(.ohmyui-badge--dot-only .ohmyui-badge__dot) {
-  width: 6px;
-  height: 6px;
-}
-.ohmyui-badge--md
-  .ohmyui-badge__dot:not(.ohmyui-badge--dot-only .ohmyui-badge__dot) {
-  width: 7px;
-  height: 7px;
-}
-.ohmyui-badge--lg
-  .ohmyui-badge__dot:not(.ohmyui-badge--dot-only .ohmyui-badge__dot) {
-  width: 8px;
-  height: 8px;
-}
 
-/* Count mode */
-.ohmyui-badge--count {
-  min-width: 1.6em;
-}
-.ohmyui-badge--count.ohmyui-badge--pill {
-  border-radius: var(--border-radius-full);
-}
-
-/* Content elements */
+/* Label and count */
 .ohmyui-badge__label,
 .ohmyui-badge__count {
   display: inline-block;
 }
 
-/* Icons */
+/* Icon */
 .ohmyui-badge__icon {
   display: flex;
   align-items: center;
   flex-shrink: 0;
 }
+.ohmyui-badge__icon svg {
+  width: var(--ohmyui-badge-icon-size);
+  height: var(--ohmyui-badge-icon-size);
+}
 
-/* Remove action */
+/* Remove button */
 .ohmyui-badge__remove {
   display: inline-flex;
   align-items: center;
@@ -147,192 +101,237 @@
   opacity: 0.6;
   border-radius: 50%;
   transition:
-    opacity var(--transition-duration-fast),
-    background var(--transition-duration-fast);
+    opacity var(--ohmyui-transition-duration-fast),
+    background var(--ohmyui-transition-duration-fast);
   color: inherit;
-  line-height: 1;
+  font-size: inherit;
+  line-height: var(--ohmyui-font-line-height-none);
 }
-.ohmyui-badge__remove:hover {
-  opacity: 1;
-  background: rgba(0, 0, 0, 0.1);
-}
-.ohmyui-badge__remove:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 1px;
-  opacity: 1;
-}
-:host-context(.dark-theme) .ohmyui-badge__remove:hover {
-  background: rgba(255, 255, 255, 0.12);
+.ohmyui-badge__remove svg {
+  width: var(--ohmyui-badge-remove-icon-size);
+  height: var(--ohmyui-badge-remove-icon-size);
 }
 
-/* Variants - Primary */
+/* Shapes */
+.ohmyui-badge--pill {
+  border-radius: var(--ohmyui-radius-full);
+}
+.ohmyui-badge--rounded {
+  border-radius: var(--ohmyui-radius-md);
+}
+.ohmyui-badge--square {
+  border-radius: var(--ohmyui-radius-sm);
+}
+
+/* Sizes */
+.ohmyui-badge--xs {
+  --ohmyui-badge-dot-size: var(--ohmyui-badge-dot-size-xs);
+  padding: 0.2em 0.55em;
+  font-size: var(--ohmyui-font-size-2xs);
+  min-height: var(--ohmyui-badge-height-xs);
+}
+.ohmyui-badge--sm {
+  --ohmyui-badge-dot-size: var(--ohmyui-badge-dot-size-sm);
+  padding: 0.25em 0.65em;
+  font-size: var(--ohmyui-font-size-xs);
+  min-height: var(--ohmyui-badge-height-sm);
+}
+.ohmyui-badge--md {
+  --ohmyui-badge-dot-size: var(--ohmyui-badge-dot-size-md);
+  padding: 0.3em 0.8em;
+  font-size: var(--ohmyui-font-size-sm);
+  min-height: var(--ohmyui-badge-height-md);
+}
+.ohmyui-badge--lg {
+  --ohmyui-badge-dot-size: var(--ohmyui-badge-dot-size-lg);
+  padding: 0.4em 1em;
+  font-size: var(--ohmyui-font-size-md);
+  min-height: var(--ohmyui-badge-height-lg);
+}
+
+/* Dot only */
+.ohmyui-badge--dot-only {
+  padding: 0;
+  border: none;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.ohmyui-badge--dot-only.ohmyui-badge--xs {
+  width: var(--ohmyui-spacing-2);
+  height: var(--ohmyui-spacing-2);
+}
+.ohmyui-badge--dot-only.ohmyui-badge--sm {
+  width: var(--ohmyui-spacing-2-5);
+  height: var(--ohmyui-spacing-2-5);
+}
+.ohmyui-badge--dot-only.ohmyui-badge--md {
+  width: var(--ohmyui-spacing-3);
+  height: var(--ohmyui-spacing-3);
+}
+.ohmyui-badge--dot-only.ohmyui-badge--lg {
+  width: var(--ohmyui-spacing-4);
+  height: var(--ohmyui-spacing-4);
+}
+.ohmyui-badge--dot-only .ohmyui-badge__dot {
+  width: 100%;
+  height: 100%;
+}
+
+/* Count */
+.ohmyui-badge--count {
+  min-width: 1.6em;
+}
+.ohmyui-badge--count.ohmyui-badge--pill {
+  border-radius: var(--ohmyui-radius-full);
+}
+
+/* Variants */
 .ohmyui-badge--primary {
   background: linear-gradient(
     135deg,
-    var(--color-primary-light),
-    var(--color-primary-dark)
+    var(--ohmyui-color-primary-light),
+    var(--ohmyui-color-primary-dark)
   );
-  color: var(--color-primary-text);
-  border-color: var(--color-primary-dark);
-  box-shadow: 0 2px 8px var(--color-primary-shadow);
+  color: var(--ohmyui-color-primary-text);
+  border-color: var(--ohmyui-color-primary-dark);
+  box-shadow: var(--ohmyui-badge-shadow-geometry)
+    var(--ohmyui-color-primary-shadow);
 }
 .ohmyui-badge--primary .ohmyui-badge__dot {
-  background: var(--color-primary-dark);
+  background: var(--ohmyui-color-primary-dark);
 }
-
-/* Variants - Secondary */
 .ohmyui-badge--secondary {
   background: linear-gradient(
     135deg,
-    var(--color-secondary-light),
-    var(--color-secondary-dark)
+    var(--ohmyui-color-secondary-light),
+    var(--ohmyui-color-secondary-dark)
   );
-  color: var(--color-secondary-text);
-  border-color: var(--color-secondary-dark);
-  box-shadow: 0 2px 8px var(--color-secondary-shadow);
+  color: var(--ohmyui-color-secondary-text);
+  border-color: var(--ohmyui-color-secondary-dark);
+  box-shadow: var(--ohmyui-badge-shadow-geometry)
+    var(--ohmyui-color-secondary-shadow);
 }
 .ohmyui-badge--secondary .ohmyui-badge__dot {
-  background: var(--color-secondary-dark);
+  background: var(--ohmyui-color-secondary-dark);
 }
-
-/* Variants - Tertiary */
 .ohmyui-badge--tertiary {
   background: linear-gradient(
     135deg,
-    var(--color-tertiary-light),
-    var(--color-tertiary-dark)
+    var(--ohmyui-color-tertiary-light),
+    var(--ohmyui-color-tertiary-dark)
   );
-  color: var(--color-tertiary-text);
-  border-color: var(--color-tertiary-dark);
-  box-shadow: 0 2px 8px var(--color-tertiary-shadow);
+  color: var(--ohmyui-color-tertiary-text);
+  border-color: var(--ohmyui-color-tertiary-dark);
+  box-shadow: var(--ohmyui-badge-shadow-geometry)
+    var(--ohmyui-color-tertiary-shadow);
 }
 .ohmyui-badge--tertiary .ohmyui-badge__dot {
-  background: var(--color-tertiary-dark);
+  background: var(--ohmyui-color-tertiary-dark);
 }
-
-/* Variants - Success */
 .ohmyui-badge--success {
   background: linear-gradient(
     135deg,
-    var(--color-success-light),
-    var(--color-success-dark)
+    var(--ohmyui-color-success-light),
+    var(--ohmyui-color-success-dark)
   );
-  color: var(--color-success-text);
-  border-color: var(--color-success-dark);
-  box-shadow: 0 2px 8px var(--color-success-shadow);
+  color: var(--ohmyui-color-success-text);
+  border-color: var(--ohmyui-color-success-dark);
+  box-shadow: var(--ohmyui-badge-shadow-geometry)
+    var(--ohmyui-color-success-shadow);
 }
 .ohmyui-badge--success .ohmyui-badge__dot {
-  background: var(--color-success-dark);
+  background: var(--ohmyui-color-success-dark);
 }
-
-/* Variants - Warning */
 .ohmyui-badge--warning {
   background: linear-gradient(
     135deg,
-    var(--color-warning-light),
-    var(--color-warning-dark)
+    var(--ohmyui-color-warning-light),
+    var(--ohmyui-color-warning-dark)
   );
-  color: var(--color-warning-text);
-  border-color: var(--color-warning-dark);
-  box-shadow: 0 2px 8px var(--color-warning-shadow);
+  color: var(--ohmyui-color-warning-text);
+  border-color: var(--ohmyui-color-warning-dark);
+  box-shadow: var(--ohmyui-badge-shadow-geometry)
+    var(--ohmyui-color-warning-shadow);
 }
 .ohmyui-badge--warning .ohmyui-badge__dot {
-  background: var(--color-warning-dark);
+  background: var(--ohmyui-color-warning-dark);
 }
-
-/* Variants - Error */
 .ohmyui-badge--error {
   background: linear-gradient(
     135deg,
-    var(--color-error-light),
-    var(--color-error-dark)
+    var(--ohmyui-color-error-light),
+    var(--ohmyui-color-error-dark)
   );
-  color: var(--color-error-text);
-  border-color: var(--color-error-dark);
-  box-shadow: 0 2px 8px var(--color-error-shadow);
+  color: var(--ohmyui-color-error-text);
+  border-color: var(--ohmyui-color-error-dark);
+  box-shadow: var(--ohmyui-badge-shadow-geometry)
+    var(--ohmyui-color-error-shadow);
 }
 .ohmyui-badge--error .ohmyui-badge__dot {
-  background: var(--color-error-dark);
+  background: var(--ohmyui-color-error-dark);
 }
-
-/* Variants - Info */
 .ohmyui-badge--info {
   background: linear-gradient(
     135deg,
-    var(--color-info-light),
-    var(--color-info-dark)
+    var(--ohmyui-color-info-light),
+    var(--ohmyui-color-info-dark)
   );
-  color: var(--color-info-text);
-  border-color: var(--color-info-dark);
-  box-shadow: 0 2px 8px var(--color-info-shadow);
+  color: var(--ohmyui-color-info-text);
+  border-color: var(--ohmyui-color-info-dark);
+  box-shadow: var(--ohmyui-badge-shadow-geometry)
+    var(--ohmyui-color-info-shadow);
 }
 .ohmyui-badge--info .ohmyui-badge__dot {
-  background: var(--color-info-dark);
+  background: var(--ohmyui-color-info-dark);
 }
-
-/* Variants - Neutral */
 .ohmyui-badge--neutral {
   background: linear-gradient(
     135deg,
-    var(--color-neutral-200),
-    var(--color-neutral-300)
+    var(--ohmyui-color-neutral-200),
+    var(--ohmyui-color-neutral-300)
   );
-  color: var(--color-neutral-500);
-  border-color: var(--color-neutral-300);
-  box-shadow: 0 2px 6px rgba(100, 110, 130, 0.15);
+  color: var(--ohmyui-color-neutral-500);
+  border-color: var(--ohmyui-color-neutral-300);
+  box-shadow: var(--ohmyui-badge-neutral-shadow);
 }
 .ohmyui-badge--neutral .ohmyui-badge__dot {
-  background: var(--color-neutral-400);
+  background: var(--ohmyui-color-neutral-400);
 }
-
-/* Variants - Ghost */
 .ohmyui-badge--ghost {
   background: transparent;
-  color: var(--color-neutral-500);
-  border-color: var(--color-neutral-300);
+  color: var(--ohmyui-badge-ghost-text);
+  border-color: var(--ohmyui-badge-ghost-border);
   box-shadow: none;
 }
 .ohmyui-badge--ghost .ohmyui-badge__dot {
-  background: var(--color-neutral-400);
+  background: var(--ohmyui-color-neutral-400);
 }
-
-/* Variants - Outline */
 .ohmyui-badge--outline {
   background: transparent;
-  color: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
+  color: var(--ohmyui-badge-outline-color);
+  border-color: var(--ohmyui-badge-outline-color);
   box-shadow: none;
 }
 .ohmyui-badge--outline .ohmyui-badge__dot {
-  background: var(--color-primary-dark);
+  background: var(--ohmyui-badge-outline-color);
 }
-
-/* Variants - Flat */
 .ohmyui-badge--flat {
   background: transparent;
-  color: var(--color-primary-dark);
+  color: var(--ohmyui-badge-flat-color);
   border-color: transparent;
   box-shadow: none;
 }
 .ohmyui-badge--flat .ohmyui-badge__dot {
-  background: var(--color-primary-dark);
+  background: var(--ohmyui-badge-flat-color);
 }
 
-/* Dark theme */
-:host-context(.dark-theme) .ohmyui-badge--ghost {
-  color: var(--color-neutral-400);
-  border-color: var(--color-neutral-600);
+/* States */
+.ohmyui-badge__remove:hover {
+  opacity: 1;
+  background: var(--ohmyui-badge-remove-hover-bg);
 }
-:host-context(.dark-theme) .ohmyui-badge--outline {
-  color: var(--color-primary-light);
-  border-color: var(--color-primary-light);
-}
-:host-context(.dark-theme) .ohmyui-badge--outline .ohmyui-badge__dot {
-  background: var(--color-primary-light);
-}
-:host-context(.dark-theme) .ohmyui-badge--flat {
-  color: var(--color-primary-light);
-}
-:host-context(.dark-theme) .ohmyui-badge--flat .ohmyui-badge__dot {
-  background: var(--color-primary-light);
+.ohmyui-badge__remove:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid currentColor;
+  outline-offset: var(--ohmyui-spacing-px);
+  opacity: 1;
 }

@@ -1,0 +1,92 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file card-icon.css
+ * @description Styles of CardIconComponent (`ohmyui-card-icon`): a tile with a
+ * gradient in the colors of a variant. The card variant that uses it sets the
+ * size of the tile, its radius and the size of the icon with
+ * `--ohmyui-card-icon-box`, `--ohmyui-card-icon-radius` and
+ * `--ohmyui-card-icon-size`.
+ */
+
+/* Host */
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  --ohmyui-card-icon-neutral-bg: var(--ohmyui-color-neutral-200);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-card-icon-neutral-bg: var(--ohmyui-color-neutral-300);
+}
+
+/* Base */
+.ohmyui-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-card-icon-box);
+  height: var(--ohmyui-card-icon-box);
+  border-radius: var(--ohmyui-card-icon-radius);
+  background: linear-gradient(
+    135deg,
+    var(--ohmyui-card-icon-g1),
+    var(--ohmyui-card-icon-g2)
+  );
+  color: var(--ohmyui-card-icon-color);
+}
+.ohmyui-card-icon svg {
+  width: var(--ohmyui-card-icon-size);
+  height: var(--ohmyui-card-icon-size);
+}
+
+/* Variants */
+.ohmyui-card-icon--primary {
+  --ohmyui-card-icon-g1: var(--ohmyui-color-primary-light);
+  --ohmyui-card-icon-g2: var(--ohmyui-color-primary-dark);
+  --ohmyui-card-icon-color: var(--ohmyui-color-primary-text);
+}
+.ohmyui-card-icon--secondary {
+  --ohmyui-card-icon-g1: var(--ohmyui-color-secondary-light);
+  --ohmyui-card-icon-g2: var(--ohmyui-color-secondary-dark);
+  --ohmyui-card-icon-color: var(--ohmyui-color-secondary-text);
+}
+.ohmyui-card-icon--tertiary {
+  --ohmyui-card-icon-g1: var(--ohmyui-color-tertiary-light);
+  --ohmyui-card-icon-g2: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-card-icon-color: var(--ohmyui-color-tertiary-text);
+}
+.ohmyui-card-icon--success {
+  --ohmyui-card-icon-g1: var(--ohmyui-color-success-light);
+  --ohmyui-card-icon-g2: var(--ohmyui-color-success-dark);
+  --ohmyui-card-icon-color: var(--ohmyui-color-success-text);
+}
+.ohmyui-card-icon--warning {
+  --ohmyui-card-icon-g1: var(--ohmyui-color-warning-light);
+  --ohmyui-card-icon-g2: var(--ohmyui-color-warning-dark);
+  --ohmyui-card-icon-color: var(--ohmyui-color-warning-text);
+}
+.ohmyui-card-icon--error {
+  --ohmyui-card-icon-g1: var(--ohmyui-color-error-light);
+  --ohmyui-card-icon-g2: var(--ohmyui-color-error-dark);
+  --ohmyui-card-icon-color: var(--ohmyui-color-error-text);
+}
+.ohmyui-card-icon--info {
+  --ohmyui-card-icon-g1: var(--ohmyui-color-info-light);
+  --ohmyui-card-icon-g2: var(--ohmyui-color-info-dark);
+  --ohmyui-card-icon-color: var(--ohmyui-color-info-text);
+}
+.ohmyui-card-icon--neutral {
+  --ohmyui-card-icon-g1: var(--ohmyui-card-icon-neutral-bg);
+  --ohmyui-card-icon-g2: var(--ohmyui-card-icon-neutral-bg);
+  --ohmyui-card-icon-color: var(--ohmyui-color-neutral-500);
+}

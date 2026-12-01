@@ -3,24 +3,11 @@
   "neverConnectToCloud": true,
   "analytics": false,
   "targetDefaults": {
-    "@nx/vitest:test": {
-      "cache": true,
-      "inputs": ["default", "^default"]
-    },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.mjs"
-      ]
-    },
     "build-storybook": {
       "cache": true,
       "dependsOn": [
         {
-          "projects": ["tokens"],
+          "projects": ["ohmyui-tokens"],
           "target": "build"
         }
       ]
@@ -28,7 +15,7 @@
     "storybook": {
       "dependsOn": [
         {
-          "projects": ["tokens"],
+          "projects": ["ohmyui-tokens"],
           "target": "build"
         }
       ]
@@ -59,12 +46,27 @@
         "buildDepsTargetName": "build-deps",
         "watchDepsTargetName": "watch-deps"
       }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testMode": "run",
+        "cwd": "workspaceRoot",
+        "testTargetName": "test"
+      }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": ["packages/ohmyui-angular/**/*"]
     }
   ],
   "release": {
-    "projects": ["ohmyui-angular", "tokens"],
+    "projects": ["ohmyui-angular", "ohmyui-tokens"],
     "projectsRelationship": "fixed",
-    "releaseTagPattern": "v{version}",
     "version": {
       "conventionalCommits": true
     },
@@ -73,7 +75,11 @@
       "projectChangelogs": false
     },
     "git": {
-      "commitMessage": "chore(release): v{version}"
+      "commitMessage": "chore(release): v{version}",
+      "tag": false
+    },
+    "releaseTag": {
+      "pattern": "v{version}"
     }
   }
 }

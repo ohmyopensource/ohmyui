@@ -1,0 +1,128 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file card-review.css
+ * @description Styles of CardReviewComponent (`ohmyui-card-review`): the star
+ * rating, the quoted text in italics and the reviewer row at the bottom.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-card-review-star-color: var(--ohmyui-color-warning-strong);
+  --ohmyui-card-review-star-empty-color: var(--ohmyui-color-neutral-300);
+  --ohmyui-card-review-star-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-card-review-verified-color: var(--ohmyui-color-success-strong);
+}
+
+/* Card */
+ohmyui-card {
+  height: 100%;
+}
+
+/* Base */
+.ohmyui-card-review {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-3-5);
+}
+
+/* Rating */
+.ohmyui-card-review__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-0-5);
+}
+.ohmyui-card-review__star {
+  display: inline-flex;
+}
+.ohmyui-card-review__star svg {
+  width: var(--ohmyui-card-review-star-size);
+  height: var(--ohmyui-card-review-star-size);
+  fill: currentColor;
+}
+.ohmyui-card-review__rating-number {
+  margin-left: var(--ohmyui-spacing-1-5);
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-bold);
+  color: var(--ohmyui-color-text-muted);
+}
+
+/* Stars */
+.ohmyui-card-review__star--full {
+  color: var(--ohmyui-card-review-star-color);
+}
+.ohmyui-card-review__star--half {
+  color: var(--ohmyui-card-review-star-color);
+  opacity: 0.5;
+}
+.ohmyui-card-review__star--empty {
+  color: var(--ohmyui-card-review-star-empty-color);
+}
+
+/* Body */
+.ohmyui-card-review__body {
+  flex: 1;
+  margin: 0;
+  font-size: var(--ohmyui-font-size-md);
+  font-style: italic;
+  line-height: var(--ohmyui-font-line-height-relaxed);
+  color: var(--ohmyui-color-neutral-600);
+}
+
+/* Reviewer */
+.ohmyui-card-review__reviewer {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-3);
+  margin-top: auto;
+}
+.ohmyui-card-review__reviewer-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-0-5);
+  min-width: 0;
+}
+.ohmyui-card-review__name {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-1-5);
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-bold);
+  color: var(--ohmyui-color-neutral-800);
+}
+.ohmyui-card-review__verified {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  color: var(--ohmyui-card-review-verified-color);
+}
+.ohmyui-card-review__detail {
+  overflow: hidden;
+  font-size: var(--ohmyui-font-size-xs);
+  color: var(--ohmyui-color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Screen reader text */
+.ohmyui-card-review__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
