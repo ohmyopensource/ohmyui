@@ -42,6 +42,13 @@ number.
   surface color, up to `max`, and a "+N" counter for the others, in the six
   sizes and three shapes of Avatar. Screen readers read it as a list, with the
   counter as "N more" in English or Italian.
+- Popover (`ohmyui-popover` with the `ohmyuiPopoverTrigger` directive): a
+  panel that opens next to its trigger in the top layer of the page, on any
+  side and alignment, in three sizes, with an optional title, projected
+  content and a close button. It moves to the opposite side when there is no
+  room. It is a non-modal dialog for screen readers: the focus moves into it
+  when it opens, and Escape, the close button, a click outside or the focus
+  leaving it close it.
 
 ## [0.2.1] - 2026-12-01
 

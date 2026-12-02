@@ -1,0 +1,179 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file popover.css
+ * @description Styles of PopoverComponent (`ohmyui-popover`): the panel in the
+ * top layer, placed by the component, with the header, the title, the close
+ * button and the body, the three widths, and the entrance with a fade and a
+ * slight scale from the side of the trigger. With reduced motion the panel
+ * only fades in.
+ */
+
+/* Host */
+:host {
+  display: contents;
+  --ohmyui-popover-width-sm: 240px;
+  --ohmyui-popover-width-md: 320px;
+  --ohmyui-popover-width-lg: 400px;
+  --ohmyui-popover-padding: var(--ohmyui-spacing-4);
+  --ohmyui-popover-close-size: var(--ohmyui-spacing-6);
+  --ohmyui-popover-close-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-popover-close-hover-bg: rgba(0, 0, 0, 0.08);
+  --ohmyui-popover-focus-ring-width: 2px;
+  --ohmyui-popover-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-popover-enter-scale: 0.96;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-popover-close-hover-bg: rgba(255, 255, 255, 0.12);
+}
+
+/* Base */
+.ohmyui-popover {
+  --ohmyui-popover-width: var(--ohmyui-popover-width-md);
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: var(--ohmyui-popover-width);
+  max-width: calc(100vw - 2 * var(--ohmyui-spacing-2));
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: var(--ohmyui-border-width-xs) solid var(--ohmyui-color-border-default);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-color-surface-default);
+  color: var(--ohmyui-color-text-default);
+  box-shadow: var(--ohmyui-shadow-md);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-font-size-sm);
+  line-height: var(--ohmyui-font-line-height-normal);
+  transform-origin: top center;
+}
+.ohmyui-popover:popover-open {
+  animation: ohmyui-popover-in var(--ohmyui-popover-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+.ohmyui-popover:focus {
+  outline: none;
+}
+
+/* Header */
+.ohmyui-popover__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ohmyui-spacing-2);
+  padding: var(--ohmyui-spacing-3) var(--ohmyui-spacing-3) 0
+    var(--ohmyui-popover-padding);
+}
+
+/* Title */
+.ohmyui-popover__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding-top: var(--ohmyui-spacing-1);
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-font-size-md);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-popover__title:empty {
+  padding: 0;
+}
+
+/* Close button */
+.ohmyui-popover__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-popover-close-size);
+  height: var(--ohmyui-popover-close-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ohmyui-radius-sm);
+  background: transparent;
+  color: var(--ohmyui-color-text-subtle);
+  cursor: pointer;
+  transition: background-color var(--ohmyui-transition-duration-fast)
+    var(--ohmyui-transition-easing-ease);
+}
+.ohmyui-popover__close svg {
+  width: var(--ohmyui-popover-close-icon-size);
+  height: var(--ohmyui-popover-close-icon-size);
+}
+
+/* Body */
+.ohmyui-popover__body {
+  padding: var(--ohmyui-spacing-2) var(--ohmyui-popover-padding)
+    var(--ohmyui-popover-padding);
+  overflow-wrap: anywhere;
+}
+.ohmyui-popover__body:first-child {
+  padding-top: var(--ohmyui-popover-padding);
+}
+
+/* Sizes */
+.ohmyui-popover--sm {
+  --ohmyui-popover-width: var(--ohmyui-popover-width-sm);
+}
+.ohmyui-popover--lg {
+  --ohmyui-popover-width: var(--ohmyui-popover-width-lg);
+}
+
+/* Sides */
+.ohmyui-popover[data-side='top'] {
+  transform-origin: bottom center;
+}
+.ohmyui-popover[data-side='left'] {
+  transform-origin: center right;
+}
+.ohmyui-popover[data-side='right'] {
+  transform-origin: center left;
+}
+
+/* States */
+.ohmyui-popover__close:hover {
+  background-color: var(--ohmyui-popover-close-hover-bg);
+}
+.ohmyui-popover__close:focus-visible {
+  outline: var(--ohmyui-popover-focus-ring-width) solid
+    var(--ohmyui-color-primary-strong);
+  outline-offset: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ohmyui-popover:popover-open {
+    animation-name: ohmyui-popover-fade;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--ohmyui-popover-enter-scale));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes ohmyui-popover-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

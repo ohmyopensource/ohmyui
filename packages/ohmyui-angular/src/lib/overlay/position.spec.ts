@@ -1,0 +1,89 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file position.spec.ts
+ * @description Unit tests of placeOverlay: the four sides, the three
+ * alignments, the move to the opposite side without room, and the slide that
+ * keeps the overlay inside the viewport.
+ */
+
+import { describe, it, expect } from 'vitest';
+import { placeOverlay, type OverlayAnchorBox } from './position';
+
+/** Anchor of 100 × 40 pixels at the given point. */
+function anchorAt(left: number, top: number): OverlayAnchorBox {
+  return {
+    top,
+    left,
+    bottom: top + 40,
+    right: left + 100,
+    width: 100,
+    height: 40,
+  };
+}
+
+const VIEWPORT = { width: 1000, height: 800 };
+const OVERLAY = { width: 200, height: 120 };
+
+describe('placeOverlay', () => {
+  it('should place the overlay on each side of the anchor', () => {
+    const anchor = anchorAt(400, 300);
+    const place = (side: 'top' | 'bottom' | 'left' | 'right') =>
+      placeOverlay(anchor, OVERLAY, VIEWPORT, side, 'center', 8, 8);
+    expect(place('bottom')).toEqual({ top: 348, left: 350, side: 'bottom' });
+    expect(place('top')).toEqual({ top: 172, left: 350, side: 'top' });
+    expect(place('right')).toEqual({ top: 260, left: 508, side: 'right' });
+    expect(place('left')).toEqual({ top: 260, left: 192, side: 'left' });
+  });
+
+  it('should align the overlay along the anchor', () => {
+    const anchor = anchorAt(400, 300);
+    const align = (value: 'start' | 'center' | 'end') =>
+      placeOverlay(anchor, OVERLAY, VIEWPORT, 'bottom', value, 8, 8).left;
+    expect(align('start')).toBe(400);
+    expect(align('center')).toBe(350);
+    expect(align('end')).toBe(300);
+  });
+
+  it('should move to the opposite side when its side has no room', () => {
+    const nearBottom = anchorAt(400, 720);
+    expect(
+      placeOverlay(nearBottom, OVERLAY, VIEWPORT, 'bottom', 'center', 8, 8),
+    ).toEqual({ top: 592, left: 350, side: 'top' });
+    const nearLeft = anchorAt(20, 300);
+    expect(
+      placeOverlay(nearLeft, OVERLAY, VIEWPORT, 'left', 'center', 8, 8).side,
+    ).toBe('right');
+  });
+
+  it('should keep its side when the opposite side has less room', () => {
+    const tall = { width: 200, height: 500 };
+    const anchor = anchorAt(400, 500);
+    expect(
+      placeOverlay(anchor, tall, VIEWPORT, 'top', 'center', 8, 8).side,
+    ).toBe('top');
+  });
+
+  it('should slide along the anchor to stay inside the viewport', () => {
+    const nearRight = anchorAt(920, 300);
+    expect(
+      placeOverlay(nearRight, OVERLAY, VIEWPORT, 'bottom', 'center', 8, 8).left,
+    ).toBe(792);
+    const nearLeft = anchorAt(0, 300);
+    expect(
+      placeOverlay(nearLeft, OVERLAY, VIEWPORT, 'top', 'center', 8, 8).left,
+    ).toBe(8);
+    const nearTop = anchorAt(400, 0);
+    expect(
+      placeOverlay(nearTop, OVERLAY, VIEWPORT, 'right', 'center', 8, 8).top,
+    ).toBe(8);
+  });
+});

@@ -41,6 +41,8 @@ export * from './lib/kbd/kbd';
 export * from './lib/link/link';
 export * from './lib/modal/modal';
 export * from './lib/pagination/pagination';
+export * from './lib/popover/popover';
+export * from './lib/popover/popover-trigger';
 export * from './lib/progress/progress';
 export * from './lib/radio/radio-group';
 export * from './lib/select/select';

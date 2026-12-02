@@ -75,6 +75,7 @@ export interface OhmyuiMessages {
     of: string;
     noResults: string;
   };
+  popover: { label: string; close: string };
   profilePanel: {
     label: string;
     trigger: string;
@@ -196,6 +197,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       goToPage: 'Go to page',
       of: 'of',
       noResults: 'No results',
+    },
+    popover: {
+      label: 'Details',
+      close: 'Close',
     },
     profilePanel: {
       label: 'Account menu',
@@ -323,6 +328,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       goToPage: 'Vai alla pagina',
       of: 'di',
       noResults: 'Nessun risultato',
+    },
+    popover: {
+      label: 'Dettagli',
+      close: 'Chiudi',
     },
     profilePanel: {
       label: "Menu dell'account",
