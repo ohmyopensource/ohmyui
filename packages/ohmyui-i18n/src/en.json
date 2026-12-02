@@ -15,6 +15,9 @@
     "busy": "busy",
     "away": "away"
   },
+  "avatarGroup": {
+    "more": "{count} more"
+  },
   "badge": {
     "remove": "Remove {label}",
     "removeUnlabeled": "Remove"

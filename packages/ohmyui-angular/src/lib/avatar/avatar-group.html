@@ -1,0 +1,42 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file avatar-group.html
+  @description Template of AvatarGroupComponent: a list with one item for each
+  avatar shown and, when some are hidden, one for the "+N" counter.
+-->
+
+<div
+  class="ohmyui-avatar-group"
+  [ngClass]="classes"
+  role="list"
+  [attr.aria-label]="ariaLabel || null"
+>
+  @for (entry of entries; track $index) {
+  <span class="ohmyui-avatar-group__item" role="listitem">
+    @if (entry.avatar; as avatar) {
+    <ohmyui-avatar
+      [name]="avatar.name ?? ''"
+      [src]="avatar.src ?? ''"
+      [alt]="avatar.alt ?? ''"
+      [variant]="avatar.variant ?? 'primary'"
+      [size]="size"
+      [shape]="shape"
+    />
+    } @else {
+    <span class="ohmyui-avatar-group__more">
+      <span aria-hidden="true">+{{ hiddenCount }}</span>
+      <span class="ohmyui-avatar-group__label">{{ moreLabel }}</span>
+    </span>
+    }
+  </span>
+  }
+</div>

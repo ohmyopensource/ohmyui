@@ -36,6 +36,7 @@ export interface OhmyuiMessages {
     busy: string;
     away: string;
   };
+  avatarGroup: { more: string };
   badge: { remove: string; removeUnlabeled: string };
   card: { newTab: string };
   cardReview: { rating: string; verified: string };
@@ -126,6 +127,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       offline: 'offline',
       busy: 'busy',
       away: 'away',
+    },
+    avatarGroup: {
+      more: '{count} more',
     },
     badge: {
       remove: 'Remove {label}',
@@ -250,6 +254,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       offline: 'offline',
       busy: 'occupato',
       away: 'assente',
+    },
+    avatarGroup: {
+      more: 'Altri {count}',
     },
     badge: {
       remove: 'Rimuovi {label}',

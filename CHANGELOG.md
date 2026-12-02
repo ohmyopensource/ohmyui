@@ -38,6 +38,10 @@ number.
 - Kbd (`ohmyui-kbd`): keyboard keys drawn as key caps, one key from the
   content or a combination from `keys` with a separator, in the eight colors
   and four sizes. The keys are `kbd` elements, as HTML defines keyboard input.
+- AvatarGroup (`ohmyui-avatar-group`): overlapping avatars with a ring of the
+  surface color, up to `max`, and a "+N" counter for the others, in the six
+  sizes and three shapes of Avatar. Screen readers read it as a list, with the
+  counter as "N more" in English or Italian.
 
 ## [0.2.1] - 2026-12-01
 

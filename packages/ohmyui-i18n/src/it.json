@@ -15,6 +15,9 @@
     "busy": "occupato",
     "away": "assente"
   },
+  "avatarGroup": {
+    "more": "Altri {count}"
+  },
   "badge": {
     "remove": "Rimuovi {label}",
     "removeUnlabeled": "Rimuovi"
