@@ -24,6 +24,11 @@ number.
   the end or at the bottom. It is a status for screen readers, which read the
   label or a loading message in English or Italian; a `decorative` spinner is
   hidden from them. With reduced motion the ring turns more slowly.
+- Progress (`ohmyui-progress`): a bar or a circle that shows how much of a
+  task is done, in the eight colors and four sizes, with an optional label and
+  percentage. A null value shows a task of unknown length with a moving
+  indicator. Screen readers read it as a progress bar named by its label, with
+  its value or a custom `valueText`.
 
 ## [0.2.1] - 2026-12-01
 

@@ -1,0 +1,232 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file progress.css
+ * @description Styles of ProgressComponent (`ohmyui-progress`): the label and
+ * the percentage, the bar with its track and fill, the circle with its value,
+ * the eight colors, the four sizes and the indeterminate state. With reduced
+ * motion the value changes without a transition and the indeterminate
+ * indicator moves slower.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-progress-track: var(--ohmyui-color-border-default);
+  --ohmyui-progress-label-color: var(--ohmyui-color-text-default);
+  --ohmyui-progress-value-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-progress-gap: var(--ohmyui-spacing-2);
+  --ohmyui-progress-bar-xs: var(--ohmyui-spacing-1);
+  --ohmyui-progress-bar-sm: 6px;
+  --ohmyui-progress-bar-md: var(--ohmyui-spacing-2);
+  --ohmyui-progress-bar-lg: var(--ohmyui-spacing-3);
+  --ohmyui-progress-circle-xs: var(--ohmyui-spacing-8);
+  --ohmyui-progress-circle-sm: var(--ohmyui-spacing-10);
+  --ohmyui-progress-circle-md: var(--ohmyui-spacing-14);
+  --ohmyui-progress-circle-lg: var(--ohmyui-spacing-16);
+  --ohmyui-progress-ring-width: 4;
+  --ohmyui-progress-segment: 40%;
+  --ohmyui-progress-duration: var(--ohmyui-transition-duration-slow);
+  --ohmyui-progress-loop: 1.4s;
+}
+
+/* Base */
+.ohmyui-progress {
+  --ohmyui-progress-fill: var(--ohmyui-color-primary-strong);
+  --ohmyui-progress-bar: var(--ohmyui-progress-bar-md);
+  --ohmyui-progress-circle: var(--ohmyui-progress-circle-md);
+  --ohmyui-progress-label-size: var(--ohmyui-font-size-sm);
+  --ohmyui-progress-value-size: var(--ohmyui-font-size-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-progress-gap);
+  font-family: var(--ohmyui-font-family-body);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+
+/* Header */
+.ohmyui-progress__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ohmyui-progress-gap);
+}
+
+/* Label */
+.ohmyui-progress__label {
+  min-width: 0;
+  color: var(--ohmyui-progress-label-color);
+  font-size: var(--ohmyui-progress-label-size);
+  font-weight: var(--ohmyui-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+/* Value */
+.ohmyui-progress__value {
+  flex-shrink: 0;
+  color: var(--ohmyui-progress-value-color);
+  font-size: var(--ohmyui-progress-label-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Track */
+.ohmyui-progress__track {
+  display: block;
+  position: relative;
+  height: var(--ohmyui-progress-bar);
+  overflow: hidden;
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-progress-track);
+}
+
+/* Fill */
+.ohmyui-progress__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ohmyui-progress-fill);
+  transition: width var(--ohmyui-progress-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+
+/* Circle */
+.ohmyui-progress__circle {
+  position: relative;
+  display: block;
+  width: var(--ohmyui-progress-circle);
+  height: var(--ohmyui-progress-circle);
+}
+
+/* Ring */
+.ohmyui-progress__ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ohmyui-progress__ring-track {
+  fill: none;
+  stroke: var(--ohmyui-progress-track);
+  stroke-width: var(--ohmyui-progress-ring-width);
+}
+.ohmyui-progress__ring-fill {
+  fill: none;
+  stroke: var(--ohmyui-progress-fill);
+  stroke-width: var(--ohmyui-progress-ring-width);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset var(--ohmyui-progress-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+
+/* Ring value */
+.ohmyui-progress__ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ohmyui-progress-label-color);
+  font-size: var(--ohmyui-progress-value-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shapes */
+.ohmyui-progress--circle {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  text-align: center;
+}
+
+/* Variants */
+.ohmyui-progress--secondary {
+  --ohmyui-progress-fill: var(--ohmyui-color-secondary-strong);
+}
+.ohmyui-progress--tertiary {
+  --ohmyui-progress-fill: var(--ohmyui-color-tertiary-strong);
+}
+.ohmyui-progress--success {
+  --ohmyui-progress-fill: var(--ohmyui-color-success-strong);
+}
+.ohmyui-progress--warning {
+  --ohmyui-progress-fill: var(--ohmyui-color-warning-strong);
+}
+.ohmyui-progress--error {
+  --ohmyui-progress-fill: var(--ohmyui-color-error-strong);
+}
+.ohmyui-progress--info {
+  --ohmyui-progress-fill: var(--ohmyui-color-info-strong);
+}
+.ohmyui-progress--neutral {
+  --ohmyui-progress-fill: var(--ohmyui-color-neutral-700);
+}
+
+/* Sizes */
+.ohmyui-progress--xs {
+  --ohmyui-progress-bar: var(--ohmyui-progress-bar-xs);
+  --ohmyui-progress-circle: var(--ohmyui-progress-circle-xs);
+  --ohmyui-progress-value-size: var(--ohmyui-font-size-2xs);
+}
+.ohmyui-progress--sm {
+  --ohmyui-progress-bar: var(--ohmyui-progress-bar-sm);
+  --ohmyui-progress-circle: var(--ohmyui-progress-circle-sm);
+  --ohmyui-progress-value-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-progress--lg {
+  --ohmyui-progress-bar: var(--ohmyui-progress-bar-lg);
+  --ohmyui-progress-circle: var(--ohmyui-progress-circle-lg);
+  --ohmyui-progress-label-size: var(--ohmyui-font-size-md);
+  --ohmyui-progress-value-size: var(--ohmyui-font-size-md);
+}
+
+/* States */
+.ohmyui-progress--indeterminate .ohmyui-progress__fill {
+  width: var(--ohmyui-progress-segment);
+  animation: ohmyui-progress-slide var(--ohmyui-progress-loop)
+    var(--ohmyui-transition-easing-ease-in-out) infinite;
+}
+.ohmyui-progress--indeterminate .ohmyui-progress__ring {
+  animation: ohmyui-progress-spin var(--ohmyui-progress-loop) linear infinite;
+}
+.ohmyui-progress--indeterminate .ohmyui-progress__ring-fill {
+  stroke-dashoffset: 75;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-progress-duration: 0s;
+    --ohmyui-progress-loop: 2.8s;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes ohmyui-progress-spin {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}

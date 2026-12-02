@@ -76,6 +76,7 @@ export interface OhmyuiMessages {
     settings: string;
     logout: string;
   };
+  progress: { label: string };
   select: {
     placeholder: string;
     search: string;
@@ -185,6 +186,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       addAccount: 'Add account',
       settings: 'Profile settings',
       logout: 'Sign out',
+    },
+    progress: {
+      label: 'Progress',
     },
     select: {
       placeholder: 'Select an option',
@@ -298,6 +302,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       addAccount: 'Aggiungi account',
       settings: 'Impostazioni profilo',
       logout: 'Esci',
+    },
+    progress: {
+      label: 'Avanzamento',
     },
     select: {
       placeholder: "Seleziona un'opzione",

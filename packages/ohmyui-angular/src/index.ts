@@ -38,6 +38,7 @@ export * from './lib/input/input';
 export * from './lib/link/link';
 export * from './lib/modal/modal';
 export * from './lib/pagination/pagination';
+export * from './lib/progress/progress';
 export * from './lib/radio/radio-group';
 export * from './lib/select/select';
 export * from './lib/skeleton/skeleton';

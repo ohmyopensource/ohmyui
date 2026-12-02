@@ -83,6 +83,9 @@
     "settings": "Impostazioni profilo",
     "logout": "Esci"
   },
+  "progress": {
+    "label": "Avanzamento"
+  },
   "select": {
     "placeholder": "Seleziona un'opzione",
     "search": "Cerca tra le opzioni",

@@ -83,6 +83,9 @@
     "settings": "Profile settings",
     "logout": "Sign out"
   },
+  "progress": {
+    "label": "Progress"
+  },
   "select": {
     "placeholder": "Select an option",
     "search": "Search options",
