@@ -86,6 +86,7 @@ export interface OhmyuiMessages {
     noResults: string;
   };
   skeleton: { label: string };
+  spinner: { label: string };
   tabs: { label: string };
   toast: {
     label: string;
@@ -197,6 +198,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     skeleton: {
       label: 'Loading content',
     },
+    spinner: {
+      label: 'Loading',
+    },
     tabs: {
       label: 'Tabs',
     },
@@ -306,6 +310,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     skeleton: {
       label: 'Caricamento contenuto in corso',
+    },
+    spinner: {
+      label: 'Caricamento in corso',
     },
     tabs: {
       label: 'Navigazione tab',

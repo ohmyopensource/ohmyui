@@ -95,6 +95,9 @@
   "skeleton": {
     "label": "Loading content"
   },
+  "spinner": {
+    "label": "Loading"
+  },
   "tabs": {
     "label": "Tabs"
   },

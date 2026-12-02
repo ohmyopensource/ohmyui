@@ -18,6 +18,12 @@ number.
   thick, with the space around it and an optional label at the start, in the
   middle or at the end. Screen readers announce it as a separator named by its
   label; a `decorative` divider is hidden from them.
+- Spinner (`ohmyui-spinner`): a spinning ring that shows that something is
+  loading, in the eight colors or in the color of the text around it
+  (`current`), in five sizes from 12 to 48 pixels, with an optional label at
+  the end or at the bottom. It is a status for screen readers, which read the
+  label or a loading message in English or Italian; a `decorative` spinner is
+  hidden from them. With reduced motion the ring turns more slowly.
 
 ## [0.2.1] - 2026-12-01
 

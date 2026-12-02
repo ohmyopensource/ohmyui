@@ -1,0 +1,29 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file spinner.html
+  @description Template of SpinnerComponent: a status region with the ring and
+  the visible label, or the loading message for screen readers.
+-->
+
+<span
+  class="ohmyui-spinner"
+  [ngClass]="classes"
+  [attr.role]="decorative ? null : 'status'"
+  [attr.aria-hidden]="decorative ? 'true' : null"
+>
+  <span class="ohmyui-spinner__ring" aria-hidden="true"></span>
+  @if (label) {
+  <span class="ohmyui-spinner__label">{{ label }}</span>
+  } @else if (!decorative) {
+  <span class="ohmyui-spinner__message">{{ hiddenLabel }}</span>
+  }
+</span>

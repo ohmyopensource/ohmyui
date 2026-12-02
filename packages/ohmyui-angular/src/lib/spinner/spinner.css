@@ -1,0 +1,148 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file spinner.css
+ * @description Styles of SpinnerComponent (`ohmyui-spinner`): the spinning
+ * ring, the visible label and the message for screen readers, the eight colors
+ * and the color of the text around the spinner, the five sizes and the two
+ * label positions. With reduced motion the ring turns slower.
+ */
+
+/* Host */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  --ohmyui-spinner-track: var(--ohmyui-color-border-default);
+  --ohmyui-spinner-label-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-spinner-gap: var(--ohmyui-spacing-2);
+  --ohmyui-spinner-size-xs: var(--ohmyui-icon-size-xs);
+  --ohmyui-spinner-size-sm: var(--ohmyui-icon-size-md);
+  --ohmyui-spinner-size-md: var(--ohmyui-spacing-6);
+  --ohmyui-spinner-size-lg: var(--ohmyui-spacing-9);
+  --ohmyui-spinner-size-xl: var(--ohmyui-spacing-12);
+  --ohmyui-spinner-border-sm: var(--ohmyui-border-width-sm);
+  --ohmyui-spinner-border-md: 3px;
+  --ohmyui-spinner-border-lg: var(--ohmyui-border-width-md);
+  --ohmyui-spinner-duration: 0.75s;
+}
+
+/* Base */
+.ohmyui-spinner {
+  --ohmyui-spinner-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-spinner-size: var(--ohmyui-spinner-size-md);
+  --ohmyui-spinner-border: var(--ohmyui-spinner-border-md);
+  --ohmyui-spinner-label-size: var(--ohmyui-font-size-md);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ohmyui-spinner-gap);
+  color: var(--ohmyui-spinner-label-color);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-spinner-label-size);
+  font-weight: var(--ohmyui-font-weight-medium);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+
+/* Ring */
+.ohmyui-spinner__ring {
+  display: block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--ohmyui-spinner-size);
+  height: var(--ohmyui-spinner-size);
+  border: var(--ohmyui-spinner-border) solid var(--ohmyui-spinner-track);
+  border-top-color: var(--ohmyui-spinner-accent);
+  border-radius: var(--ohmyui-radius-full);
+  animation: ohmyui-spinner-spin var(--ohmyui-spinner-duration) linear infinite;
+}
+
+/* Message */
+.ohmyui-spinner__message {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Variants */
+.ohmyui-spinner--secondary {
+  --ohmyui-spinner-accent: var(--ohmyui-color-secondary-strong);
+}
+.ohmyui-spinner--tertiary {
+  --ohmyui-spinner-accent: var(--ohmyui-color-tertiary-strong);
+}
+.ohmyui-spinner--success {
+  --ohmyui-spinner-accent: var(--ohmyui-color-success-strong);
+}
+.ohmyui-spinner--warning {
+  --ohmyui-spinner-accent: var(--ohmyui-color-warning-strong);
+}
+.ohmyui-spinner--error {
+  --ohmyui-spinner-accent: var(--ohmyui-color-error-strong);
+}
+.ohmyui-spinner--info {
+  --ohmyui-spinner-accent: var(--ohmyui-color-info-strong);
+}
+.ohmyui-spinner--neutral {
+  --ohmyui-spinner-accent: var(--ohmyui-color-neutral-700);
+}
+.ohmyui-spinner--current {
+  --ohmyui-spinner-accent: currentColor;
+  --ohmyui-spinner-track: color-mix(in srgb, currentColor 25%, transparent);
+  --ohmyui-spinner-label-color: currentColor;
+}
+
+/* Sizes */
+.ohmyui-spinner--xs {
+  --ohmyui-spinner-size: var(--ohmyui-spinner-size-xs);
+  --ohmyui-spinner-border: var(--ohmyui-spinner-border-sm);
+  --ohmyui-spinner-label-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-spinner--sm {
+  --ohmyui-spinner-size: var(--ohmyui-spinner-size-sm);
+  --ohmyui-spinner-border: var(--ohmyui-spinner-border-sm);
+  --ohmyui-spinner-label-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-spinner--lg {
+  --ohmyui-spinner-size: var(--ohmyui-spinner-size-lg);
+  --ohmyui-spinner-border: var(--ohmyui-spinner-border-lg);
+  --ohmyui-spinner-label-size: var(--ohmyui-font-size-lg);
+}
+.ohmyui-spinner--xl {
+  --ohmyui-spinner-size: var(--ohmyui-spinner-size-xl);
+  --ohmyui-spinner-border: var(--ohmyui-spinner-border-lg);
+  --ohmyui-spinner-label-size: var(--ohmyui-font-size-lg);
+}
+
+/* Label positions */
+.ohmyui-spinner--label-bottom {
+  flex-direction: column;
+  text-align: center;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-spinner-duration: 1.6s;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

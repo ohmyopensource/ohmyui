@@ -95,6 +95,9 @@
   "skeleton": {
     "label": "Caricamento contenuto in corso"
   },
+  "spinner": {
+    "label": "Caricamento in corso"
+  },
   "tabs": {
     "label": "Navigazione tab"
   },
