@@ -29,6 +29,12 @@ number.
   percentage. A null value shows a task of unknown length with a moving
   indicator. Screen readers read it as a progress bar named by its label, with
   its value or a custom `valueText`.
+- Alert (`ohmyui-alert`): a message inside the page, in the eight colors and
+  three appearances (soft, outline, filled), with an accent bar, an icon tile,
+  an optional title, content, actions and a dismiss button with
+  `[(visible)]`. Screen readers announce errors and warnings at once and the
+  other variants when they are idle, after the kind of message in English or
+  Italian.
 
 ## [0.2.1] - 2026-12-01
 

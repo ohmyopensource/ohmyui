@@ -15,6 +15,7 @@
  */
 
 export * from './lib/accordion/accordion';
+export * from './lib/alert/alert';
 export * from './lib/avatar/avatar';
 export * from './lib/avatar/avatar-profile-panel';
 export * from './lib/badge/badge';

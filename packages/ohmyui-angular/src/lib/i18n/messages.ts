@@ -20,6 +20,14 @@ export type OhmyuiLocale = 'en' | 'it';
 
 /** Texts of the components, grouped by component. */
 export interface OhmyuiMessages {
+  alert: {
+    close: string;
+    success: string;
+    warning: string;
+    error: string;
+    info: string;
+    note: string;
+  };
   avatar: {
     label: string;
     labelWithStatus: string;
@@ -103,6 +111,14 @@ export interface OhmyuiMessages {
 /** Texts of the components in every language. */
 export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
   en: {
+    alert: {
+      close: 'Dismiss alert',
+      success: 'Success',
+      warning: 'Warning',
+      error: 'Error',
+      info: 'Information',
+      note: 'Note',
+    },
     avatar: {
       label: 'Avatar',
       labelWithStatus: '{label}, {status}',
@@ -219,6 +235,14 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
   },
   it: {
+    alert: {
+      close: 'Chiudi il messaggio',
+      success: 'Successo',
+      warning: 'Avviso',
+      error: 'Errore',
+      info: 'Informazione',
+      note: 'Nota',
+    },
     avatar: {
       label: 'Avatar',
       labelWithStatus: '{label}, {status}',

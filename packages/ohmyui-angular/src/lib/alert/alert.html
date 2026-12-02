@@ -1,0 +1,48 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file alert.html
+  @description Template of AlertComponent: a live region with the icon tile,
+  the kind of message for screen readers, the title, the content, the actions
+  and the dismiss button.
+-->
+
+@if (visible) {
+<div class="ohmyui-alert" [ngClass]="classes" [attr.role]="role">
+  @if (!hideIcon) {
+  <ohmyui-card-icon
+    class="ohmyui-alert__icon"
+    [icon]="tileIcon"
+    [variant]="variant"
+  />
+  }
+  <div class="ohmyui-alert__body">
+    <span class="ohmyui-alert__kind">{{ kindLabel }}: </span>
+    @if (title) {
+    <p class="ohmyui-alert__title">{{ title }}</p>
+    }
+    <div class="ohmyui-alert__message"><ng-content /></div>
+    <div class="ohmyui-alert__actions">
+      <ng-content select="[ohmyuiAlertActions]" />
+    </div>
+  </div>
+  @if (dismissible) {
+  <button
+    type="button"
+    class="ohmyui-alert__close"
+    [attr.aria-label]="closeText"
+    (click)="dismiss()"
+  >
+    <svg [lucideIcon]="closeIcon" aria-hidden="true"></svg>
+  </button>
+  }
+</div>
+}

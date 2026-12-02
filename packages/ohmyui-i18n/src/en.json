@@ -1,4 +1,12 @@
 {
+  "alert": {
+    "close": "Dismiss alert",
+    "success": "Success",
+    "warning": "Warning",
+    "error": "Error",
+    "info": "Information",
+    "note": "Note"
+  },
   "avatar": {
     "label": "Avatar",
     "labelWithStatus": "{label}, {status}",
