@@ -114,6 +114,9 @@ export const Appearances: Story = {
         <ohmyui-alert variant="error" appearance="soft" title="Soft" live="off">A tinted surface with an accent bar.</ohmyui-alert>
         <ohmyui-alert variant="error" appearance="outline" title="Outline" live="off">A bordered surface with an accent bar.</ohmyui-alert>
         <ohmyui-alert variant="error" appearance="filled" title="Filled" live="off">A solid color for the messages that matter most.</ohmyui-alert>
+        <ohmyui-alert variant="neutral" appearance="soft" title="Soft" live="off">A tinted surface with an accent bar.</ohmyui-alert>
+        <ohmyui-alert variant="neutral" appearance="outline" title="Outline" live="off">A bordered surface with an accent bar.</ohmyui-alert>
+        <ohmyui-alert variant="neutral" appearance="filled" title="Filled" live="off">A solid color for the messages that matter most.</ohmyui-alert>
       </div>
     `,
   }),

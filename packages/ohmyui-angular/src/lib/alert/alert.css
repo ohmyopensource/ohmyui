@@ -240,7 +240,7 @@
   --ohmyui-alert-accent: var(--ohmyui-alert-neutral-accent);
   --ohmyui-alert-text: var(--ohmyui-color-text-default);
   --ohmyui-alert-strong: var(--ohmyui-color-neutral-700);
-  --ohmyui-alert-on-strong: var(--ohmyui-color-neutral-0);
+  --ohmyui-alert-on-strong: var(--ohmyui-color-surface-default);
 }
 
 /* Appearances */
