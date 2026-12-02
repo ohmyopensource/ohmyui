@@ -11,6 +11,14 @@ number.
 
 ## [Unreleased]
 
+### Added
+
+- Divider (`ohmyui-divider`): a horizontal or vertical line that separates
+  content, in the eight colors, solid, dashed or dotted, from 1 to 8 pixels
+  thick, with the space around it and an optional label at the start, in the
+  middle or at the end. Screen readers announce it as a separator named by its
+  label; a `decorative` divider is hidden from them.
+
 ## [0.2.1] - 2026-12-01
 
 Second development release, in place of 0.2.0. No package is published to a

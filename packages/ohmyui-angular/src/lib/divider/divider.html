@@ -1,0 +1,30 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file divider.html
+  @description Template of DividerComponent: a separator with one line, or
+  two lines around the label.
+-->
+
+<div
+  class="ohmyui-divider"
+  [ngClass]="classes"
+  [attr.role]="role"
+  [attr.aria-orientation]="ariaOrientation"
+  [attr.aria-label]="accessibleName"
+  [attr.aria-hidden]="decorative ? 'true' : null"
+>
+  <span class="ohmyui-divider__line"></span>
+  @if (label) {
+  <span class="ohmyui-divider__label" aria-hidden="true">{{ label }}</span>
+  <span class="ohmyui-divider__line"></span>
+  }
+</div>
