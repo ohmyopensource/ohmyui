@@ -35,6 +35,9 @@ number.
   `[(visible)]`. Screen readers announce errors and warnings at once and the
   other variants when they are idle, after the kind of message in English or
   Italian.
+- Kbd (`ohmyui-kbd`): keyboard keys drawn as key caps, one key from the
+  content or a combination from `keys` with a separator, in the eight colors
+  and four sizes. The keys are `kbd` elements, as HTML defines keyboard input.
 
 ## [0.2.1] - 2026-12-01
 
