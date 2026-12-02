@@ -49,6 +49,10 @@ number.
   room. It is a non-modal dialog for screen readers: the focus moves into it
   when it opens, and Escape, the close button, a click outside or the focus
   leaving it close it.
+- Tooltip (`ohmyuiTooltip` directive): a short text next to an element on
+  mouse hover and keyboard focus, on any side, in the eight colors, with
+  show and hide delays. Screen readers read it as the description of the
+  element; Escape hides it.
 
 ## [0.2.1] - 2026-12-01
 

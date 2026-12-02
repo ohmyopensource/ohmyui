@@ -58,6 +58,7 @@ export * from './lib/text/text';
 export * from './lib/toast/toast';
 export * from './lib/toast/toast-container';
 export * from './lib/toast/toast-item';
+export * from './lib/tooltip/tooltip';
 export {
   OhmyuiI18n,
   provideOhmyuiI18n,
