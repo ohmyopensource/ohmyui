@@ -1,0 +1,173 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file tag-input.html
+  @description Template of TagInputComponent: the label, the field with the
+  tags, the text field and the icons, the list of suggestions, the status
+  region of the changes, and the message and the counter below.
+-->
+
+<div
+  class="ohmyui-tag-input"
+  [class]="classes"
+  [style.--ohmyui-tag-input-icons]="iconCount"
+>
+  <!-- Label -->
+  @if (label) {
+  <label
+    class="ohmyui-tag-input__label"
+    [class.ohmyui-tag-input__label--required]="required"
+    [id]="labelId"
+    [for]="tagInputId"
+  >
+    {{ label }}
+  </label>
+  }
+
+  <!-- Field -->
+  <div #field class="ohmyui-tag-input__field">
+    <ul class="ohmyui-tag-input__tags">
+      @for (tag of tags(); track $index; let i = $index) {
+      <li class="ohmyui-tag-input__tag">
+        <span class="ohmyui-tag-input__tag-text">{{ tag }}</span>
+        @if (!disabled) {
+        <button
+          class="ohmyui-tag-input__remove"
+          type="button"
+          tabindex="-1"
+          [attr.aria-label]="removeLabel(tag)"
+          (click)="onRemoveClick($event, i)"
+          (keydown)="onTagKeydown($event, i)"
+        >
+          <svg [lucideIcon]="removeIcon"></svg>
+        </button>
+        }
+      </li>
+      }
+    </ul>
+    <input
+      #input
+      class="ohmyui-tag-input__input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      [id]="tagInputId"
+      [value]="text()"
+      [placeholder]="placeholderText"
+      [disabled]="disabled"
+      [attr.role]="hasList ? 'combobox' : null"
+      [attr.aria-autocomplete]="hasList ? 'list' : null"
+      [attr.aria-expanded]="hasList ? listVisible : null"
+      [attr.aria-controls]="listVisible ? listboxId : null"
+      [attr.aria-activedescendant]="activeId"
+      [attr.aria-label]="fieldLabel"
+      [attr.aria-required]="required || null"
+      [attr.aria-invalid]="status === 'error' ? 'true' : null"
+      [attr.aria-describedby]="describedById"
+      [attr.aria-busy]="loading || null"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (paste)="onPaste($event)"
+    />
+
+    <!-- Icons -->
+    <span class="ohmyui-tag-input__icons">
+      <span class="ohmyui-tag-input__slot">
+        @if (showClear) {
+        <button
+          class="ohmyui-tag-input__clear"
+          type="button"
+          [attr.aria-label]="texts.clear"
+          (click)="clear()"
+        >
+          <svg [lucideIcon]="removeIcon"></svg>
+        </button>
+        } @else if (showStatusIcon) {
+        <span
+          class="ohmyui-tag-input__icon ohmyui-tag-input__status"
+          aria-hidden="true"
+        >
+          <svg
+            [lucideIcon]="status === 'error' ? errorIcon : successIcon"
+          ></svg>
+        </span>
+        }
+      </span>
+      @if (loading) {
+      <span
+        class="ohmyui-tag-input__icon ohmyui-tag-input__spinner"
+        aria-hidden="true"
+      >
+        <svg [lucideIcon]="loaderIcon"></svg>
+      </span>
+      }
+    </span>
+  </div>
+
+  <!-- Suggestions -->
+  @if (hasList) {
+  <ohmyui-listbox-panel
+    [open]="listVisible"
+    [anchor]="field"
+    [items]="shownSuggestions()"
+    [listboxId]="listboxId"
+    [activeIndex]="activeIndex()"
+    [query]="text()"
+    [labelledBy]="label ? labelId : null"
+    [ariaLabel]="fieldLabel"
+    [loading]="loading"
+    [loadingText]="listTexts.loading"
+    [emptyText]="listTexts.noResults"
+    [maxHeight]="maxHeight"
+    (choose)="choose($event)"
+    (activate)="onActivate($event)"
+  />
+  }
+
+  <!-- Changes and suggestions, for screen readers -->
+  <span class="ohmyui-tag-input__hidden" role="status">{{ statusText }}</span>
+
+  <!-- Message and counter -->
+  @if (hint || errorMessage || successMessage || maxTags > 0) {
+  <div class="ohmyui-tag-input__footer">
+    @if (errorMessage) {
+    <span
+      class="ohmyui-tag-input__hint ohmyui-tag-input__hint--error"
+      role="alert"
+      [id]="tagInputId + '-hint'"
+    >
+      {{ errorMessage }}
+    </span>
+    } @else if (successMessage) {
+    <span
+      class="ohmyui-tag-input__hint ohmyui-tag-input__hint--success"
+      [id]="tagInputId + '-hint'"
+    >
+      {{ successMessage }}
+    </span>
+    } @else if (hint) {
+    <span class="ohmyui-tag-input__hint" [id]="tagInputId + '-hint'"
+      >{{ hint }}</span
+    >
+    }
+    <span
+      class="ohmyui-tag-input__count"
+      [class.ohmyui-tag-input__count--full]="isFull"
+      [attr.id]="maxTags > 0 ? countId : null"
+    >
+      @if (maxTags > 0) {
+      <span aria-hidden="true">{{ tags().length }}/{{ maxTags }}</span>
+      <span class="ohmyui-tag-input__hidden">{{ countText }}</span>
+      }
+    </span>
+  </div>
+  }
+</div>

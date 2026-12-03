@@ -134,6 +134,15 @@
   "tabs": {
     "label": "Navigazione tab"
   },
+  "tagInput": {
+    "remove": "Rimuovi {tag}",
+    "clear": "Rimuovi tutti i tag",
+    "added": "Tag aggiunto: {tag}",
+    "removed": "Tag rimosso: {tag}",
+    "duplicate": "Tag già presente: {tag}",
+    "limit": "Puoi aggiungere al massimo {max} tag",
+    "count": "{count} tag su {max}"
+  },
   "toast": {
     "label": "Notifiche",
     "close": "Chiudi notifica",

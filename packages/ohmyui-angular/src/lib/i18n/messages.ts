@@ -108,6 +108,15 @@ export interface OhmyuiMessages {
   slider: { start: string; end: string };
   spinner: { label: string };
   tabs: { label: string };
+  tagInput: {
+    remove: string;
+    clear: string;
+    added: string;
+    removed: string;
+    duplicate: string;
+    limit: string;
+    count: string;
+  };
   toast: {
     label: string;
     close: string;
@@ -257,6 +266,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     tabs: {
       label: 'Tabs',
     },
+    tagInput: {
+      remove: 'Remove {tag}',
+      clear: 'Remove all tags',
+      added: 'Tag added: {tag}',
+      removed: 'Tag removed: {tag}',
+      duplicate: 'Tag already added: {tag}',
+      limit: 'You can add up to {max} tags',
+      count: '{count} of {max} tags',
+    },
     toast: {
       label: 'Notifications',
       close: 'Dismiss notification',
@@ -402,6 +420,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     tabs: {
       label: 'Navigazione tab',
+    },
+    tagInput: {
+      remove: 'Rimuovi {tag}',
+      clear: 'Rimuovi tutti i tag',
+      added: 'Tag aggiunto: {tag}',
+      removed: 'Tag rimosso: {tag}',
+      duplicate: 'Tag già presente: {tag}',
+      limit: 'Puoi aggiungere al massimo {max} tag',
+      count: '{count} tag su {max}',
     },
     toast: {
       label: 'Notifiche',

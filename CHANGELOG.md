@@ -79,6 +79,15 @@ number.
   letters are typed. The list opens in the top layer of the page, above the
   field when it does not fit below. It works with Angular forms and
   `[(value)]`.
+- TagInput (`ohmyui-tag-input`): a field that turns the typed text into tags
+  on Enter, a separator or a paste of a list, with a limit and its counter,
+  suggestions in a list, only suggestions with `allowCustom` set to false and
+  a clear button, in seven colors, three appearances and five sizes.
+  Backspace in the empty field removes the last tag; Arrow Left moves to the
+  remove buttons of the tags, where the arrows, Home, End, Backspace and
+  Delete work. Screen readers hear the tags that are added and removed, a
+  repeated tag and the limit, in English or Italian. It works with Angular
+  forms and `[(value)]`.
 
 ## [0.2.1] - 2026-12-01
 

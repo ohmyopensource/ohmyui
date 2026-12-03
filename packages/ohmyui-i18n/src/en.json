@@ -134,6 +134,15 @@
   "tabs": {
     "label": "Tabs"
   },
+  "tagInput": {
+    "remove": "Remove {tag}",
+    "clear": "Remove all tags",
+    "added": "Tag added: {tag}",
+    "removed": "Tag removed: {tag}",
+    "duplicate": "Tag already added: {tag}",
+    "limit": "You can add up to {max} tags",
+    "count": "{count} of {max} tags"
+  },
   "toast": {
     "label": "Notifications",
     "close": "Dismiss notification",
