@@ -60,6 +60,13 @@ number.
   the thumbs of a range are named "Minimum" and "Maximum" in English or
   Italian, and `formatValue` gives the text they read. It works with Angular
   forms and `[(value)]`.
+- NumberInput (`ohmyui-number-input`): a number field with buttons that
+  decrease and increase the value, on the sides or at the end, with limits, a
+  step, a precision, a prefix and a suffix, in seven colors, three appearances
+  and five sizes. It follows the spin button pattern (arrows, Page Up, Page
+  Down, Home, End), repeats while a button is held, reads `.` or `,` as the
+  decimal separator and shows the separator of the current language. It works
+  with Angular forms and `[(value)]`.
 
 ## [0.2.1] - 2026-12-01
 

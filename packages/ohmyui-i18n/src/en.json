@@ -70,6 +70,10 @@
     "close": "Close",
     "cancel": "Cancel"
   },
+  "numberInput": {
+    "increase": "Increase",
+    "decrease": "Decrease"
+  },
   "pagination": {
     "label": "Pagination",
     "rows": "Rows",
