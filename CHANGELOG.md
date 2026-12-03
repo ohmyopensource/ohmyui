@@ -53,6 +53,13 @@ number.
   mouse hover and keyboard focus, on any side, in the eight colors, with
   show and hide delays. Screen readers read it as the description of the
   element; Escape hides it.
+- Slider (`ohmyui-slider`): a value picked along a track, or a range with two
+  thumbs, in the eight colors and four sizes, with a label, the current value,
+  marks with optional texts, a hint and error or success messages. Each thumb
+  is a native range input, so the keyboard and screen readers work natively;
+  the thumbs of a range are named "Minimum" and "Maximum" in English or
+  Italian, and `formatValue` gives the text they read. It works with Angular
+  forms and `[(value)]`.
 
 ## [0.2.1] - 2026-12-01
 

@@ -113,6 +113,10 @@
   "skeleton": {
     "label": "Loading content"
   },
+  "slider": {
+    "start": "Minimum",
+    "end": "Maximum"
+  },
   "spinner": {
     "label": "Loading"
   },

@@ -113,6 +113,10 @@
   "skeleton": {
     "label": "Caricamento contenuto in corso"
   },
+  "slider": {
+    "start": "Minimo",
+    "end": "Massimo"
+  },
   "spinner": {
     "label": "Caricamento in corso"
   },

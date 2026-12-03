@@ -97,6 +97,7 @@ export interface OhmyuiMessages {
     noResults: string;
   };
   skeleton: { label: string };
+  slider: { start: string; end: string };
   spinner: { label: string };
   tabs: { label: string };
   toast: {
@@ -226,6 +227,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     skeleton: {
       label: 'Loading content',
+    },
+    slider: {
+      start: 'Minimum',
+      end: 'Maximum',
     },
     spinner: {
       label: 'Loading',
@@ -357,6 +362,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     skeleton: {
       label: 'Caricamento contenuto in corso',
+    },
+    slider: {
+      start: 'Minimo',
+      end: 'Massimo',
     },
     spinner: {
       label: 'Caricamento in corso',
