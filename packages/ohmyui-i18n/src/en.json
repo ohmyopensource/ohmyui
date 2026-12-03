@@ -52,6 +52,14 @@
     "results": "Options found: {count}",
     "noResults": "No options found"
   },
+  "datePicker": {
+    "choose": "Choose date",
+    "chooseRange": "Choose dates",
+    "change": "Change date, {date}",
+    "changeRange": "Change dates, {start} to {end}",
+    "clear": "Clear",
+    "format": "mm/dd/yyyy"
+  },
   "email": {
     "send": "Send an email to {email}",
     "sendLabeled": "{label}, send an email to {email}"

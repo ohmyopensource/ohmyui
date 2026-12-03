@@ -59,6 +59,14 @@ export interface OhmyuiMessages {
     results: string;
     noResults: string;
   };
+  datePicker: {
+    choose: string;
+    chooseRange: string;
+    change: string;
+    changeRange: string;
+    clear: string;
+    format: string;
+  };
   email: { send: string; sendLabeled: string };
   embed: { title: string; loading: string; unavailable: string; open: string };
   filter: {
@@ -194,6 +202,14 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Loading options…',
       results: 'Options found: {count}',
       noResults: 'No options found',
+    },
+    datePicker: {
+      choose: 'Choose date',
+      chooseRange: 'Choose dates',
+      change: 'Change date, {date}',
+      changeRange: 'Change dates, {start} to {end}',
+      clear: 'Clear',
+      format: 'mm/dd/yyyy',
     },
     email: {
       send: 'Send an email to {email}',
@@ -360,6 +376,14 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Caricamento opzioni…',
       results: 'Opzioni trovate: {count}',
       noResults: 'Nessuna opzione trovata',
+    },
+    datePicker: {
+      choose: 'Scegli la data',
+      chooseRange: 'Scegli le date',
+      change: 'Cambia la data, {date}',
+      changeRange: 'Cambia le date, da {start} a {end}',
+      clear: 'Cancella',
+      format: 'gg/mm/aaaa',
     },
     email: {
       send: 'Invia email a {email}',

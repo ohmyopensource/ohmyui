@@ -99,6 +99,18 @@ number.
   The value is a `YYYY-MM-DD` text, or `{ start, end }` with `range`; it
   works with Angular forms and `[(value)]`, and `monthChange` emits the month
   shown.
+- DatePicker (`ohmyui-date-picker`): a text field for a date, or a range of
+  dates with `range`, with a button that opens a Calendar in a dialog below
+  the field, in the top layer of the page, with a label, messages and a clear
+  button, in seven colors, three appearances and five sizes. The date can be
+  typed in the format of the current language, `mm/dd/yyyy` in English and
+  `dd/mm/yyyy` in Italian; a text that is not a date that can be chosen gives
+  way to the chosen date. It follows the date picker dialog pattern: the
+  button, or Alt + Arrow Down in the field, opens the dialog with the focus
+  on the chosen day, choosing a day or Escape closes it and gives the focus
+  back, and the button names the chosen date. `min`, `max` and
+  `isDateDisabled` apply to the calendar and to the typed dates. It works
+  with Angular forms and `[(value)]`.
 
 ## [0.2.1] - 2026-12-01
 

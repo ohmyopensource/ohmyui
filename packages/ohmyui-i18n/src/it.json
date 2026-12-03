@@ -52,6 +52,14 @@
     "results": "Opzioni trovate: {count}",
     "noResults": "Nessuna opzione trovata"
   },
+  "datePicker": {
+    "choose": "Scegli la data",
+    "chooseRange": "Scegli le date",
+    "change": "Cambia la data, {date}",
+    "changeRange": "Cambia le date, da {start} a {end}",
+    "clear": "Cancella",
+    "format": "gg/mm/aaaa"
+  },
   "email": {
     "send": "Invia email a {email}",
     "sendLabeled": "{label}, invia email a {email}"
