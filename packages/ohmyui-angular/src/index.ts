@@ -21,6 +21,7 @@ export * from './lib/avatar/avatar-group';
 export * from './lib/avatar/avatar-profile-panel';
 export * from './lib/badge/badge';
 export * from './lib/button/button';
+export * from './lib/calendar/calendar';
 export * from './lib/card/card';
 export * from './lib/card/card-minimal';
 export * from './lib/card/card-nav';

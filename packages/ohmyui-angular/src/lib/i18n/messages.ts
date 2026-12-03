@@ -38,6 +38,17 @@ export interface OhmyuiMessages {
   };
   avatarGroup: { more: string };
   badge: { remove: string; removeUnlabeled: string };
+  calendar: {
+    previousMonth: string;
+    nextMonth: string;
+    previousYear: string;
+    nextYear: string;
+    previousYears: string;
+    nextYears: string;
+    chooseMonth: string;
+    chooseYear: string;
+    week: string;
+  };
   card: { newTab: string };
   cardReview: { rating: string; verified: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
@@ -153,6 +164,17 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     badge: {
       remove: 'Remove {label}',
       removeUnlabeled: 'Remove',
+    },
+    calendar: {
+      previousMonth: 'Previous month',
+      nextMonth: 'Next month',
+      previousYear: 'Previous year',
+      nextYear: 'Next year',
+      previousYears: 'Previous years',
+      nextYears: 'Next years',
+      chooseMonth: '{title}, choose a month',
+      chooseYear: '{title}, choose a year',
+      week: 'Week',
     },
     card: {
       newTab: '(opens in a new tab)',
@@ -308,6 +330,17 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     badge: {
       remove: 'Rimuovi {label}',
       removeUnlabeled: 'Rimuovi',
+    },
+    calendar: {
+      previousMonth: 'Mese precedente',
+      nextMonth: 'Mese successivo',
+      previousYear: 'Anno precedente',
+      nextYear: 'Anno successivo',
+      previousYears: 'Anni precedenti',
+      nextYears: 'Anni successivi',
+      chooseMonth: '{title}, scegli il mese',
+      chooseYear: "{title}, scegli l'anno",
+      week: 'Settimana',
     },
     card: {
       newTab: '(si apre in una nuova scheda)',

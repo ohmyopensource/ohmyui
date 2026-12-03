@@ -1,0 +1,165 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file calendar.html
+  @description Template of CalendarComponent: the header with the title and
+  the buttons to the previous and the next page, the grid of the days with
+  the names of the days and the week numbers, and the views of the months
+  and the years.
+-->
+
+<div
+  class="ohmyui-calendar"
+  role="group"
+  [class]="classes"
+  [attr.aria-label]="ariaLabel || null"
+>
+  <!-- Header -->
+  <div class="ohmyui-calendar__header">
+    <button
+      class="ohmyui-calendar__nav"
+      type="button"
+      [disabled]="previousDisabled"
+      [attr.aria-label]="previousLabel"
+      (click)="previous()"
+    >
+      <svg [lucideIcon]="previousIcon"></svg>
+    </button>
+    @if (view() === 'years') {
+    <span class="ohmyui-calendar__title">{{ title }}</span>
+    } @else {
+    <button
+      class="ohmyui-calendar__title ohmyui-calendar__title--button"
+      type="button"
+      [disabled]="disabled"
+      [attr.aria-label]="titleLabel"
+      (click)="zoomOut()"
+    >
+      {{ title }}
+    </button>
+    }
+    <button
+      class="ohmyui-calendar__nav"
+      type="button"
+      [disabled]="nextDisabled"
+      [attr.aria-label]="nextLabel"
+      (click)="next()"
+    >
+      <svg [lucideIcon]="nextIcon"></svg>
+    </button>
+  </div>
+
+  <!-- Title, for screen readers -->
+  <span class="ohmyui-calendar__hidden" aria-live="polite" [id]="titleId"
+    >{{ title }}</span
+  >
+
+  <!-- Days -->
+  @if (view() === 'days') {
+  <table
+    class="ohmyui-calendar__grid"
+    role="grid"
+    [attr.aria-labelledby]="titleId"
+  >
+    <thead>
+      <tr>
+        <th
+          class="ohmyui-calendar__week-number"
+          scope="col"
+          [hidden]="!showWeekNumbers"
+        >
+          <span class="ohmyui-calendar__hidden">{{ texts.week }}</span>
+        </th>
+        @for (name of weekdays(); track $index) {
+        <th
+          class="ohmyui-calendar__weekday"
+          scope="col"
+          [attr.abbr]="name.long"
+        >
+          {{ name.short }}
+        </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (week of weeks(); track $index) {
+      <tr>
+        <th
+          class="ohmyui-calendar__week-number"
+          scope="row"
+          [hidden]="!showWeekNumbers"
+        >
+          {{ week.number }}
+        </th>
+        @for (cell of week.days; track cell.date) {
+        <td
+          class="ohmyui-calendar__cell"
+          role="gridcell"
+          [class.ohmyui-calendar__cell--in-range]="cell.inRange"
+          [class.ohmyui-calendar__cell--range-start]="cell.rangeStart"
+          [class.ohmyui-calendar__cell--range-end]="cell.rangeEnd"
+          [attr.aria-selected]="cell.selected || null"
+        >
+          <button
+            class="ohmyui-calendar__day"
+            type="button"
+            [class.ohmyui-calendar__day--outside]="cell.outside"
+            [class.ohmyui-calendar__day--today]="cell.today"
+            [class.ohmyui-calendar__day--selected]="cell.selected"
+            [attr.data-date]="cell.date"
+            [attr.tabindex]="cell.date === focusedDate() ? 0 : -1"
+            [attr.aria-label]="cell.label"
+            [attr.aria-current]="cell.today ? 'date' : null"
+            [attr.aria-disabled]="cell.disabled || disabled || null"
+            (click)="select(cell.date)"
+          >
+            {{ cell.day }}
+          </button>
+        </td>
+        }
+      </tr>
+      }
+    </tbody>
+  </table>
+  } @else {
+  <!-- Months and years -->
+  <div
+    class="ohmyui-calendar__picks"
+    role="grid"
+    [attr.aria-labelledby]="titleId"
+  >
+    @for (row of pickRows(); track $index) {
+    <div class="ohmyui-calendar__row" role="row">
+      @for (cell of row; track cell.date) {
+      <div
+        class="ohmyui-calendar__cell"
+        role="gridcell"
+        [attr.aria-selected]="cell.selected || null"
+      >
+        <button
+          class="ohmyui-calendar__pick"
+          type="button"
+          [class.ohmyui-calendar__pick--today]="cell.current"
+          [class.ohmyui-calendar__pick--selected]="cell.selected"
+          [attr.tabindex]="isFocusedPick(cell) ? 0 : -1"
+          [attr.aria-current]="cell.current ? 'date' : null"
+          [attr.aria-disabled]="cell.disabled || disabled || null"
+          (click)="pick(cell)"
+        >
+          {{ cell.label }}
+        </button>
+      </div>
+      }
+    </div>
+    }
+  </div>
+  }
+</div>

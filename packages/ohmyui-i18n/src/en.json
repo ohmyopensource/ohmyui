@@ -22,6 +22,17 @@
     "remove": "Remove {label}",
     "removeUnlabeled": "Remove"
   },
+  "calendar": {
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "previousYears": "Previous years",
+    "nextYears": "Next years",
+    "chooseMonth": "{title}, choose a month",
+    "chooseYear": "{title}, choose a year",
+    "week": "Week"
+  },
   "card": {
     "newTab": "(opens in a new tab)"
   },

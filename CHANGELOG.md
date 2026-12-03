@@ -88,6 +88,17 @@ number.
   Delete work. Screen readers hear the tags that are added and removed, a
   repeated tag and the limit, in English or Italian. It works with Angular
   forms and `[(value)]`.
+- Calendar (`ohmyui-calendar`): the grid of a month to choose a day, or a
+  range of days with `range`, with views of the months and the years, `min`
+  and `max`, an `isDateDisabled` function, ISO week numbers and the first day
+  of the week of the current language, in seven colors and three sizes, with
+  an optional border. It follows the grid of the WAI-ARIA date picker: one
+  day is in the Tab order, the arrows move by day and by week, Home and End
+  to the ends of the week, Page Up and Page Down by month and with Shift by
+  year. Names of months and days and the labels are in English or Italian.
+  The value is a `YYYY-MM-DD` text, or `{ start, end }` with `range`; it
+  works with Angular forms and `[(value)]`, and `monthChange` emits the month
+  shown.
 
 ## [0.2.1] - 2026-12-01
 
