@@ -34,6 +34,13 @@
     "trendDown": "Decrease",
     "trendNeutral": "No change"
   },
+  "combobox": {
+    "clear": "Clear",
+    "toggle": "Show options",
+    "loading": "Loading options…",
+    "results": "Options found: {count}",
+    "noResults": "No options found"
+  },
   "email": {
     "send": "Send an email to {email}",
     "sendLabeled": "{label}, send an email to {email}"

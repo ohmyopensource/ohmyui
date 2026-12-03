@@ -1,0 +1,385 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file combobox.css
+ * @description Styles of ComboboxComponent (`ohmyui-combobox`): the label,
+ * the text field with its icons and the button that opens the list, and the
+ * message below, in seven colors, three appearances and five sizes. The
+ * field matches SelectComponent; the list has the styles of
+ * ListboxPanelComponent, which take the color and the size of the field.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-combobox-field-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-combobox-field-border: var(--ohmyui-color-border-control);
+  --ohmyui-combobox-field-border-hover: var(
+    --ohmyui-color-border-control-hover
+  );
+  --ohmyui-combobox-filled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-combobox-filled-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-combobox-ghost-bg-hover: var(--ohmyui-color-neutral-100);
+  --ohmyui-combobox-disabled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-combobox-disabled-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-combobox-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-combobox-placeholder-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-combobox-icon-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-combobox-button-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-combobox-button-hover-text: var(--ohmyui-color-neutral-600);
+  --ohmyui-combobox-hint-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-combobox-primary-border: var(--ohmyui-color-primary-strong);
+  --ohmyui-combobox-secondary-border: var(--ohmyui-color-secondary-strong);
+  --ohmyui-combobox-tertiary-border: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-combobox-success-border: var(--ohmyui-color-success-strong);
+  --ohmyui-combobox-warning-border: var(--ohmyui-color-warning-strong);
+  --ohmyui-combobox-error-border: var(--ohmyui-color-error-strong);
+  --ohmyui-combobox-info-border: var(--ohmyui-color-info-strong);
+  --ohmyui-combobox-border-width: 1.5px;
+  --ohmyui-combobox-focus-ring-width: 3px;
+  --ohmyui-combobox-height-xl: 56px;
+  --ohmyui-combobox-icon-gap: 0.4em;
+  --ohmyui-combobox-disabled-opacity: 0.65;
+  --ohmyui-combobox-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-combobox-easing: var(--ohmyui-transition-easing-ease-in-out);
+  --ohmyui-combobox-spin-duration: 0.8s;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-combobox-field-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-combobox-filled-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-combobox-filled-bg-hover: var(--ohmyui-color-neutral-300);
+  --ohmyui-combobox-ghost-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-combobox-disabled-border: var(--ohmyui-color-neutral-500);
+  --ohmyui-combobox-button-hover-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-combobox-button-hover-text: var(--ohmyui-color-neutral-800);
+}
+
+/* Base */
+.ohmyui-combobox {
+  --ohmyui-combobox-padding-end: calc(
+    var(--ohmyui-combobox-padding-x) + var(--ohmyui-combobox-icon-size) +
+      var(--ohmyui-combobox-icon-gap)
+  );
+  --ohmyui-listbox-accent: var(--ohmyui-combobox-accent);
+  --ohmyui-listbox-icon-size: var(--ohmyui-combobox-icon-size);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1-5);
+  width: 100%;
+  font-family: inherit;
+}
+.ohmyui-combobox__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Label */
+.ohmyui-combobox__label {
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  color: var(--ohmyui-color-neutral-600);
+  line-height: var(--ohmyui-font-line-height-tight);
+  cursor: pointer;
+}
+.ohmyui-combobox__label--required::after {
+  content: ' *';
+  color: var(--ohmyui-color-error-strong);
+}
+
+/* Field */
+.ohmyui-combobox__field {
+  position: relative;
+  display: flex;
+  min-height: var(--ohmyui-combobox-height);
+  background: var(--ohmyui-combobox-bg);
+  border: var(--ohmyui-combobox-border-width) solid
+    var(--ohmyui-combobox-border);
+  border-radius: var(--ohmyui-radius-md);
+  box-shadow: var(--ohmyui-combobox-ring, none);
+  opacity: var(--ohmyui-combobox-opacity, 1);
+  transition:
+    border-color var(--ohmyui-combobox-duration) var(--ohmyui-combobox-easing),
+    box-shadow var(--ohmyui-combobox-duration) var(--ohmyui-combobox-easing),
+    background-color var(--ohmyui-combobox-duration)
+      var(--ohmyui-combobox-easing);
+}
+.ohmyui-combobox__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--ohmyui-combobox-padding-end) 0
+    var(--ohmyui-combobox-padding-x);
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ohmyui-combobox-text);
+  font: inherit;
+  line-height: var(--ohmyui-font-line-height-normal);
+  text-overflow: ellipsis;
+  outline: none;
+}
+.ohmyui-combobox__input::placeholder {
+  color: var(--ohmyui-combobox-placeholder-color);
+  opacity: 1;
+}
+
+/* Icons */
+.ohmyui-combobox__icons {
+  position: absolute;
+  top: 0;
+  right: var(--ohmyui-combobox-padding-x);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-combobox-icon-gap);
+  color: var(--ohmyui-combobox-icon-color);
+  pointer-events: none;
+}
+.ohmyui-combobox__icon {
+  display: flex;
+}
+.ohmyui-combobox__icon svg,
+.ohmyui-combobox__button svg {
+  width: var(--ohmyui-combobox-icon-size);
+  height: var(--ohmyui-combobox-icon-size);
+}
+.ohmyui-combobox__status {
+  color: var(--ohmyui-combobox-accent);
+}
+.ohmyui-combobox__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  /* Minimum pointer target that takes the room of the icon only. */
+  margin: calc(
+    (var(--ohmyui-combobox-icon-size) - var(--ohmyui-control-target-min)) / 2
+  );
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color var(--ohmyui-combobox-duration) var(--ohmyui-combobox-easing),
+    background-color var(--ohmyui-combobox-duration)
+      var(--ohmyui-combobox-easing);
+}
+.ohmyui-combobox__chevron {
+  transform: rotate(var(--ohmyui-combobox-chevron-rotate, 0deg));
+  transition: transform var(--ohmyui-combobox-duration)
+    var(--ohmyui-combobox-easing);
+}
+.ohmyui-combobox__spinner {
+  animation: ohmyui-combobox-spin var(--ohmyui-combobox-spin-duration) linear
+    infinite;
+}
+
+/* Message */
+.ohmyui-combobox__hint {
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-combobox-hint-color);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-combobox__hint--error {
+  color: var(--ohmyui-combobox-error-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-combobox__hint--success {
+  color: var(--ohmyui-combobox-success-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+
+/* Sizes */
+.ohmyui-combobox--xs {
+  --ohmyui-combobox-height: var(--ohmyui-control-height-xs);
+  --ohmyui-combobox-icon-size: var(--ohmyui-icon-size-xs);
+  --ohmyui-combobox-padding-x: 0.65em;
+  font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-combobox--sm {
+  --ohmyui-combobox-height: var(--ohmyui-control-height-sm);
+  --ohmyui-combobox-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-combobox-padding-x: 0.75em;
+  font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-combobox--md {
+  --ohmyui-combobox-height: var(--ohmyui-control-height-md);
+  --ohmyui-combobox-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-combobox-padding-x: 0.9em;
+  font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-combobox--lg {
+  --ohmyui-combobox-height: var(--ohmyui-control-height-lg);
+  --ohmyui-combobox-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-combobox-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-lg);
+}
+.ohmyui-combobox--xl {
+  --ohmyui-combobox-height: var(--ohmyui-combobox-height-xl);
+  --ohmyui-combobox-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-combobox-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-xl);
+}
+.ohmyui-combobox--two-icons {
+  --ohmyui-combobox-padding-end: calc(
+    var(--ohmyui-combobox-padding-x) + 2 * var(--ohmyui-combobox-icon-size) +
+      3 * var(--ohmyui-combobox-icon-gap)
+  );
+}
+
+/* Variants */
+.ohmyui-combobox--primary {
+  --ohmyui-combobox-accent: var(--ohmyui-combobox-primary-border);
+  --ohmyui-combobox-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-combobox--secondary {
+  --ohmyui-combobox-accent: var(--ohmyui-combobox-secondary-border);
+  --ohmyui-combobox-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-combobox--tertiary {
+  --ohmyui-combobox-accent: var(--ohmyui-combobox-tertiary-border);
+  --ohmyui-combobox-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-combobox--success {
+  --ohmyui-combobox-accent: var(--ohmyui-combobox-success-border);
+  --ohmyui-combobox-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-combobox--warning {
+  --ohmyui-combobox-accent: var(--ohmyui-combobox-warning-border);
+  --ohmyui-combobox-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-combobox--error {
+  --ohmyui-combobox-accent: var(--ohmyui-combobox-error-border);
+  --ohmyui-combobox-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-combobox--info {
+  --ohmyui-combobox-accent: var(--ohmyui-combobox-info-border);
+  --ohmyui-combobox-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* Appearances */
+.ohmyui-combobox--outline {
+  --ohmyui-combobox-bg: var(--ohmyui-combobox-field-bg);
+  --ohmyui-combobox-bg-hover: var(--ohmyui-combobox-field-bg);
+  --ohmyui-combobox-border: var(--ohmyui-combobox-field-border);
+  --ohmyui-combobox-border-hover: var(--ohmyui-combobox-field-border-hover);
+  --ohmyui-combobox-focus-bg: var(--ohmyui-combobox-field-bg);
+}
+.ohmyui-combobox--filled {
+  --ohmyui-combobox-bg: var(--ohmyui-combobox-filled-bg);
+  --ohmyui-combobox-bg-hover: var(--ohmyui-combobox-filled-bg-hover);
+  --ohmyui-combobox-border: transparent;
+  --ohmyui-combobox-border-hover: transparent;
+  --ohmyui-combobox-focus-bg: var(--ohmyui-combobox-field-bg);
+}
+.ohmyui-combobox--ghost {
+  --ohmyui-combobox-bg: transparent;
+  --ohmyui-combobox-bg-hover: var(--ohmyui-combobox-ghost-bg-hover);
+  --ohmyui-combobox-border: transparent;
+  --ohmyui-combobox-border-hover: transparent;
+  --ohmyui-combobox-focus-bg: transparent;
+}
+
+/* States */
+.ohmyui-combobox--valid {
+  --ohmyui-combobox-accent: var(--ohmyui-combobox-success-border);
+  --ohmyui-combobox-focus-color: var(--ohmyui-color-success-focus);
+  --ohmyui-combobox-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-success-light) 15%,
+    var(--ohmyui-combobox-field-bg)
+  );
+  --ohmyui-combobox-bg-hover: var(--ohmyui-combobox-bg);
+  --ohmyui-combobox-focus-bg: var(--ohmyui-combobox-bg);
+  --ohmyui-combobox-border: var(--ohmyui-combobox-success-border);
+  --ohmyui-combobox-border-hover: var(--ohmyui-combobox-success-border);
+}
+.ohmyui-combobox--invalid {
+  --ohmyui-combobox-accent: var(--ohmyui-combobox-error-border);
+  --ohmyui-combobox-focus-color: var(--ohmyui-color-error-focus);
+  --ohmyui-combobox-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-error-light) 15%,
+    var(--ohmyui-combobox-field-bg)
+  );
+  --ohmyui-combobox-bg-hover: var(--ohmyui-combobox-bg);
+  --ohmyui-combobox-focus-bg: var(--ohmyui-combobox-bg);
+  --ohmyui-combobox-border: var(--ohmyui-combobox-error-border);
+  --ohmyui-combobox-border-hover: var(--ohmyui-combobox-error-border);
+}
+.ohmyui-combobox--focused {
+  --ohmyui-combobox-bg: var(--ohmyui-combobox-focus-bg);
+  --ohmyui-combobox-bg-hover: var(--ohmyui-combobox-focus-bg);
+  --ohmyui-combobox-border: var(--ohmyui-combobox-accent);
+  --ohmyui-combobox-border-hover: var(--ohmyui-combobox-accent);
+  --ohmyui-combobox-ring: 0 0 0 var(--ohmyui-combobox-focus-ring-width)
+    var(--ohmyui-combobox-focus-color);
+}
+.ohmyui-combobox--open {
+  --ohmyui-combobox-chevron-rotate: 180deg;
+}
+.ohmyui-combobox--disabled {
+  --ohmyui-combobox-bg: var(--ohmyui-combobox-disabled-bg);
+  --ohmyui-combobox-bg-hover: var(--ohmyui-combobox-disabled-bg);
+  --ohmyui-combobox-border-hover: var(--ohmyui-combobox-border);
+  --ohmyui-combobox-opacity: var(--ohmyui-combobox-disabled-opacity);
+}
+.ohmyui-combobox--outline.ohmyui-combobox--disabled {
+  --ohmyui-combobox-border: var(--ohmyui-combobox-disabled-border);
+}
+.ohmyui-combobox__field:hover {
+  border-color: var(--ohmyui-combobox-border-hover);
+  background-color: var(--ohmyui-combobox-bg-hover);
+}
+.ohmyui-combobox__input:disabled,
+.ohmyui-combobox__button:disabled {
+  cursor: not-allowed;
+}
+.ohmyui-combobox__input[aria-busy='true'] {
+  cursor: progress;
+}
+.ohmyui-combobox__button:not(:disabled):hover {
+  background-color: var(--ohmyui-combobox-button-hover-bg);
+  color: var(--ohmyui-combobox-button-hover-text);
+}
+.ohmyui-combobox__button:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-combobox-focus-color);
+  outline-offset: var(--ohmyui-spacing-px);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-combobox-duration: 0ms;
+    --ohmyui-combobox-spin-duration: 1.6s;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-combobox-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

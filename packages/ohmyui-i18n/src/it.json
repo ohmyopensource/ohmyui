@@ -34,6 +34,13 @@
     "trendDown": "In calo",
     "trendNeutral": "Invariato"
   },
+  "combobox": {
+    "clear": "Cancella",
+    "toggle": "Mostra opzioni",
+    "loading": "Caricamento opzioni…",
+    "results": "Opzioni trovate: {count}",
+    "noResults": "Nessuna opzione trovata"
+  },
   "email": {
     "send": "Invia email a {email}",
     "sendLabeled": "{label}, invia email a {email}"

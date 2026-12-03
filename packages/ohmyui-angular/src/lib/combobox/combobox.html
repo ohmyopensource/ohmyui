@@ -1,0 +1,144 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file combobox.html
+  @description Template of ComboboxComponent: the label, the text field with
+  its icons and the button that opens the list, the list of options, the
+  status region of the results and the message below.
+-->
+
+<div class="ohmyui-combobox" [class]="classes">
+  <!-- Label -->
+  @if (label) {
+  <label
+    class="ohmyui-combobox__label"
+    [class.ohmyui-combobox__label--required]="required"
+    [id]="labelId"
+    [for]="comboboxId"
+  >
+    {{ label }}
+  </label>
+  }
+
+  <!-- Field -->
+  <div #field class="ohmyui-combobox__field">
+    <input
+      #input
+      class="ohmyui-combobox__input"
+      type="text"
+      role="combobox"
+      aria-autocomplete="list"
+      autocomplete="off"
+      spellcheck="false"
+      [id]="comboboxId"
+      [value]="text()"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      [attr.aria-label]="fieldLabel"
+      [attr.aria-expanded]="listVisible"
+      [attr.aria-controls]="listVisible ? listboxId : null"
+      [attr.aria-activedescendant]="activeId"
+      [attr.aria-required]="required || null"
+      [attr.aria-invalid]="status === 'error' ? 'true' : null"
+      [attr.aria-describedby]="describedById"
+      [attr.aria-busy]="loading || null"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (click)="onInputClick()"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+    />
+
+    <!-- Icons -->
+    <span class="ohmyui-combobox__icons">
+      @if (showClear) {
+      <button
+        class="ohmyui-combobox__button"
+        type="button"
+        [attr.aria-label]="texts.clear"
+        (click)="clear()"
+      >
+        <svg [lucideIcon]="clearIcon"></svg>
+      </button>
+      } @else if (showStatusIcon) {
+      <span
+        class="ohmyui-combobox__icon ohmyui-combobox__status"
+        aria-hidden="true"
+      >
+        <svg [lucideIcon]="status === 'error' ? errorIcon : successIcon"></svg>
+      </span>
+      }
+      <button
+        class="ohmyui-combobox__button ohmyui-combobox__toggle"
+        type="button"
+        tabindex="-1"
+        [disabled]="disabled"
+        [attr.aria-label]="texts.toggle"
+        [attr.aria-expanded]="listVisible"
+        [attr.aria-controls]="listVisible ? listboxId : null"
+        (mousedown)="$event.preventDefault()"
+        (click)="onToggleClick()"
+      >
+        @if (loading) {
+        <svg class="ohmyui-combobox__spinner" [lucideIcon]="loaderIcon"></svg>
+        } @else {
+        <svg class="ohmyui-combobox__chevron" [lucideIcon]="chevronIcon"></svg>
+        }
+      </button>
+    </span>
+  </div>
+
+  <!-- List -->
+  <ohmyui-listbox-panel
+    [open]="listVisible"
+    [anchor]="field"
+    [items]="shownOptions()"
+    [listboxId]="listboxId"
+    [activeIndex]="activeIndex()"
+    [selected]="selectedValues"
+    [showCheck]="true"
+    [query]="query()"
+    [filter]="filter"
+    [labelledBy]="label ? labelId : null"
+    [ariaLabel]="fieldLabel"
+    [loading]="loading"
+    [loadingText]="texts.loading"
+    [emptyText]="texts.noResults"
+    [maxHeight]="maxHeight"
+    (choose)="choose($event)"
+    (activate)="onActivate($event)"
+  />
+
+  <!-- Results, for screen readers -->
+  <span class="ohmyui-combobox__hidden" role="status">{{ resultsText }}</span>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-combobox__hint ohmyui-combobox__hint--error"
+    role="alert"
+    [id]="comboboxId + '-hint'"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-combobox__hint ohmyui-combobox__hint--success"
+    [id]="comboboxId + '-hint'"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-combobox__hint" [id]="comboboxId + '-hint'"
+    >{{ hint }}</span
+  >
+  }
+</div>

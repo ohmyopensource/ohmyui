@@ -1,0 +1,92 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file listbox-panel.html
+  @description Template of ListboxPanelComponent: the panel in the top
+  layer, the list with its groups and options, and the loading or empty row.
+-->
+
+<div #panel class="ohmyui-listbox" popover="manual">
+  @if (open) {
+  <div
+    #list
+    class="ohmyui-listbox__list"
+    role="listbox"
+    [id]="listboxId"
+    [attr.aria-labelledby]="labelledBy"
+    [attr.aria-label]="labelledBy ? null : ariaLabel"
+  >
+    @for (group of groups; track group.label; let g = $index) {
+    <div
+      class="ohmyui-listbox__group"
+      [attr.role]="group.label ? 'group' : null"
+      [attr.aria-labelledby]="group.label ? groupId(g) : null"
+    >
+      <div
+        class="ohmyui-listbox__group-label"
+        [id]="groupId(g)"
+        [hidden]="!group.label"
+      >
+        {{ group.label }}
+      </div>
+      @for (entry of group.items; track entry.index) {
+      <div
+        class="ohmyui-listbox__option"
+        role="option"
+        [id]="optionId(entry.index)"
+        [attr.data-index]="entry.index"
+        [class.ohmyui-listbox__option--active]="entry.index === activeIndex"
+        [class.ohmyui-listbox__option--selected]="isSelected(entry.item)"
+        [class.ohmyui-listbox__option--disabled]="entry.item.disabled"
+        [attr.aria-selected]="isSelected(entry.item)"
+        [attr.aria-disabled]="entry.item.disabled || null"
+      >
+        <span class="ohmyui-listbox__text">
+          <span class="ohmyui-listbox__label"
+            >@for (part of parts(entry.item.label); track $index) {<span
+              [class.ohmyui-listbox__match]="part.match"
+              >{{ part.text }}</span
+            >}</span
+          >
+          @if (entry.item.description) {
+          <span class="ohmyui-listbox__description"
+            >{{ entry.item.description }}</span
+          >
+          }
+        </span>
+        @if (showCheck) {
+        <span class="ohmyui-listbox__check" aria-hidden="true">
+          @if (isSelected(entry.item)) {
+          <svg [lucideIcon]="checkIcon"></svg>
+          }
+        </span>
+        }
+      </div>
+      }
+    </div>
+    }
+  </div>
+  <div class="ohmyui-listbox__notes">
+    @if (loading) {
+    <div class="ohmyui-listbox__note">
+      <svg
+        class="ohmyui-listbox__spinner"
+        aria-hidden="true"
+        [lucideIcon]="loaderIcon"
+      ></svg>
+      {{ loadingText }}
+    </div>
+    } @else if (items.length === 0) {
+    <div class="ohmyui-listbox__note">{{ emptyText }}</div>
+    }
+  </div>
+  }
+</div>

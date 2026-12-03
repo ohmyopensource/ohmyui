@@ -41,6 +41,13 @@ export interface OhmyuiMessages {
   card: { newTab: string };
   cardReview: { rating: string; verified: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
+  combobox: {
+    clear: string;
+    toggle: string;
+    loading: string;
+    results: string;
+    noResults: string;
+  };
   email: { send: string; sendLabeled: string };
   embed: { title: string; loading: string; unavailable: string; open: string };
   filter: {
@@ -149,6 +156,13 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       trendUp: 'Increase',
       trendDown: 'Decrease',
       trendNeutral: 'No change',
+    },
+    combobox: {
+      clear: 'Clear',
+      toggle: 'Show options',
+      loading: 'Loading options…',
+      results: 'Options found: {count}',
+      noResults: 'No options found',
     },
     email: {
       send: 'Send an email to {email}',
@@ -288,6 +302,13 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       trendUp: 'In aumento',
       trendDown: 'In calo',
       trendNeutral: 'Invariato',
+    },
+    combobox: {
+      clear: 'Cancella',
+      toggle: 'Mostra opzioni',
+      loading: 'Caricamento opzioni…',
+      results: 'Opzioni trovate: {count}',
+      noResults: 'Nessuna opzione trovata',
     },
     email: {
       send: 'Invia email a {email}',

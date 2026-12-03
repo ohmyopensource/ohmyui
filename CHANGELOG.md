@@ -67,6 +67,18 @@ number.
   Down, Home, End), repeats while a button is held, reads `.` or `,` as the
   decimal separator and shows the separator of the current language. It works
   with Angular forms and `[(value)]`.
+- Combobox (`ohmyui-combobox`): a text field that filters a list of options
+  while the user types, with groups, a second line on the options, the typed
+  text in bold, free text with `allowCustom`, a clear button and a loading
+  state, in seven colors, three appearances and five sizes. It follows the
+  editable combobox pattern with list autocomplete: the first match is
+  highlighted, Enter chooses it, Escape closes the list and gives back the
+  chosen option, and a typed label chooses its option when the field loses
+  the focus. `searchChange` emits the typed text after a pause, for options
+  that come from a server, and `minLength` keeps the list closed until enough
+  letters are typed. The list opens in the top layer of the page, above the
+  field when it does not fit below. It works with Angular forms and
+  `[(value)]`.
 
 ## [0.2.1] - 2026-12-01
 
