@@ -145,6 +145,17 @@ number.
   of an icon, for an average ("Rated 4.3 out of 5"). Eight colors and five
   sizes, with a label and messages; it works with Angular forms and
   `[(value)]`.
+- ToggleGroup (`ohmyui-toggle-group`): a row of toggle buttons joined
+  together, as a segmented control, with text, icons or icons only
+  (`iconOnly`, the text stays for screen readers). Without `multiple` one
+  option is chosen, as in a radio group; with `multiple` each option is on
+  or off and the value is the list of the chosen values. Each option is a
+  native radio button or checkbox, so Tab, the arrow keys and Space work
+  natively. The options sit on a track (`filled`), inside a border
+  (`outline`) or apart (`ghost`), and the chosen ones take the gradient of
+  the color, as the pill tabs. Eight colors and four sizes, the full width
+  of the container (`fullWidth`), disabled options, a label and messages; it
+  works with Angular forms and `[(value)]`.
 
 ### Changed
 
