@@ -441,17 +441,16 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
     if (vertical && !this.submenu) {
       panel.style.minWidth = `max(var(--ohmyui-dropdown-menu-min-width), ${anchor.width}px)`;
     }
-    // Above or below the anchor, start and end follow the reading direction.
-    const flip = vertical && this.align !== 'center' && this.isRtl();
     const placement = placeOverlay(
       anchor,
       // The layout size: the enter animation scales the menu.
       { width: panel.offsetWidth, height: panel.offsetHeight },
       viewport,
       this.side,
-      flip ? (this.align === 'start' ? 'end' : 'start') : this.align,
+      this.align,
       this.submenu ? SUBMENU_OFFSET : OFFSET,
       MARGIN,
+      this.isRtl(),
     );
     const top = this.submenu
       ? Math.max(MARGIN, placement.top - SUBMENU_SHIFT)

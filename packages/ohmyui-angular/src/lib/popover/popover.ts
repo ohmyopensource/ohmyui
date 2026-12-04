@@ -247,6 +247,7 @@ export class PopoverComponent implements OnDestroy {
       this.align,
       OFFSET,
       MARGIN,
+      view.getComputedStyle(panel).direction === 'rtl',
     );
     panel.style.top = `${placement.top}px`;
     panel.style.left = `${placement.left}px`;

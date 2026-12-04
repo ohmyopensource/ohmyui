@@ -45,6 +45,11 @@ number.
 - Popover is placed by its layout size. It was measured while its enter
   animation scaled it down, so it opened a few pixels off: off center, closer
   to its trigger above it and over the edge of the trigger on its left.
+- Popover and DatePicker follow the reading direction of the page: above or
+  below their trigger, `start` aligns them with its right edge in a
+  right-to-left page. Near the edge of the viewport they align with the other
+  end of their trigger when only that end keeps them inside, instead of
+  sliding along it.
 
 ## [0.3.0] - 2026-12-04
 
