@@ -11,6 +11,15 @@ number.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+Third development release. No package is published to a registry yet. The
+Angular library adds eighteen components: basic elements (Divider, Spinner,
+Progress, Alert, Kbd, AvatarGroup), panels in the top layer of the page
+(Popover, Tooltip) and form fields (Slider, NumberInput, Combobox, TagInput,
+Calendar, DatePicker, Otp, FileUpload, Rating, ToggleGroup). It requires
+`@lucide/angular` 1.68 or later.
+
 ### Added
 
 - Divider (`ohmyui-divider`): a horizontal or vertical line that separates
@@ -180,6 +189,19 @@ number.
   search fields of Select and Filter.
 - The textarea of Input shows a value set after the user typed in it, such
   as the empty value of a form reset.
+
+### Known issues
+
+- `@ohmyopensource/ohmyui-angular` does not declare its dependency on
+  `@ohmyopensource/ohmyui-tokens`, whose stylesheets define the custom
+  properties that the components read.
+- The Dart output of the tokens, `build/dart/tokens.dart`, is not usable yet:
+  the dimensions in pixels are multiplied by 16, the values in `em` are
+  converted as if they were in `rem`, and the font families and shadows are not
+  valid Dart.
+- The React and Flutter packages have only Button and Badge, and are not part
+  of the release. The Flutter tokens are written by hand with an earlier
+  palette, not generated from the token sources.
 
 ## [0.2.1] - 2026-12-01
 
@@ -644,7 +666,8 @@ repository, never released, were under the GNU Affero General Public License
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
-[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.3.0
 [0.2.1]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.1.0
