@@ -41,6 +41,7 @@ export * from './lib/dropdown-menu/dropdown-menu';
 export * from './lib/dropdown-menu/dropdown-menu-trigger';
 export * from './lib/email/email';
 export * from './lib/embed/embed';
+export * from './lib/empty-state/empty-state';
 export * from './lib/fab/fab';
 export * from './lib/file-upload/file-upload';
 export * from './lib/filter/filter';

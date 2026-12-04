@@ -1,0 +1,183 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file empty-state.css
+ * @description Styles of EmptyStateComponent (`ohmyui-empty-state`): the
+ * centered column with the icon tile in the gradient of its color, the
+ * title, the description and the actions, plain or inside a dashed border,
+ * in eight colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-empty-state-neutral-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-empty-state-border: var(--ohmyui-color-border-control);
+  --ohmyui-empty-state-dashed-bg: var(--ohmyui-color-surface-subtle);
+  --ohmyui-empty-state-text-max-width: 32em;
+  --ohmyui-empty-state-shadow-geometry: 0 4px 14px;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-empty-state-neutral-bg: var(--ohmyui-color-neutral-300);
+}
+
+/* Base */
+.ohmyui-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ohmyui-empty-state-gap);
+  box-sizing: border-box;
+  padding: var(--ohmyui-empty-state-padding);
+  border-radius: var(--ohmyui-radius-lg);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-empty-state-font-size);
+  text-align: center;
+}
+
+/* Tile */
+.ohmyui-empty-state__tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-empty-state-tile-size);
+  height: var(--ohmyui-empty-state-tile-size);
+  border-radius: var(--ohmyui-radius-lg);
+  background: linear-gradient(
+    135deg,
+    var(--ohmyui-empty-state-g1),
+    var(--ohmyui-empty-state-g2)
+  );
+  color: var(--ohmyui-empty-state-icon);
+  box-shadow: var(--ohmyui-empty-state-shadow-geometry)
+    var(--ohmyui-empty-state-shadow);
+}
+.ohmyui-empty-state__tile svg {
+  width: var(--ohmyui-empty-state-icon-size);
+  height: var(--ohmyui-empty-state-icon-size);
+}
+
+/* Text */
+.ohmyui-empty-state__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
+  max-width: var(--ohmyui-empty-state-text-max-width);
+}
+.ohmyui-empty-state__title {
+  margin: 0;
+  color: var(--ohmyui-color-text-default);
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-empty-state-title-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-empty-state__description {
+  margin: 0;
+  color: var(--ohmyui-color-text-muted);
+  line-height: var(--ohmyui-font-line-height-relaxed);
+}
+
+/* Actions */
+.ohmyui-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ohmyui-spacing-3);
+  margin-top: 0.25em;
+}
+.ohmyui-empty-state__actions:empty {
+  display: none;
+}
+
+/* Appearances */
+.ohmyui-empty-state--dashed {
+  border: var(--ohmyui-border-width-sm) dashed var(--ohmyui-empty-state-border);
+  background: var(--ohmyui-empty-state-dashed-bg);
+}
+
+/* Sizes */
+.ohmyui-empty-state--sm {
+  --ohmyui-empty-state-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-empty-state-title-size: var(--ohmyui-font-size-md);
+  --ohmyui-empty-state-tile-size: var(--ohmyui-spacing-10);
+  --ohmyui-empty-state-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-empty-state-gap: var(--ohmyui-spacing-3);
+  --ohmyui-empty-state-padding: var(--ohmyui-spacing-5);
+}
+.ohmyui-empty-state--md {
+  --ohmyui-empty-state-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-empty-state-title-size: var(--ohmyui-font-size-lg);
+  --ohmyui-empty-state-tile-size: var(--ohmyui-spacing-14);
+  --ohmyui-empty-state-icon-size: var(--ohmyui-spacing-7);
+  --ohmyui-empty-state-gap: var(--ohmyui-spacing-4);
+  --ohmyui-empty-state-padding: var(--ohmyui-spacing-8);
+}
+.ohmyui-empty-state--lg {
+  --ohmyui-empty-state-font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-empty-state-title-size: var(--ohmyui-font-size-xl);
+  --ohmyui-empty-state-tile-size: var(--ohmyui-spacing-20);
+  --ohmyui-empty-state-icon-size: var(--ohmyui-spacing-10);
+  --ohmyui-empty-state-gap: var(--ohmyui-spacing-5);
+  --ohmyui-empty-state-padding: var(--ohmyui-spacing-12);
+}
+
+/* Variants */
+.ohmyui-empty-state--primary {
+  --ohmyui-empty-state-g1: var(--ohmyui-color-primary-light);
+  --ohmyui-empty-state-g2: var(--ohmyui-color-primary-dark);
+  --ohmyui-empty-state-icon: var(--ohmyui-color-primary-text);
+  --ohmyui-empty-state-shadow: var(--ohmyui-color-primary-shadow);
+}
+.ohmyui-empty-state--secondary {
+  --ohmyui-empty-state-g1: var(--ohmyui-color-secondary-light);
+  --ohmyui-empty-state-g2: var(--ohmyui-color-secondary-dark);
+  --ohmyui-empty-state-icon: var(--ohmyui-color-secondary-text);
+  --ohmyui-empty-state-shadow: var(--ohmyui-color-secondary-shadow);
+}
+.ohmyui-empty-state--tertiary {
+  --ohmyui-empty-state-g1: var(--ohmyui-color-tertiary-light);
+  --ohmyui-empty-state-g2: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-empty-state-icon: var(--ohmyui-color-tertiary-text);
+  --ohmyui-empty-state-shadow: var(--ohmyui-color-tertiary-shadow);
+}
+.ohmyui-empty-state--success {
+  --ohmyui-empty-state-g1: var(--ohmyui-color-success-light);
+  --ohmyui-empty-state-g2: var(--ohmyui-color-success-dark);
+  --ohmyui-empty-state-icon: var(--ohmyui-color-success-text);
+  --ohmyui-empty-state-shadow: var(--ohmyui-color-success-shadow);
+}
+.ohmyui-empty-state--warning {
+  --ohmyui-empty-state-g1: var(--ohmyui-color-warning-light);
+  --ohmyui-empty-state-g2: var(--ohmyui-color-warning-dark);
+  --ohmyui-empty-state-icon: var(--ohmyui-color-warning-text);
+  --ohmyui-empty-state-shadow: var(--ohmyui-color-warning-shadow);
+}
+.ohmyui-empty-state--error {
+  --ohmyui-empty-state-g1: var(--ohmyui-color-error-light);
+  --ohmyui-empty-state-g2: var(--ohmyui-color-error-dark);
+  --ohmyui-empty-state-icon: var(--ohmyui-color-error-text);
+  --ohmyui-empty-state-shadow: var(--ohmyui-color-error-shadow);
+}
+.ohmyui-empty-state--info {
+  --ohmyui-empty-state-g1: var(--ohmyui-color-info-light);
+  --ohmyui-empty-state-g2: var(--ohmyui-color-info-dark);
+  --ohmyui-empty-state-icon: var(--ohmyui-color-info-text);
+  --ohmyui-empty-state-shadow: var(--ohmyui-color-info-shadow);
+}
+.ohmyui-empty-state--neutral {
+  --ohmyui-empty-state-g1: var(--ohmyui-empty-state-neutral-bg);
+  --ohmyui-empty-state-g2: var(--ohmyui-empty-state-neutral-bg);
+  --ohmyui-empty-state-icon: var(--ohmyui-color-text-default);
+  --ohmyui-empty-state-shadow: var(--ohmyui-color-ghost-shadow);
+}

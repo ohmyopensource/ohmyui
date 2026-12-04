@@ -1,0 +1,42 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file empty-state.html
+  @description Template of EmptyStateComponent: the icon tile, the title as
+  a heading, the description, the projected content and the actions.
+-->
+
+<div class="ohmyui-empty-state" [ngClass]="classes">
+  @if (icon) {
+  <span class="ohmyui-empty-state__tile" aria-hidden="true">
+    <svg [lucideIcon]="icon"></svg>
+  </span>
+  }
+  <div class="ohmyui-empty-state__text">
+    @if (title) {
+    <p
+      class="ohmyui-empty-state__title"
+      role="heading"
+      [attr.aria-level]="level"
+    >
+      {{ title }}
+    </p>
+    }
+    <!-- Description -->
+    @if (description) {
+    <p class="ohmyui-empty-state__description">{{ description }}</p>
+    }
+  </div>
+  <ng-content />
+  <div class="ohmyui-empty-state__actions">
+    <ng-content select="[ohmyuiEmptyStateActions]" />
+  </div>
+</div>

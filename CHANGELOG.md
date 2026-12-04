@@ -77,6 +77,11 @@ number.
   labels show beside the actions, toward the middle of the viewport, or on
   hover and focus. `[(expanded)]` and `selected`; eight colors and three
   sizes, in the flow of the page or fixed to a corner.
+- EmptyState (`ohmyui-empty-state`): the message shown in place of an empty
+  list, a table without rows or a search without results, with an icon in a
+  colored tile, a title as a heading of `headingLevel`, a description,
+  projected content and actions (`ohmyuiEmptyStateActions`), plain or inside
+  a dashed border. Eight colors and three sizes.
 
 ### Changed
 
