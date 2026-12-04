@@ -88,6 +88,7 @@ export interface OhmyuiMessages {
   link: { opensInNewTab: string };
   modal: { label: string; close: string; cancel: string };
   numberInput: { increase: string; decrease: string };
+  otp: { label: string; digits: string; characters: string };
   pagination: {
     label: string;
     rows: string;
@@ -250,6 +251,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     numberInput: {
       increase: 'Increase',
       decrease: 'Decrease',
+    },
+    otp: {
+      label: 'Verification code',
+      digits: '{length}-digit code',
+      characters: '{length}-character code',
     },
     pagination: {
       label: 'Pagination',
@@ -424,6 +430,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     numberInput: {
       increase: 'Aumenta',
       decrease: 'Diminuisci',
+    },
+    otp: {
+      label: 'Codice di verifica',
+      digits: 'Codice di {length} cifre',
+      characters: 'Codice di {length} caratteri',
     },
     pagination: {
       label: 'Navigazione pagine',

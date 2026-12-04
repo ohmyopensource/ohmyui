@@ -111,6 +111,17 @@ number.
   back, and the button names the chosen date. `min`, `max` and
   `isDateDisabled` apply to the calendar and to the typed dates. It works
   with Angular forms and `[(value)]`.
+- Otp (`ohmyui-otp`): a field for a one-time code, one box per character,
+  6 characters long by default (`length`), digits only or letters and digits,
+  with groups divided by a dash (`groupSize`), hidden characters (`masked`),
+  a label, messages, seven colors, three appearances and five sizes. The
+  code lives in one native input over the boxes: screen readers read one
+  text field described by the length of the code, phones suggest the code
+  of a text message (`autocomplete="one-time-code"`), and pasting a code
+  fills every box. The arrows, Home and End move between the boxes, a typed
+  character replaces the one in the box with the focus, and Backspace
+  clears the box and goes back. `completed` emits the full code. It works
+  with Angular forms and `[(value)]`.
 
 ### Fixed
 

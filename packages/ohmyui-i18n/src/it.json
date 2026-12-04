@@ -100,6 +100,11 @@
     "increase": "Aumenta",
     "decrease": "Diminuisci"
   },
+  "otp": {
+    "label": "Codice di verifica",
+    "digits": "Codice di {length} cifre",
+    "characters": "Codice di {length} caratteri"
+  },
   "pagination": {
     "label": "Navigazione pagine",
     "rows": "Righe",
