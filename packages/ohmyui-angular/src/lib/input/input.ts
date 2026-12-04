@@ -40,7 +40,7 @@ import {
   LucideEye,
   LucideEyeOff,
   LucideX,
-  LucideCircleAlert,
+  LucideCircleExclamationPoint,
   LucideCircleCheck,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
@@ -115,7 +115,7 @@ export class InputComponent implements ControlValueAccessor {
   /** Icon of the clear button. */
   readonly iconClear: LucideIconData = LucideX.icon;
   /** Icon of the error state. */
-  readonly iconError: LucideIconData = LucideCircleAlert.icon;
+  readonly iconError: LucideIconData = LucideCircleExclamationPoint.icon;
   /** Icon of the success state. */
   readonly iconSuccess: LucideIconData = LucideCircleCheck.icon;
 

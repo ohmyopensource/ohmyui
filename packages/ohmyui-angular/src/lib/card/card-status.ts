@@ -27,7 +27,7 @@ import {
   LucideCircleX,
   LucideIconData,
   LucideInfo,
-  LucideTriangleAlert,
+  LucideTriangleExclamationPoint,
 } from '@lucide/angular';
 import { CardComponent } from './card';
 import type { CardPadding, CardShadow } from './card';
@@ -40,7 +40,7 @@ export type CardStatusVariant =
 /** Icons shown when no icon is set, one for each state. */
 const DEFAULT_ICONS: Record<CardStatusVariant, LucideIconData> = {
   success: LucideCircleCheck.icon,
-  warning: LucideTriangleAlert.icon,
+  warning: LucideTriangleExclamationPoint.icon,
   error: LucideCircleX.icon,
   info: LucideInfo.icon,
   neutral: LucideInfo.icon,

@@ -38,8 +38,8 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   LucideCalendar,
-  LucideCircleAlert,
   LucideCircleCheck,
+  LucideCircleExclamationPoint,
   LucideDynamicIcon,
   LucideIconData,
   LucideX,
@@ -153,7 +153,7 @@ export class DatePickerComponent
   /** Icon of the clear button. */
   readonly clearIcon: LucideIconData = LucideX.icon;
   /** Icon of the error state. */
-  readonly errorIcon: LucideIconData = LucideCircleAlert.icon;
+  readonly errorIcon: LucideIconData = LucideCircleExclamationPoint.icon;
   /** Icon of the success state. */
   readonly successIcon: LucideIconData = LucideCircleCheck.icon;
 

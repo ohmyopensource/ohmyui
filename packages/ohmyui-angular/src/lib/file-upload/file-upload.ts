@@ -32,16 +32,16 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
-  LucideCircleAlert,
   LucideCircleCheck,
+  LucideCircleExclamationPoint,
   LucideCloudUpload,
   LucideDynamicIcon,
   LucideFile,
   LucideFileArchive,
-  LucideFileAudio,
+  LucideFileHeadphone,
   LucideFileImage,
+  LucideFilePlay,
   LucideFileText,
-  LucideFileVideo,
   LucideIconData,
   LucideUpload,
   LucideX,
@@ -106,8 +106,8 @@ const BUTTON_SIZES: Record<FileUploadSize, ButtonSize> = {
 /** Icons of the file types, by the first part of the MIME type. */
 const TYPE_ICONS: Record<string, LucideIconData> = {
   image: LucideFileImage.icon,
-  video: LucideFileVideo.icon,
-  audio: LucideFileAudio.icon,
+  video: LucideFilePlay.icon,
+  audio: LucideFileHeadphone.icon,
   text: LucideFileText.icon,
 };
 
@@ -160,7 +160,7 @@ export class FileUploadComponent implements ControlValueAccessor {
   /** Icon of the remove buttons. */
   readonly removeIcon: LucideIconData = LucideX.icon;
   /** Icon of a failed upload and of the rejected files. */
-  readonly errorIcon: LucideIconData = LucideCircleAlert.icon;
+  readonly errorIcon: LucideIconData = LucideCircleExclamationPoint.icon;
   /** Icon of a finished upload. */
   readonly doneIcon: LucideIconData = LucideCircleCheck.icon;
 

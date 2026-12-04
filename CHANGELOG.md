@@ -135,6 +135,14 @@ number.
   remove button after a removal. Seven colors and three sizes, with a label
   and messages; it works with Angular forms and `[(value)]`.
 
+### Changed
+
+- The Angular library requires `@lucide/angular` 1.68 or later (its peer
+  dependency is `^1.68.0`, was `^1.16.0`): the components use the current
+  names of the Lucide icons, such as `LucideCircleExclamationPoint` and
+  `LucideTriangleExclamationPoint`, in place of the deprecated
+  `LucideCircleAlert` and `LucideTriangleAlert`. The icons look the same.
+
 ### Fixed
 
 - Text fields keep the caret where the user types: a character typed in the

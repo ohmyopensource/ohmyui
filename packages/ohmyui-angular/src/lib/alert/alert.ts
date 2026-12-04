@@ -31,7 +31,7 @@ import {
   LucideDynamicIcon,
   LucideIconData,
   LucideInfo,
-  LucideTriangleAlert,
+  LucideTriangleExclamationPoint,
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
@@ -67,7 +67,7 @@ const DEFAULT_ICONS: Record<AlertVariant, LucideIconData> = {
   secondary: LucideInfo.icon,
   tertiary: LucideInfo.icon,
   success: LucideCircleCheck.icon,
-  warning: LucideTriangleAlert.icon,
+  warning: LucideTriangleExclamationPoint.icon,
   error: LucideCircleX.icon,
   info: LucideInfo.icon,
   neutral: LucideInfo.icon,

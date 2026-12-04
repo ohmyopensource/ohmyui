@@ -37,8 +37,8 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   LucideChevronDown,
-  LucideCircleAlert,
   LucideCircleCheck,
+  LucideCircleExclamationPoint,
   LucideDynamicIcon,
   LucideIconData,
   LucideLoaderCircle,
@@ -146,7 +146,7 @@ export class ComboboxComponent implements ControlValueAccessor, OnChanges {
   /** Icon of the loading state. */
   readonly loaderIcon: LucideIconData = LucideLoaderCircle.icon;
   /** Icon of the error state. */
-  readonly errorIcon: LucideIconData = LucideCircleAlert.icon;
+  readonly errorIcon: LucideIconData = LucideCircleExclamationPoint.icon;
   /** Icon of the success state. */
   readonly successIcon: LucideIconData = LucideCircleCheck.icon;
 

@@ -22,7 +22,7 @@ import {
   LucideCircleX,
   LucideInfo,
   LucideRocket,
-  LucideTriangleAlert,
+  LucideTriangleExclamationPoint,
 } from '@lucide/angular';
 import { AlertComponent } from './alert';
 import { OhmyuiI18n } from '../i18n/i18n';
@@ -80,7 +80,7 @@ describe('AlertComponent', () => {
     fixture.componentRef.setInput('variant', 'error');
     expect(component.tileIcon).toBe(LucideCircleX.icon);
     fixture.componentRef.setInput('variant', 'warning');
-    expect(component.tileIcon).toBe(LucideTriangleAlert.icon);
+    expect(component.tileIcon).toBe(LucideTriangleExclamationPoint.icon);
     fixture.componentRef.setInput('icon', LucideRocket.icon);
     expect(component.tileIcon).toBe(LucideRocket.icon);
   });

@@ -22,7 +22,7 @@ import {
   LucideCircleCheck,
   LucideCircleX,
   LucideInfo,
-  LucideTriangleAlert,
+  LucideTriangleExclamationPoint,
 } from '@lucide/angular';
 import { CardStatusComponent } from './card-status';
 
@@ -61,7 +61,7 @@ describe('CardStatusComponent', () => {
   it('should use the icon of the state when no icon is set', () => {
     const icons = {
       success: LucideCircleCheck.icon,
-      warning: LucideTriangleAlert.icon,
+      warning: LucideTriangleExclamationPoint.icon,
       error: LucideCircleX.icon,
       info: LucideInfo.icon,
       neutral: LucideInfo.icon,

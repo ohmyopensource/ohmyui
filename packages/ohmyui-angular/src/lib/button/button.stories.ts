@@ -16,7 +16,7 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/angular';
-import { LucidePlus, LucideTrash2, LucideDownload } from '@lucide/angular';
+import { LucidePlus, LucideTrash, LucideDownload } from '@lucide/angular';
 import { ButtonComponent } from './button';
 
 const meta: Meta<ButtonComponent> = {
@@ -165,7 +165,7 @@ export const IconOnly: Story = {
   name: 'Icon only',
   args: {
     variant: 'error',
-    icon: LucideTrash2.icon,
+    icon: LucideTrash.icon,
     iconOnly: true,
     ariaLabel: 'Delete',
   },
@@ -212,7 +212,7 @@ export const AccessibleIconOnly: Story = {
   name: 'Accessibility / Icon-only requires ariaLabel',
   args: {
     variant: 'error',
-    icon: LucideTrash2.icon,
+    icon: LucideTrash.icon,
     iconOnly: true,
     ariaLabel: 'Delete item',
   },
