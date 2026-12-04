@@ -1,0 +1,111 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file slider.html
+  @description Template of SliderComponent: the label and the current value,
+  the track with the filled part and the marks, the native inputs of the
+  thumbs, the texts of the marks and the message below.
+-->
+
+<div class="ohmyui-slider" [class]="classes">
+  <!-- Header -->
+  @if (label || showValue) {
+  <div class="ohmyui-slider__header">
+    @if (label) {
+    <label class="ohmyui-slider__label" [attr.for]="range ? null : inputId">
+      {{ label }}
+    </label>
+    }
+    <span class="ohmyui-slider__value" aria-hidden="true">
+      {{ showValue ? valueText : '' }}
+    </span>
+  </div>
+  }
+
+  <!-- Track and thumbs -->
+  <div class="ohmyui-slider__body">
+    <div
+      class="ohmyui-slider__control"
+      [style.--ohmyui-slider-start]="startPercent + '%'"
+      [style.--ohmyui-slider-end]="endPercent + '%'"
+      (pointerdown)="onTrackPointerDown($event)"
+      (pointermove)="onTrackPointerMove($event)"
+      (pointerup)="onTrackPointerUp()"
+      (pointercancel)="onTrackPointerUp()"
+    >
+      <div #rail class="ohmyui-slider__rail" aria-hidden="true">
+        <span class="ohmyui-slider__track"></span>
+        <span class="ohmyui-slider__fill"></span>
+        @for (mark of markPositions; track mark.value) {
+        <span
+          class="ohmyui-slider__tick"
+          [class.ohmyui-slider__tick--active]="mark.active"
+          [style.left]="mark.percent + '%'"
+        ></span>
+        }
+      </div>
+      @for (thumb of thumbs; track $index) {
+      <input
+        class="ohmyui-slider__input"
+        type="range"
+        [class.ohmyui-slider__input--top]="$index === topThumb"
+        [id]="thumbId($index)"
+        [min]="min"
+        [max]="max"
+        [step]="step"
+        [value]="thumb"
+        [disabled]="disabled"
+        [attr.name]="thumbName($index)"
+        [attr.aria-label]="thumbLabel($index)"
+        [attr.aria-valuetext]="thumbValueText(thumb)"
+        [attr.aria-invalid]="status === 'error' ? 'true' : null"
+        [attr.aria-describedby]="describedById"
+        (input)="onThumbInput($index, $event)"
+        (change)="onThumbChange()"
+        (focus)="onThumbFocus($index)"
+        (blur)="onThumbBlur()"
+      />
+      }
+    </div>
+    @if (markPositions.length) {
+    <div class="ohmyui-slider__marks" aria-hidden="true">
+      @for (mark of markPositions; track mark.value) {
+      <span
+        class="ohmyui-slider__mark"
+        [class.ohmyui-slider__mark--active]="mark.active"
+        [style.left]="mark.percent + '%'"
+        >{{ mark.label ?? '' }}</span
+      >
+      }
+    </div>
+    }
+  </div>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-slider__hint ohmyui-slider__hint--error"
+    role="alert"
+    [id]="inputId + '-hint'"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-slider__hint ohmyui-slider__hint--success"
+    [id]="inputId + '-hint'"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-slider__hint" [id]="inputId + '-hint'">{{ hint }}</span>
+  }
+</div>

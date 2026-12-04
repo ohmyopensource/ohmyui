@@ -146,6 +146,21 @@ describe('InputComponent', () => {
       expect(fixture.nativeElement.querySelector('textarea')).not.toBeNull();
       expect(fixture.nativeElement.querySelector('input')).toBeNull();
     });
+    it('should show in a textarea a value written after the user typed', () => {
+      component.type = 'textarea';
+      component.writeValue('First draft');
+      fixture.detectChanges();
+      const textarea = fixture.nativeElement.querySelector(
+        'textarea',
+      ) as HTMLTextAreaElement;
+      expect(textarea.value).toBe('First draft');
+      textarea.value = 'Second draft';
+      textarea.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      component.writeValue('');
+      fixture.detectChanges();
+      expect(textarea.value).toBe('');
+    });
     it('should render a <select> for type select', () => {
       component.type = 'select';
       component.options = [{ label: 'Uno', value: 1 }];

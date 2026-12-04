@@ -1,0 +1,94 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file tooltip-panel.css
+ * @description Styles of TooltipPanelComponent (`ohmyui-tooltip-panel`): the
+ * text box in the top layer, placed by TooltipDirective, the eight colors and
+ * the fade in.
+ */
+
+/* Host */
+:host {
+  display: contents;
+  --ohmyui-tooltip-max-width: 280px;
+  --ohmyui-tooltip-padding: var(--ohmyui-spacing-1) var(--ohmyui-spacing-2);
+  --ohmyui-tooltip-duration: var(--ohmyui-transition-duration-fast);
+}
+
+/* Base */
+.ohmyui-tooltip {
+  --ohmyui-tooltip-background: var(--ohmyui-color-text-default);
+  --ohmyui-tooltip-color: var(--ohmyui-color-surface-default);
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: min(
+    var(--ohmyui-tooltip-max-width),
+    calc(100vw - 2 * var(--ohmyui-spacing-2))
+  );
+  margin: 0;
+  padding: var(--ohmyui-tooltip-padding);
+  overflow: visible;
+  border: 0;
+  border-radius: var(--ohmyui-radius-sm);
+  background: var(--ohmyui-tooltip-background);
+  color: var(--ohmyui-tooltip-color);
+  box-shadow: var(--ohmyui-shadow-md);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-medium);
+  line-height: var(--ohmyui-font-line-height-snug);
+  overflow-wrap: anywhere;
+}
+.ohmyui-tooltip:popover-open {
+  animation: ohmyui-tooltip-in var(--ohmyui-tooltip-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+
+/* Variants */
+.ohmyui-tooltip--primary {
+  --ohmyui-tooltip-background: var(--ohmyui-color-primary-strong);
+  --ohmyui-tooltip-color: var(--ohmyui-color-primary-on-strong);
+}
+.ohmyui-tooltip--secondary {
+  --ohmyui-tooltip-background: var(--ohmyui-color-secondary-strong);
+  --ohmyui-tooltip-color: var(--ohmyui-color-secondary-on-strong);
+}
+.ohmyui-tooltip--tertiary {
+  --ohmyui-tooltip-background: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-tooltip-color: var(--ohmyui-color-tertiary-on-strong);
+}
+.ohmyui-tooltip--success {
+  --ohmyui-tooltip-background: var(--ohmyui-color-success-strong);
+  --ohmyui-tooltip-color: var(--ohmyui-color-success-on-strong);
+}
+.ohmyui-tooltip--warning {
+  --ohmyui-tooltip-background: var(--ohmyui-color-warning-strong);
+  --ohmyui-tooltip-color: var(--ohmyui-color-warning-on-strong);
+}
+.ohmyui-tooltip--error {
+  --ohmyui-tooltip-background: var(--ohmyui-color-error-strong);
+  --ohmyui-tooltip-color: var(--ohmyui-color-error-on-strong);
+}
+.ohmyui-tooltip--info {
+  --ohmyui-tooltip-background: var(--ohmyui-color-info-strong);
+  --ohmyui-tooltip-color: var(--ohmyui-color-info-on-strong);
+}
+
+/* Animations */
+@keyframes ohmyui-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

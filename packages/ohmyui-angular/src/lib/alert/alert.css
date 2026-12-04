@@ -1,0 +1,268 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file alert.css
+ * @description Styles of AlertComponent (`ohmyui-alert`): the surface with the
+ * accent bar, the icon tile, the title, the content and the actions, the
+ * dismiss button, the eight colors and the soft, outline and filled
+ * appearances, in light and dark theme.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-alert-surface: var(--ohmyui-color-surface-default);
+  --ohmyui-alert-tint-mix: 25%;
+  --ohmyui-alert-radius: var(--ohmyui-radius-md);
+  --ohmyui-alert-padding: var(--ohmyui-spacing-3) var(--ohmyui-spacing-4);
+  --ohmyui-alert-gap: var(--ohmyui-spacing-3);
+  --ohmyui-alert-bar-width: var(--ohmyui-border-width-md);
+  --ohmyui-alert-border-width: var(--ohmyui-border-width-xs);
+  --ohmyui-alert-close-size: var(--ohmyui-spacing-6);
+  --ohmyui-alert-close-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-alert-close-hover-bg: rgba(0, 0, 0, 0.08);
+  --ohmyui-alert-focus-ring-width: 2px;
+  --ohmyui-card-icon-box: var(--ohmyui-spacing-8);
+  --ohmyui-card-icon-radius: var(--ohmyui-radius-md);
+  --ohmyui-card-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-alert-primary-tint: var(--ohmyui-color-primary-light);
+  --ohmyui-alert-primary-accent: var(--ohmyui-color-primary-dark);
+  --ohmyui-alert-secondary-tint: var(--ohmyui-color-secondary-light);
+  --ohmyui-alert-secondary-accent: var(--ohmyui-color-secondary-dark);
+  --ohmyui-alert-tertiary-tint: var(--ohmyui-color-tertiary-light);
+  --ohmyui-alert-tertiary-accent: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-alert-success-tint: var(--ohmyui-color-success-light);
+  --ohmyui-alert-success-accent: var(--ohmyui-color-success-dark);
+  --ohmyui-alert-warning-tint: var(--ohmyui-color-warning-light);
+  --ohmyui-alert-warning-accent: var(--ohmyui-color-warning-dark);
+  --ohmyui-alert-error-tint: var(--ohmyui-color-error-light);
+  --ohmyui-alert-error-accent: var(--ohmyui-color-error-dark);
+  --ohmyui-alert-info-tint: var(--ohmyui-color-info-light);
+  --ohmyui-alert-info-accent: var(--ohmyui-color-info-dark);
+  --ohmyui-alert-neutral-tint: var(--ohmyui-color-neutral-100);
+  --ohmyui-alert-neutral-accent: var(--ohmyui-color-neutral-400);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-alert-close-hover-bg: rgba(255, 255, 255, 0.12);
+  --ohmyui-alert-primary-tint: var(--ohmyui-color-primary-dark);
+  --ohmyui-alert-primary-accent: var(--ohmyui-color-primary-light);
+  --ohmyui-alert-secondary-tint: var(--ohmyui-color-secondary-dark);
+  --ohmyui-alert-secondary-accent: var(--ohmyui-color-secondary-light);
+  --ohmyui-alert-tertiary-tint: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-alert-tertiary-accent: var(--ohmyui-color-tertiary-light);
+  --ohmyui-alert-success-tint: var(--ohmyui-color-success-dark);
+  --ohmyui-alert-success-accent: var(--ohmyui-color-success-light);
+  --ohmyui-alert-warning-tint: var(--ohmyui-color-warning-dark);
+  --ohmyui-alert-warning-accent: var(--ohmyui-color-warning-light);
+  --ohmyui-alert-error-tint: var(--ohmyui-color-error-dark);
+  --ohmyui-alert-error-accent: var(--ohmyui-color-error-light);
+  --ohmyui-alert-info-tint: var(--ohmyui-color-info-dark);
+  --ohmyui-alert-info-accent: var(--ohmyui-color-info-light);
+  --ohmyui-alert-neutral-tint: var(--ohmyui-color-neutral-200);
+  --ohmyui-alert-neutral-accent: var(--ohmyui-color-neutral-500);
+}
+
+/* Base */
+.ohmyui-alert {
+  --ohmyui-alert-background: color-mix(
+    in srgb,
+    var(--ohmyui-alert-tint) var(--ohmyui-alert-tint-mix),
+    var(--ohmyui-alert-surface)
+  );
+  --ohmyui-alert-border-color: transparent;
+  --ohmyui-alert-title-color: var(--ohmyui-alert-text);
+  --ohmyui-alert-message-color: var(--ohmyui-color-text-default);
+  --ohmyui-alert-close-color: var(--ohmyui-color-text-subtle);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ohmyui-alert-gap);
+  padding: var(--ohmyui-alert-padding);
+  padding-inline-start: calc(
+    var(--ohmyui-spacing-4) + var(--ohmyui-alert-bar-width)
+  );
+  overflow: hidden;
+  border: var(--ohmyui-alert-border-width) solid
+    var(--ohmyui-alert-border-color);
+  border-radius: var(--ohmyui-alert-radius);
+  background: var(--ohmyui-alert-background);
+  font-family: var(--ohmyui-font-family-body);
+}
+.ohmyui-alert::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--ohmyui-alert-bar-width);
+  background: var(--ohmyui-alert-accent);
+}
+
+/* Body */
+.ohmyui-alert__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1);
+  min-width: 0;
+  padding-block: var(--ohmyui-spacing-1);
+}
+
+/* Kind */
+.ohmyui-alert__kind {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Title */
+.ohmyui-alert__title {
+  margin: 0;
+  color: var(--ohmyui-alert-title-color);
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-font-size-md);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+
+/* Message */
+.ohmyui-alert__message {
+  color: var(--ohmyui-alert-message-color);
+  font-size: var(--ohmyui-font-size-sm);
+  line-height: var(--ohmyui-font-line-height-normal);
+  overflow-wrap: anywhere;
+}
+.ohmyui-alert__message:empty {
+  display: none;
+}
+
+/* Actions */
+.ohmyui-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ohmyui-spacing-2);
+  margin-top: var(--ohmyui-spacing-2);
+}
+.ohmyui-alert__actions:empty {
+  display: none;
+}
+
+/* Close button */
+.ohmyui-alert__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-alert-close-size);
+  height: var(--ohmyui-alert-close-size);
+  margin-top: var(--ohmyui-spacing-1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ohmyui-radius-sm);
+  background: transparent;
+  color: var(--ohmyui-alert-close-color);
+  cursor: pointer;
+  transition: background-color var(--ohmyui-transition-duration-fast)
+    var(--ohmyui-transition-easing-ease);
+}
+.ohmyui-alert__close svg {
+  width: var(--ohmyui-alert-close-icon-size);
+  height: var(--ohmyui-alert-close-icon-size);
+}
+
+/* Variants */
+.ohmyui-alert--primary {
+  --ohmyui-alert-tint: var(--ohmyui-alert-primary-tint);
+  --ohmyui-alert-accent: var(--ohmyui-alert-primary-accent);
+  --ohmyui-alert-text: var(--ohmyui-color-primary-text);
+  --ohmyui-alert-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-alert-on-strong: var(--ohmyui-color-primary-on-strong);
+}
+.ohmyui-alert--secondary {
+  --ohmyui-alert-tint: var(--ohmyui-alert-secondary-tint);
+  --ohmyui-alert-accent: var(--ohmyui-alert-secondary-accent);
+  --ohmyui-alert-text: var(--ohmyui-color-secondary-text);
+  --ohmyui-alert-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-alert-on-strong: var(--ohmyui-color-secondary-on-strong);
+}
+.ohmyui-alert--tertiary {
+  --ohmyui-alert-tint: var(--ohmyui-alert-tertiary-tint);
+  --ohmyui-alert-accent: var(--ohmyui-alert-tertiary-accent);
+  --ohmyui-alert-text: var(--ohmyui-color-tertiary-text);
+  --ohmyui-alert-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-alert-on-strong: var(--ohmyui-color-tertiary-on-strong);
+}
+.ohmyui-alert--success {
+  --ohmyui-alert-tint: var(--ohmyui-alert-success-tint);
+  --ohmyui-alert-accent: var(--ohmyui-alert-success-accent);
+  --ohmyui-alert-text: var(--ohmyui-color-success-text);
+  --ohmyui-alert-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-alert-on-strong: var(--ohmyui-color-success-on-strong);
+}
+.ohmyui-alert--warning {
+  --ohmyui-alert-tint: var(--ohmyui-alert-warning-tint);
+  --ohmyui-alert-accent: var(--ohmyui-alert-warning-accent);
+  --ohmyui-alert-text: var(--ohmyui-color-warning-text);
+  --ohmyui-alert-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-alert-on-strong: var(--ohmyui-color-warning-on-strong);
+}
+.ohmyui-alert--error {
+  --ohmyui-alert-tint: var(--ohmyui-alert-error-tint);
+  --ohmyui-alert-accent: var(--ohmyui-alert-error-accent);
+  --ohmyui-alert-text: var(--ohmyui-color-error-text);
+  --ohmyui-alert-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-alert-on-strong: var(--ohmyui-color-error-on-strong);
+}
+.ohmyui-alert--info {
+  --ohmyui-alert-tint: var(--ohmyui-alert-info-tint);
+  --ohmyui-alert-accent: var(--ohmyui-alert-info-accent);
+  --ohmyui-alert-text: var(--ohmyui-color-info-text);
+  --ohmyui-alert-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-alert-on-strong: var(--ohmyui-color-info-on-strong);
+}
+.ohmyui-alert--neutral {
+  --ohmyui-alert-tint: var(--ohmyui-alert-neutral-tint);
+  --ohmyui-alert-accent: var(--ohmyui-alert-neutral-accent);
+  --ohmyui-alert-text: var(--ohmyui-color-text-default);
+  --ohmyui-alert-strong: var(--ohmyui-color-neutral-700);
+  --ohmyui-alert-on-strong: var(--ohmyui-color-surface-default);
+}
+
+/* Appearances */
+.ohmyui-alert--outline {
+  --ohmyui-alert-background: var(--ohmyui-alert-surface);
+  --ohmyui-alert-border-color: var(--ohmyui-alert-tint);
+  --ohmyui-alert-title-color: var(--ohmyui-alert-strong);
+}
+.ohmyui-alert--filled {
+  --ohmyui-alert-background: var(--ohmyui-alert-strong);
+  --ohmyui-alert-accent: transparent;
+  --ohmyui-alert-title-color: var(--ohmyui-alert-on-strong);
+  --ohmyui-alert-message-color: var(--ohmyui-alert-on-strong);
+  --ohmyui-alert-close-color: var(--ohmyui-alert-on-strong);
+}
+
+/* States */
+.ohmyui-alert__close:hover {
+  background-color: var(--ohmyui-alert-close-hover-bg);
+}
+.ohmyui-alert__close:focus-visible {
+  outline: var(--ohmyui-alert-focus-ring-width) solid
+    var(--ohmyui-alert-close-color);
+  outline-offset: 0;
+}

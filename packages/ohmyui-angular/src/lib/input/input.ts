@@ -40,10 +40,11 @@ import {
   LucideEye,
   LucideEyeOff,
   LucideX,
-  LucideCircleAlert,
+  LucideCircleExclamationPoint,
   LucideCircleCheck,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
+import { FieldValueDirective } from '../field/field-value';
 
 let nextInputId = 0;
 
@@ -86,7 +87,13 @@ export interface InputSelectOption {
 @Component({
   selector: 'ohmyui-input',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, LucideDynamicIcon],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    LucideDynamicIcon,
+    FieldValueDirective,
+  ],
   templateUrl: './input.html',
   styleUrl: './input.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -108,7 +115,7 @@ export class InputComponent implements ControlValueAccessor {
   /** Icon of the clear button. */
   readonly iconClear: LucideIconData = LucideX.icon;
   /** Icon of the error state. */
-  readonly iconError: LucideIconData = LucideCircleAlert.icon;
+  readonly iconError: LucideIconData = LucideCircleExclamationPoint.icon;
   /** Icon of the success state. */
   readonly iconSuccess: LucideIconData = LucideCircleCheck.icon;
 

@@ -1,0 +1,386 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file calendar.css
+ * @description Styles of CalendarComponent (`ohmyui-calendar`): the header
+ * with the title and the buttons to the previous and the next page, the
+ * grid of the days with today, the chosen days and the band of a range, the
+ * week numbers, and the views of the months and the years, in seven colors
+ * and three sizes.
+ */
+
+/* Host */
+:host {
+  display: inline-block;
+  max-width: 100%;
+  --ohmyui-calendar-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-calendar-border: var(--ohmyui-color-border-default);
+  --ohmyui-calendar-text: var(--ohmyui-color-text-default);
+  --ohmyui-calendar-muted: var(--ohmyui-color-text-subtle);
+  --ohmyui-calendar-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-calendar-today-ring-width: 1.5px;
+  --ohmyui-calendar-focus-ring-width: 3px;
+  --ohmyui-calendar-range-mix: 16%;
+  --ohmyui-calendar-disabled-opacity: 0.4;
+  --ohmyui-calendar-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-calendar-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-calendar-hover-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-calendar-range-mix: 24%;
+}
+
+/* Base */
+.ohmyui-calendar {
+  --ohmyui-calendar-range-bg: color-mix(
+    in srgb,
+    var(--ohmyui-calendar-accent) var(--ohmyui-calendar-range-mix),
+    var(--ohmyui-calendar-bg)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-2);
+  width: max-content;
+  max-width: 100%;
+  color: var(--ohmyui-calendar-text);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-calendar-font-size);
+  line-height: var(--ohmyui-font-line-height-none);
+}
+.ohmyui-calendar__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header */
+.ohmyui-calendar__header {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-1);
+}
+.ohmyui-calendar__nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-calendar-cell);
+  height: var(--ohmyui-calendar-cell);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-md);
+  background: transparent;
+  color: var(--ohmyui-calendar-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--ohmyui-calendar-duration)
+      var(--ohmyui-calendar-easing),
+    color var(--ohmyui-calendar-duration) var(--ohmyui-calendar-easing);
+}
+.ohmyui-calendar__nav svg {
+  width: var(--ohmyui-calendar-icon-size);
+  height: var(--ohmyui-calendar-icon-size);
+}
+
+/* Title */
+.ohmyui-calendar__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--ohmyui-spacing-2);
+  overflow: hidden;
+  color: var(--ohmyui-calendar-text);
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-calendar-title-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-calendar-cell);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-calendar__title--button {
+  height: var(--ohmyui-calendar-cell);
+  border: none;
+  border-radius: var(--ohmyui-radius-md);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--ohmyui-calendar-duration)
+    var(--ohmyui-calendar-easing);
+}
+
+/* Grid */
+.ohmyui-calendar__grid {
+  border-collapse: separate;
+  border-spacing: 0 var(--ohmyui-spacing-0-5);
+  table-layout: fixed;
+}
+.ohmyui-calendar__weekday,
+.ohmyui-calendar__week-number {
+  width: var(--ohmyui-calendar-cell);
+  height: calc(var(--ohmyui-calendar-cell) * 0.75);
+  padding: 0;
+  color: var(--ohmyui-calendar-muted);
+  font-size: var(--ohmyui-font-size-xs);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  text-align: center;
+  text-transform: capitalize;
+}
+.ohmyui-calendar__week-number {
+  width: calc(var(--ohmyui-calendar-cell) * 0.8);
+  font-variant-numeric: tabular-nums;
+}
+.ohmyui-calendar__week-number[hidden] {
+  display: none;
+}
+.ohmyui-calendar__cell {
+  padding: 0;
+}
+
+/* Day */
+.ohmyui-calendar__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-calendar-cell);
+  height: var(--ohmyui-calendar-cell);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--ohmyui-calendar-duration)
+      var(--ohmyui-calendar-easing),
+    color var(--ohmyui-calendar-duration) var(--ohmyui-calendar-easing);
+}
+.ohmyui-calendar__day--outside {
+  color: var(--ohmyui-calendar-muted);
+}
+.ohmyui-calendar__day--today {
+  font-weight: var(--ohmyui-font-weight-bold);
+  box-shadow: inset 0 0 0 var(--ohmyui-calendar-today-ring-width)
+    var(--ohmyui-calendar-accent);
+}
+
+/* Months and years */
+.ohmyui-calendar__picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1);
+  width: var(--ohmyui-calendar-grid-width);
+  max-width: 100%;
+  height: var(--ohmyui-calendar-grid-height);
+}
+.ohmyui-calendar__row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ohmyui-spacing-1);
+}
+.ohmyui-calendar__pick {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--ohmyui-spacing-2);
+  border: none;
+  border-radius: var(--ohmyui-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--ohmyui-calendar-duration)
+      var(--ohmyui-calendar-easing),
+    color var(--ohmyui-calendar-duration) var(--ohmyui-calendar-easing);
+}
+.ohmyui-calendar__pick--today {
+  font-weight: var(--ohmyui-font-weight-bold);
+  box-shadow: inset 0 0 0 var(--ohmyui-calendar-today-ring-width)
+    var(--ohmyui-calendar-accent);
+}
+
+/* Sizes */
+.ohmyui-calendar--sm {
+  --ohmyui-calendar-cell: 32px;
+  --ohmyui-calendar-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-calendar-title-size: var(--ohmyui-font-size-sm);
+  --ohmyui-calendar-icon-size: var(--ohmyui-icon-size-sm);
+}
+.ohmyui-calendar--md {
+  --ohmyui-calendar-cell: 40px;
+  --ohmyui-calendar-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-calendar-title-size: var(--ohmyui-font-size-md);
+  --ohmyui-calendar-icon-size: var(--ohmyui-icon-size-md);
+}
+.ohmyui-calendar--lg {
+  --ohmyui-calendar-cell: 48px;
+  --ohmyui-calendar-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-calendar-title-size: var(--ohmyui-font-size-lg);
+  --ohmyui-calendar-icon-size: var(--ohmyui-icon-size-lg);
+}
+.ohmyui-calendar--sm,
+.ohmyui-calendar--md,
+.ohmyui-calendar--lg {
+  /*
+   * Room of the grid of the days: seven columns, and a row of names with
+   * six weeks. The views of the months and the years take the same room, so
+   * that the calendar keeps its size.
+   */
+  --ohmyui-calendar-grid-width: calc(var(--ohmyui-calendar-cell) * 7);
+  --ohmyui-calendar-grid-height: calc(
+    var(--ohmyui-calendar-cell) * 6.75 + 8 * var(--ohmyui-spacing-0-5)
+  );
+}
+.ohmyui-calendar--week-numbers {
+  --ohmyui-calendar-grid-width: calc(var(--ohmyui-calendar-cell) * 7.8);
+}
+
+/* Variants */
+.ohmyui-calendar--primary {
+  --ohmyui-calendar-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-calendar--secondary {
+  --ohmyui-calendar-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-calendar--tertiary {
+  --ohmyui-calendar-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-calendar--success {
+  --ohmyui-calendar-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-success-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-calendar--warning {
+  --ohmyui-calendar-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-calendar--error {
+  --ohmyui-calendar-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-error-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-calendar--info {
+  --ohmyui-calendar-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-info-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* Bordered */
+.ohmyui-calendar--bordered {
+  padding: var(--ohmyui-spacing-3);
+  border: var(--ohmyui-border-width-xs) solid var(--ohmyui-calendar-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-calendar-bg);
+}
+
+/* States */
+.ohmyui-calendar__nav:not(:disabled):hover,
+.ohmyui-calendar__title--button:not(:disabled):hover {
+  background-color: var(--ohmyui-calendar-hover-bg);
+  color: var(--ohmyui-calendar-text);
+}
+.ohmyui-calendar__day:hover,
+.ohmyui-calendar__pick:hover {
+  background-color: var(--ohmyui-calendar-hover-bg);
+}
+.ohmyui-calendar__nav:focus-visible,
+.ohmyui-calendar__title--button:focus-visible,
+.ohmyui-calendar__day:focus-visible,
+.ohmyui-calendar__pick:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: none;
+  box-shadow: 0 0 0 var(--ohmyui-calendar-focus-ring-width)
+    var(--ohmyui-calendar-focus-color);
+}
+.ohmyui-calendar__cell--in-range {
+  background-color: var(--ohmyui-calendar-range-bg);
+}
+.ohmyui-calendar__cell--range-start {
+  background: linear-gradient(
+    to right,
+    transparent 50%,
+    var(--ohmyui-calendar-range-bg) 50%
+  );
+}
+.ohmyui-calendar__cell--range-end {
+  background: linear-gradient(
+    to left,
+    transparent 50%,
+    var(--ohmyui-calendar-range-bg) 50%
+  );
+}
+.ohmyui-calendar__cell--in-range .ohmyui-calendar__day:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--ohmyui-calendar-accent) 28%,
+    var(--ohmyui-calendar-bg)
+  );
+}
+.ohmyui-calendar__day--selected,
+.ohmyui-calendar__pick--selected,
+.ohmyui-calendar__day--selected:hover,
+.ohmyui-calendar__pick--selected:hover {
+  background-color: var(--ohmyui-calendar-accent);
+  color: var(--ohmyui-calendar-on-accent);
+  font-weight: var(--ohmyui-font-weight-semibold);
+}
+.ohmyui-calendar__day--selected.ohmyui-calendar__day--today {
+  box-shadow: inset 0 0 0 var(--ohmyui-calendar-today-ring-width)
+    var(--ohmyui-calendar-on-accent);
+}
+.ohmyui-calendar__day--selected:focus-visible,
+.ohmyui-calendar__pick--selected:focus-visible {
+  box-shadow: 0 0 0 var(--ohmyui-calendar-focus-ring-width)
+    var(--ohmyui-calendar-focus-color);
+}
+.ohmyui-calendar__day[aria-disabled='true'],
+.ohmyui-calendar__pick[aria-disabled='true'] {
+  opacity: var(--ohmyui-calendar-disabled-opacity);
+  cursor: not-allowed;
+}
+.ohmyui-calendar__day[aria-disabled='true']:hover,
+.ohmyui-calendar__pick[aria-disabled='true']:hover {
+  background-color: transparent;
+}
+.ohmyui-calendar__nav:disabled,
+.ohmyui-calendar__title--button:disabled {
+  opacity: var(--ohmyui-calendar-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-calendar-duration: 0ms;
+  }
+}

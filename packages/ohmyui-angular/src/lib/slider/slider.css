@@ -1,0 +1,313 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file slider.css
+ * @description Styles of SliderComponent (`ohmyui-slider`): the label and the
+ * current value, the track with the filled part and the marks, the thumbs of
+ * the native inputs and the message below, in eight colors and four sizes.
+ * The native inputs stay interactive above the track; the colors and the
+ * focus ring match the other form controls.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-slider-track-bg: var(--ohmyui-color-border-control);
+  --ohmyui-slider-thumb-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-slider-thumb-border-width: var(--ohmyui-border-width-sm);
+  --ohmyui-slider-thumb-shadow: var(--ohmyui-shadow-sm);
+  --ohmyui-slider-tick-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-slider-tick-size: var(--ohmyui-spacing-1);
+  --ohmyui-slider-label-color: var(--ohmyui-color-neutral-600);
+  --ohmyui-slider-value-color: var(--ohmyui-color-text-default);
+  --ohmyui-slider-mark-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-slider-hint-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-slider-error-text: var(--ohmyui-color-error-strong);
+  --ohmyui-slider-success-text: var(--ohmyui-color-success-strong);
+  --ohmyui-slider-focus-ring-width: 3px;
+  --ohmyui-slider-halo-width: 6px;
+  --ohmyui-slider-disabled-opacity: 0.6;
+  --ohmyui-slider-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-slider-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Base */
+.ohmyui-slider {
+  --ohmyui-slider-thumb-ring: var(--ohmyui-slider-thumb-shadow);
+  --ohmyui-slider-fill-lead: calc(var(--ohmyui-slider-thumb-size) / 2);
+  --ohmyui-slider-height: max(
+    var(--ohmyui-slider-thumb-size),
+    var(--ohmyui-control-target-min)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1-5);
+  width: 100%;
+  font-family: inherit;
+}
+
+/* Header */
+.ohmyui-slider__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ohmyui-spacing-3);
+}
+.ohmyui-slider__label {
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  color: var(--ohmyui-slider-label-color);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+.ohmyui-slider__value {
+  margin-inline-start: auto;
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--ohmyui-slider-value-color);
+  line-height: var(--ohmyui-font-line-height-tight);
+  white-space: nowrap;
+}
+
+/* Control */
+.ohmyui-slider__control {
+  position: relative;
+  height: var(--ohmyui-slider-height);
+  touch-action: none;
+}
+
+/* Rail */
+.ohmyui-slider__rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--ohmyui-slider-thumb-size) / 2);
+}
+.ohmyui-slider__track,
+.ohmyui-slider__fill {
+  position: absolute;
+  top: 50%;
+  height: var(--ohmyui-slider-track-height);
+  border-radius: var(--ohmyui-radius-full);
+  transform: translateY(-50%);
+}
+.ohmyui-slider__track {
+  inset-inline: calc(var(--ohmyui-slider-thumb-size) / -2);
+  background: var(--ohmyui-slider-track-bg);
+}
+.ohmyui-slider__fill {
+  left: calc(var(--ohmyui-slider-start) - var(--ohmyui-slider-fill-lead));
+  right: calc(100% - var(--ohmyui-slider-end));
+  background: var(--ohmyui-slider-accent);
+}
+
+/* Ticks */
+.ohmyui-slider__tick {
+  position: absolute;
+  top: 50%;
+  width: var(--ohmyui-slider-tick-size);
+  height: var(--ohmyui-slider-tick-size);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-slider-tick-bg);
+  transform: translate(-50%, -50%);
+}
+.ohmyui-slider__tick--active {
+  background: var(--ohmyui-slider-on-accent);
+}
+
+/* Input */
+.ohmyui-slider__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ohmyui-slider__input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+.ohmyui-slider__input::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+.ohmyui-slider__input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--ohmyui-slider-thumb-size);
+  height: var(--ohmyui-slider-thumb-size);
+  margin-top: calc(
+    (var(--ohmyui-slider-height) - var(--ohmyui-slider-thumb-size)) / 2
+  );
+  border: var(--ohmyui-slider-thumb-border-width) solid
+    var(--ohmyui-slider-accent);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-slider-thumb-bg);
+  box-shadow: var(--ohmyui-slider-thumb-ring);
+  transition: box-shadow var(--ohmyui-slider-duration)
+    var(--ohmyui-slider-easing);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ohmyui-slider__input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--ohmyui-slider-thumb-size);
+  height: var(--ohmyui-slider-thumb-size);
+  border: var(--ohmyui-slider-thumb-border-width) solid
+    var(--ohmyui-slider-accent);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-slider-thumb-bg);
+  box-shadow: var(--ohmyui-slider-thumb-ring);
+  transition: box-shadow var(--ohmyui-slider-duration)
+    var(--ohmyui-slider-easing);
+}
+
+/* Marks */
+.ohmyui-slider__marks {
+  position: relative;
+  height: calc(1em * var(--ohmyui-font-line-height-snug));
+  margin-inline: calc(var(--ohmyui-slider-thumb-size) / 2);
+  font-size: var(--ohmyui-font-size-xs);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-slider__mark {
+  position: absolute;
+  top: 0;
+  color: var(--ohmyui-slider-mark-color);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.ohmyui-slider__mark--active {
+  color: var(--ohmyui-slider-value-color);
+}
+
+/* Message */
+.ohmyui-slider__hint {
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-slider-hint-color);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-slider__hint--error {
+  color: var(--ohmyui-slider-error-text);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-slider__hint--success {
+  color: var(--ohmyui-slider-success-text);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+
+/* Sizes */
+.ohmyui-slider--xs {
+  --ohmyui-slider-track-height: var(--ohmyui-spacing-1);
+  --ohmyui-slider-thumb-size: var(--ohmyui-spacing-3-5);
+}
+.ohmyui-slider--sm {
+  --ohmyui-slider-track-height: var(--ohmyui-spacing-1);
+  --ohmyui-slider-thumb-size: var(--ohmyui-spacing-4);
+}
+.ohmyui-slider--md {
+  --ohmyui-slider-track-height: var(--ohmyui-spacing-1-5);
+  --ohmyui-slider-thumb-size: var(--ohmyui-spacing-5);
+}
+.ohmyui-slider--lg {
+  --ohmyui-slider-track-height: var(--ohmyui-spacing-2);
+  --ohmyui-slider-thumb-size: var(--ohmyui-spacing-6);
+}
+
+/* Variants */
+.ohmyui-slider--primary {
+  --ohmyui-slider-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-slider-on-accent: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-slider-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-slider--secondary {
+  --ohmyui-slider-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-slider-on-accent: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-slider-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-slider--tertiary {
+  --ohmyui-slider-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-slider-on-accent: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-slider-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-slider--success {
+  --ohmyui-slider-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-slider-on-accent: var(--ohmyui-color-success-on-strong);
+  --ohmyui-slider-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-slider--warning {
+  --ohmyui-slider-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-slider-on-accent: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-slider-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-slider--error {
+  --ohmyui-slider-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-slider-on-accent: var(--ohmyui-color-error-on-strong);
+  --ohmyui-slider-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-slider--info {
+  --ohmyui-slider-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-slider-on-accent: var(--ohmyui-color-info-on-strong);
+  --ohmyui-slider-focus-color: var(--ohmyui-color-info-focus);
+}
+.ohmyui-slider--neutral {
+  --ohmyui-slider-accent: var(--ohmyui-color-neutral-700);
+  --ohmyui-slider-on-accent: var(--ohmyui-color-neutral-50);
+  --ohmyui-slider-focus-color: var(--ohmyui-color-border-control-hover);
+}
+
+/* Range */
+.ohmyui-slider--range {
+  --ohmyui-slider-fill-lead: 0px;
+}
+.ohmyui-slider--range .ohmyui-slider__input {
+  pointer-events: none;
+}
+.ohmyui-slider--range .ohmyui-slider__input::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+.ohmyui-slider--range .ohmyui-slider__input::-moz-range-thumb {
+  pointer-events: auto;
+}
+.ohmyui-slider__input--top {
+  z-index: 1;
+}
+
+/* States */
+.ohmyui-slider__input:hover {
+  --ohmyui-slider-thumb-ring:
+    0 0 0 var(--ohmyui-slider-halo-width)
+      color-mix(in srgb, var(--ohmyui-slider-accent) 16%, transparent),
+    var(--ohmyui-slider-thumb-shadow);
+}
+.ohmyui-slider__input:focus-visible {
+  --ohmyui-slider-thumb-ring:
+    0 0 0 var(--ohmyui-slider-focus-ring-width) var(--ohmyui-slider-focus-color),
+    var(--ohmyui-slider-thumb-shadow);
+}
+/* Keep after the variants: the error color wins over the variant. */
+.ohmyui-slider--invalid {
+  --ohmyui-slider-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-slider-on-accent: var(--ohmyui-color-error-on-strong);
+  --ohmyui-slider-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-slider--disabled .ohmyui-slider__body {
+  opacity: var(--ohmyui-slider-disabled-opacity);
+}
+.ohmyui-slider--disabled .ohmyui-slider__input {
+  cursor: not-allowed;
+}
+.ohmyui-slider--disabled .ohmyui-slider__input:hover {
+  --ohmyui-slider-thumb-ring: var(--ohmyui-slider-thumb-shadow);
+}

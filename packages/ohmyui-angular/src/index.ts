@@ -15,10 +15,13 @@
  */
 
 export * from './lib/accordion/accordion';
+export * from './lib/alert/alert';
 export * from './lib/avatar/avatar';
+export * from './lib/avatar/avatar-group';
 export * from './lib/avatar/avatar-profile-panel';
 export * from './lib/badge/badge';
 export * from './lib/button/button';
+export * from './lib/calendar/calendar';
 export * from './lib/card/card';
 export * from './lib/card/card-minimal';
 export * from './lib/card/card-nav';
@@ -29,27 +32,43 @@ export * from './lib/card/card-status';
 export * from './lib/card/card-team';
 export * from './lib/checkbox/checkbox';
 export * from './lib/checkbox/checkbox-group';
+export * from './lib/combobox/combobox';
+export * from './lib/date-picker/date-picker';
+export * from './lib/divider/divider';
 export * from './lib/email/email';
 export * from './lib/embed/embed';
+export * from './lib/file-upload/file-upload';
 export * from './lib/filter/filter';
 export * from './lib/image/image';
 export * from './lib/input/input';
+export * from './lib/kbd/kbd';
 export * from './lib/link/link';
 export * from './lib/modal/modal';
+export * from './lib/number-input/number-input';
+export * from './lib/otp/otp';
 export * from './lib/pagination/pagination';
+export * from './lib/popover/popover';
+export * from './lib/popover/popover-trigger';
+export * from './lib/progress/progress';
 export * from './lib/radio/radio-group';
+export * from './lib/rating/rating';
 export * from './lib/select/select';
 export * from './lib/skeleton/skeleton';
 export * from './lib/skeleton/skeleton-card';
 export * from './lib/skeleton/skeleton-if';
 export * from './lib/skeleton/skeleton-list-item';
 export * from './lib/skeleton/skeleton-stat';
+export * from './lib/slider/slider';
+export * from './lib/spinner/spinner';
 export * from './lib/switch/switch';
 export * from './lib/tabs/tabs';
+export * from './lib/tag-input/tag-input';
 export * from './lib/text/text';
 export * from './lib/toast/toast';
 export * from './lib/toast/toast-container';
 export * from './lib/toast/toast-item';
+export * from './lib/toggle-group/toggle-group';
+export * from './lib/tooltip/tooltip';
 export {
   OhmyuiI18n,
   provideOhmyuiI18n,

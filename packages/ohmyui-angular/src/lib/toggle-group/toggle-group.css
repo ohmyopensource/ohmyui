@@ -1,0 +1,394 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file toggle-group.css
+ * @description Styles of ToggleGroupComponent (`ohmyui-toggle-group`): the
+ * label, the options on a track, joined inside a border or apart, the
+ * chosen options with the gradient of their color, the hidden native
+ * inputs, and the message below, in eight colors, three appearances and
+ * four sizes. The track and the chosen options match the pill tabs of
+ * TabsComponent.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-toggle-group-label-color: var(--ohmyui-color-neutral-600);
+  --ohmyui-toggle-group-hint-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-toggle-group-text: var(--ohmyui-color-text-subtle);
+  --ohmyui-toggle-group-hover-text: var(--ohmyui-color-text-default);
+  --ohmyui-toggle-group-track-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-toggle-group-track-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-toggle-group-track-hover-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-toggle-group-ghost-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-toggle-group-control-border: var(--ohmyui-color-border-control);
+  --ohmyui-toggle-group-neutral-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-toggle-group-neutral-pressed-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-toggle-group-error-color: var(--ohmyui-color-error-strong);
+  --ohmyui-toggle-group-success-color: var(--ohmyui-color-success-strong);
+  --ohmyui-toggle-group-control-border-width: 1.5px;
+  --ohmyui-toggle-group-focus-ring-width: 3px;
+  --ohmyui-toggle-group-shadow-geometry: 0 2px 8px;
+  --ohmyui-toggle-group-no-shadow: 0 0 0 0 transparent;
+  --ohmyui-toggle-group-option-ring: var(--ohmyui-toggle-group-no-shadow);
+  --ohmyui-toggle-group-option-shadow: var(--ohmyui-toggle-group-no-shadow);
+  --ohmyui-toggle-group-segment-flex: none;
+  --ohmyui-toggle-group-disabled-opacity: 0.5;
+  --ohmyui-toggle-group-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-toggle-group-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-toggle-group-track-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-toggle-group-track-border: var(--ohmyui-color-neutral-500);
+  --ohmyui-toggle-group-track-hover-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-toggle-group-ghost-hover-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-toggle-group-neutral-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-toggle-group-neutral-pressed-bg: var(--ohmyui-color-neutral-300);
+}
+
+/* Base */
+.ohmyui-toggle-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-family: inherit;
+}
+
+/* Label */
+.ohmyui-toggle-group__label {
+  margin-bottom: var(--ohmyui-spacing-1-5);
+  padding: 0;
+  color: var(--ohmyui-toggle-group-label-color);
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+.ohmyui-toggle-group__label--required::after {
+  content: ' *';
+  color: var(--ohmyui-toggle-group-error-color);
+}
+
+/* Options */
+.ohmyui-toggle-group__options {
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  gap: var(--ohmyui-toggle-group-gap);
+  padding: var(--ohmyui-toggle-group-track-padding);
+  border: var(--ohmyui-toggle-group-track-border-width) solid
+    var(--ohmyui-toggle-group-track-edge);
+  border-radius: var(--ohmyui-toggle-group-track-radius);
+  background: var(--ohmyui-toggle-group-track-fill);
+  overflow: var(--ohmyui-toggle-group-track-overflow);
+}
+.ohmyui-toggle-group__segment {
+  position: relative;
+  display: flex;
+  flex: var(--ohmyui-toggle-group-segment-flex);
+  min-width: 0;
+}
+.ohmyui-toggle-group__segment + .ohmyui-toggle-group__segment {
+  border-inline-start: var(--ohmyui-toggle-group-divider);
+}
+
+/* Native input */
+.ohmyui-toggle-group__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+/* Option */
+.ohmyui-toggle-group__option {
+  --ohmyui-toggle-group-option-bg: transparent;
+  --ohmyui-toggle-group-option-text: var(--ohmyui-toggle-group-text);
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  box-sizing: border-box;
+  min-width: 0;
+  height: calc(
+    var(--ohmyui-toggle-group-height) - 2 * var(--ohmyui-toggle-group-inset)
+  );
+  padding: 0 var(--ohmyui-toggle-group-option-padding);
+  border-radius: var(--ohmyui-toggle-group-option-radius);
+  background: var(--ohmyui-toggle-group-option-bg);
+  color: var(--ohmyui-toggle-group-option-text);
+  font-size: var(--ohmyui-toggle-group-font-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-none);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    var(--ohmyui-toggle-group-option-ring),
+    var(--ohmyui-toggle-group-option-shadow);
+  transition:
+    background-color var(--ohmyui-toggle-group-duration)
+      var(--ohmyui-toggle-group-easing),
+    color var(--ohmyui-toggle-group-duration) var(--ohmyui-toggle-group-easing),
+    box-shadow var(--ohmyui-toggle-group-duration)
+      var(--ohmyui-toggle-group-easing);
+}
+.ohmyui-toggle-group__icon {
+  display: inline-flex;
+  flex: none;
+}
+.ohmyui-toggle-group__icon svg {
+  width: var(--ohmyui-toggle-group-icon-size);
+  height: var(--ohmyui-toggle-group-icon-size);
+}
+.ohmyui-toggle-group__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ohmyui-toggle-group__text--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ohmyui-toggle-group__option--square {
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+/* Message */
+.ohmyui-toggle-group__hint {
+  margin-top: var(--ohmyui-spacing-1-5);
+  color: var(--ohmyui-toggle-group-hint-color);
+  font-size: var(--ohmyui-font-size-sm);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-toggle-group__hint--error {
+  color: var(--ohmyui-toggle-group-error-color);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-toggle-group__hint--success {
+  color: var(--ohmyui-toggle-group-success-color);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+
+/* Appearances */
+.ohmyui-toggle-group--filled {
+  --ohmyui-toggle-group-track-fill: var(--ohmyui-toggle-group-track-bg);
+  --ohmyui-toggle-group-track-edge: var(--ohmyui-toggle-group-track-border);
+  --ohmyui-toggle-group-track-border-width: var(--ohmyui-border-width-xs);
+  --ohmyui-toggle-group-track-radius: var(--ohmyui-radius-lg);
+  --ohmyui-toggle-group-track-padding: var(--ohmyui-toggle-group-track-space);
+  --ohmyui-toggle-group-track-overflow: visible;
+  --ohmyui-toggle-group-gap: var(--ohmyui-spacing-0-5);
+  --ohmyui-toggle-group-inset: calc(
+    var(--ohmyui-toggle-group-track-padding) + var(--ohmyui-border-width-xs)
+  );
+  --ohmyui-toggle-group-option-radius: var(--ohmyui-radius-md);
+  --ohmyui-toggle-group-hover-bg: var(--ohmyui-toggle-group-track-hover-bg);
+  --ohmyui-toggle-group-neutral-fill: var(--ohmyui-toggle-group-neutral-bg);
+  --ohmyui-toggle-group-divider: none;
+  --ohmyui-toggle-group-ring-geometry: 0 0 0;
+}
+.ohmyui-toggle-group--outline {
+  --ohmyui-toggle-group-track-fill: transparent;
+  --ohmyui-toggle-group-track-edge: var(--ohmyui-toggle-group-control-border);
+  --ohmyui-toggle-group-track-border-width: var(
+    --ohmyui-toggle-group-control-border-width
+  );
+  --ohmyui-toggle-group-track-radius: var(--ohmyui-radius-md);
+  --ohmyui-toggle-group-track-padding: 0;
+  --ohmyui-toggle-group-track-overflow: hidden;
+  --ohmyui-toggle-group-gap: 0;
+  --ohmyui-toggle-group-inset: var(--ohmyui-toggle-group-control-border-width);
+  --ohmyui-toggle-group-option-radius: 0;
+  --ohmyui-toggle-group-hover-bg: var(--ohmyui-toggle-group-ghost-hover-bg);
+  --ohmyui-toggle-group-neutral-fill: var(
+    --ohmyui-toggle-group-neutral-pressed-bg
+  );
+  --ohmyui-toggle-group-divider: var(--ohmyui-toggle-group-control-border-width)
+    solid var(--ohmyui-toggle-group-control-border);
+  --ohmyui-toggle-group-ring-geometry: inset 0 0 0;
+}
+.ohmyui-toggle-group--ghost {
+  --ohmyui-toggle-group-track-fill: transparent;
+  --ohmyui-toggle-group-track-edge: transparent;
+  --ohmyui-toggle-group-track-border-width: 0;
+  --ohmyui-toggle-group-track-radius: 0;
+  --ohmyui-toggle-group-track-padding: 0;
+  --ohmyui-toggle-group-track-overflow: visible;
+  --ohmyui-toggle-group-gap: var(--ohmyui-spacing-1);
+  --ohmyui-toggle-group-inset: 0px;
+  --ohmyui-toggle-group-option-radius: var(--ohmyui-radius-md);
+  --ohmyui-toggle-group-hover-bg: var(--ohmyui-toggle-group-ghost-hover-bg);
+  --ohmyui-toggle-group-neutral-fill: var(
+    --ohmyui-toggle-group-neutral-pressed-bg
+  );
+  --ohmyui-toggle-group-divider: none;
+  --ohmyui-toggle-group-ring-geometry: 0 0 0;
+}
+
+/* Sizes */
+.ohmyui-toggle-group--xs {
+  --ohmyui-toggle-group-height: var(--ohmyui-control-height-xs);
+  --ohmyui-toggle-group-track-space: var(--ohmyui-spacing-0-5);
+  --ohmyui-toggle-group-font-size: var(--ohmyui-font-size-xs);
+  --ohmyui-toggle-group-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-toggle-group-option-padding: 0.75em;
+}
+.ohmyui-toggle-group--sm {
+  --ohmyui-toggle-group-height: var(--ohmyui-control-height-sm);
+  --ohmyui-toggle-group-track-space: var(--ohmyui-spacing-1);
+  --ohmyui-toggle-group-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-toggle-group-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-toggle-group-option-padding: 0.9em;
+}
+.ohmyui-toggle-group--md {
+  --ohmyui-toggle-group-height: var(--ohmyui-control-height-md);
+  --ohmyui-toggle-group-track-space: var(--ohmyui-spacing-1);
+  --ohmyui-toggle-group-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-toggle-group-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-toggle-group-option-padding: 1.1em;
+}
+.ohmyui-toggle-group--lg {
+  --ohmyui-toggle-group-height: var(--ohmyui-control-height-lg);
+  --ohmyui-toggle-group-track-space: var(--ohmyui-spacing-1);
+  --ohmyui-toggle-group-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-toggle-group-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-toggle-group-option-padding: 1.3em;
+}
+
+/* Variants */
+.ohmyui-toggle-group--primary {
+  --ohmyui-toggle-group-g1: var(--ohmyui-color-primary-light);
+  --ohmyui-toggle-group-g2: var(--ohmyui-color-primary-dark);
+  --ohmyui-toggle-group-checked-text: var(--ohmyui-color-primary-text);
+  --ohmyui-toggle-group-checked-shadow: var(--ohmyui-color-primary-shadow);
+  --ohmyui-toggle-group-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-toggle-group--secondary {
+  --ohmyui-toggle-group-g1: var(--ohmyui-color-secondary-light);
+  --ohmyui-toggle-group-g2: var(--ohmyui-color-secondary-dark);
+  --ohmyui-toggle-group-checked-text: var(--ohmyui-color-secondary-text);
+  --ohmyui-toggle-group-checked-shadow: var(--ohmyui-color-secondary-shadow);
+  --ohmyui-toggle-group-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-toggle-group--tertiary {
+  --ohmyui-toggle-group-g1: var(--ohmyui-color-tertiary-light);
+  --ohmyui-toggle-group-g2: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-toggle-group-checked-text: var(--ohmyui-color-tertiary-text);
+  --ohmyui-toggle-group-checked-shadow: var(--ohmyui-color-tertiary-shadow);
+  --ohmyui-toggle-group-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-toggle-group--success {
+  --ohmyui-toggle-group-g1: var(--ohmyui-color-success-light);
+  --ohmyui-toggle-group-g2: var(--ohmyui-color-success-dark);
+  --ohmyui-toggle-group-checked-text: var(--ohmyui-color-success-text);
+  --ohmyui-toggle-group-checked-shadow: var(--ohmyui-color-success-shadow);
+  --ohmyui-toggle-group-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-toggle-group--warning {
+  --ohmyui-toggle-group-g1: var(--ohmyui-color-warning-light);
+  --ohmyui-toggle-group-g2: var(--ohmyui-color-warning-dark);
+  --ohmyui-toggle-group-checked-text: var(--ohmyui-color-warning-text);
+  --ohmyui-toggle-group-checked-shadow: var(--ohmyui-color-warning-shadow);
+  --ohmyui-toggle-group-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-toggle-group--error {
+  --ohmyui-toggle-group-g1: var(--ohmyui-color-error-light);
+  --ohmyui-toggle-group-g2: var(--ohmyui-color-error-dark);
+  --ohmyui-toggle-group-checked-text: var(--ohmyui-color-error-text);
+  --ohmyui-toggle-group-checked-shadow: var(--ohmyui-color-error-shadow);
+  --ohmyui-toggle-group-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-toggle-group--info {
+  --ohmyui-toggle-group-g1: var(--ohmyui-color-info-light);
+  --ohmyui-toggle-group-g2: var(--ohmyui-color-info-dark);
+  --ohmyui-toggle-group-checked-text: var(--ohmyui-color-info-text);
+  --ohmyui-toggle-group-checked-shadow: var(--ohmyui-color-info-shadow);
+  --ohmyui-toggle-group-focus-color: var(--ohmyui-color-info-focus);
+}
+.ohmyui-toggle-group--neutral {
+  --ohmyui-toggle-group-g1: var(--ohmyui-toggle-group-neutral-fill);
+  --ohmyui-toggle-group-g2: var(--ohmyui-toggle-group-neutral-fill);
+  --ohmyui-toggle-group-checked-text: var(--ohmyui-color-text-default);
+  --ohmyui-toggle-group-checked-shadow: var(--ohmyui-color-ghost-shadow);
+  --ohmyui-toggle-group-focus-color: var(--ohmyui-color-ghost-focus);
+}
+
+/* Full width */
+.ohmyui-toggle-group--full-width {
+  --ohmyui-toggle-group-segment-flex: 1 1 0;
+  align-items: stretch;
+}
+
+/* States */
+.ohmyui-toggle-group__input:enabled + .ohmyui-toggle-group__option:hover {
+  --ohmyui-toggle-group-option-bg: var(--ohmyui-toggle-group-hover-bg);
+  --ohmyui-toggle-group-option-text: var(--ohmyui-toggle-group-hover-text);
+}
+.ohmyui-toggle-group__input:focus-visible + .ohmyui-toggle-group__option {
+  --ohmyui-toggle-group-option-ring: var(--ohmyui-toggle-group-ring-geometry)
+    var(--ohmyui-toggle-group-focus-ring-width)
+    var(--ohmyui-toggle-group-focus-color);
+  position: relative;
+  z-index: 1;
+}
+.ohmyui-toggle-group__input:checked + .ohmyui-toggle-group__option {
+  --ohmyui-toggle-group-option-shadow: var(
+      --ohmyui-toggle-group-shadow-geometry
+    )
+    var(--ohmyui-toggle-group-checked-shadow);
+  background: linear-gradient(
+    135deg,
+    var(--ohmyui-toggle-group-g1),
+    var(--ohmyui-toggle-group-g2)
+  );
+  color: var(--ohmyui-toggle-group-checked-text);
+}
+.ohmyui-toggle-group--invalid {
+  --ohmyui-toggle-group-track-border: var(--ohmyui-toggle-group-error-color);
+  --ohmyui-toggle-group-control-border: var(--ohmyui-toggle-group-error-color);
+}
+.ohmyui-toggle-group--valid {
+  --ohmyui-toggle-group-track-border: var(--ohmyui-toggle-group-success-color);
+  --ohmyui-toggle-group-control-border: var(
+    --ohmyui-toggle-group-success-color
+  );
+}
+.ohmyui-toggle-group__input:disabled + .ohmyui-toggle-group__option {
+  opacity: var(--ohmyui-toggle-group-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-toggle-group-duration: 0ms;
+  }
+}

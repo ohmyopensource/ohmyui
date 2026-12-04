@@ -1,0 +1,141 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file divider.css
+ * @description Styles of DividerComponent (`ohmyui-divider`): the horizontal
+ * and vertical line, the label between two lines, the eight colors, the solid,
+ * dashed and dotted styles, the four thicknesses, the spacing around the line
+ * and the three label positions.
+ */
+
+/* Host */
+:host {
+  display: contents;
+  --ohmyui-divider-color: var(--ohmyui-color-border-default);
+  --ohmyui-divider-label-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-divider-label-size: var(--ohmyui-font-size-sm);
+  --ohmyui-divider-gap: var(--ohmyui-spacing-3);
+  --ohmyui-divider-inset: var(--ohmyui-spacing-6);
+  --ohmyui-divider-min-length: 1em;
+}
+
+/* Base */
+.ohmyui-divider {
+  --ohmyui-divider-thickness: var(--ohmyui-border-width-xs);
+  --ohmyui-divider-style: solid;
+  --ohmyui-divider-spacing: var(--ohmyui-spacing-4);
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-divider-gap);
+  margin: var(--ohmyui-divider-spacing) 0;
+  color: var(--ohmyui-divider-label-color);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-divider-label-size);
+  font-weight: var(--ohmyui-font-weight-medium);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+
+/* Line */
+.ohmyui-divider__line {
+  flex: 1 1 0;
+  border: 0 var(--ohmyui-divider-style) var(--ohmyui-divider-color);
+  border-top-width: var(--ohmyui-divider-thickness);
+}
+
+/* Label */
+.ohmyui-divider__label {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Orientations */
+.ohmyui-divider--vertical {
+  display: inline-flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-height: var(--ohmyui-divider-min-length);
+  margin: 0 var(--ohmyui-divider-spacing);
+  vertical-align: middle;
+}
+.ohmyui-divider--vertical .ohmyui-divider__line {
+  border-top-width: 0;
+  border-left-width: var(--ohmyui-divider-thickness);
+}
+
+/* Variants */
+.ohmyui-divider--primary {
+  --ohmyui-divider-color: var(--ohmyui-color-primary-light);
+  --ohmyui-divider-label-color: var(--ohmyui-color-primary-strong);
+}
+.ohmyui-divider--secondary {
+  --ohmyui-divider-color: var(--ohmyui-color-secondary-light);
+  --ohmyui-divider-label-color: var(--ohmyui-color-secondary-strong);
+}
+.ohmyui-divider--tertiary {
+  --ohmyui-divider-color: var(--ohmyui-color-tertiary-light);
+  --ohmyui-divider-label-color: var(--ohmyui-color-tertiary-strong);
+}
+.ohmyui-divider--success {
+  --ohmyui-divider-color: var(--ohmyui-color-success-light);
+  --ohmyui-divider-label-color: var(--ohmyui-color-success-strong);
+}
+.ohmyui-divider--warning {
+  --ohmyui-divider-color: var(--ohmyui-color-warning-light);
+  --ohmyui-divider-label-color: var(--ohmyui-color-warning-strong);
+}
+.ohmyui-divider--error {
+  --ohmyui-divider-color: var(--ohmyui-color-error-light);
+  --ohmyui-divider-label-color: var(--ohmyui-color-error-strong);
+}
+.ohmyui-divider--info {
+  --ohmyui-divider-color: var(--ohmyui-color-info-light);
+  --ohmyui-divider-label-color: var(--ohmyui-color-info-strong);
+}
+
+/* Appearances */
+.ohmyui-divider--dashed {
+  --ohmyui-divider-style: dashed;
+}
+.ohmyui-divider--dotted {
+  --ohmyui-divider-style: dotted;
+}
+
+/* Sizes */
+.ohmyui-divider--sm {
+  --ohmyui-divider-thickness: var(--ohmyui-border-width-sm);
+}
+.ohmyui-divider--md {
+  --ohmyui-divider-thickness: var(--ohmyui-border-width-md);
+}
+.ohmyui-divider--lg {
+  --ohmyui-divider-thickness: var(--ohmyui-border-width-lg);
+}
+
+/* Spacings */
+.ohmyui-divider--spacing-none {
+  --ohmyui-divider-spacing: var(--ohmyui-spacing-0);
+}
+.ohmyui-divider--spacing-sm {
+  --ohmyui-divider-spacing: var(--ohmyui-spacing-2);
+}
+.ohmyui-divider--spacing-lg {
+  --ohmyui-divider-spacing: var(--ohmyui-spacing-6);
+}
+
+/* Label positions */
+.ohmyui-divider--label-start .ohmyui-divider__line:first-child {
+  flex: 0 0 var(--ohmyui-divider-inset);
+}
+.ohmyui-divider--label-end .ohmyui-divider__line:last-child {
+  flex: 0 0 var(--ohmyui-divider-inset);
+}

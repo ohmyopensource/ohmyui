@@ -61,7 +61,7 @@
       [attr.aria-label]="label || placeholder || null"
       [attr.aria-invalid]="status === 'error' ? 'true' : null"
       [attr.aria-describedby]="describedById"
-      [value]="value"
+      [ohmyuiFieldValue]="value"
       (input)="onInput($event)"
       (focus)="onFocus($event)"
       (blur)="onBlur($event)"
@@ -83,11 +83,11 @@
       [attr.aria-label]="label || placeholder || null"
       [attr.aria-invalid]="status === 'error' ? 'true' : null"
       [attr.aria-describedby]="describedById"
+      [ohmyuiFieldValue]="value"
       (input)="onInput($event)"
       (focus)="onFocus($event)"
       (blur)="onBlur($event)"
-    >
-{{ value }}</textarea>
+    ></textarea>
     }
     <!-- Select -->
     @if (type === 'select') {

@@ -11,6 +11,198 @@ number.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+Third development release. No package is published to a registry yet. The
+Angular library adds eighteen components: basic elements (Divider, Spinner,
+Progress, Alert, Kbd, AvatarGroup), panels in the top layer of the page
+(Popover, Tooltip) and form fields (Slider, NumberInput, Combobox, TagInput,
+Calendar, DatePicker, Otp, FileUpload, Rating, ToggleGroup). It requires
+`@lucide/angular` 1.68 or later.
+
+### Added
+
+- Divider (`ohmyui-divider`): a horizontal or vertical line that separates
+  content, in the eight colors, solid, dashed or dotted, from 1 to 8 pixels
+  thick, with the space around it and an optional label at the start, in the
+  middle or at the end. Screen readers announce it as a separator named by its
+  label; a `decorative` divider is hidden from them.
+- Spinner (`ohmyui-spinner`): a spinning ring that shows that something is
+  loading, in the eight colors or in the color of the text around it
+  (`current`), in five sizes from 12 to 48 pixels, with an optional label at
+  the end or at the bottom. It is a status for screen readers, which read the
+  label or a loading message in English or Italian; a `decorative` spinner is
+  hidden from them. With reduced motion the ring turns more slowly.
+- Progress (`ohmyui-progress`): a bar or a circle that shows how much of a
+  task is done, in the eight colors and four sizes, with an optional label and
+  percentage. A null value shows a task of unknown length with a moving
+  indicator. Screen readers read it as a progress bar named by its label, with
+  its value or a custom `valueText`.
+- Alert (`ohmyui-alert`): a message inside the page, in the eight colors and
+  three appearances (soft, outline, filled), with an accent bar, an icon tile,
+  an optional title, content, actions and a dismiss button with
+  `[(visible)]`. Screen readers announce errors and warnings at once and the
+  other variants when they are idle, after the kind of message in English or
+  Italian.
+- Kbd (`ohmyui-kbd`): keyboard keys drawn as key caps, one key from the
+  content or a combination from `keys` with a separator, in the eight colors
+  and four sizes. The keys are `kbd` elements, as HTML defines keyboard input.
+- AvatarGroup (`ohmyui-avatar-group`): overlapping avatars with a ring of the
+  surface color, up to `max`, and a "+N" counter for the others, in the six
+  sizes and three shapes of Avatar. Screen readers read it as a list, with the
+  counter as "N more" in English or Italian.
+- Popover (`ohmyui-popover` with the `ohmyuiPopoverTrigger` directive): a
+  panel that opens next to its trigger in the top layer of the page, on any
+  side and alignment, in three sizes, with an optional title, projected
+  content and a close button. It moves to the opposite side when there is no
+  room. It is a non-modal dialog for screen readers: the focus moves into it
+  when it opens, and Escape, the close button, a click outside or the focus
+  leaving it close it.
+- Tooltip (`ohmyuiTooltip` directive): a short text next to an element on
+  mouse hover and keyboard focus, on any side, in the eight colors, with
+  show and hide delays. Screen readers read it as the description of the
+  element; Escape hides it.
+- Slider (`ohmyui-slider`): a value picked along a track, or a range with two
+  thumbs, in the eight colors and four sizes, with a label, the current value,
+  marks with optional texts, a hint and error or success messages. Each thumb
+  is a native range input, so the keyboard and screen readers work natively;
+  the thumbs of a range are named "Minimum" and "Maximum" in English or
+  Italian, and `formatValue` gives the text they read. It works with Angular
+  forms and `[(value)]`.
+- NumberInput (`ohmyui-number-input`): a number field with buttons that
+  decrease and increase the value, on the sides or at the end, with limits, a
+  step, a precision, a prefix and a suffix, in seven colors, three appearances
+  and five sizes. It follows the spin button pattern (arrows, Page Up, Page
+  Down, Home, End), repeats while a button is held, reads `.` or `,` as the
+  decimal separator and shows the separator of the current language. It works
+  with Angular forms and `[(value)]`.
+- Combobox (`ohmyui-combobox`): a text field that filters a list of options
+  while the user types, with groups, a second line on the options, the typed
+  text in bold, free text with `allowCustom`, a clear button and a loading
+  state, in seven colors, three appearances and five sizes. It follows the
+  editable combobox pattern with list autocomplete: the first match is
+  highlighted, Enter chooses it, Escape closes the list and gives back the
+  chosen option, and a typed label chooses its option when the field loses
+  the focus. `searchChange` emits the typed text after a pause, for options
+  that come from a server, and `minLength` keeps the list closed until enough
+  letters are typed. The list opens in the top layer of the page, above the
+  field when it does not fit below. It works with Angular forms and
+  `[(value)]`.
+- TagInput (`ohmyui-tag-input`): a field that turns the typed text into tags
+  on Enter, a separator or a paste of a list, with a limit and its counter,
+  suggestions in a list, only suggestions with `allowCustom` set to false and
+  a clear button, in seven colors, three appearances and five sizes.
+  Backspace in the empty field removes the last tag; Arrow Left moves to the
+  remove buttons of the tags, where the arrows, Home, End, Backspace and
+  Delete work. Screen readers hear the tags that are added and removed, a
+  repeated tag and the limit, in English or Italian. It works with Angular
+  forms and `[(value)]`.
+- Calendar (`ohmyui-calendar`): the grid of a month to choose a day, or a
+  range of days with `range`, with views of the months and the years, `min`
+  and `max`, an `isDateDisabled` function, ISO week numbers and the first day
+  of the week of the current language, in seven colors and three sizes, with
+  an optional border. It follows the grid of the WAI-ARIA date picker: one
+  day is in the Tab order, the arrows move by day and by week, Home and End
+  to the ends of the week, Page Up and Page Down by month and with Shift by
+  year. Names of months and days and the labels are in English or Italian.
+  The value is a `YYYY-MM-DD` text, or `{ start, end }` with `range`; it
+  works with Angular forms and `[(value)]`, and `monthChange` emits the month
+  shown.
+- DatePicker (`ohmyui-date-picker`): a text field for a date, or a range of
+  dates with `range`, with a button that opens a Calendar in a dialog below
+  the field, in the top layer of the page, with a label, messages and a clear
+  button, in seven colors, three appearances and five sizes. The date can be
+  typed in the format of the current language, `mm/dd/yyyy` in English and
+  `dd/mm/yyyy` in Italian; a text that is not a date that can be chosen gives
+  way to the chosen date. It follows the date picker dialog pattern: the
+  button, or Alt + Arrow Down in the field, opens the dialog with the focus
+  on the chosen day, choosing a day or Escape closes it and gives the focus
+  back, and the button names the chosen date. `min`, `max` and
+  `isDateDisabled` apply to the calendar and to the typed dates. It works
+  with Angular forms and `[(value)]`.
+- Otp (`ohmyui-otp`): a field for a one-time code, one box per character,
+  6 characters long by default (`length`), digits only or letters and digits,
+  with groups divided by a dash (`groupSize`), hidden characters (`masked`),
+  a label, messages, seven colors, three appearances and five sizes. The
+  code lives in one native input over the boxes: screen readers read one
+  text field described by the length of the code, phones suggest the code
+  of a text message (`autocomplete="one-time-code"`), and pasting a code
+  fills every box. The arrows, Home and End move between the boxes, a typed
+  character replaces the one in the box with the focus, and Backspace
+  clears the box and goes back. `completed` emits the full code. It works
+  with Angular forms and `[(value)]`.
+- FileUpload (`ohmyui-file-upload`): an area to drop files with a button
+  that opens the file picker, and the list of the chosen files with an icon
+  of their type, their size, a remove button and the state of their upload:
+  chosen, uploading with a progress bar, uploaded, or failed with a message.
+  It checks the type (`accept`), the size (`maxSize`) and the number
+  (`maxFiles`) of the files, says why a file was not added and emits it with
+  `rejected`. Without `multiple` a new file replaces the chosen one. The
+  component does not upload: the page uploads the files that `added` emits
+  and sets `status`, `progress` and `error` on the items of `value`. Screen
+  readers hear the files added and removed, and the focus moves to the next
+  remove button after a removal. Seven colors and three sizes, with a label
+  and messages; it works with Angular forms and `[(value)]`.
+- Rating (`ohmyui-rating`): a rating with stars, or another Lucide icon
+  (`icon`), 5 by default (`max`), with half values (`allowHalf`), the value
+  as a number (`showValue`) and a text for each value (`labels`, such as
+  "Poor" to "Excellent"). The icons fill under the pointer before the click,
+  and a click on the chosen value, or Space, clears it (`clearable`). Each
+  value is a native radio button: Tab and the arrow keys work as in a radio
+  group, screen readers read "3 stars" with the text of the value, and the
+  form submits it. With `readonly` the rating is an image with any fraction
+  of an icon, for an average ("Rated 4.3 out of 5"). Eight colors and five
+  sizes, with a label and messages; it works with Angular forms and
+  `[(value)]`.
+- ToggleGroup (`ohmyui-toggle-group`): a row of toggle buttons joined
+  together, as a segmented control, with text, icons or icons only
+  (`iconOnly`, the text stays for screen readers). Without `multiple` one
+  option is chosen, as in a radio group; with `multiple` each option is on
+  or off and the value is the list of the chosen values. Each option is a
+  native radio button or checkbox, so Tab, the arrow keys and Space work
+  natively. The options sit on a track (`filled`), inside a border
+  (`outline`) or apart (`ghost`), and the chosen ones take the gradient of
+  the color, as the pill tabs. Eight colors and four sizes, the full width
+  of the container (`fullWidth`), disabled options, a label and messages; it
+  works with Angular forms and `[(value)]`.
+
+### Changed
+
+- The Angular library requires `@lucide/angular` 1.68 or later (its peer
+  dependency is `^1.68.0`, was `^1.16.0`): the components use the current
+  names of the Lucide icons, such as `LucideCircleExclamationPoint` and
+  `LucideTriangleExclamationPoint`, in place of the deprecated
+  `LucideCircleAlert` and `LucideTriangleAlert`. The icons look the same.
+- Select opens its list in the top layer of the page, like Combobox and
+  TagInput: as wide as the field, above it when it does not fit below, and no
+  longer cut by a dialog or a scrolling container. The search shows the typed
+  text in bold, and options take a `description`, shown as a second line. The
+  list takes its colors from the shared list of options, so the
+  `--ohmyui-select-panel-*` and `--ohmyui-select-option-*` custom properties
+  and the `placement` signal are removed.
+
+### Fixed
+
+- Text fields keep the caret where the user types: a character typed in the
+  middle of the text no longer sends the next one to the end of the field.
+  This applies to Input, NumberInput, Combobox, TagInput, DatePicker and the
+  search fields of Select and Filter.
+- The textarea of Input shows a value set after the user typed in it, such
+  as the empty value of a form reset.
+
+### Known issues
+
+- `@ohmyopensource/ohmyui-angular` does not declare its dependency on
+  `@ohmyopensource/ohmyui-tokens`, whose stylesheets define the custom
+  properties that the components read.
+- The Dart output of the tokens, `build/dart/tokens.dart`, is not usable yet:
+  the dimensions in pixels are multiplied by 16, the values in `em` are
+  converted as if they were in `rem`, and the font families and shadows are not
+  valid Dart.
+- The React and Flutter packages have only Button and Badge, and are not part
+  of the release. The Flutter tokens are written by hand with an earlier
+  palette, not generated from the token sources.
+
 ## [0.2.1] - 2026-12-01
 
 Second development release, in place of 0.2.0. No package is published to a
@@ -474,7 +666,8 @@ repository, never released, were under the GNU Affero General Public License
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
-[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.3.0
 [0.2.1]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.1.0

@@ -11,10 +11,10 @@
 /**
  * @file select.css
  * @description Styles of SelectComponent (`ohmyui-select`): the label, the
- * field with the chosen value and its icons, the list with the search field,
- * the groups and the options, and the message below, in seven colors, three
- * appearances and five sizes. The field matches InputComponent; the list
- * opens above the field when it does not fit below.
+ * field with the chosen value and its icons, the search field above the
+ * options, and the message below, in seven colors, three appearances and
+ * five sizes. The field matches InputComponent; the list of options is the
+ * shared one, which takes the color and the icon size of the field.
  */
 
 /* Host */
@@ -34,12 +34,7 @@
   --ohmyui-select-clear-hover-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-select-clear-hover-text: var(--ohmyui-color-neutral-600);
   --ohmyui-select-hint-color: var(--ohmyui-color-text-subtle);
-  --ohmyui-select-panel-bg: var(--ohmyui-color-neutral-0);
-  --ohmyui-select-panel-border: var(--ohmyui-color-neutral-200);
-  --ohmyui-select-panel-shadow: var(--ohmyui-shadow-lg);
   --ohmyui-select-divider: var(--ohmyui-color-neutral-200);
-  --ohmyui-select-option-text: var(--ohmyui-color-neutral-700);
-  --ohmyui-select-option-active-bg: var(--ohmyui-color-neutral-100);
   --ohmyui-select-primary-border: var(--ohmyui-color-primary-strong);
   --ohmyui-select-secondary-border: var(--ohmyui-color-secondary-strong);
   --ohmyui-select-tertiary-border: var(--ohmyui-color-tertiary-strong);
@@ -52,8 +47,6 @@
   --ohmyui-select-height-xl: 56px;
   --ohmyui-select-icon-gap: 0.4em;
   --ohmyui-select-disabled-opacity: 0.65;
-  --ohmyui-select-option-disabled-opacity: 0.45;
-  --ohmyui-select-panel-shift: -4px;
   --ohmyui-select-duration: var(--ohmyui-transition-duration-fast);
   --ohmyui-select-easing: var(--ohmyui-transition-easing-ease-in-out);
   --ohmyui-select-spin-duration: 0.8s;
@@ -68,10 +61,7 @@
   --ohmyui-select-disabled-border: var(--ohmyui-color-neutral-500);
   --ohmyui-select-clear-hover-bg: var(--ohmyui-color-neutral-300);
   --ohmyui-select-clear-hover-text: var(--ohmyui-color-neutral-800);
-  --ohmyui-select-panel-bg: var(--ohmyui-color-neutral-100);
-  --ohmyui-select-panel-border: var(--ohmyui-color-neutral-300);
   --ohmyui-select-divider: var(--ohmyui-color-neutral-300);
-  --ohmyui-select-option-active-bg: var(--ohmyui-color-neutral-200);
 }
 
 /* Base */
@@ -80,6 +70,8 @@
     var(--ohmyui-select-padding-x) + var(--ohmyui-select-icon-size) +
       var(--ohmyui-select-icon-gap)
   );
+  --ohmyui-listbox-accent: var(--ohmyui-select-accent);
+  --ohmyui-listbox-icon-size: var(--ohmyui-select-icon-size);
   display: flex;
   flex-direction: column;
   gap: var(--ohmyui-spacing-1-5);
@@ -172,7 +164,6 @@
 }
 .ohmyui-select__icon svg,
 .ohmyui-select__clear svg,
-.ohmyui-select__check svg,
 .ohmyui-select__search-icon svg {
   width: var(--ohmyui-select-icon-size);
   height: var(--ohmyui-select-icon-size);
@@ -211,70 +202,9 @@
     background-color var(--ohmyui-select-duration) var(--ohmyui-select-easing);
 }
 
-/* List */
-.ohmyui-select__panel {
-  position: absolute;
-  top: var(--ohmyui-select-panel-top, calc(100% + var(--ohmyui-spacing-1)));
-  bottom: var(--ohmyui-select-panel-bottom, auto);
-  left: 0;
-  right: 0;
-  z-index: var(--ohmyui-z-dropdown);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--ohmyui-select-panel-bg);
-  border: var(--ohmyui-border-width-xs) solid var(--ohmyui-select-panel-border);
-  border-radius: var(--ohmyui-radius-md);
-  box-shadow: var(--ohmyui-select-panel-shadow);
-  animation: ohmyui-select-panel-in var(--ohmyui-select-duration)
-    var(--ohmyui-transition-easing-ease-out);
-}
-.ohmyui-select__list {
-  position: relative;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: var(--ohmyui-spacing-1);
-}
-.ohmyui-select__option {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.5em 0.65em;
-  border-radius: var(--ohmyui-radius-sm);
-  color: var(--ohmyui-select-option-text);
-  line-height: var(--ohmyui-font-line-height-snug);
-  cursor: pointer;
-}
-.ohmyui-select__option-label {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.ohmyui-select__check {
-  display: flex;
-  flex: none;
-  width: var(--ohmyui-select-icon-size);
-  color: var(--ohmyui-select-accent);
-}
-.ohmyui-select__group-label {
-  padding: 0.6em 0.65em 0.25em;
-  color: var(--ohmyui-color-text-muted);
-  font-size: var(--ohmyui-font-size-xs);
-  font-weight: var(--ohmyui-font-weight-bold);
-  letter-spacing: var(--ohmyui-font-letter-spacing-wider);
-  text-transform: uppercase;
-}
-.ohmyui-select__empty {
-  padding: 0.75em;
-  color: var(--ohmyui-color-text-muted);
-  font-size: var(--ohmyui-font-size-sm);
-  text-align: center;
-}
-
 /* Search */
 .ohmyui-select__search {
   display: flex;
-  flex: none;
   align-items: center;
   gap: 0.5em;
   padding: 0.5em 0.75em;
@@ -446,11 +376,6 @@
 .ohmyui-select--open {
   --ohmyui-select-chevron-rotate: 180deg;
 }
-.ohmyui-select--up {
-  --ohmyui-select-panel-top: auto;
-  --ohmyui-select-panel-bottom: calc(100% + var(--ohmyui-spacing-1));
-  --ohmyui-select-panel-shift: 4px;
-}
 .ohmyui-select--disabled {
   --ohmyui-select-bg: var(--ohmyui-select-disabled-bg);
   --ohmyui-select-bg-hover: var(--ohmyui-select-disabled-bg);
@@ -481,29 +406,6 @@
 .ohmyui-select__search:focus-within {
   border-bottom-color: var(--ohmyui-select-accent);
 }
-.ohmyui-select__option--active {
-  background-color: var(--ohmyui-select-option-active-bg);
-}
-.ohmyui-select__option--selected {
-  color: var(--ohmyui-select-text);
-  font-weight: var(--ohmyui-font-weight-semibold);
-  background-color: color-mix(
-    in srgb,
-    var(--ohmyui-select-accent) 10%,
-    var(--ohmyui-select-panel-bg)
-  );
-}
-.ohmyui-select__option--selected.ohmyui-select__option--active {
-  background-color: color-mix(
-    in srgb,
-    var(--ohmyui-select-accent) 18%,
-    var(--ohmyui-select-panel-bg)
-  );
-}
-.ohmyui-select__option--disabled {
-  opacity: var(--ohmyui-select-option-disabled-opacity);
-  cursor: not-allowed;
-}
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -517,11 +419,5 @@
 @keyframes ohmyui-select-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes ohmyui-select-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--ohmyui-select-panel-shift));
   }
 }

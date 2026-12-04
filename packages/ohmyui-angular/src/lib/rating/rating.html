@@ -1,0 +1,170 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file rating.html
+  @description Template of RatingComponent: read-only, an image with the
+  icons; otherwise a fieldset with the label, the icons with a hidden radio
+  button and a click area for each value, the number and the text of the
+  value, and the message below.
+-->
+
+@if (readonly) {
+<div class="ohmyui-rating" [class]="classes">
+  <!-- Label -->
+  @if (label) {
+  <span class="ohmyui-rating__label" [id]="labelId">{{ label }}</span>
+  }
+
+  <!-- Icons and value -->
+  <div class="ohmyui-rating__body">
+    <span
+      class="ohmyui-rating__items"
+      role="img"
+      [attr.aria-label]="readonlyLabel"
+      [attr.aria-describedby]="hint ? hintId : null"
+    >
+      @for (item of items(); track item.index) {
+      <span
+        class="ohmyui-rating__item"
+        [style.--ohmyui-rating-fill]="item.fill + '%'"
+      >
+        <span class="ohmyui-rating__icon">
+          <svg [lucideIcon]="iconData"></svg>
+        </span>
+        <span class="ohmyui-rating__icon ohmyui-rating__icon--filled">
+          <svg [lucideIcon]="iconData"></svg>
+        </span>
+      </span>
+      }
+    </span>
+    <span
+      class="ohmyui-rating__text"
+      aria-hidden="true"
+      [hidden]="!numberText && !labelText"
+    >
+      <span class="ohmyui-rating__number" [hidden]="!numberText"
+        >{{ numberText }}</span
+      >
+      <span class="ohmyui-rating__caption" [hidden]="!labelText"
+        >{{ labelText }}</span
+      >
+    </span>
+  </div>
+
+  <!-- Hint -->
+  <span class="ohmyui-rating__hint" [id]="hintId" [hidden]="!hint"
+    >{{ hint }}</span
+  >
+</div>
+} @else {
+<fieldset
+  class="ohmyui-rating"
+  role="radiogroup"
+  [class]="classes"
+  [disabled]="disabled"
+  [attr.aria-labelledby]="label ? labelId : null"
+  [attr.aria-label]="groupLabel"
+  [attr.aria-required]="required || null"
+  [attr.aria-invalid]="status === 'error' ? 'true' : null"
+  [attr.aria-describedby]="describedById"
+>
+  <!-- Label -->
+  @if (label) {
+  <legend
+    class="ohmyui-rating__label"
+    [class.ohmyui-rating__label--required]="required"
+    [id]="labelId"
+  >
+    {{ label }}
+  </legend>
+  }
+
+  <!-- Icons and value -->
+  <div class="ohmyui-rating__body">
+    <span class="ohmyui-rating__items" (pointerleave)="onPointerLeave()">
+      @for (item of items(); track item.index) {
+      <span
+        class="ohmyui-rating__item"
+        [class.ohmyui-rating__item--hovered]="isHovered(item)"
+        [class.ohmyui-rating__item--focused]="isFocused(item)"
+        [style.--ohmyui-rating-fill]="item.fill + '%'"
+      >
+        <span class="ohmyui-rating__icon" aria-hidden="true">
+          <svg [lucideIcon]="iconData"></svg>
+        </span>
+        <span
+          class="ohmyui-rating__icon ohmyui-rating__icon--filled"
+          aria-hidden="true"
+        >
+          <svg [lucideIcon]="iconData"></svg>
+        </span>
+        @for (option of item.options; track option.value) {
+        <input
+          class="ohmyui-rating__input"
+          type="radio"
+          [id]="option.id"
+          [name]="groupName"
+          [value]="option.value"
+          [checked]="isChecked(option.value)"
+          [required]="required"
+          (change)="choose(option.value)"
+          (click)="onInputClick($event, option.value)"
+          (keydown)="onInputKeydown($event, option.value)"
+          (focus)="onInputFocus($event, option.value)"
+          (blur)="onInputBlur()"
+        />
+        <label
+          class="ohmyui-rating__hit"
+          [class.ohmyui-rating__hit--start]="option.half"
+          [class.ohmyui-rating__hit--end]="allowHalf && !option.half"
+          [for]="option.id"
+          (pointerenter)="onPointerEnter(option.value)"
+        >
+          <span class="ohmyui-rating__hidden"
+            >{{ optionLabel(option.value) }}</span
+          >
+        </label>
+        }
+      </span>
+      }
+    </span>
+    <span
+      class="ohmyui-rating__text"
+      aria-hidden="true"
+      [hidden]="!numberText && !labelText"
+    >
+      <span class="ohmyui-rating__number" [hidden]="!numberText"
+        >{{ numberText }}</span
+      >
+      <span class="ohmyui-rating__caption" [hidden]="!labelText"
+        >{{ labelText }}</span
+      >
+    </span>
+  </div>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-rating__hint ohmyui-rating__hint--error"
+    role="alert"
+    [id]="hintId"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span class="ohmyui-rating__hint ohmyui-rating__hint--success" [id]="hintId">
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-rating__hint" [id]="hintId">{{ hint }}</span>
+  }
+</fieldset>
+}

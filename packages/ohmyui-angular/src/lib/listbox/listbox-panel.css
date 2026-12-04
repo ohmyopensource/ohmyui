@@ -1,0 +1,205 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file listbox-panel.css
+ * @description Styles of ListboxPanelComponent (`ohmyui-listbox-panel`): the
+ * panel in the top layer, the content above the options, the groups, the
+ * options with the typed text in bold and a second line, the check of the
+ * chosen options, and the loading and empty rows. The field sets the color
+ * with `--ohmyui-listbox-accent` and the size of the icons with
+ * `--ohmyui-listbox-icon-size`; the text takes the size of the field.
+ */
+
+/* Host */
+:host {
+  display: contents;
+  --ohmyui-listbox-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-listbox-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-listbox-shadow: var(--ohmyui-shadow-lg);
+  --ohmyui-listbox-text: var(--ohmyui-color-neutral-700);
+  --ohmyui-listbox-text-strong: var(--ohmyui-color-neutral-800);
+  --ohmyui-listbox-muted: var(--ohmyui-color-text-muted);
+  --ohmyui-listbox-active-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-listbox-disabled-opacity: 0.45;
+  --ohmyui-listbox-shift: -4px;
+  --ohmyui-listbox-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-listbox-spin-duration: 0.8s;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-listbox-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-listbox-border: var(--ohmyui-color-neutral-300);
+  --ohmyui-listbox-active-bg: var(--ohmyui-color-neutral-200);
+}
+
+/* Panel */
+.ohmyui-listbox {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--ohmyui-border-width-xs) solid var(--ohmyui-listbox-border);
+  border-radius: var(--ohmyui-radius-md);
+  background: var(--ohmyui-listbox-bg);
+  color: var(--ohmyui-listbox-text);
+  box-shadow: var(--ohmyui-listbox-shadow);
+  font: inherit;
+}
+.ohmyui-listbox:popover-open {
+  display: flex;
+  flex-direction: column;
+  animation: ohmyui-listbox-in var(--ohmyui-listbox-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+.ohmyui-listbox[data-side='top'] {
+  --ohmyui-listbox-shift: 4px;
+}
+
+/* Content above the options */
+.ohmyui-listbox__header {
+  flex: none;
+}
+.ohmyui-listbox__header:empty {
+  display: none;
+}
+
+/* List */
+.ohmyui-listbox__list {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--ohmyui-spacing-1);
+}
+.ohmyui-listbox__list:empty {
+  display: none;
+}
+.ohmyui-listbox__group-label[hidden] {
+  display: none;
+}
+.ohmyui-listbox__group-label {
+  padding: 0.6em 0.65em 0.25em;
+  color: var(--ohmyui-listbox-muted);
+  font-size: var(--ohmyui-font-size-xs);
+  font-weight: var(--ohmyui-font-weight-bold);
+  letter-spacing: var(--ohmyui-font-letter-spacing-wider);
+  text-transform: uppercase;
+}
+
+/* Option */
+.ohmyui-listbox__option {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.65em;
+  border-radius: var(--ohmyui-radius-sm);
+  line-height: var(--ohmyui-font-line-height-snug);
+  cursor: pointer;
+}
+.ohmyui-listbox__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1em;
+  min-width: 0;
+}
+.ohmyui-listbox__label {
+  overflow-wrap: anywhere;
+}
+.ohmyui-listbox__match {
+  color: var(--ohmyui-listbox-text-strong);
+  font-weight: var(--ohmyui-font-weight-bold);
+}
+.ohmyui-listbox__description {
+  color: var(--ohmyui-listbox-muted);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+.ohmyui-listbox__check {
+  display: flex;
+  flex: none;
+  width: var(--ohmyui-listbox-icon-size, var(--ohmyui-icon-size-md));
+  color: var(--ohmyui-listbox-accent, var(--ohmyui-color-primary-strong));
+}
+.ohmyui-listbox__check svg,
+.ohmyui-listbox__spinner {
+  width: var(--ohmyui-listbox-icon-size, var(--ohmyui-icon-size-md));
+  height: var(--ohmyui-listbox-icon-size, var(--ohmyui-icon-size-md));
+}
+
+/* Loading and empty rows */
+.ohmyui-listbox__notes:empty {
+  display: none;
+}
+.ohmyui-listbox__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.75em;
+  color: var(--ohmyui-listbox-muted);
+  font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-listbox__spinner {
+  flex: none;
+  animation: ohmyui-listbox-spin var(--ohmyui-listbox-spin-duration) linear
+    infinite;
+}
+
+/* States */
+.ohmyui-listbox__option--active {
+  background-color: var(--ohmyui-listbox-active-bg);
+}
+.ohmyui-listbox__option--selected {
+  color: var(--ohmyui-listbox-text-strong);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  background-color: color-mix(
+    in srgb,
+    var(--ohmyui-listbox-accent, var(--ohmyui-color-primary-strong)) 10%,
+    var(--ohmyui-listbox-bg)
+  );
+}
+.ohmyui-listbox__option--selected.ohmyui-listbox__option--active {
+  background-color: color-mix(
+    in srgb,
+    var(--ohmyui-listbox-accent, var(--ohmyui-color-primary-strong)) 18%,
+    var(--ohmyui-listbox-bg)
+  );
+}
+.ohmyui-listbox__option--disabled {
+  opacity: var(--ohmyui-listbox-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-listbox-duration: 0ms;
+    --ohmyui-listbox-spin-duration: 1.6s;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-listbox-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ohmyui-listbox-shift));
+  }
+}
+@keyframes ohmyui-listbox-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

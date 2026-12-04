@@ -1,0 +1,132 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file number-input.html
+  @description Template of NumberInputComponent: the label, the field with
+  the buttons, the prefix, the native input and the suffix, and the message
+  below.
+-->
+
+<div class="ohmyui-number-input" [class]="classes">
+  <!-- Label -->
+  @if (label) {
+  <label
+    class="ohmyui-number-input__label"
+    [class.ohmyui-number-input__label--required]="required"
+    [for]="inputId"
+  >
+    {{ label }}
+  </label>
+  }
+
+  <!-- Field -->
+  <div class="ohmyui-number-input__field">
+    @if (controls !== 'none') {
+    <button
+      class="ohmyui-number-input__step ohmyui-number-input__step--decrease"
+      type="button"
+      tabindex="-1"
+      [disabled]="!canStep(-1)"
+      [attr.aria-label]="decreaseLabel"
+      [attr.aria-controls]="inputId"
+      (pointerdown)="onStepPointerDown($event, -1)"
+      (pointerup)="stopRepeat()"
+      (pointerleave)="stopRepeat()"
+      (pointercancel)="stopRepeat()"
+      (mousedown)="$event.preventDefault()"
+      (click)="onStepClick($event, -1)"
+    >
+      <svg [lucideIcon]="decreaseIcon" aria-hidden="true"></svg>
+    </button>
+    }
+    <div
+      class="ohmyui-number-input__value"
+      (mousedown)="onValueMouseDown($event)"
+    >
+      @if (prefix) {
+      <span class="ohmyui-number-input__affix" aria-hidden="true">
+        {{ prefix }}
+      </span>
+      }
+      <input
+        #field
+        class="ohmyui-number-input__input"
+        type="text"
+        role="spinbutton"
+        autocomplete="off"
+        [id]="inputId"
+        [ohmyuiFieldValue]="displayText"
+        [style.--ohmyui-number-input-chars]="textLength"
+        [placeholder]="placeholder"
+        [disabled]="disabled"
+        [readOnly]="readonly"
+        [required]="required"
+        [attr.inputmode]="inputMode"
+        [attr.name]="name || null"
+        [attr.aria-label]="label ? null : ariaLabel || null"
+        [attr.aria-valuenow]="value"
+        [attr.aria-valuemin]="min"
+        [attr.aria-valuemax]="max"
+        [attr.aria-valuetext]="valueText"
+        [attr.aria-invalid]="status === 'error' ? 'true' : null"
+        [attr.aria-describedby]="describedById"
+        (input)="onInput($event)"
+        (blur)="onBlur()"
+        (keydown)="onKeydown($event)"
+      />
+      @if (suffix) {
+      <span class="ohmyui-number-input__affix" aria-hidden="true">
+        {{ suffix }}
+      </span>
+      }
+    </div>
+    @if (controls !== 'none') {
+    <button
+      class="ohmyui-number-input__step ohmyui-number-input__step--increase"
+      type="button"
+      tabindex="-1"
+      [disabled]="!canStep(1)"
+      [attr.aria-label]="increaseLabel"
+      [attr.aria-controls]="inputId"
+      (pointerdown)="onStepPointerDown($event, 1)"
+      (pointerup)="stopRepeat()"
+      (pointerleave)="stopRepeat()"
+      (pointercancel)="stopRepeat()"
+      (mousedown)="$event.preventDefault()"
+      (click)="onStepClick($event, 1)"
+    >
+      <svg [lucideIcon]="increaseIcon" aria-hidden="true"></svg>
+    </button>
+    }
+  </div>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-number-input__hint ohmyui-number-input__hint--error"
+    role="alert"
+    [id]="inputId + '-hint'"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-number-input__hint ohmyui-number-input__hint--success"
+    [id]="inputId + '-hint'"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-number-input__hint" [id]="inputId + '-hint'">
+    {{ hint }}
+  </span>
+  }
+</div>

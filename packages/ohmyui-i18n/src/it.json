@@ -1,4 +1,12 @@
 {
+  "alert": {
+    "close": "Chiudi il messaggio",
+    "success": "Successo",
+    "warning": "Avviso",
+    "error": "Errore",
+    "info": "Informazione",
+    "note": "Nota"
+  },
   "avatar": {
     "label": "Avatar",
     "labelWithStatus": "{label}, {status}",
@@ -7,9 +15,23 @@
     "busy": "occupato",
     "away": "assente"
   },
+  "avatarGroup": {
+    "more": "Altri {count}"
+  },
   "badge": {
     "remove": "Rimuovi {label}",
     "removeUnlabeled": "Rimuovi"
+  },
+  "calendar": {
+    "previousMonth": "Mese precedente",
+    "nextMonth": "Mese successivo",
+    "previousYear": "Anno precedente",
+    "nextYear": "Anno successivo",
+    "previousYears": "Anni precedenti",
+    "nextYears": "Anni successivi",
+    "chooseMonth": "{title}, scegli il mese",
+    "chooseYear": "{title}, scegli l'anno",
+    "week": "Settimana"
   },
   "card": {
     "newTab": "(si apre in una nuova scheda)"
@@ -23,6 +45,21 @@
     "trendDown": "In calo",
     "trendNeutral": "Invariato"
   },
+  "combobox": {
+    "clear": "Cancella",
+    "toggle": "Mostra opzioni",
+    "loading": "Caricamento opzioni…",
+    "results": "Opzioni trovate: {count}",
+    "noResults": "Nessuna opzione trovata"
+  },
+  "datePicker": {
+    "choose": "Scegli la data",
+    "chooseRange": "Scegli le date",
+    "change": "Cambia la data, {date}",
+    "changeRange": "Cambia le date, da {start} a {end}",
+    "clear": "Cancella",
+    "format": "gg/mm/aaaa"
+  },
   "email": {
     "send": "Invia email a {email}",
     "sendLabeled": "{label}, invia email a {email}"
@@ -32,6 +69,26 @@
     "loading": "Caricamento contenuto in corso",
     "unavailable": "Impossibile caricare questo contenuto.",
     "open": "Apri in una nuova scheda"
+  },
+  "fileUpload": {
+    "dropMultiple": "Trascina qui i file",
+    "dropSingle": "Trascina qui un file",
+    "dropping": "Rilascia per aggiungere i file",
+    "or": "oppure",
+    "chooseMultiple": "Scegli i file",
+    "chooseSingle": "Scegli un file",
+    "list": "File scelti",
+    "remove": "Rimuovi {name}",
+    "progress": "Caricamento di {name}",
+    "done": "Caricato",
+    "failed": "Caricamento non riuscito",
+    "added": "{count} file aggiunti",
+    "addedOne": "File aggiunto: {name}",
+    "removedOne": "File rimosso: {name}",
+    "rejectedType": "{name}: questo tipo di file non è accettato.",
+    "rejectedSize": "{name}: il file supera {size}.",
+    "rejectedCount": "{name}: puoi aggiungere al massimo {count} file.",
+    "rejectedSingle": "{name}: puoi aggiungere un solo file."
   },
   "filter": {
     "label": "Filtri",
@@ -59,6 +116,15 @@
     "close": "Chiudi",
     "cancel": "Annulla"
   },
+  "numberInput": {
+    "increase": "Aumenta",
+    "decrease": "Diminuisci"
+  },
+  "otp": {
+    "label": "Codice di verifica",
+    "digits": "Codice di {length} cifre",
+    "characters": "Codice di {length} caratteri"
+  },
   "pagination": {
     "label": "Navigazione pagine",
     "rows": "Righe",
@@ -73,6 +139,10 @@
     "of": "di",
     "noResults": "Nessun risultato"
   },
+  "popover": {
+    "label": "Dettagli",
+    "close": "Chiudi"
+  },
   "profilePanel": {
     "label": "Menu dell'account",
     "trigger": "{name}, menu dell'account",
@@ -82,6 +152,17 @@
     "addAccount": "Aggiungi account",
     "settings": "Impostazioni profilo",
     "logout": "Esci"
+  },
+  "progress": {
+    "label": "Avanzamento"
+  },
+  "rating": {
+    "label": "Valutazione",
+    "star": "{value} stella",
+    "stars": "{value} stelle",
+    "outOf": "{value} su {max}",
+    "rated": "Valutazione: {value} su {max}",
+    "notRated": "Nessuna valutazione"
   },
   "select": {
     "placeholder": "Seleziona un'opzione",
@@ -95,8 +176,24 @@
   "skeleton": {
     "label": "Caricamento contenuto in corso"
   },
+  "slider": {
+    "start": "Minimo",
+    "end": "Massimo"
+  },
+  "spinner": {
+    "label": "Caricamento in corso"
+  },
   "tabs": {
     "label": "Navigazione tab"
+  },
+  "tagInput": {
+    "remove": "Rimuovi {tag}",
+    "clear": "Rimuovi tutti i tag",
+    "added": "Tag aggiunto: {tag}",
+    "removed": "Tag rimosso: {tag}",
+    "duplicate": "Tag già presente: {tag}",
+    "limit": "Puoi aggiungere al massimo {max} tag",
+    "count": "{count} tag su {max}"
   },
   "toast": {
     "label": "Notifiche",

@@ -1,0 +1,527 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file tag-input.css
+ * @description Styles of TagInputComponent (`ohmyui-tag-input`): the label,
+ * the field that wraps the tags and the text field on more rows, the tags
+ * with their remove buttons, the icons, and the message and the counter
+ * below, in seven colors, three appearances and five sizes. A field with one
+ * row matches InputComponent; the list of suggestions has the styles of
+ * ListboxPanelComponent, which take the color and the size of the field.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-tag-input-field-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-tag-input-field-border: var(--ohmyui-color-border-control);
+  --ohmyui-tag-input-field-border-hover: var(
+    --ohmyui-color-border-control-hover
+  );
+  --ohmyui-tag-input-filled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-tag-input-filled-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-tag-input-ghost-bg-hover: var(--ohmyui-color-neutral-100);
+  --ohmyui-tag-input-disabled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-tag-input-disabled-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-tag-input-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-tag-input-placeholder-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-tag-input-icon-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-tag-input-clear-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-tag-input-clear-hover-text: var(--ohmyui-color-neutral-600);
+  --ohmyui-tag-input-hint-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-tag-input-tag-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-tag-input-tag-filled-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-tag-input-tag-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-tag-input-tag-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-tag-input-remove-color: var(--ohmyui-color-neutral-500);
+  --ohmyui-tag-input-remove-hover-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-tag-input-remove-hover-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-tag-input-primary-border: var(--ohmyui-color-primary-strong);
+  --ohmyui-tag-input-secondary-border: var(--ohmyui-color-secondary-strong);
+  --ohmyui-tag-input-tertiary-border: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-tag-input-success-border: var(--ohmyui-color-success-strong);
+  --ohmyui-tag-input-warning-border: var(--ohmyui-color-warning-strong);
+  --ohmyui-tag-input-error-border: var(--ohmyui-color-error-strong);
+  --ohmyui-tag-input-info-border: var(--ohmyui-color-info-strong);
+  --ohmyui-tag-input-border-width: 1.5px;
+  --ohmyui-tag-input-focus-ring-width: 3px;
+  --ohmyui-tag-input-height-xl: 56px;
+  --ohmyui-tag-input-gap: var(--ohmyui-spacing-1);
+  --ohmyui-tag-input-icon-gap: 0.4em;
+  --ohmyui-tag-input-disabled-opacity: 0.65;
+  --ohmyui-tag-input-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-tag-input-easing: var(--ohmyui-transition-easing-ease-in-out);
+  --ohmyui-tag-input-spin-duration: 0.8s;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-tag-input-field-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-tag-input-filled-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-tag-input-filled-bg-hover: var(--ohmyui-color-neutral-300);
+  --ohmyui-tag-input-ghost-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-tag-input-disabled-border: var(--ohmyui-color-neutral-500);
+  --ohmyui-tag-input-clear-hover-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-tag-input-clear-hover-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-tag-input-tag-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-tag-input-tag-filled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-tag-input-tag-border: var(--ohmyui-color-neutral-300);
+  --ohmyui-tag-input-remove-color: var(--ohmyui-color-neutral-600);
+  --ohmyui-tag-input-remove-hover-bg: var(--ohmyui-color-neutral-400);
+}
+
+/* Base */
+.ohmyui-tag-input {
+  /* Space around the tags that keeps one row as tall as the other fields. */
+  --ohmyui-tag-input-padding-y: calc(
+    (var(--ohmyui-tag-input-height) - var(--ohmyui-tag-input-tag-height)) / 2 -
+      var(--ohmyui-tag-input-border-width)
+  );
+  --ohmyui-tag-input-padding-end: calc(
+    var(--ohmyui-tag-input-padding-x) + var(--ohmyui-tag-input-icons, 0) *
+      (var(--ohmyui-tag-input-icon-size) + var(--ohmyui-tag-input-icon-gap))
+  );
+  --ohmyui-tag-input-chip-bg: var(--ohmyui-tag-input-tag-bg);
+  --ohmyui-listbox-accent: var(--ohmyui-tag-input-accent);
+  --ohmyui-listbox-icon-size: var(--ohmyui-tag-input-icon-size);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1-5);
+  width: 100%;
+  font-family: inherit;
+}
+.ohmyui-tag-input__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Label */
+.ohmyui-tag-input__label {
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  color: var(--ohmyui-color-neutral-600);
+  line-height: var(--ohmyui-font-line-height-tight);
+  cursor: pointer;
+}
+.ohmyui-tag-input__label--required::after {
+  content: ' *';
+  color: var(--ohmyui-color-error-strong);
+}
+
+/* Field */
+.ohmyui-tag-input__field {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ohmyui-tag-input-gap);
+  box-sizing: border-box;
+  min-height: var(--ohmyui-tag-input-height);
+  padding: var(--ohmyui-tag-input-padding-y) var(--ohmyui-tag-input-padding-end)
+    var(--ohmyui-tag-input-padding-y) var(--ohmyui-tag-input-padding-y);
+  background: var(--ohmyui-tag-input-bg);
+  border: var(--ohmyui-tag-input-border-width) solid
+    var(--ohmyui-tag-input-border);
+  border-radius: var(--ohmyui-radius-md);
+  box-shadow: var(--ohmyui-tag-input-ring, none);
+  opacity: var(--ohmyui-tag-input-opacity, 1);
+  cursor: text;
+  transition:
+    border-color var(--ohmyui-tag-input-duration) var(--ohmyui-tag-input-easing),
+    box-shadow var(--ohmyui-tag-input-duration) var(--ohmyui-tag-input-easing),
+    background-color var(--ohmyui-tag-input-duration)
+      var(--ohmyui-tag-input-easing);
+}
+.ohmyui-tag-input__tags {
+  /* The tags and the text field wrap together in the field. */
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ohmyui-tag-input__input {
+  flex: 1 0 4em;
+  box-sizing: border-box;
+  min-width: 4em;
+  height: var(--ohmyui-tag-input-tag-height);
+  margin: 0;
+  padding: 0 0.25em;
+  border: none;
+  background: transparent;
+  color: var(--ohmyui-tag-input-text);
+  font: inherit;
+  line-height: var(--ohmyui-font-line-height-normal);
+  outline: none;
+}
+.ohmyui-tag-input--empty .ohmyui-tag-input__input {
+  /* Without tags the text starts where the text of the other fields does. */
+  padding-inline-start: calc(
+    var(--ohmyui-tag-input-padding-x) - var(--ohmyui-tag-input-padding-y)
+  );
+}
+.ohmyui-tag-input__input::placeholder {
+  color: var(--ohmyui-tag-input-placeholder-color);
+  opacity: 1;
+}
+
+/* Tag */
+.ohmyui-tag-input__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--ohmyui-tag-input-tag-height);
+  padding: 0 0.2em 0 0.65em;
+  border: var(--ohmyui-border-width-xs) solid var(--ohmyui-tag-input-tag-border);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-tag-input-chip-bg);
+  color: var(--ohmyui-tag-input-tag-text);
+  font-size: var(--ohmyui-tag-input-tag-font-size, 0.875em);
+  line-height: 1;
+  cursor: default;
+  transition:
+    border-color var(--ohmyui-tag-input-duration) var(--ohmyui-tag-input-easing),
+    background-color var(--ohmyui-tag-input-duration)
+      var(--ohmyui-tag-input-easing);
+}
+.ohmyui-tag-input__tag-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-tag-input--disabled .ohmyui-tag-input__tag {
+  padding-inline-end: 0.65em;
+}
+.ohmyui-tag-input__remove {
+  /* The visible circle; the padding makes up the minimum pointer target. */
+  --ohmyui-tag-input-remove-pad: max(
+    0px,
+    (var(--ohmyui-control-target-min) - var(--ohmyui-tag-input-remove-size)) / 2
+  );
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  width: var(--ohmyui-tag-input-remove-size);
+  height: var(--ohmyui-tag-input-remove-size);
+  /* The target takes the room of the circle only. */
+  margin: calc(-1 * var(--ohmyui-tag-input-remove-pad));
+  padding: var(--ohmyui-tag-input-remove-pad);
+  border: none;
+  border-radius: var(--ohmyui-radius-full);
+  background: transparent;
+  background-clip: content-box;
+  color: var(--ohmyui-tag-input-remove-color);
+  cursor: pointer;
+  transition:
+    color var(--ohmyui-tag-input-duration) var(--ohmyui-tag-input-easing),
+    background-color var(--ohmyui-tag-input-duration)
+      var(--ohmyui-tag-input-easing);
+}
+.ohmyui-tag-input__remove svg {
+  width: calc(var(--ohmyui-tag-input-remove-size) * 0.7);
+  height: calc(var(--ohmyui-tag-input-remove-size) * 0.7);
+}
+
+/* Icons */
+.ohmyui-tag-input__icons {
+  position: absolute;
+  top: 0;
+  right: var(--ohmyui-tag-input-padding-x);
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-tag-input-icon-gap);
+  /* As tall as the first row, so that the icons stay next to it. */
+  height: calc(
+    var(--ohmyui-tag-input-height) - 2 * var(--ohmyui-tag-input-border-width)
+  );
+  color: var(--ohmyui-tag-input-icon-color);
+  pointer-events: none;
+}
+.ohmyui-tag-input__slot {
+  display: contents;
+}
+.ohmyui-tag-input__icon {
+  display: flex;
+}
+.ohmyui-tag-input__icon svg,
+.ohmyui-tag-input__clear svg {
+  width: var(--ohmyui-tag-input-icon-size);
+  height: var(--ohmyui-tag-input-icon-size);
+}
+.ohmyui-tag-input__status {
+  color: var(--ohmyui-tag-input-accent);
+}
+.ohmyui-tag-input__spinner svg {
+  animation: ohmyui-tag-input-spin var(--ohmyui-tag-input-spin-duration) linear
+    infinite;
+}
+.ohmyui-tag-input__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  /* Minimum pointer target that takes the room of the icon only. */
+  margin: calc(
+    (var(--ohmyui-tag-input-icon-size) - var(--ohmyui-control-target-min)) / 2
+  );
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color var(--ohmyui-tag-input-duration) var(--ohmyui-tag-input-easing),
+    background-color var(--ohmyui-tag-input-duration)
+      var(--ohmyui-tag-input-easing);
+}
+
+/* Message and counter */
+.ohmyui-tag-input__footer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ohmyui-spacing-3);
+}
+.ohmyui-tag-input__hint {
+  flex: 1;
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-tag-input-hint-color);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-tag-input__hint--error {
+  color: var(--ohmyui-tag-input-error-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-tag-input__hint--success {
+  color: var(--ohmyui-tag-input-success-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-tag-input__count {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-tag-input-hint-color);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-tag-input__count--full {
+  color: var(--ohmyui-tag-input-text);
+  font-weight: var(--ohmyui-font-weight-semibold);
+}
+
+/* Sizes */
+.ohmyui-tag-input--xs {
+  --ohmyui-tag-input-height: var(--ohmyui-control-height-xs);
+  --ohmyui-tag-input-tag-height: 20px;
+  --ohmyui-tag-input-tag-font-size: 1em;
+  --ohmyui-tag-input-remove-size: 14px;
+  --ohmyui-tag-input-icon-size: var(--ohmyui-icon-size-xs);
+  --ohmyui-tag-input-padding-x: 0.65em;
+  font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-tag-input--sm {
+  --ohmyui-tag-input-height: var(--ohmyui-control-height-sm);
+  --ohmyui-tag-input-tag-height: 24px;
+  --ohmyui-tag-input-remove-size: 16px;
+  --ohmyui-tag-input-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-tag-input-padding-x: 0.75em;
+  font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-tag-input--md {
+  --ohmyui-tag-input-height: var(--ohmyui-control-height-md);
+  --ohmyui-tag-input-tag-height: 28px;
+  --ohmyui-tag-input-remove-size: 18px;
+  --ohmyui-tag-input-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-tag-input-padding-x: 0.9em;
+  font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-tag-input--lg {
+  --ohmyui-tag-input-height: var(--ohmyui-control-height-lg);
+  --ohmyui-tag-input-tag-height: 34px;
+  --ohmyui-tag-input-remove-size: 22px;
+  --ohmyui-tag-input-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-tag-input-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-lg);
+}
+.ohmyui-tag-input--xl {
+  --ohmyui-tag-input-height: var(--ohmyui-tag-input-height-xl);
+  --ohmyui-tag-input-tag-height: 38px;
+  --ohmyui-tag-input-remove-size: 24px;
+  --ohmyui-tag-input-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-tag-input-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-xl);
+}
+
+/* Variants */
+.ohmyui-tag-input--primary {
+  --ohmyui-tag-input-accent: var(--ohmyui-tag-input-primary-border);
+  --ohmyui-tag-input-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-tag-input--secondary {
+  --ohmyui-tag-input-accent: var(--ohmyui-tag-input-secondary-border);
+  --ohmyui-tag-input-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-tag-input--tertiary {
+  --ohmyui-tag-input-accent: var(--ohmyui-tag-input-tertiary-border);
+  --ohmyui-tag-input-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-tag-input--success {
+  --ohmyui-tag-input-accent: var(--ohmyui-tag-input-success-border);
+  --ohmyui-tag-input-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-tag-input--warning {
+  --ohmyui-tag-input-accent: var(--ohmyui-tag-input-warning-border);
+  --ohmyui-tag-input-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-tag-input--error {
+  --ohmyui-tag-input-accent: var(--ohmyui-tag-input-error-border);
+  --ohmyui-tag-input-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-tag-input--info {
+  --ohmyui-tag-input-accent: var(--ohmyui-tag-input-info-border);
+  --ohmyui-tag-input-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* Appearances */
+.ohmyui-tag-input--outline {
+  --ohmyui-tag-input-bg: var(--ohmyui-tag-input-field-bg);
+  --ohmyui-tag-input-bg-hover: var(--ohmyui-tag-input-field-bg);
+  --ohmyui-tag-input-border: var(--ohmyui-tag-input-field-border);
+  --ohmyui-tag-input-border-hover: var(--ohmyui-tag-input-field-border-hover);
+  --ohmyui-tag-input-focus-bg: var(--ohmyui-tag-input-field-bg);
+}
+.ohmyui-tag-input--filled {
+  --ohmyui-tag-input-bg: var(--ohmyui-tag-input-filled-bg);
+  --ohmyui-tag-input-bg-hover: var(--ohmyui-tag-input-filled-bg-hover);
+  --ohmyui-tag-input-border: transparent;
+  --ohmyui-tag-input-border-hover: transparent;
+  --ohmyui-tag-input-focus-bg: var(--ohmyui-tag-input-field-bg);
+  /* The tags stand out on the filled background. */
+  --ohmyui-tag-input-chip-bg: var(--ohmyui-tag-input-tag-filled-bg);
+}
+.ohmyui-tag-input--ghost {
+  --ohmyui-tag-input-bg: transparent;
+  --ohmyui-tag-input-bg-hover: var(--ohmyui-tag-input-ghost-bg-hover);
+  --ohmyui-tag-input-border: transparent;
+  --ohmyui-tag-input-border-hover: transparent;
+  --ohmyui-tag-input-focus-bg: transparent;
+}
+
+/* States */
+.ohmyui-tag-input--valid {
+  --ohmyui-tag-input-accent: var(--ohmyui-tag-input-success-border);
+  --ohmyui-tag-input-focus-color: var(--ohmyui-color-success-focus);
+  --ohmyui-tag-input-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-success-light) 15%,
+    var(--ohmyui-tag-input-field-bg)
+  );
+  --ohmyui-tag-input-bg-hover: var(--ohmyui-tag-input-bg);
+  --ohmyui-tag-input-focus-bg: var(--ohmyui-tag-input-bg);
+  --ohmyui-tag-input-border: var(--ohmyui-tag-input-success-border);
+  --ohmyui-tag-input-border-hover: var(--ohmyui-tag-input-success-border);
+}
+.ohmyui-tag-input--invalid {
+  --ohmyui-tag-input-accent: var(--ohmyui-tag-input-error-border);
+  --ohmyui-tag-input-focus-color: var(--ohmyui-color-error-focus);
+  --ohmyui-tag-input-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-error-light) 15%,
+    var(--ohmyui-tag-input-field-bg)
+  );
+  --ohmyui-tag-input-bg-hover: var(--ohmyui-tag-input-bg);
+  --ohmyui-tag-input-focus-bg: var(--ohmyui-tag-input-bg);
+  --ohmyui-tag-input-border: var(--ohmyui-tag-input-error-border);
+  --ohmyui-tag-input-border-hover: var(--ohmyui-tag-input-error-border);
+}
+.ohmyui-tag-input--focused {
+  --ohmyui-tag-input-bg: var(--ohmyui-tag-input-focus-bg);
+  --ohmyui-tag-input-bg-hover: var(--ohmyui-tag-input-focus-bg);
+  --ohmyui-tag-input-border: var(--ohmyui-tag-input-accent);
+  --ohmyui-tag-input-border-hover: var(--ohmyui-tag-input-accent);
+  --ohmyui-tag-input-ring: 0 0 0 var(--ohmyui-tag-input-focus-ring-width)
+    var(--ohmyui-tag-input-focus-color);
+  --ohmyui-tag-input-chip-bg: var(--ohmyui-tag-input-tag-bg);
+}
+.ohmyui-tag-input--disabled {
+  --ohmyui-tag-input-bg: var(--ohmyui-tag-input-disabled-bg);
+  --ohmyui-tag-input-bg-hover: var(--ohmyui-tag-input-disabled-bg);
+  --ohmyui-tag-input-border-hover: var(--ohmyui-tag-input-border);
+  --ohmyui-tag-input-opacity: var(--ohmyui-tag-input-disabled-opacity);
+  --ohmyui-tag-input-chip-bg: var(--ohmyui-tag-input-tag-filled-bg);
+}
+.ohmyui-tag-input--outline.ohmyui-tag-input--disabled {
+  --ohmyui-tag-input-border: var(--ohmyui-tag-input-disabled-border);
+}
+.ohmyui-tag-input__field:hover {
+  border-color: var(--ohmyui-tag-input-border-hover);
+  background-color: var(--ohmyui-tag-input-bg-hover);
+}
+.ohmyui-tag-input--disabled .ohmyui-tag-input__field {
+  cursor: not-allowed;
+}
+.ohmyui-tag-input__input:disabled {
+  cursor: not-allowed;
+}
+.ohmyui-tag-input__tag:focus-within {
+  border-color: var(--ohmyui-tag-input-accent);
+  background-color: color-mix(
+    in srgb,
+    var(--ohmyui-tag-input-accent) 12%,
+    var(--ohmyui-tag-input-field-bg)
+  );
+}
+.ohmyui-tag-input__remove:hover {
+  background-color: var(--ohmyui-tag-input-remove-hover-bg);
+  color: var(--ohmyui-tag-input-remove-hover-text);
+}
+.ohmyui-tag-input__remove:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-tag-input-focus-color);
+  outline-offset: calc(-1 * var(--ohmyui-tag-input-remove-pad));
+}
+.ohmyui-tag-input__clear:hover {
+  background-color: var(--ohmyui-tag-input-clear-hover-bg);
+  color: var(--ohmyui-tag-input-clear-hover-text);
+}
+.ohmyui-tag-input__clear:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-tag-input-focus-color);
+  outline-offset: var(--ohmyui-spacing-px);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-tag-input-duration: 0ms;
+    --ohmyui-tag-input-spin-duration: 1.6s;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-tag-input-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

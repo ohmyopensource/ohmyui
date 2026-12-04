@@ -1,0 +1,126 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file kbd.css
+ * @description Styles of KbdComponent (`ohmyui-kbd`): the key caps with a
+ * thicker bottom edge, the separator between the keys, the eight colors and
+ * the four sizes. The colored caps mix their color with the surface, so they
+ * follow the light and dark theme.
+ */
+
+/* Host */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  --ohmyui-kbd-surface: var(--ohmyui-color-surface-default);
+  --ohmyui-kbd-border-width: var(--ohmyui-border-width-xs);
+  --ohmyui-kbd-edge-width: var(--ohmyui-border-width-sm);
+  --ohmyui-kbd-height-xs: var(--ohmyui-spacing-4);
+  --ohmyui-kbd-height-sm: var(--ohmyui-spacing-5);
+  --ohmyui-kbd-height-md: var(--ohmyui-spacing-6);
+  --ohmyui-kbd-height-lg: var(--ohmyui-spacing-7);
+}
+
+/* Base */
+.ohmyui-kbd {
+  --ohmyui-kbd-color: var(--ohmyui-color-text-default);
+  --ohmyui-kbd-background: var(--ohmyui-kbd-surface);
+  --ohmyui-kbd-border: var(--ohmyui-color-border-strong);
+  --ohmyui-kbd-height: var(--ohmyui-kbd-height-md);
+  --ohmyui-kbd-font-size: var(--ohmyui-font-size-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-1);
+  color: var(--ohmyui-kbd-color);
+  font-family: var(--ohmyui-font-family-mono);
+  font-size: var(--ohmyui-kbd-font-size);
+  font-weight: var(--ohmyui-font-weight-medium);
+  line-height: var(--ohmyui-font-line-height-none);
+}
+
+/* Key */
+.ohmyui-kbd__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--ohmyui-kbd-height);
+  height: var(--ohmyui-kbd-height);
+  padding: 0 0.4em;
+  border: var(--ohmyui-kbd-border-width) solid var(--ohmyui-kbd-border);
+  border-bottom-width: var(--ohmyui-kbd-edge-width);
+  border-radius: var(--ohmyui-radius-sm);
+  background: var(--ohmyui-kbd-background);
+  font: inherit;
+  white-space: nowrap;
+}
+
+/* Item */
+.ohmyui-kbd__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-1);
+}
+
+/* Separator */
+.ohmyui-kbd__separator {
+  color: var(--ohmyui-color-text-subtle);
+  font-family: var(--ohmyui-font-family-body);
+}
+
+/* Variants */
+.ohmyui-kbd--primary {
+  --ohmyui-kbd-color: var(--ohmyui-color-primary-strong);
+}
+.ohmyui-kbd--secondary {
+  --ohmyui-kbd-color: var(--ohmyui-color-secondary-strong);
+}
+.ohmyui-kbd--tertiary {
+  --ohmyui-kbd-color: var(--ohmyui-color-tertiary-strong);
+}
+.ohmyui-kbd--success {
+  --ohmyui-kbd-color: var(--ohmyui-color-success-strong);
+}
+.ohmyui-kbd--warning {
+  --ohmyui-kbd-color: var(--ohmyui-color-warning-strong);
+}
+.ohmyui-kbd--error {
+  --ohmyui-kbd-color: var(--ohmyui-color-error-strong);
+}
+.ohmyui-kbd--info {
+  --ohmyui-kbd-color: var(--ohmyui-color-info-strong);
+}
+.ohmyui-kbd:not(.ohmyui-kbd--neutral) {
+  --ohmyui-kbd-background: color-mix(
+    in srgb,
+    var(--ohmyui-kbd-color) 10%,
+    var(--ohmyui-kbd-surface)
+  );
+  --ohmyui-kbd-border: color-mix(
+    in srgb,
+    var(--ohmyui-kbd-color) 45%,
+    transparent
+  );
+}
+
+/* Sizes */
+.ohmyui-kbd--xs {
+  --ohmyui-kbd-height: var(--ohmyui-kbd-height-xs);
+  --ohmyui-kbd-font-size: var(--ohmyui-font-size-2xs);
+}
+.ohmyui-kbd--sm {
+  --ohmyui-kbd-height: var(--ohmyui-kbd-height-sm);
+  --ohmyui-kbd-font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-kbd--lg {
+  --ohmyui-kbd-height: var(--ohmyui-kbd-height-lg);
+  --ohmyui-kbd-font-size: var(--ohmyui-font-size-md);
+}

@@ -1,0 +1,94 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file otp.html
+  @description Template of OtpComponent: the label, the boxes with the
+  characters and the dashes between the groups, the native input over the
+  boxes, the length of the code for screen readers and the message below.
+-->
+
+<div class="ohmyui-otp" [class]="classes">
+  <!-- Label -->
+  @if (label) {
+  <label
+    class="ohmyui-otp__label"
+    [class.ohmyui-otp__label--required]="required"
+    [for]="inputId"
+  >
+    {{ label }}
+  </label>
+  }
+
+  <!-- Field -->
+  <div class="ohmyui-otp__field">
+    <!-- Boxes -->
+    <div #boxList class="ohmyui-otp__boxes" aria-hidden="true">
+      @for (box of boxes(); track box.index) {
+      <span
+        class="ohmyui-otp__box"
+        [class.ohmyui-otp__box--active]="isFocused() && box.index === activeIndex()"
+        [class.ohmyui-otp__box--filled]="box.char !== ''"
+      >
+        <span class="ohmyui-otp__char">{{ masked ? '' : box.char }}</span>
+        <span class="ohmyui-otp__dot" [hidden]="!masked || !box.char"></span>
+        <span class="ohmyui-otp__caret"></span>
+      </span>
+      <span class="ohmyui-otp__separator" [hidden]="!box.separator"></span>
+      }
+    </div>
+
+    <!-- Native input -->
+    <input
+      #input
+      class="ohmyui-otp__input"
+      autocomplete="one-time-code"
+      autocapitalize="off"
+      spellcheck="false"
+      [type]="masked ? 'password' : 'text'"
+      [id]="inputId"
+      [ohmyuiFieldValue]="value"
+      [disabled]="disabled"
+      [attr.inputmode]="inputMode"
+      [attr.maxlength]="length"
+      [attr.aria-label]="fieldLabel"
+      [attr.aria-required]="required || null"
+      [attr.aria-invalid]="status === 'error' ? 'true' : null"
+      [attr.aria-describedby]="describedById"
+      (beforeinput)="onBeforeInput($event)"
+      (input)="onInput()"
+      (keydown)="onKeydown($event)"
+      (paste)="onPaste($event)"
+      (click)="onClick($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+    />
+  </div>
+
+  <!-- Length of the code, for screen readers -->
+  <span class="ohmyui-otp__hidden" [id]="descriptionId">{{ description }}</span>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-otp__hint ohmyui-otp__hint--error"
+    role="alert"
+    [id]="hintId"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span class="ohmyui-otp__hint ohmyui-otp__hint--success" [id]="hintId">
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-otp__hint" [id]="hintId">{{ hint }}</span>
+  }
+</div>

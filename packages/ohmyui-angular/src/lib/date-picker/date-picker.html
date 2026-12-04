@@ -1,0 +1,139 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file date-picker.html
+  @description Template of DatePickerComponent: the label, the text field
+  with its icons and the button that opens the calendar, the date format for
+  screen readers, the dialog with the calendar and the message below.
+-->
+
+<div class="ohmyui-date-picker" [class]="classes">
+  <!-- Label -->
+  @if (label) {
+  <label
+    class="ohmyui-date-picker__label"
+    [class.ohmyui-date-picker__label--required]="required"
+    [id]="labelId"
+    [for]="inputId"
+  >
+    {{ label }}
+  </label>
+  }
+
+  <!-- Field -->
+  <div #field class="ohmyui-date-picker__field">
+    <input
+      #input
+      class="ohmyui-date-picker__input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      [id]="inputId"
+      [ohmyuiFieldValue]="text()"
+      [placeholder]="placeholderText"
+      [disabled]="disabled"
+      [attr.aria-label]="fieldLabel"
+      [attr.aria-required]="required || null"
+      [attr.aria-invalid]="status === 'error' ? 'true' : null"
+      [attr.aria-describedby]="describedById"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur($event)"
+    />
+
+    <!-- Icons -->
+    <span class="ohmyui-date-picker__icons">
+      @if (showClear) {
+      <button
+        class="ohmyui-date-picker__button"
+        type="button"
+        [attr.aria-label]="texts.clear"
+        (click)="clear()"
+      >
+        <svg [lucideIcon]="clearIcon"></svg>
+      </button>
+      } @else if (showStatusIcon) {
+      <span
+        class="ohmyui-date-picker__icon ohmyui-date-picker__status"
+        aria-hidden="true"
+      >
+        <svg [lucideIcon]="status === 'error' ? errorIcon : successIcon"></svg>
+      </span>
+      }
+      <button
+        #toggleButton
+        class="ohmyui-date-picker__button ohmyui-date-picker__toggle"
+        type="button"
+        aria-haspopup="dialog"
+        [disabled]="disabled"
+        [attr.aria-label]="toggleLabel"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="isOpen() ? panelId : null"
+        (click)="toggle()"
+      >
+        <svg [lucideIcon]="calendarIcon"></svg>
+      </button>
+    </span>
+  </div>
+
+  <!-- Date format, for screen readers -->
+  <span class="ohmyui-date-picker__hidden" [id]="formatId"
+    >{{ formatText }}</span
+  >
+
+  <!-- Dialog -->
+  <div
+    #panel
+    class="ohmyui-date-picker__panel"
+    popover="manual"
+    role="dialog"
+    tabindex="-1"
+    [id]="panelId"
+    [attr.aria-label]="chooseText"
+    (keydown)="onPanelKeydown($event)"
+  >
+    <ohmyui-calendar
+      [value]="calendarValue()"
+      [range]="range"
+      [min]="min"
+      [max]="max"
+      [isDateDisabled]="isDateDisabled"
+      [firstDayOfWeek]="firstDayOfWeek"
+      [showWeekNumbers]="showWeekNumbers"
+      [defaultMonth]="defaultMonth"
+      [variant]="variant"
+      [size]="calendarSize"
+      [disabled]="disabled"
+      (valueChange)="onCalendarChange($event)"
+    />
+  </div>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-date-picker__hint ohmyui-date-picker__hint--error"
+    role="alert"
+    [id]="hintId"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-date-picker__hint ohmyui-date-picker__hint--success"
+    [id]="hintId"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-date-picker__hint" [id]="hintId">{{ hint }}</span>
+  }
+</div>

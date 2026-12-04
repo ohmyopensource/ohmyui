@@ -1,4 +1,12 @@
 {
+  "alert": {
+    "close": "Dismiss alert",
+    "success": "Success",
+    "warning": "Warning",
+    "error": "Error",
+    "info": "Information",
+    "note": "Note"
+  },
   "avatar": {
     "label": "Avatar",
     "labelWithStatus": "{label}, {status}",
@@ -7,9 +15,23 @@
     "busy": "busy",
     "away": "away"
   },
+  "avatarGroup": {
+    "more": "{count} more"
+  },
   "badge": {
     "remove": "Remove {label}",
     "removeUnlabeled": "Remove"
+  },
+  "calendar": {
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "previousYears": "Previous years",
+    "nextYears": "Next years",
+    "chooseMonth": "{title}, choose a month",
+    "chooseYear": "{title}, choose a year",
+    "week": "Week"
   },
   "card": {
     "newTab": "(opens in a new tab)"
@@ -23,6 +45,21 @@
     "trendDown": "Decrease",
     "trendNeutral": "No change"
   },
+  "combobox": {
+    "clear": "Clear",
+    "toggle": "Show options",
+    "loading": "Loading options…",
+    "results": "Options found: {count}",
+    "noResults": "No options found"
+  },
+  "datePicker": {
+    "choose": "Choose date",
+    "chooseRange": "Choose dates",
+    "change": "Change date, {date}",
+    "changeRange": "Change dates, {start} to {end}",
+    "clear": "Clear",
+    "format": "mm/dd/yyyy"
+  },
   "email": {
     "send": "Send an email to {email}",
     "sendLabeled": "{label}, send an email to {email}"
@@ -32,6 +69,26 @@
     "loading": "Loading content",
     "unavailable": "This content could not be loaded.",
     "open": "Open in a new tab"
+  },
+  "fileUpload": {
+    "dropMultiple": "Drag and drop files here",
+    "dropSingle": "Drag and drop a file here",
+    "dropping": "Release to add the files",
+    "or": "or",
+    "chooseMultiple": "Choose files",
+    "chooseSingle": "Choose a file",
+    "list": "Chosen files",
+    "remove": "Remove {name}",
+    "progress": "Upload of {name}",
+    "done": "Uploaded",
+    "failed": "Upload failed",
+    "added": "{count} files added",
+    "addedOne": "File added: {name}",
+    "removedOne": "File removed: {name}",
+    "rejectedType": "{name}: this type of file is not accepted.",
+    "rejectedSize": "{name}: the file is larger than {size}.",
+    "rejectedCount": "{name}: you can add up to {count} files.",
+    "rejectedSingle": "{name}: you can add only one file."
   },
   "filter": {
     "label": "Filters",
@@ -59,6 +116,15 @@
     "close": "Close",
     "cancel": "Cancel"
   },
+  "numberInput": {
+    "increase": "Increase",
+    "decrease": "Decrease"
+  },
+  "otp": {
+    "label": "Verification code",
+    "digits": "{length}-digit code",
+    "characters": "{length}-character code"
+  },
   "pagination": {
     "label": "Pagination",
     "rows": "Rows",
@@ -73,6 +139,10 @@
     "of": "of",
     "noResults": "No results"
   },
+  "popover": {
+    "label": "Details",
+    "close": "Close"
+  },
   "profilePanel": {
     "label": "Account menu",
     "trigger": "{name}, account menu",
@@ -82,6 +152,17 @@
     "addAccount": "Add account",
     "settings": "Profile settings",
     "logout": "Sign out"
+  },
+  "progress": {
+    "label": "Progress"
+  },
+  "rating": {
+    "label": "Rating",
+    "star": "{value} star",
+    "stars": "{value} stars",
+    "outOf": "{value} out of {max}",
+    "rated": "Rated {value} out of {max}",
+    "notRated": "Not rated"
   },
   "select": {
     "placeholder": "Select an option",
@@ -95,8 +176,24 @@
   "skeleton": {
     "label": "Loading content"
   },
+  "slider": {
+    "start": "Minimum",
+    "end": "Maximum"
+  },
+  "spinner": {
+    "label": "Loading"
+  },
   "tabs": {
     "label": "Tabs"
+  },
+  "tagInput": {
+    "remove": "Remove {tag}",
+    "clear": "Remove all tags",
+    "added": "Tag added: {tag}",
+    "removed": "Tag removed: {tag}",
+    "duplicate": "Tag already added: {tag}",
+    "limit": "You can add up to {max} tags",
+    "count": "{count} of {max} tags"
   },
   "toast": {
     "label": "Notifications",

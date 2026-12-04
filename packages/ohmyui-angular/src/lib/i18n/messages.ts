@@ -20,6 +20,14 @@ export type OhmyuiLocale = 'en' | 'it';
 
 /** Texts of the components, grouped by component. */
 export interface OhmyuiMessages {
+  alert: {
+    close: string;
+    success: string;
+    warning: string;
+    error: string;
+    info: string;
+    note: string;
+  };
   avatar: {
     label: string;
     labelWithStatus: string;
@@ -28,12 +36,59 @@ export interface OhmyuiMessages {
     busy: string;
     away: string;
   };
+  avatarGroup: { more: string };
   badge: { remove: string; removeUnlabeled: string };
+  calendar: {
+    previousMonth: string;
+    nextMonth: string;
+    previousYear: string;
+    nextYear: string;
+    previousYears: string;
+    nextYears: string;
+    chooseMonth: string;
+    chooseYear: string;
+    week: string;
+  };
   card: { newTab: string };
   cardReview: { rating: string; verified: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
+  combobox: {
+    clear: string;
+    toggle: string;
+    loading: string;
+    results: string;
+    noResults: string;
+  };
+  datePicker: {
+    choose: string;
+    chooseRange: string;
+    change: string;
+    changeRange: string;
+    clear: string;
+    format: string;
+  };
   email: { send: string; sendLabeled: string };
   embed: { title: string; loading: string; unavailable: string; open: string };
+  fileUpload: {
+    dropMultiple: string;
+    dropSingle: string;
+    dropping: string;
+    or: string;
+    chooseMultiple: string;
+    chooseSingle: string;
+    list: string;
+    remove: string;
+    progress: string;
+    done: string;
+    failed: string;
+    added: string;
+    addedOne: string;
+    removedOne: string;
+    rejectedType: string;
+    rejectedSize: string;
+    rejectedCount: string;
+    rejectedSingle: string;
+  };
   filter: {
     label: string;
     search: string;
@@ -52,6 +107,8 @@ export interface OhmyuiMessages {
   };
   link: { opensInNewTab: string };
   modal: { label: string; close: string; cancel: string };
+  numberInput: { increase: string; decrease: string };
+  otp: { label: string; digits: string; characters: string };
   pagination: {
     label: string;
     rows: string;
@@ -66,6 +123,7 @@ export interface OhmyuiMessages {
     of: string;
     noResults: string;
   };
+  popover: { label: string; close: string };
   profilePanel: {
     label: string;
     trigger: string;
@@ -75,6 +133,15 @@ export interface OhmyuiMessages {
     addAccount: string;
     settings: string;
     logout: string;
+  };
+  progress: { label: string };
+  rating: {
+    label: string;
+    star: string;
+    stars: string;
+    outOf: string;
+    rated: string;
+    notRated: string;
   };
   select: {
     placeholder: string;
@@ -86,7 +153,18 @@ export interface OhmyuiMessages {
     noResults: string;
   };
   skeleton: { label: string };
+  slider: { start: string; end: string };
+  spinner: { label: string };
   tabs: { label: string };
+  tagInput: {
+    remove: string;
+    clear: string;
+    added: string;
+    removed: string;
+    duplicate: string;
+    limit: string;
+    count: string;
+  };
   toast: {
     label: string;
     close: string;
@@ -101,6 +179,14 @@ export interface OhmyuiMessages {
 /** Texts of the components in every language. */
 export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
   en: {
+    alert: {
+      close: 'Dismiss alert',
+      success: 'Success',
+      warning: 'Warning',
+      error: 'Error',
+      info: 'Information',
+      note: 'Note',
+    },
     avatar: {
       label: 'Avatar',
       labelWithStatus: '{label}, {status}',
@@ -109,9 +195,23 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       busy: 'busy',
       away: 'away',
     },
+    avatarGroup: {
+      more: '{count} more',
+    },
     badge: {
       remove: 'Remove {label}',
       removeUnlabeled: 'Remove',
+    },
+    calendar: {
+      previousMonth: 'Previous month',
+      nextMonth: 'Next month',
+      previousYear: 'Previous year',
+      nextYear: 'Next year',
+      previousYears: 'Previous years',
+      nextYears: 'Next years',
+      chooseMonth: '{title}, choose a month',
+      chooseYear: '{title}, choose a year',
+      week: 'Week',
     },
     card: {
       newTab: '(opens in a new tab)',
@@ -125,6 +225,21 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       trendDown: 'Decrease',
       trendNeutral: 'No change',
     },
+    combobox: {
+      clear: 'Clear',
+      toggle: 'Show options',
+      loading: 'Loading options…',
+      results: 'Options found: {count}',
+      noResults: 'No options found',
+    },
+    datePicker: {
+      choose: 'Choose date',
+      chooseRange: 'Choose dates',
+      change: 'Change date, {date}',
+      changeRange: 'Change dates, {start} to {end}',
+      clear: 'Clear',
+      format: 'mm/dd/yyyy',
+    },
     email: {
       send: 'Send an email to {email}',
       sendLabeled: '{label}, send an email to {email}',
@@ -134,6 +249,26 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Loading content',
       unavailable: 'This content could not be loaded.',
       open: 'Open in a new tab',
+    },
+    fileUpload: {
+      dropMultiple: 'Drag and drop files here',
+      dropSingle: 'Drag and drop a file here',
+      dropping: 'Release to add the files',
+      or: 'or',
+      chooseMultiple: 'Choose files',
+      chooseSingle: 'Choose a file',
+      list: 'Chosen files',
+      remove: 'Remove {name}',
+      progress: 'Upload of {name}',
+      done: 'Uploaded',
+      failed: 'Upload failed',
+      added: '{count} files added',
+      addedOne: 'File added: {name}',
+      removedOne: 'File removed: {name}',
+      rejectedType: '{name}: this type of file is not accepted.',
+      rejectedSize: '{name}: the file is larger than {size}.',
+      rejectedCount: '{name}: you can add up to {count} files.',
+      rejectedSingle: '{name}: you can add only one file.',
     },
     filter: {
       label: 'Filters',
@@ -161,6 +296,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       close: 'Close',
       cancel: 'Cancel',
     },
+    numberInput: {
+      increase: 'Increase',
+      decrease: 'Decrease',
+    },
+    otp: {
+      label: 'Verification code',
+      digits: '{length}-digit code',
+      characters: '{length}-character code',
+    },
     pagination: {
       label: 'Pagination',
       rows: 'Rows',
@@ -175,6 +319,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       of: 'of',
       noResults: 'No results',
     },
+    popover: {
+      label: 'Details',
+      close: 'Close',
+    },
     profilePanel: {
       label: 'Account menu',
       trigger: '{name}, account menu',
@@ -184,6 +332,17 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       addAccount: 'Add account',
       settings: 'Profile settings',
       logout: 'Sign out',
+    },
+    progress: {
+      label: 'Progress',
+    },
+    rating: {
+      label: 'Rating',
+      star: '{value} star',
+      stars: '{value} stars',
+      outOf: '{value} out of {max}',
+      rated: 'Rated {value} out of {max}',
+      notRated: 'Not rated',
     },
     select: {
       placeholder: 'Select an option',
@@ -197,8 +356,24 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     skeleton: {
       label: 'Loading content',
     },
+    slider: {
+      start: 'Minimum',
+      end: 'Maximum',
+    },
+    spinner: {
+      label: 'Loading',
+    },
     tabs: {
       label: 'Tabs',
+    },
+    tagInput: {
+      remove: 'Remove {tag}',
+      clear: 'Remove all tags',
+      added: 'Tag added: {tag}',
+      removed: 'Tag removed: {tag}',
+      duplicate: 'Tag already added: {tag}',
+      limit: 'You can add up to {max} tags',
+      count: '{count} of {max} tags',
     },
     toast: {
       label: 'Notifications',
@@ -211,6 +386,14 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
   },
   it: {
+    alert: {
+      close: 'Chiudi il messaggio',
+      success: 'Successo',
+      warning: 'Avviso',
+      error: 'Errore',
+      info: 'Informazione',
+      note: 'Nota',
+    },
     avatar: {
       label: 'Avatar',
       labelWithStatus: '{label}, {status}',
@@ -219,9 +402,23 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       busy: 'occupato',
       away: 'assente',
     },
+    avatarGroup: {
+      more: 'Altri {count}',
+    },
     badge: {
       remove: 'Rimuovi {label}',
       removeUnlabeled: 'Rimuovi',
+    },
+    calendar: {
+      previousMonth: 'Mese precedente',
+      nextMonth: 'Mese successivo',
+      previousYear: 'Anno precedente',
+      nextYear: 'Anno successivo',
+      previousYears: 'Anni precedenti',
+      nextYears: 'Anni successivi',
+      chooseMonth: '{title}, scegli il mese',
+      chooseYear: "{title}, scegli l'anno",
+      week: 'Settimana',
     },
     card: {
       newTab: '(si apre in una nuova scheda)',
@@ -235,6 +432,21 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       trendDown: 'In calo',
       trendNeutral: 'Invariato',
     },
+    combobox: {
+      clear: 'Cancella',
+      toggle: 'Mostra opzioni',
+      loading: 'Caricamento opzioni…',
+      results: 'Opzioni trovate: {count}',
+      noResults: 'Nessuna opzione trovata',
+    },
+    datePicker: {
+      choose: 'Scegli la data',
+      chooseRange: 'Scegli le date',
+      change: 'Cambia la data, {date}',
+      changeRange: 'Cambia le date, da {start} a {end}',
+      clear: 'Cancella',
+      format: 'gg/mm/aaaa',
+    },
     email: {
       send: 'Invia email a {email}',
       sendLabeled: '{label}, invia email a {email}',
@@ -244,6 +456,26 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Caricamento contenuto in corso',
       unavailable: 'Impossibile caricare questo contenuto.',
       open: 'Apri in una nuova scheda',
+    },
+    fileUpload: {
+      dropMultiple: 'Trascina qui i file',
+      dropSingle: 'Trascina qui un file',
+      dropping: 'Rilascia per aggiungere i file',
+      or: 'oppure',
+      chooseMultiple: 'Scegli i file',
+      chooseSingle: 'Scegli un file',
+      list: 'File scelti',
+      remove: 'Rimuovi {name}',
+      progress: 'Caricamento di {name}',
+      done: 'Caricato',
+      failed: 'Caricamento non riuscito',
+      added: '{count} file aggiunti',
+      addedOne: 'File aggiunto: {name}',
+      removedOne: 'File rimosso: {name}',
+      rejectedType: '{name}: questo tipo di file non è accettato.',
+      rejectedSize: '{name}: il file supera {size}.',
+      rejectedCount: '{name}: puoi aggiungere al massimo {count} file.',
+      rejectedSingle: '{name}: puoi aggiungere un solo file.',
     },
     filter: {
       label: 'Filtri',
@@ -271,6 +503,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       close: 'Chiudi',
       cancel: 'Annulla',
     },
+    numberInput: {
+      increase: 'Aumenta',
+      decrease: 'Diminuisci',
+    },
+    otp: {
+      label: 'Codice di verifica',
+      digits: 'Codice di {length} cifre',
+      characters: 'Codice di {length} caratteri',
+    },
     pagination: {
       label: 'Navigazione pagine',
       rows: 'Righe',
@@ -285,6 +526,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       of: 'di',
       noResults: 'Nessun risultato',
     },
+    popover: {
+      label: 'Dettagli',
+      close: 'Chiudi',
+    },
     profilePanel: {
       label: "Menu dell'account",
       trigger: "{name}, menu dell'account",
@@ -294,6 +539,17 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       addAccount: 'Aggiungi account',
       settings: 'Impostazioni profilo',
       logout: 'Esci',
+    },
+    progress: {
+      label: 'Avanzamento',
+    },
+    rating: {
+      label: 'Valutazione',
+      star: '{value} stella',
+      stars: '{value} stelle',
+      outOf: '{value} su {max}',
+      rated: 'Valutazione: {value} su {max}',
+      notRated: 'Nessuna valutazione',
     },
     select: {
       placeholder: "Seleziona un'opzione",
@@ -307,8 +563,24 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     skeleton: {
       label: 'Caricamento contenuto in corso',
     },
+    slider: {
+      start: 'Minimo',
+      end: 'Massimo',
+    },
+    spinner: {
+      label: 'Caricamento in corso',
+    },
     tabs: {
       label: 'Navigazione tab',
+    },
+    tagInput: {
+      remove: 'Rimuovi {tag}',
+      clear: 'Rimuovi tutti i tag',
+      added: 'Tag aggiunto: {tag}',
+      removed: 'Tag rimosso: {tag}',
+      duplicate: 'Tag già presente: {tag}',
+      limit: 'Puoi aggiungere al massimo {max} tag',
+      count: '{count} tag su {max}',
     },
     toast: {
       label: 'Notifiche',

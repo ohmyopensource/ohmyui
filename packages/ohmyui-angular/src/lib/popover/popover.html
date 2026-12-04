@@ -1,0 +1,46 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file popover.html
+  @description Template of PopoverComponent: a dialog in the top layer with
+  the title, the close button and the content.
+-->
+
+<div
+  #panel
+  class="ohmyui-popover"
+  [ngClass]="classes"
+  popover="manual"
+  role="dialog"
+  tabindex="-1"
+  [id]="panelId"
+  [attr.aria-labelledby]="title ? titleId : null"
+  [attr.aria-label]="accessibleName"
+  (keydown)="onKeydown($event)"
+  (focusout)="onFocusout($event)"
+>
+  @if (title || closable) {
+  <div class="ohmyui-popover__header">
+    <p class="ohmyui-popover__title" [id]="titleId">{{ title }}</p>
+    @if (closable) {
+    <button
+      type="button"
+      class="ohmyui-popover__close"
+      [attr.aria-label]="closeText"
+      (click)="close(true)"
+    >
+      <svg [lucideIcon]="closeIcon" aria-hidden="true"></svg>
+    </button>
+    }
+  </div>
+  }
+  <div class="ohmyui-popover__body"><ng-content /></div>
+</div>

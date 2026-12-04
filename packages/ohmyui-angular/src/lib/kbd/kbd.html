@@ -1,0 +1,29 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file kbd.html
+  @description Template of KbdComponent: a `kbd` element with one key cap for
+  each key, and the separator before every key of a combination but the
+  first.
+-->
+
+<kbd class="ohmyui-kbd" [ngClass]="classes">
+  @for (key of keys; track $index; let first = $first) {
+  <span class="ohmyui-kbd__item">
+    @if (!first) {
+    <span class="ohmyui-kbd__separator">{{ separator }}</span>
+    }
+    <kbd class="ohmyui-kbd__key">{{ key }}</kbd>
+  </span>
+  } @empty {
+  <kbd class="ohmyui-kbd__key"><ng-content /></kbd>
+  }
+</kbd>

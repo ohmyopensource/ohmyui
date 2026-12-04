@@ -1,0 +1,120 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file avatar-group.css
+ * @description Styles of AvatarGroupComponent (`ohmyui-avatar-group`): the
+ * overlapping avatars with a ring of the surface color, the "+N" counter, the
+ * six sizes and the three shapes.
+ */
+
+/* Host */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  --ohmyui-avatar-group-ring: var(--ohmyui-color-surface-default);
+  --ohmyui-avatar-group-ring-width: var(--ohmyui-border-width-sm);
+  --ohmyui-avatar-group-overlap: 0.25;
+  --ohmyui-avatar-group-more-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-avatar-group-more-color: var(--ohmyui-color-text-default);
+  --ohmyui-avatar-group-box-xs: var(--ohmyui-spacing-6);
+  --ohmyui-avatar-group-box-sm: var(--ohmyui-spacing-8);
+  --ohmyui-avatar-group-box-md: var(--ohmyui-spacing-10);
+  --ohmyui-avatar-group-box-lg: 52px;
+  --ohmyui-avatar-group-box-xl: 68px;
+  --ohmyui-avatar-group-box-2xl: 88px;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-avatar-group-more-bg: var(--ohmyui-color-neutral-300);
+}
+
+/* Base */
+.ohmyui-avatar-group {
+  --ohmyui-avatar-group-box: var(--ohmyui-avatar-group-box-md);
+  --ohmyui-avatar-group-radius: var(--ohmyui-radius-full);
+  --ohmyui-avatar-group-font-size: var(--ohmyui-font-size-sm);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Item */
+.ohmyui-avatar-group__item {
+  display: inline-flex;
+  border-radius: var(--ohmyui-avatar-group-radius);
+  box-shadow: 0 0 0 var(--ohmyui-avatar-group-ring-width)
+    var(--ohmyui-avatar-group-ring);
+}
+.ohmyui-avatar-group__item + .ohmyui-avatar-group__item {
+  margin-inline-start: calc(
+    var(--ohmyui-avatar-group-box) * var(--ohmyui-avatar-group-overlap) * -1
+  );
+}
+
+/* Counter */
+.ohmyui-avatar-group__more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-avatar-group-box);
+  height: var(--ohmyui-avatar-group-box);
+  border-radius: var(--ohmyui-avatar-group-radius);
+  background: var(--ohmyui-avatar-group-more-bg);
+  color: var(--ohmyui-avatar-group-more-color);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-avatar-group-font-size);
+  font-weight: var(--ohmyui-font-weight-bold);
+  line-height: var(--ohmyui-font-line-height-none);
+}
+
+/* Counter label */
+.ohmyui-avatar-group__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sizes */
+.ohmyui-avatar-group--xs {
+  --ohmyui-avatar-group-box: var(--ohmyui-avatar-group-box-xs);
+  --ohmyui-avatar-group-font-size: var(--ohmyui-font-size-2xs);
+}
+.ohmyui-avatar-group--sm {
+  --ohmyui-avatar-group-box: var(--ohmyui-avatar-group-box-sm);
+  --ohmyui-avatar-group-font-size: var(--ohmyui-font-size-2xs);
+}
+.ohmyui-avatar-group--lg {
+  --ohmyui-avatar-group-box: var(--ohmyui-avatar-group-box-lg);
+  --ohmyui-avatar-group-font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-avatar-group--xl {
+  --ohmyui-avatar-group-box: var(--ohmyui-avatar-group-box-xl);
+  --ohmyui-avatar-group-font-size: var(--ohmyui-font-size-lg);
+}
+.ohmyui-avatar-group--2xl {
+  --ohmyui-avatar-group-box: var(--ohmyui-avatar-group-box-2xl);
+  --ohmyui-avatar-group-font-size: var(--ohmyui-font-size-xl);
+}
+
+/* Shapes */
+.ohmyui-avatar-group--rounded {
+  --ohmyui-avatar-group-radius: var(--ohmyui-radius-md);
+}
+.ohmyui-avatar-group--square {
+  --ohmyui-avatar-group-radius: var(--ohmyui-radius-sm);
+}

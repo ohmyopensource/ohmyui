@@ -33,7 +33,7 @@ import {
   LucideIconData,
   LucideInfo,
   LucideMessageSquare,
-  LucideTriangleAlert,
+  LucideTriangleExclamationPoint,
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
@@ -48,7 +48,7 @@ const SWIPE_FADE_DISTANCE = 150;
 const VARIANT_ICONS: Record<ToastVariant, LucideIconData> = {
   success: LucideCircleCheck.icon,
   error: LucideCircleX.icon,
-  warning: LucideTriangleAlert.icon,
+  warning: LucideTriangleExclamationPoint.icon,
   info: LucideInfo.icon,
   neutral: LucideMessageSquare.icon,
 };
