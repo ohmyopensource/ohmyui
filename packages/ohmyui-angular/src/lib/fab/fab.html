@@ -1,0 +1,34 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file fab.html
+  @description Template of FabComponent: the native button with its icon and
+  its label, hidden on screen when the button is round.
+-->
+
+<button
+  #button
+  class="ohmyui-fab"
+  [type]="type"
+  [ngClass]="classes"
+  [disabled]="disabled"
+  [attr.aria-expanded]="ariaExpanded"
+  [attr.aria-controls]="ariaControls || null"
+  [attr.aria-haspopup]="ariaHaspopup"
+  (click)="onClick($event)"
+>
+  @if (icon) {
+  <span class="ohmyui-fab__icon" aria-hidden="true">
+    <svg [lucideIcon]="icon"></svg>
+  </span>
+  }
+  <span class="ohmyui-fab__label">{{ label }}</span>
+</button>

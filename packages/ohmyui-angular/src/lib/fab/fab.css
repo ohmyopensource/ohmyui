@@ -1,0 +1,266 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file fab.css
+ * @description Styles of FabComponent (`ohmyui-fab`): the round or extended
+ * button in the gradient of its color, with its colored shadow, the lift on
+ * hover and the press, the four corners of the viewport, eight colors and
+ * three sizes.
+ */
+
+/* Host */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  --ohmyui-fab-offset: var(--ohmyui-spacing-6);
+  --ohmyui-fab-border-width: 1.5px;
+  --ohmyui-fab-shadow-geometry: 0 4px 14px;
+  --ohmyui-fab-shadow-geometry-hover: 0 8px 24px;
+  --ohmyui-fab-focus-ring-width: 3px;
+  --ohmyui-fab-hover-transform: translateY(
+    calc(-1 * var(--ohmyui-spacing-0-5))
+  );
+  --ohmyui-fab-active-transform: scale(0.96);
+  --ohmyui-fab-duration: var(--ohmyui-transition-duration-normal);
+  --ohmyui-fab-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Placements */
+:host([data-placement='bottom-end']),
+:host([data-placement='bottom-start']),
+:host([data-placement='top-end']),
+:host([data-placement='top-start']) {
+  position: fixed;
+  z-index: var(--ohmyui-z-sticky);
+  --ohmyui-fab-inline-offset: calc(
+    var(--ohmyui-fab-offset) +
+      max(env(safe-area-inset-left), env(safe-area-inset-right))
+  );
+}
+:host([data-placement='bottom-end']),
+:host([data-placement='bottom-start']) {
+  bottom: calc(var(--ohmyui-fab-offset) + env(safe-area-inset-bottom));
+}
+:host([data-placement='top-end']),
+:host([data-placement='top-start']) {
+  top: calc(var(--ohmyui-fab-offset) + env(safe-area-inset-top));
+}
+:host([data-placement='bottom-end']),
+:host([data-placement='top-end']) {
+  inset-inline-end: var(--ohmyui-fab-inline-offset);
+}
+:host([data-placement='bottom-start']),
+:host([data-placement='top-start']) {
+  inset-inline-start: var(--ohmyui-fab-inline-offset);
+}
+
+/* Base */
+.ohmyui-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  min-width: var(--ohmyui-fab-size);
+  height: var(--ohmyui-fab-size);
+  margin: 0;
+  padding: 0;
+  border: var(--ohmyui-fab-border-width) solid var(--ohmyui-fab-border);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-fab-bg);
+  color: var(--ohmyui-fab-text);
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-fab-font-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-none);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--ohmyui-fab-shadow-geometry) var(--ohmyui-fab-shadow);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--ohmyui-fab-duration) var(--ohmyui-fab-easing),
+    box-shadow var(--ohmyui-fab-duration) var(--ohmyui-fab-easing),
+    filter var(--ohmyui-fab-duration) var(--ohmyui-fab-easing);
+}
+
+/* Icon */
+.ohmyui-fab__icon {
+  display: inline-flex;
+  flex: none;
+}
+.ohmyui-fab__icon svg {
+  width: var(--ohmyui-fab-icon-size);
+  height: var(--ohmyui-fab-icon-size);
+}
+
+/* Label */
+.ohmyui-fab__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Extended */
+.ohmyui-fab--extended {
+  padding-inline: 1.15em 1.35em;
+}
+.ohmyui-fab--extended .ohmyui-fab__label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+}
+
+/* Sizes */
+.ohmyui-fab--sm {
+  --ohmyui-fab-size: var(--ohmyui-spacing-10);
+  --ohmyui-fab-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-fab-font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-fab--md {
+  --ohmyui-fab-size: var(--ohmyui-spacing-14);
+  --ohmyui-fab-icon-size: var(--ohmyui-spacing-6);
+  --ohmyui-fab-font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-fab--lg {
+  --ohmyui-fab-size: var(--ohmyui-spacing-16);
+  --ohmyui-fab-icon-size: var(--ohmyui-spacing-7);
+  --ohmyui-fab-font-size: var(--ohmyui-font-size-lg);
+}
+
+/* Variants */
+.ohmyui-fab--primary {
+  --ohmyui-fab-bg: linear-gradient(
+    135deg,
+    var(--ohmyui-color-primary-light),
+    var(--ohmyui-color-primary-dark)
+  );
+  --ohmyui-fab-border: transparent;
+  --ohmyui-fab-text: var(--ohmyui-color-primary-text);
+  --ohmyui-fab-shadow: var(--ohmyui-color-primary-shadow);
+  --ohmyui-fab-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-fab--secondary {
+  --ohmyui-fab-bg: linear-gradient(
+    135deg,
+    var(--ohmyui-color-secondary-light),
+    var(--ohmyui-color-secondary-dark)
+  );
+  --ohmyui-fab-border: transparent;
+  --ohmyui-fab-text: var(--ohmyui-color-secondary-text);
+  --ohmyui-fab-shadow: var(--ohmyui-color-secondary-shadow);
+  --ohmyui-fab-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-fab--tertiary {
+  --ohmyui-fab-bg: linear-gradient(
+    135deg,
+    var(--ohmyui-color-tertiary-light),
+    var(--ohmyui-color-tertiary-dark)
+  );
+  --ohmyui-fab-border: transparent;
+  --ohmyui-fab-text: var(--ohmyui-color-tertiary-text);
+  --ohmyui-fab-shadow: var(--ohmyui-color-tertiary-shadow);
+  --ohmyui-fab-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-fab--success {
+  --ohmyui-fab-bg: linear-gradient(
+    135deg,
+    var(--ohmyui-color-success-light),
+    var(--ohmyui-color-success-dark)
+  );
+  --ohmyui-fab-border: transparent;
+  --ohmyui-fab-text: var(--ohmyui-color-success-text);
+  --ohmyui-fab-shadow: var(--ohmyui-color-success-shadow);
+  --ohmyui-fab-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-fab--warning {
+  --ohmyui-fab-bg: linear-gradient(
+    135deg,
+    var(--ohmyui-color-warning-light),
+    var(--ohmyui-color-warning-dark)
+  );
+  --ohmyui-fab-border: transparent;
+  --ohmyui-fab-text: var(--ohmyui-color-warning-text);
+  --ohmyui-fab-shadow: var(--ohmyui-color-warning-shadow);
+  --ohmyui-fab-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-fab--error {
+  --ohmyui-fab-bg: linear-gradient(
+    135deg,
+    var(--ohmyui-color-error-light),
+    var(--ohmyui-color-error-dark)
+  );
+  --ohmyui-fab-border: transparent;
+  --ohmyui-fab-text: var(--ohmyui-color-error-text);
+  --ohmyui-fab-shadow: var(--ohmyui-color-error-shadow);
+  --ohmyui-fab-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-fab--info {
+  --ohmyui-fab-bg: linear-gradient(
+    135deg,
+    var(--ohmyui-color-info-light),
+    var(--ohmyui-color-info-dark)
+  );
+  --ohmyui-fab-border: transparent;
+  --ohmyui-fab-text: var(--ohmyui-color-info-text);
+  --ohmyui-fab-shadow: var(--ohmyui-color-info-shadow);
+  --ohmyui-fab-focus-color: var(--ohmyui-color-info-focus);
+}
+.ohmyui-fab--neutral {
+  --ohmyui-fab-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-fab-border: var(--ohmyui-color-border-control);
+  --ohmyui-fab-text: var(--ohmyui-color-text-default);
+  --ohmyui-fab-shadow: var(--ohmyui-color-ghost-shadow);
+  --ohmyui-fab-focus-color: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+.ohmyui-fab:hover:not(:disabled) {
+  transform: var(--ohmyui-fab-hover-transform);
+  box-shadow: var(--ohmyui-fab-shadow-geometry-hover) var(--ohmyui-fab-shadow);
+}
+.ohmyui-fab:active:not(:disabled) {
+  transform: var(--ohmyui-fab-active-transform);
+}
+.ohmyui-fab:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 var(--ohmyui-fab-focus-ring-width) var(--ohmyui-fab-focus-color),
+    var(--ohmyui-fab-shadow-geometry) var(--ohmyui-fab-shadow);
+}
+.ohmyui-fab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Touch devices */
+@media (hover: none) {
+  :host {
+    --ohmyui-fab-hover-transform: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-fab-hover-transform: none;
+    --ohmyui-fab-active-transform: none;
+  }
+}

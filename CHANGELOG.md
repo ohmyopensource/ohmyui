@@ -59,6 +59,14 @@ number.
   its labels shows only the circles, with the active step under them. Eight
   colors and four sizes; `previous()`, `next()`, `goTo()`, `finish()` and
   `reset()` serve buttons placed by the page.
+- FloatingActionButton (`ohmyui-fab`): the main action of a page, as a
+  round button with an icon or, with `extended`, a pill with the icon and the
+  label, in the gradient of its color with a colored shadow, lifting on
+  hover. The label is always the accessible name, hidden on screen when the
+  button is round. In the flow of the page or, with `placement`, fixed to a
+  corner of the viewport, away from the safe areas of the screen;
+  `ariaExpanded`, `ariaControls` and `ariaHaspopup` describe a menu or a
+  dialog that it opens. Eight colors and three sizes.
 
 ### Changed
 
