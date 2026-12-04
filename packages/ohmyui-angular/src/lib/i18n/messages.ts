@@ -178,6 +178,7 @@ export interface OhmyuiMessages {
     limit: string;
     count: string;
   };
+  timeline: { label: string; done: string; current: string; upcoming: string };
   toast: {
     label: string;
     close: string;
@@ -406,6 +407,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       limit: 'You can add up to {max} tags',
       count: '{count} of {max} tags',
     },
+    timeline: {
+      label: 'Timeline',
+      done: 'Completed',
+      current: 'In progress',
+      upcoming: 'Upcoming',
+    },
     toast: {
       label: 'Notifications',
       close: 'Dismiss notification',
@@ -630,6 +637,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       duplicate: 'Tag già presente: {tag}',
       limit: 'Puoi aggiungere al massimo {max} tag',
       count: '{count} tag su {max}',
+    },
+    timeline: {
+      label: 'Cronologia',
+      done: 'Completato',
+      current: 'In corso',
+      upcoming: 'Da fare',
     },
     toast: {
       label: 'Notifiche',

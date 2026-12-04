@@ -82,6 +82,16 @@ number.
   colored tile, a title as a heading of `headingLevel`, a description,
   projected content and actions (`ohmyuiEmptyStateActions`), plain or inside
   a dashed border. Eight colors and three sizes.
+- Timeline (`ohmyui-timeline`): events in order along a line, as an ordered
+  list, each with a dot or an icon, a title, a date in a `time` element
+  written in the language of the page, and a text or the content of
+  `itemTemplate`. Events with a `status` show a process: done events fill
+  their marker and the line after them, the event in progress is the current
+  one (`aria-current="step"`) and pulses, the upcoming ones are outlined,
+  and screen readers read the state. Vertical, with the events after the
+  line or on both sides of it in turn (one side when narrow), or horizontal,
+  scrolling with the keyboard when the events do not fit. Eight colors, also
+  for a single event, and three sizes.
 
 ### Changed
 

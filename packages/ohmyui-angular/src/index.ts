@@ -73,6 +73,7 @@ export * from './lib/switch/switch';
 export * from './lib/tabs/tabs';
 export * from './lib/tag-input/tag-input';
 export * from './lib/text/text';
+export * from './lib/timeline/timeline';
 export * from './lib/toast/toast';
 export * from './lib/toast/toast-container';
 export * from './lib/toast/toast-item';

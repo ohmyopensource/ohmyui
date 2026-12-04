@@ -213,6 +213,12 @@
     "limit": "Puoi aggiungere al massimo {max} tag",
     "count": "{count} tag su {max}"
   },
+  "timeline": {
+    "label": "Cronologia",
+    "done": "Completato",
+    "current": "In corso",
+    "upcoming": "Da fare"
+  },
   "toast": {
     "label": "Notifiche",
     "close": "Chiudi notifica",

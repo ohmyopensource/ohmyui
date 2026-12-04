@@ -213,6 +213,12 @@
     "limit": "You can add up to {max} tags",
     "count": "{count} of {max} tags"
   },
+  "timeline": {
+    "label": "Timeline",
+    "done": "Completed",
+    "current": "In progress",
+    "upcoming": "Upcoming"
+  },
   "toast": {
     "label": "Notifications",
     "close": "Dismiss notification",
