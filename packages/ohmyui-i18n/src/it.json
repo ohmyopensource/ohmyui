@@ -187,6 +187,17 @@
   "spinner": {
     "label": "Caricamento in corso"
   },
+  "stepper": {
+    "label": "Passaggi",
+    "step": "Passaggio {index} di {total}",
+    "panel": "Passaggio {index} di {total}: {label}",
+    "completed": "Completato",
+    "error": "Errore",
+    "optional": "Facoltativo",
+    "back": "Indietro",
+    "next": "Avanti",
+    "finish": "Concludi"
+  },
   "tabs": {
     "label": "Navigazione tab"
   },

@@ -1,0 +1,144 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file stepper.html
+  @description Template of StepperComponent: the ordered list of the steps,
+  each a button or text with its circle, label and state and the line to the
+  next step, the active step under the circles when only they fit, and the
+  content of the steps with the buttons to go back and forward.
+-->
+
+<div class="ohmyui-stepper" [ngClass]="classes">
+  <ol class="ohmyui-stepper__list" [attr.aria-label]="listLabel">
+    @for (entry of entries; track entry.index) {
+    <li class="ohmyui-stepper__item" [ngClass]="itemClasses(entry)">
+      @if (entry.reachable && !entry.current) {
+      <!-- Step that opens from its header -->
+      <button
+        type="button"
+        class="ohmyui-stepper__header ohmyui-stepper__header--link"
+        (click)="goTo(entry.index)"
+      >
+        <ng-container
+          *ngTemplateOutlet="header; context: { $implicit: entry }"
+        />
+      </button>
+      } @else {
+      <!-- Active step, or a step that does not open yet -->
+      <span
+        class="ohmyui-stepper__header"
+        [attr.aria-current]="entry.current ? 'step' : null"
+      >
+        <ng-container
+          *ngTemplateOutlet="header; context: { $implicit: entry }"
+        />
+      </span>
+      }
+      <span
+        class="ohmyui-stepper__connector"
+        [class.ohmyui-stepper__connector--done]="entry.completed"
+        aria-hidden="true"
+      ></span>
+      @if (vertical) {
+      <!-- Content under the step -->
+      <div
+        class="ohmyui-stepper__collapse"
+        [attr.inert]="entry.current ? null : ''"
+      >
+        <div class="ohmyui-stepper__clip">
+          <ng-container
+            *ngTemplateOutlet="panel; context: { $implicit: entry }"
+          />
+        </div>
+      </div>
+      }
+    </li>
+    }
+  </ol>
+
+  @if (!vertical) {
+  <!-- Active step when only the circles fit -->
+  <div class="ohmyui-stepper__summary" aria-hidden="true">
+    <span class="ohmyui-stepper__summary-count">{{ summaryText }}</span>
+    <span class="ohmyui-stepper__summary-label">{{ currentLabel }}</span>
+  </div>
+
+  <!-- Content below the steps -->
+  <div class="ohmyui-stepper__panels">
+    @for (entry of entries; track entry.index) {
+    <ng-container *ngTemplateOutlet="panel; context: { $implicit: entry }" />
+    }
+  </div>
+  }
+</div>
+
+<!-- Circle, label and state of a step -->
+<ng-template #header let-entry>
+  <span class="ohmyui-stepper__indicator" aria-hidden="true">
+    @if (entry.error) {
+    <svg [lucideIcon]="errorIcon"></svg>
+    } @else if (entry.completed && !entry.current) {
+    <svg [lucideIcon]="completedIcon"></svg>
+    } @else if (entry.step.icon) {
+    <svg [lucideIcon]="entry.step.icon"></svg>
+    } @else {
+    <span class="ohmyui-stepper__number">{{ entry.index + 1 }}</span>
+    }
+  </span>
+  <span class="ohmyui-stepper__text">
+    <span class="ohmyui-stepper__label">{{ entry.step.label }}</span>
+    @if (entry.step.optional) {
+    <span class="ohmyui-stepper__note">{{ messages.optional }}</span>
+    }
+    <span class="ohmyui-stepper__status">{{ statusText(entry) }}</span>
+    @if (entry.step.errorMessage) {
+    <span class="ohmyui-stepper__error">{{ entry.step.errorMessage }}</span>
+    } @else if (entry.step.description) {
+    <span class="ohmyui-stepper__note">{{ entry.step.description }}</span>
+    }
+  </span>
+</ng-template>
+
+<!-- Content of a step, with the buttons on the active one -->
+<ng-template #panel let-entry>
+  <div
+    class="ohmyui-stepper__panel"
+    role="group"
+    tabindex="-1"
+    [id]="panelId(entry.index)"
+    [attr.aria-label]="panelLabel(entry)"
+    [hidden]="!vertical && !entry.current"
+  >
+    <ng-container [ngTemplateOutlet]="entry.step.content" />
+    @if (showNavigation && entry.current) {
+    <div class="ohmyui-stepper__footer">
+      @if (entry.index > 0) {
+      <span class="ohmyui-stepper__action">
+        <ohmyui-button
+          variant="ghost"
+          [size]="size"
+          [label]="backText"
+          (clicked)="previous()"
+        />
+      </span>
+      }
+      <span class="ohmyui-stepper__action ohmyui-stepper__action--forward">
+        <ohmyui-button
+          [variant]="buttonVariant"
+          [size]="size"
+          [label]="forwardText"
+          (clicked)="forward()"
+        />
+      </span>
+    </div>
+    }
+  </div>
+</ng-template>

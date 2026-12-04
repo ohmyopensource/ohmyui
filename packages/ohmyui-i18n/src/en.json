@@ -187,6 +187,17 @@
   "spinner": {
     "label": "Loading"
   },
+  "stepper": {
+    "label": "Steps",
+    "step": "Step {index} of {total}",
+    "panel": "Step {index} of {total}: {label}",
+    "completed": "Completed",
+    "error": "Error",
+    "optional": "Optional",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish"
+  },
   "tabs": {
     "label": "Tabs"
   },

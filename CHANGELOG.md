@@ -43,6 +43,22 @@ number.
   it. `[ohmyuiContextMenuData]` and `[ohmyuiMenuTriggerData]` give the menu a
   value, such as the row of a list, that `selected` returns in `context`;
   `openAt()` opens a DropdownMenu at a point of the viewport.
+- Stepper (`ohmyui-stepper`) and its steps (`ohmyui-step`): a process split
+  into steps, such as a wizard. The steps are an ordered list, each with a
+  circle that shows its number or an icon, a check when it is completed and
+  a cross when it has an error, its label, an optional description, the
+  "Optional" text and an error message. The active step is marked as the
+  current one (`aria-current="step"`); the others open from their header.
+  The content of the active step shows below the list, or under the step in
+  a vertical stepper, and ends with the buttons to go back, forward and
+  finish; after a move made by the user, the focus goes to the new content.
+  The content of a step stays, with the values of its forms, when the user
+  moves to another one. A linear stepper opens a step only when the steps
+  before it are completed, and emits `blocked` with the step that stops it.
+  Labels beside or below the circles; a horizontal stepper without room for
+  its labels shows only the circles, with the active step under them. Eight
+  colors and four sizes; `previous()`, `next()`, `goTo()`, `finish()` and
+  `reset()` serve buttons placed by the page.
 
 ### Changed
 

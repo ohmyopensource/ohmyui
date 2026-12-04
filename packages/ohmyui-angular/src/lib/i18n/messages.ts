@@ -156,6 +156,17 @@ export interface OhmyuiMessages {
   skeleton: { label: string };
   slider: { start: string; end: string };
   spinner: { label: string };
+  stepper: {
+    label: string;
+    step: string;
+    panel: string;
+    completed: string;
+    error: string;
+    optional: string;
+    back: string;
+    next: string;
+    finish: string;
+  };
   tabs: { label: string };
   tagInput: {
     remove: string;
@@ -368,6 +379,17 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     spinner: {
       label: 'Loading',
     },
+    stepper: {
+      label: 'Steps',
+      step: 'Step {index} of {total}',
+      panel: 'Step {index} of {total}: {label}',
+      completed: 'Completed',
+      error: 'Error',
+      optional: 'Optional',
+      back: 'Back',
+      next: 'Next',
+      finish: 'Finish',
+    },
     tabs: {
       label: 'Tabs',
     },
@@ -578,6 +600,17 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     spinner: {
       label: 'Caricamento in corso',
+    },
+    stepper: {
+      label: 'Passaggi',
+      step: 'Passaggio {index} di {total}',
+      panel: 'Passaggio {index} di {total}: {label}',
+      completed: 'Completato',
+      error: 'Errore',
+      optional: 'Facoltativo',
+      back: 'Indietro',
+      next: 'Avanti',
+      finish: 'Concludi',
     },
     tabs: {
       label: 'Navigazione tab',

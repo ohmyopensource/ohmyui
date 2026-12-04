@@ -64,6 +64,8 @@ export * from './lib/skeleton/skeleton-list-item';
 export * from './lib/skeleton/skeleton-stat';
 export * from './lib/slider/slider';
 export * from './lib/spinner/spinner';
+export * from './lib/stepper/step';
+export * from './lib/stepper/stepper';
 export * from './lib/switch/switch';
 export * from './lib/tabs/tabs';
 export * from './lib/tag-input/tag-input';
