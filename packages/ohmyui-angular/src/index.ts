@@ -64,6 +64,7 @@ export * from './lib/skeleton/skeleton-if';
 export * from './lib/skeleton/skeleton-list-item';
 export * from './lib/skeleton/skeleton-stat';
 export * from './lib/slider/slider';
+export * from './lib/speed-dial/speed-dial';
 export * from './lib/spinner/spinner';
 export * from './lib/stepper/step';
 export * from './lib/stepper/stepper';

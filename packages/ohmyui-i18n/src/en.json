@@ -184,6 +184,9 @@
     "start": "Minimum",
     "end": "Maximum"
   },
+  "speedDial": {
+    "label": "Actions"
+  },
   "spinner": {
     "label": "Loading"
   },

@@ -67,6 +67,16 @@ number.
   corner of the viewport, away from the safe areas of the screen;
   `ariaExpanded`, `ariaControls` and `ariaHaspopup` describe a menu or a
   dialog that it opens. Eight colors and three sizes.
+- SpeedDial (`ohmyui-speed-dial`): a floating action button that opens a
+  few related actions, each with a round icon and a label, up, down or
+  toward the start or the end of the line, one after the other. It follows
+  the WAI-ARIA menu button pattern: Enter, Space or the arrow key that points
+  away from the button open it on the first action, the arrow keys move
+  along the actions and skip the disabled ones, Escape gives the focus back
+  to the button; a click outside, Tab and the chosen action close it. The
+  labels show beside the actions, toward the middle of the viewport, or on
+  hover and focus. `[(expanded)]` and `selected`; eight colors and three
+  sizes, in the flow of the page or fixed to a corner.
 
 ### Changed
 

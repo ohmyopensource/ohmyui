@@ -155,6 +155,7 @@ export interface OhmyuiMessages {
   };
   skeleton: { label: string };
   slider: { start: string; end: string };
+  speedDial: { label: string };
   spinner: { label: string };
   stepper: {
     label: string;
@@ -375,6 +376,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     slider: {
       start: 'Minimum',
       end: 'Maximum',
+    },
+    speedDial: {
+      label: 'Actions',
     },
     spinner: {
       label: 'Loading',
@@ -597,6 +601,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     slider: {
       start: 'Minimo',
       end: 'Massimo',
+    },
+    speedDial: {
+      label: 'Azioni',
     },
     spinner: {
       label: 'Caricamento in corso',
