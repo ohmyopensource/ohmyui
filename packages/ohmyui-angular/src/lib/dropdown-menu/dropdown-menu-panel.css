@@ -1,0 +1,317 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file dropdown-menu-panel.css
+ * @description Styles of DropdownMenuPanelComponent
+ * (`ohmyui-dropdown-menu-panel`): the menu in the top layer, which fades and
+ * grows in from the side of its anchor, the group labels, the separators and
+ * the items with their icon or check mark, label, shortcut and submenu
+ * arrow, the highlighted item tinted with the color, the destructive and
+ * disabled items, in eight colors and four sizes.
+ */
+
+/* Host */
+:host {
+  display: contents;
+  --ohmyui-dropdown-menu-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-dropdown-menu-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-dropdown-menu-shadow: var(--ohmyui-shadow-md);
+  --ohmyui-dropdown-menu-text: var(--ohmyui-color-neutral-700);
+  --ohmyui-dropdown-menu-muted: var(--ohmyui-color-text-subtle);
+  --ohmyui-dropdown-menu-separator: var(--ohmyui-color-border-default);
+  --ohmyui-dropdown-menu-danger: var(--ohmyui-color-error-strong);
+  --ohmyui-dropdown-menu-min-width: 12em;
+  --ohmyui-dropdown-menu-max-width: 22em;
+  --ohmyui-dropdown-menu-tint-mix: 22%;
+  /* Share of the light tone in the highlight: 0% in the dark theme. */
+  --ohmyui-dropdown-menu-light-share: 100%;
+  --ohmyui-dropdown-menu-focus-ring-width: 2px;
+  --ohmyui-dropdown-menu-disabled-opacity: 0.45;
+  --ohmyui-dropdown-menu-dot-size: 0.4em;
+  --ohmyui-dropdown-menu-arrow-flip: 1;
+  --ohmyui-dropdown-menu-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-dropdown-menu-enter-scale: 0.96;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-dropdown-menu-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-dropdown-menu-border: var(--ohmyui-color-neutral-300);
+  --ohmyui-dropdown-menu-light-share: 0%;
+}
+
+/* Base */
+.ohmyui-menu {
+  --ohmyui-dropdown-menu-lead-display: none;
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  min-width: var(--ohmyui-dropdown-menu-min-width);
+  max-width: min(
+    var(--ohmyui-dropdown-menu-max-width),
+    calc(100vw - 2 * var(--ohmyui-spacing-2))
+  );
+  margin: 0;
+  padding: var(--ohmyui-spacing-1);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--ohmyui-border-width-xs) solid var(--ohmyui-dropdown-menu-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-dropdown-menu-bg);
+  color: var(--ohmyui-dropdown-menu-text);
+  box-shadow: var(--ohmyui-dropdown-menu-shadow);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-dropdown-menu-font-size);
+  line-height: var(--ohmyui-font-line-height-snug);
+  transform-origin: top left;
+}
+.ohmyui-menu:popover-open {
+  animation: ohmyui-menu-in var(--ohmyui-dropdown-menu-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+.ohmyui-menu:focus {
+  outline: none;
+}
+.ohmyui-menu:dir(rtl) {
+  --ohmyui-dropdown-menu-arrow-flip: -1;
+  transform-origin: top right;
+}
+
+/* Separator */
+.ohmyui-menu__separator {
+  height: var(--ohmyui-border-width-xs);
+  margin: var(--ohmyui-spacing-1) calc(-1 * var(--ohmyui-spacing-1));
+  background: var(--ohmyui-dropdown-menu-separator);
+}
+.ohmyui-menu__label[hidden] {
+  display: none;
+}
+
+/* Group label */
+.ohmyui-menu__label {
+  padding: 0.6em 0.75em 0.3em;
+  color: var(--ohmyui-dropdown-menu-muted);
+  font-size: 0.75em;
+  font-weight: var(--ohmyui-font-weight-bold);
+  letter-spacing: var(--ohmyui-font-letter-spacing-wider);
+  text-transform: uppercase;
+}
+
+/* Item */
+.ohmyui-menu__item {
+  --ohmyui-dropdown-menu-tint: color-mix(
+    in srgb,
+    var(--ohmyui-dropdown-menu-light) var(--ohmyui-dropdown-menu-light-share),
+    var(--ohmyui-dropdown-menu-dark)
+  );
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  box-sizing: border-box;
+  min-height: var(--ohmyui-control-target-min);
+  padding: 0.5em 0.75em;
+  border-radius: var(--ohmyui-radius-md);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color var(--ohmyui-dropdown-menu-duration)
+      var(--ohmyui-transition-easing-ease-in-out),
+    box-shadow var(--ohmyui-dropdown-menu-duration)
+      var(--ohmyui-transition-easing-ease-in-out);
+}
+.ohmyui-menu__lead {
+  display: var(--ohmyui-dropdown-menu-lead-display);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--ohmyui-dropdown-menu-muted);
+}
+.ohmyui-menu__lead svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ohmyui-menu__dot {
+  width: var(--ohmyui-dropdown-menu-dot-size);
+  height: var(--ohmyui-dropdown-menu-dot-size);
+  border-radius: var(--ohmyui-radius-full);
+  background: currentColor;
+}
+.ohmyui-menu__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ohmyui-menu__trail {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-inline-start: 1em;
+  color: var(--ohmyui-dropdown-menu-muted);
+}
+.ohmyui-menu__trail:empty {
+  display: none;
+}
+.ohmyui-menu__shortcut {
+  font-family: inherit;
+  font-size: 0.85em;
+  letter-spacing: var(--ohmyui-font-letter-spacing-wide);
+}
+.ohmyui-menu__arrow {
+  display: inline-flex;
+}
+.ohmyui-menu__arrow svg {
+  width: 1em;
+  height: 1em;
+  transform: scaleX(var(--ohmyui-dropdown-menu-arrow-flip));
+}
+
+/* Leading column: each menu sets it again, so a submenu does not inherit it */
+.ohmyui-menu--lead {
+  --ohmyui-dropdown-menu-lead-display: inline-flex;
+}
+
+/* Sides */
+.ohmyui-menu[data-side='top'] {
+  transform-origin: bottom left;
+}
+.ohmyui-menu[data-side='left'] {
+  transform-origin: top right;
+}
+
+/* Sizes */
+.ohmyui-menu--xs {
+  --ohmyui-dropdown-menu-font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-menu--sm {
+  --ohmyui-dropdown-menu-font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-menu--md {
+  --ohmyui-dropdown-menu-font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-menu--lg {
+  --ohmyui-dropdown-menu-font-size: var(--ohmyui-font-size-lg);
+}
+
+/* Variants */
+.ohmyui-menu--primary {
+  --ohmyui-dropdown-menu-light: var(--ohmyui-color-primary-light);
+  --ohmyui-dropdown-menu-dark: var(--ohmyui-color-primary-dark);
+  --ohmyui-dropdown-menu-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-dropdown-menu-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-menu--secondary {
+  --ohmyui-dropdown-menu-light: var(--ohmyui-color-secondary-light);
+  --ohmyui-dropdown-menu-dark: var(--ohmyui-color-secondary-dark);
+  --ohmyui-dropdown-menu-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-dropdown-menu-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-menu--tertiary {
+  --ohmyui-dropdown-menu-light: var(--ohmyui-color-tertiary-light);
+  --ohmyui-dropdown-menu-dark: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-dropdown-menu-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-dropdown-menu-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-menu--success {
+  --ohmyui-dropdown-menu-light: var(--ohmyui-color-success-light);
+  --ohmyui-dropdown-menu-dark: var(--ohmyui-color-success-dark);
+  --ohmyui-dropdown-menu-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-dropdown-menu-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-menu--warning {
+  --ohmyui-dropdown-menu-light: var(--ohmyui-color-warning-light);
+  --ohmyui-dropdown-menu-dark: var(--ohmyui-color-warning-dark);
+  --ohmyui-dropdown-menu-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-dropdown-menu-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-menu--error {
+  --ohmyui-dropdown-menu-light: var(--ohmyui-color-error-light);
+  --ohmyui-dropdown-menu-dark: var(--ohmyui-color-error-dark);
+  --ohmyui-dropdown-menu-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-dropdown-menu-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-menu--info {
+  --ohmyui-dropdown-menu-light: var(--ohmyui-color-info-light);
+  --ohmyui-dropdown-menu-dark: var(--ohmyui-color-info-dark);
+  --ohmyui-dropdown-menu-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-dropdown-menu-focus-color: var(--ohmyui-color-info-focus);
+}
+.ohmyui-menu--neutral {
+  --ohmyui-dropdown-menu-light: var(--ohmyui-color-neutral-300);
+  --ohmyui-dropdown-menu-dark: var(--ohmyui-color-neutral-300);
+  --ohmyui-dropdown-menu-accent: var(--ohmyui-color-text-default);
+  --ohmyui-dropdown-menu-focus-color: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+.ohmyui-menu__item:focus,
+.ohmyui-menu__item[aria-expanded='true'] {
+  background-color: color-mix(
+    in srgb,
+    var(--ohmyui-dropdown-menu-tint) var(--ohmyui-dropdown-menu-tint-mix),
+    var(--ohmyui-dropdown-menu-bg)
+  );
+  color: var(--ohmyui-color-text-default);
+}
+.ohmyui-menu__item:focus-visible {
+  box-shadow: inset 0 0 0 var(--ohmyui-dropdown-menu-focus-ring-width)
+    var(--ohmyui-dropdown-menu-focus-color);
+}
+.ohmyui-menu__item[aria-checked='true'] .ohmyui-menu__lead {
+  color: var(--ohmyui-dropdown-menu-accent);
+}
+/* Keep after the focus rules: a destructive item stays red. */
+.ohmyui-menu__item--danger {
+  --ohmyui-dropdown-menu-light: var(--ohmyui-color-error-light);
+  --ohmyui-dropdown-menu-dark: var(--ohmyui-color-error-dark);
+  --ohmyui-dropdown-menu-focus-color: var(--ohmyui-color-error-focus);
+  --ohmyui-dropdown-menu-muted: var(--ohmyui-dropdown-menu-danger);
+}
+.ohmyui-menu__item--danger,
+.ohmyui-menu__item--danger:focus {
+  color: var(--ohmyui-dropdown-menu-danger);
+}
+.ohmyui-menu__item--disabled {
+  opacity: var(--ohmyui-dropdown-menu-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ohmyui-menu:popover-open {
+    animation-name: ohmyui-menu-fade;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--ohmyui-dropdown-menu-enter-scale));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes ohmyui-menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

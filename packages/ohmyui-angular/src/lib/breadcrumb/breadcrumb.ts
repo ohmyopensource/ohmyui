@@ -41,6 +41,7 @@ import {
   LucideSlash,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
+import { splitHref, type RouterTarget } from '../router/split-href';
 
 /**
  * Color of the links on hover, the focus ring, the soft bar and the current
@@ -96,40 +97,17 @@ export interface BreadcrumbClickEvent {
   event: MouseEvent;
 }
 
-/** A page shown in the path, or the button that shows the collapsed pages. */
-interface BreadcrumbEntry {
+/**
+ * A page shown in the path, or the button that shows the collapsed pages,
+ * with the router destination of its `href`.
+ */
+interface BreadcrumbEntry extends RouterTarget {
   /** The page, or null for the button. */
   item: BreadcrumbItem | null;
   /** Index of the page in `items`, or -1 for the button. */
   index: number;
   /** Whether the page is the current one, the last of the path. */
   current: boolean;
-  /** Router path of `href`, without the query string and the fragment. */
-  path: string;
-  /** Query string of `href` as router params, or null. */
-  queryParams: Record<string, string> | null;
-  /** Fragment of `href`, without `#`. */
-  fragment: string | undefined;
-}
-
-/**
- * Splits a router destination into path, query params and fragment.
- *
- * @param href Path with an optional query string and fragment.
- */
-function splitHref(
-  href: string,
-): Pick<BreadcrumbEntry, 'path' | 'queryParams' | 'fragment'> {
-  const hashIndex = href.indexOf('#');
-  const fragment = hashIndex === -1 ? undefined : href.slice(hashIndex + 1);
-  const rest = hashIndex === -1 ? href : href.slice(0, hashIndex);
-  const queryIndex = rest.indexOf('?');
-  if (queryIndex === -1) return { path: rest, queryParams: null, fragment };
-  const queryParams: Record<string, string> = {};
-  new URLSearchParams(rest.slice(queryIndex + 1)).forEach((value, key) => {
-    queryParams[key] = value;
-  });
-  return { path: rest.slice(0, queryIndex), queryParams, fragment };
 }
 
 /**

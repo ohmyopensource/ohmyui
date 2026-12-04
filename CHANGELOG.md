@@ -23,6 +23,22 @@ number.
   into a button that shows it again. Three appearances (plain, soft with a
   tinted bar and an accent bar, pill with the current page in the gradient of
   the color), eight colors and four sizes; `clicked` emits the clicked page.
+- DropdownMenu (`ohmyui-dropdown-menu`) and its trigger directive
+  (`[ohmyuiMenuTrigger]`): a menu of actions that opens from a button, in the
+  top layer of the page on the chosen side and alignment, moving to the other
+  side when there is no room. Items with an icon and a shortcut, router or
+  external links, checkbox and radio items whose state the menu keeps,
+  groups with labels and separators, destructive and disabled items, and
+  submenus that open beside their item, with the keyboard or after a pause
+  under the pointer. It follows the WAI-ARIA menu button pattern: arrow keys,
+  Home, End and typed letters move through the items, Escape gives the focus
+  back to the button. Eight colors and four sizes; `selected` emits the
+  chosen item and its new state.
+
+### Changed
+
+- Breadcrumb splits the `href` of its pages with a router helper shared with
+  DropdownMenu. Nothing changes in its behavior.
 
 ### Fixed
 

@@ -1,0 +1,168 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file dropdown-menu-panel.html
+  @description Template of DropdownMenuPanelComponent: the menu in the top
+  layer, the groups with their separators and labels, the items as actions,
+  links, checkbox and radio items or items that open a nested submenu, and
+  the icon, label, shortcut and arrow of each item.
+-->
+
+<div
+  #panel
+  class="ohmyui-menu"
+  [ngClass]="classes"
+  popover="manual"
+  role="menu"
+  tabindex="-1"
+  [id]="menuId"
+  [attr.aria-labelledby]="ariaLabel ? null : labelledBy"
+  [attr.aria-label]="ariaLabel || null"
+  (keydown)="onKeydown($event)"
+  (click)="onClick($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerenter)="entered.emit()"
+>
+  @for (section of sections; track section.labelId; let first = $first) {
+  <!-- Separator before a group, except the first -->
+  @if (section.separated && !first) {
+  <div class="ohmyui-menu__separator" role="separator"></div>
+  }
+  <div
+    class="ohmyui-menu__group"
+    role="group"
+    [attr.aria-labelledby]="section.label ? section.labelId : null"
+  >
+    <div
+      class="ohmyui-menu__label"
+      role="presentation"
+      [id]="section.labelId"
+      [hidden]="!section.label"
+    >
+      {{ section.label }}
+    </div>
+    @for (entry of section.entries; track entry.index) {
+    <div class="ohmyui-menu__entry" role="none">
+      @if (entry.kind === 'link') {
+      <!-- Router link -->
+      <a
+        class="ohmyui-menu__item"
+        role="menuitem"
+        tabindex="-1"
+        [id]="itemId(entry)"
+        [ngClass]="itemClasses(entry)"
+        [attr.data-menu-item]="entry.index"
+        [attr.aria-disabled]="entry.item.disabled || null"
+        [routerLink]="entry.item.disabled ? null : entry.path"
+        [queryParams]="entry.queryParams"
+        [fragment]="entry.fragment"
+      >
+        <ng-container
+          *ngTemplateOutlet="itemContent; context: { $implicit: entry }"
+        />
+      </a>
+      } @else if (entry.kind === 'external') {
+      <!-- External link -->
+      <a
+        class="ohmyui-menu__item"
+        role="menuitem"
+        tabindex="-1"
+        [id]="itemId(entry)"
+        [ngClass]="itemClasses(entry)"
+        [attr.data-menu-item]="entry.index"
+        [attr.aria-disabled]="entry.item.disabled || null"
+        [attr.href]="entry.item.disabled ? null : entry.item.href"
+      >
+        <ng-container
+          *ngTemplateOutlet="itemContent; context: { $implicit: entry }"
+        />
+      </a>
+      } @else if (entry.kind === 'submenu') {
+      <!-- Item with a submenu -->
+      <div
+        #item
+        class="ohmyui-menu__item"
+        role="menuitem"
+        tabindex="-1"
+        aria-haspopup="menu"
+        [id]="itemId(entry)"
+        [ngClass]="itemClasses(entry)"
+        [attr.data-menu-item]="entry.index"
+        [attr.aria-disabled]="entry.item.disabled || null"
+        [attr.aria-expanded]="openSubmenu() === entry.index"
+        [attr.aria-controls]="submenuId(entry)"
+      >
+        <ng-container
+          *ngTemplateOutlet="itemContent; context: { $implicit: entry }"
+        />
+      </div>
+      <ohmyui-dropdown-menu-panel
+        [items]="entry.item.children ?? []"
+        [open]="open && openSubmenu() === entry.index"
+        [anchor]="item"
+        [side]="submenuSide"
+        align="start"
+        [menuId]="submenuId(entry)"
+        [labelledBy]="itemId(entry)"
+        [checked]="checked"
+        [variant]="variant"
+        [size]="size"
+        [submenu]="true"
+        (chose)="chose.emit($event)"
+        (dismissed)="onSubmenuDismissed(entry, $event)"
+        (entered)="keepSubmenu()"
+      />
+      } @else {
+      <!-- Action, checkbox or radio item -->
+      <div
+        class="ohmyui-menu__item"
+        tabindex="-1"
+        [attr.role]="roleOf(entry)"
+        [id]="itemId(entry)"
+        [ngClass]="itemClasses(entry)"
+        [attr.data-menu-item]="entry.index"
+        [attr.aria-disabled]="entry.item.disabled || null"
+        [attr.aria-checked]="ariaChecked(entry)"
+      >
+        <ng-container
+          *ngTemplateOutlet="itemContent; context: { $implicit: entry }"
+        />
+      </div>
+      }
+    </div>
+    }
+  </div>
+  }
+</div>
+
+<!-- Icon, label, shortcut and arrow of an item -->
+<ng-template #itemContent let-entry>
+  <!-- The state of checkbox and radio items, the icon of the others -->
+  <span class="ohmyui-menu__lead" aria-hidden="true">
+    @if (entry.kind === 'checkbox' && isChecked(entry)) {
+    <svg [lucideIcon]="checkIcon"></svg>
+    } @else if (entry.kind === 'radio' && isChecked(entry)) {
+    <span class="ohmyui-menu__dot"></span>
+    } @else if (ariaChecked(entry) === null && entry.item.icon) {
+    <svg [lucideIcon]="entry.item.icon"></svg>
+    }
+  </span>
+  <span class="ohmyui-menu__text">{{ entry.item.label }}</span>
+  <span class="ohmyui-menu__trail">
+    @if (entry.kind === 'submenu') {
+    <span class="ohmyui-menu__arrow" aria-hidden="true">
+      <svg [lucideIcon]="submenuIcon"></svg>
+    </span>
+    } @else if (entry.item.shortcut) {
+    <kbd class="ohmyui-menu__shortcut">{{ entry.item.shortcut }}</kbd>
+    }
+  </span>
+</ng-template>
