@@ -44,6 +44,8 @@ export class DropdownMenuTriggerDirective implements OnInit {
 
   /** Menu opened by the trigger. */
   @Input('ohmyuiMenuTrigger') menu: DropdownMenuComponent | null = null;
+  /** Value returned with the chosen item, in `context`. */
+  @Input('ohmyuiMenuTriggerData') data: unknown;
 
   ngOnInit(): void {
     const element = this.host.nativeElement;
@@ -59,6 +61,7 @@ export class DropdownMenuTriggerDirective implements OnInit {
     this.menu?.toggle(
       this.host.nativeElement,
       event.detail === 0 ? 'first' : 'menu',
+      this.data,
     );
   }
 
@@ -71,6 +74,7 @@ export class DropdownMenuTriggerDirective implements OnInit {
         this.menu.open(
           this.host.nativeElement,
           event.key === 'ArrowUp' ? 'last' : 'first',
+          this.data,
         );
       }
       return;

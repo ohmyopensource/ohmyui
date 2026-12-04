@@ -34,6 +34,15 @@ number.
   Home, End and typed letters move through the items, Escape gives the focus
   back to the button. Eight colors and four sizes; `selected` emits the
   chosen item and its new state.
+- ContextMenu: the `[ohmyuiContextMenu]` directive opens a DropdownMenu as
+  the context menu of an area, at the pointer with a right click, below the
+  focused element with Shift+F10 or the Menu key, and at the finger with a
+  long press on touch screens. A right click with Shift keeps the menu of the
+  browser; Escape gives the focus back to the element that had it. Near the
+  edges of the viewport the menu opens to the left of the pointer or above
+  it. `[ohmyuiContextMenuData]` and `[ohmyuiMenuTriggerData]` give the menu a
+  value, such as the row of a list, that `selected` returns in `context`;
+  `openAt()` opens a DropdownMenu at a point of the viewport.
 
 ### Changed
 

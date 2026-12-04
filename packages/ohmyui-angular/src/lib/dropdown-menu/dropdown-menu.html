@@ -10,14 +10,15 @@
 
 <!--
   @file dropdown-menu.html
-  @description Template of DropdownMenuComponent: the root menu panel, named
-  by its trigger, which holds the submenus.
+  @description Template of DropdownMenuComponent: the root menu panel, next
+  to its trigger or at a point, which holds the submenus.
 -->
 
 <ohmyui-dropdown-menu-panel
   [items]="items"
   [open]="isOpen()"
   [anchor]="anchor"
+  [point]="point"
   [side]="side"
   [align]="align"
   [focusOnOpen]="focusOnOpen"

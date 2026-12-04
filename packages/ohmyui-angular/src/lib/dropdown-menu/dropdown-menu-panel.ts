@@ -48,6 +48,7 @@ import { normalizeText } from '../listbox/listbox';
 import {
   placeOverlay,
   type OverlayAlign,
+  type OverlayAnchorBox,
   type OverlaySide,
 } from '../overlay/position';
 import { splitHref, type RouterTarget } from '../router/split-href';
@@ -59,6 +60,14 @@ import type {
 
 /** Item that takes the focus when a menu opens, or the menu itself. */
 export type MenuFocus = 'first' | 'last' | 'menu';
+
+/** Point of the viewport, in pixels. */
+export interface MenuPoint {
+  /** Distance from the left edge of the viewport. */
+  x: number;
+  /** Distance from the top edge of the viewport. */
+  y: number;
+}
 
 /** Why a menu asks to close: Escape, going back from a submenu, or Tab. */
 export type MenuDismissReason = 'escape' | 'back' | 'tab';
@@ -110,10 +119,18 @@ export function menuItemKey(item: DropdownMenuItem): string {
   return item.id ?? item.label ?? '';
 }
 
+/** Box of a point of the viewport: an anchor without a size. */
+function pointBox({ x, y }: MenuPoint): OverlayAnchorBox {
+  return { top: y, bottom: y, left: x, right: x, width: 0, height: 0 };
+}
+
 /** Distance in pixels between the trigger and the menu. */
 const OFFSET = 4;
 
-/** Distance in pixels between an item and its submenu. */
+/**
+ * Distance in pixels between an item and its submenu, and between the
+ * pointer and a menu opened at it.
+ */
 const SUBMENU_OFFSET = 2;
 
 /**
@@ -163,6 +180,8 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
   @Input() open = false;
   /** Element next to which the menu opens. */
   @Input() anchor: HTMLElement | null = null;
+  /** Point of the viewport where the menu opens, in place of `anchor`. */
+  @Input() point: MenuPoint | null = null;
   /** Side of the anchor where the menu opens. */
   @Input() side: OverlaySide = 'bottom';
   /** Alignment of the menu along the side of the anchor. */
@@ -232,13 +251,20 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
       this.build();
       this.openSubmenu.set(-1);
     }
-    if (!changes['open']) return;
+    // A new point while the menu is open opens it again, as a second right
+    // click does.
+    const reopened = this.open && !changes['open'] && !!changes['point'];
+    if (!changes['open'] && !reopened) return;
     const panel = this.panel?.nativeElement;
     if (!panel) return;
     if (this.open) {
-      panel.showPopover?.();
+      if (reopened) {
+        this.openSubmenu.set(-1);
+      } else {
+        panel.showPopover?.();
+        this.listen(true);
+      }
       this.reposition();
-      this.listen(true);
       afterNextRender(
         () => {
           if (!this.open) return;
@@ -427,8 +453,10 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
   reposition(): void {
     const panel = this.panel?.nativeElement;
     const view = this.document.defaultView;
-    if (!panel || !this.anchor || !view || !this.open) return;
-    const anchor = this.anchor.getBoundingClientRect();
+    const anchor = this.point
+      ? pointBox(this.point)
+      : this.anchor?.getBoundingClientRect();
+    if (!panel || !anchor || !view || !this.open) return;
     const viewport = {
       width: this.document.documentElement.clientWidth || view.innerWidth,
       height: view.innerHeight,
@@ -448,7 +476,7 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
       viewport,
       this.side,
       this.align,
-      this.submenu ? SUBMENU_OFFSET : OFFSET,
+      this.submenu || this.point ? SUBMENU_OFFSET : OFFSET,
       MARGIN,
       this.isRtl(),
     );

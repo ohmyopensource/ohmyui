@@ -36,6 +36,7 @@ export * from './lib/checkbox/checkbox-group';
 export * from './lib/combobox/combobox';
 export * from './lib/date-picker/date-picker';
 export * from './lib/divider/divider';
+export * from './lib/dropdown-menu/context-menu-trigger';
 export * from './lib/dropdown-menu/dropdown-menu';
 export * from './lib/dropdown-menu/dropdown-menu-trigger';
 export * from './lib/email/email';

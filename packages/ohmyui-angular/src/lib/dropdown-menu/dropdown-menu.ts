@@ -11,9 +11,9 @@
 /**
  * @file dropdown-menu.ts
  * @description DropdownMenuComponent (`ohmyui-dropdown-menu`): a menu of
- * actions that opens from a button, with icons, shortcuts, groups with
- * labels, separators, checkbox and radio items, links and submenus, in
- * eight colors and four sizes.
+ * actions that opens from a button, or at the pointer as a context menu,
+ * with icons, shortcuts, groups with labels, separators, checkbox and radio
+ * items, links and submenus, in eight colors and four sizes.
  */
 
 import {
@@ -38,6 +38,7 @@ import {
   type MenuChoice,
   type MenuDismissReason,
   type MenuFocus,
+  type MenuPoint,
 } from './dropdown-menu-panel';
 
 /** Kind of entry in a menu. */
@@ -117,6 +118,11 @@ export interface DropdownMenuSelectEvent {
   item: DropdownMenuItem;
   /** New state of a checkbox or radio item, or null for the other items. */
   checked: boolean | null;
+  /**
+   * Value given to the trigger that opened the menu, such as the row of a
+   * list (`ohmyuiMenuTriggerData` or `ohmyuiContextMenuData`).
+   */
+  context?: unknown;
 }
 
 let nextDropdownMenuId = 0;
@@ -124,8 +130,9 @@ let nextDropdownMenuId = 0;
 /**
  * Menu of actions that opens from a button, following the WAI-ARIA menu
  * button pattern. Open it with the `ohmyuiMenuTrigger` directive on a native
- * button: the menu opens in the top layer of the page, on the chosen side
- * of the button, and moves to the other side when there is no room. The
+ * button, or with `ohmyuiContextMenu` on an area as its context menu: the
+ * menu opens in the top layer of the page, on the chosen side of the button
+ * or at the pointer, and moves to the other side when there is no room. The
  * arrow keys, Home, End and typed letters move through the items, Enter or
  * Space chooses, Escape closes and gives the focus back to the button.
  * Checkbox and radio items keep their state and keep the menu open on click
@@ -186,6 +193,13 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
   labelledBy: string | null = null;
   /** Item that takes the focus when the menu opens. */
   focusOnOpen: MenuFocus = 'first';
+  /** Point of the viewport where the menu opens, in place of an anchor. */
+  point: MenuPoint | null = null;
+
+  /** Element that takes the focus back when the menu closes. */
+  private returnFocus: HTMLElement | null = null;
+  /** Value given by the trigger, returned with the chosen item. */
+  private context: unknown;
 
   private readonly onPointerDown = (event: PointerEvent): void => {
     if (!this.contains(event.target)) this.close();
@@ -203,15 +217,50 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
    * @param focus Item that takes the focus: the first or the last, or the
    * menu itself, as after a click, so that the arrow keys start from either
    * end.
+   * @param context Value returned with the chosen item.
    */
-  open(anchor?: HTMLElement, focus: MenuFocus = 'first'): void {
+  open(
+    anchor?: HTMLElement,
+    focus: MenuFocus = 'first',
+    context?: unknown,
+  ): void {
     if (this.isOpen()) return;
     this.anchor = anchor ?? this.anchor;
+    this.point = null;
     this.labelledBy = this.anchor?.id || null;
-    this.focusOnOpen = focus;
-    this.isOpen.set(true);
-    this.document.addEventListener('pointerdown', this.onPointerDown, true);
-    this.opened.emit();
+    this.returnFocus = this.anchor;
+    this.show(focus, context);
+  }
+
+  /**
+   * Opens the menu at a point of the viewport, as a context menu; if it is
+   * open, it moves there. The element that has the focus now takes it back
+   * when the menu closes.
+   *
+   * @param x Distance in pixels from the left edge of the viewport.
+   * @param y Distance in pixels from the top edge of the viewport.
+   * @param focus Item that takes the focus, or the menu itself.
+   * @param context Value returned with the chosen item.
+   */
+  openAt(
+    x: number,
+    y: number,
+    focus: MenuFocus = 'menu',
+    context?: unknown,
+  ): void {
+    const active = this.document.activeElement;
+    // With the focus still in the menu, the element to go back to stays.
+    if (!this.contains(active)) {
+      this.returnFocus =
+        active instanceof HTMLElement && active !== this.document.body
+          ? active
+          : null;
+    }
+    this.close();
+    this.anchor = null;
+    this.point = { x, y };
+    this.labelledBy = null;
+    this.show(focus, context);
   }
 
   /**
@@ -223,7 +272,7 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
     if (!this.isOpen()) return;
     this.isOpen.set(false);
     this.document.removeEventListener('pointerdown', this.onPointerDown, true);
-    if (restoreFocus) this.anchor?.focus();
+    if (restoreFocus) this.returnFocus?.focus();
     this.closed.emit();
   }
 
@@ -232,10 +281,15 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
    *
    * @param anchor Element next to which the menu opens.
    * @param focus Item that takes the focus when the menu opens.
+   * @param context Value returned with the chosen item.
    */
-  toggle(anchor?: HTMLElement, focus: MenuFocus = 'first'): void {
+  toggle(
+    anchor?: HTMLElement,
+    focus: MenuFocus = 'first',
+    context?: unknown,
+  ): void {
     if (this.isOpen()) this.close();
-    else this.open(anchor, focus);
+    else this.open(anchor, focus, context);
   }
 
   /** Updates the state of a checkbox or radio item and emits `selected`. */
@@ -251,7 +305,7 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
       state.set(entry.key, checked);
       this.checked.set(state);
     }
-    this.selected.emit({ item: entry.item, checked });
+    this.selected.emit({ item: entry.item, checked, context: this.context });
     if (choice.close) this.close(true);
   }
 
@@ -274,12 +328,21 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
   }
 
   /** Whether a node is inside the menu, its submenus or its anchor. */
-  private contains(target: EventTarget | null): boolean {
+  contains(target: EventTarget | null): boolean {
     const node = target as Node | null;
     return (
       !!node &&
       (this.host.nativeElement.contains(node) || !!this.anchor?.contains(node))
     );
+  }
+
+  /** Opens the menu with the focus and the value asked by the trigger. */
+  private show(focus: MenuFocus, context: unknown): void {
+    this.focusOnOpen = focus;
+    this.context = context;
+    this.isOpen.set(true);
+    this.document.addEventListener('pointerdown', this.onPointerDown, true);
+    this.opened.emit();
   }
 
   /** State of the checkbox and radio items of the entries and submenus. */
