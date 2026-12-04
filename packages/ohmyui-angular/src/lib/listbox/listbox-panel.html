@@ -11,10 +11,12 @@
 <!--
   @file listbox-panel.html
   @description Template of ListboxPanelComponent: the panel in the top
-  layer, the list with its groups and options, and the loading or empty row.
+  layer, the content placed above the options, the list with its groups and
+  options, and the loading or empty row.
 -->
 
 <div #panel class="ohmyui-listbox" popover="manual">
+  <div #header class="ohmyui-listbox__header"><ng-content /></div>
   @if (open) {
   <div
     #list
@@ -23,6 +25,7 @@
     [id]="listboxId"
     [attr.aria-labelledby]="labelledBy"
     [attr.aria-label]="labelledBy ? null : ariaLabel"
+    [attr.aria-multiselectable]="multiple || null"
   >
     @for (group of groups; track group.label; let g = $index) {
     <div

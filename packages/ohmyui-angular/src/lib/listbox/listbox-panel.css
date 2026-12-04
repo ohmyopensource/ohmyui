@@ -11,10 +11,10 @@
 /**
  * @file listbox-panel.css
  * @description Styles of ListboxPanelComponent (`ohmyui-listbox-panel`): the
- * panel in the top layer, the groups, the options with the typed text in
- * bold and a second line, the check of the chosen options, and the loading
- * and empty rows. They match the list of SelectComponent. The field sets the
- * color with `--ohmyui-listbox-accent` and the size of the icons with
+ * panel in the top layer, the content above the options, the groups, the
+ * options with the typed text in bold and a second line, the check of the
+ * chosen options, and the loading and empty rows. The field sets the color
+ * with `--ohmyui-listbox-accent` and the size of the icons with
  * `--ohmyui-listbox-icon-size`; the text takes the size of the field.
  */
 
@@ -64,6 +64,14 @@
 }
 .ohmyui-listbox[data-side='top'] {
   --ohmyui-listbox-shift: 4px;
+}
+
+/* Content above the options */
+.ohmyui-listbox__header {
+  flex: none;
+}
+.ohmyui-listbox__header:empty {
+  display: none;
 }
 
 /* List */

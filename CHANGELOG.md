@@ -164,6 +164,13 @@ number.
   names of the Lucide icons, such as `LucideCircleExclamationPoint` and
   `LucideTriangleExclamationPoint`, in place of the deprecated
   `LucideCircleAlert` and `LucideTriangleAlert`. The icons look the same.
+- Select opens its list in the top layer of the page, like Combobox and
+  TagInput: as wide as the field, above it when it does not fit below, and no
+  longer cut by a dialog or a scrolling container. The search shows the typed
+  text in bold, and options take a `description`, shown as a second line. The
+  list takes its colors from the shared list of options, so the
+  `--ohmyui-select-panel-*` and `--ohmyui-select-option-*` custom properties
+  and the `placement` signal are removed.
 
 ### Fixed
 

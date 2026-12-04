@@ -11,8 +11,8 @@
 <!--
   @file select.html
   @description Template of SelectComponent: the label, the field with the
-  chosen value and its icons, the list with the search field, the groups and
-  the options, the status region of the search and the message below.
+  chosen value and its icons, the shared list of options with the search
+  field above it, the status region of the search and the message below.
 -->
 
 <div class="ohmyui-select" [class]="classes">
@@ -30,7 +30,7 @@
 
   <div class="ohmyui-select__control">
     <!-- Field -->
-    <div class="ohmyui-select__field">
+    <div #field class="ohmyui-select__field">
       <button
         #trigger
         class="ohmyui-select__trigger"
@@ -98,9 +98,24 @@
     </div>
 
     <!-- List -->
-    @if (isOpen()) {
-    <div #panel class="ohmyui-select__panel">
-      @if (searchable) {
+    <ohmyui-listbox-panel
+      [open]="isOpen()"
+      [anchor]="field"
+      [items]="visibleOptions()"
+      [listboxId]="listboxId"
+      [activeIndex]="activeIndex()"
+      [selected]="selectedValues"
+      [showCheck]="true"
+      [multiple]="multiple"
+      [query]="query()"
+      [labelledBy]="label ? labelId : null"
+      [ariaLabel]="fieldLabel"
+      [emptyText]="texts.noResults"
+      [maxHeight]="maxHeight"
+      (choose)="onChoose($event)"
+      (activate)="onActivate($event)"
+    >
+      @if (isOpen() && searchable) {
       <div class="ohmyui-select__search">
         <span class="ohmyui-select__search-icon" aria-hidden="true">
           <svg [lucideIcon]="searchIcon"></svg>
@@ -124,56 +139,7 @@
         />
       </div>
       }
-      <div
-        #list
-        class="ohmyui-select__list"
-        role="listbox"
-        [id]="listboxId"
-        [attr.aria-labelledby]="label ? labelId : null"
-        [attr.aria-label]="fieldLabel"
-        [attr.aria-multiselectable]="multiple || null"
-        [style.max-height.px]="maxHeight"
-      >
-        @for (group of groups(); track group.label; let g = $index) {
-        <div
-          class="ohmyui-select__group"
-          [attr.role]="group.label ? 'group' : null"
-          [attr.aria-labelledby]="group.label ? groupId(g) : null"
-        >
-          @if (group.label) {
-          <div class="ohmyui-select__group-label" [id]="groupId(g)">
-            {{ group.label }}
-          </div>
-          } @for (item of group.items; track item.option.value) {
-          <div
-            class="ohmyui-select__option"
-            role="option"
-            [id]="optionId(item.index)"
-            [attr.data-index]="item.index"
-            [class.ohmyui-select__option--active]="item.index === activeIndex()"
-            [class.ohmyui-select__option--selected]="isSelected(item.option)"
-            [class.ohmyui-select__option--disabled]="item.option.disabled"
-            [attr.aria-selected]="isSelected(item.option)"
-            [attr.aria-disabled]="item.option.disabled || null"
-          >
-            <span class="ohmyui-select__option-label"
-              >{{ item.option.label }}</span
-            >
-            <span class="ohmyui-select__check" aria-hidden="true">
-              @if (isSelected(item.option)) {
-              <svg [lucideIcon]="checkIcon"></svg>
-              }
-            </span>
-          </div>
-          }
-        </div>
-        }
-      </div>
-      @if (visibleOptions().length === 0) {
-      <div class="ohmyui-select__empty">{{ texts.noResults }}</div>
-      }
-    </div>
-    }
+    </ohmyui-listbox-panel>
   </div>
 
   <!-- Search results, for screen readers -->

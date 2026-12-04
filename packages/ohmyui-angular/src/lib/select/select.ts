@@ -11,9 +11,10 @@
 /**
  * @file select.ts
  * @description SelectComponent (`ohmyui-select`): a field that opens a list
- * of options, with a label, messages, search, option groups, single or
- * multiple choice, a clear button and a loading state, in seven colors, three
- * appearances and five sizes. It works with Angular forms.
+ * of options, with a label, messages, search, option groups, a second line on
+ * the options, single or multiple choice, a clear button and a loading state,
+ * in seven colors, three appearances and five sizes. It works with Angular
+ * forms.
  */
 
 import {
@@ -35,10 +36,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
-  LucideCheck,
   LucideChevronDown,
   LucideCircleCheck,
   LucideCircleExclamationPoint,
@@ -51,6 +50,15 @@ import {
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '../i18n/messages';
+import {
+  filterItems,
+  firstEnabled,
+  lastEnabled,
+  normalizeText,
+  orderItems,
+  stepEnabled,
+} from '../listbox/listbox';
+import { ListboxPanelComponent } from '../listbox/listbox-panel';
 
 /** Value of an option. */
 export type SelectValue = string | number;
@@ -61,6 +69,8 @@ export interface SelectOption {
   label: string;
   /** Value of the option, emitted with its type. */
   value: SelectValue;
+  /** Second line of the option, in a smaller and lighter text. */
+  description?: string;
   /** Whether the option cannot be chosen. */
   disabled?: boolean;
   /** Name of the group of the option. */
@@ -91,34 +101,20 @@ let nextSelectId = 0;
 /** Pause in milliseconds after which typed letters start a new search. */
 const TYPEAHEAD_RESET = 500;
 
-/** Space in pixels between the field and the list. */
-const PANEL_OFFSET = 4;
-
-/**
- * Text in lower case and without accents, to compare labels.
- *
- * @param text The text.
- */
-function normalize(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLocaleLowerCase();
-}
-
 /**
  * Field that opens a list of options, like a native select, with search,
  * groups and multiple choice. It follows the select-only combobox pattern:
  * the field keeps the focus, or the search field while the list is open, and
- * the arrow keys, Home, End and typed letters move through the options. It
- * works with Angular forms (`ngModel`, `formControl`) and with `[(value)]`;
- * values keep their type and an empty single select is `null`. It fills the
- * width of its container.
+ * the arrow keys, Home, End and typed letters move through the options. The
+ * list opens in the top layer of the page, as wide as the field, above it
+ * when it does not fit below. It works with Angular forms (`ngModel`,
+ * `formControl`) and with `[(value)]`; values keep their type and an empty
+ * single select is `null`. It fills the width of its container.
  */
 @Component({
   selector: 'ohmyui-select',
   standalone: true,
-  imports: [LucideDynamicIcon, FieldValueDirective],
+  imports: [LucideDynamicIcon, ListboxPanelComponent, FieldValueDirective],
   templateUrl: './select.html',
   styleUrl: './select.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -131,8 +127,6 @@ function normalize(text: string): string {
   ],
   host: {
     '(click)': 'onClick($event)',
-    '(mousedown)': 'onMouseDown($event)',
-    '(mousemove)': 'onMouseMove($event)',
     '(focusout)': 'onFocusOut($event)',
     '(document:pointerdown)': 'onDocumentPointerDown($event)',
   },
@@ -141,15 +135,12 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
   private readonly i18n = inject(OhmyuiI18n);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly injector = inject(Injector);
-  private readonly document = inject(DOCUMENT);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
 
   /** Icon of the closed and open list. */
   readonly chevronIcon: LucideIconData = LucideChevronDown.icon;
   /** Icon of the clear button. */
   readonly clearIcon: LucideIconData = LucideX.icon;
-  /** Icon of the chosen options. */
-  readonly checkIcon: LucideIconData = LucideCheck.icon;
   /** Icon of the search field. */
   readonly searchIcon: LucideIconData = LucideSearch.icon;
   /** Icon of the loading state. */
@@ -239,8 +230,6 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
 
   @ViewChild('trigger') private trigger?: ElementRef<HTMLButtonElement>;
   @ViewChild('search') private search?: ElementRef<HTMLInputElement>;
-  @ViewChild('list') private list?: ElementRef<HTMLElement>;
-  @ViewChild('panel') private panel?: ElementRef<HTMLElement>;
 
   /** Whether the list is open. */
   readonly isOpen = signal(false);
@@ -250,42 +239,16 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
   readonly activeIndex = signal(-1);
   /** Text of the search field. */
   readonly query = signal('');
-  /** Side of the field where the list opens. */
-  readonly placement = signal<'bottom' | 'top'>('bottom');
 
   private readonly allOptions = signal<SelectOption[]>([]);
   private readonly selected = signal<SelectValue[]>([]);
 
   /**
-   * Shown options in groups, in the order of their first option, each with
-   * its index in the list. Options without a group form a group without label.
+   * Shown options, in the order of the list: grouped options gather in
+   * groups, in the order of their first option.
    */
-  readonly groups = computed(() => {
-    const query = normalize(this.query().trim());
-    const groups: {
-      label: string;
-      items: { option: SelectOption; index: number }[];
-    }[] = [];
-    for (const option of this.allOptions()) {
-      if (query && !normalize(option.label).includes(query)) continue;
-      const label = option.group ?? '';
-      let group = groups.find((item) => item.label === label);
-      if (!group) {
-        group = { label, items: [] };
-        groups.push(group);
-      }
-      group.items.push({ option, index: 0 });
-    }
-    let index = 0;
-    for (const item of groups.flatMap((group) => group.items)) {
-      item.index = index++;
-    }
-    return groups;
-  });
-
-  /** Shown options, in the order of the list. */
   readonly visibleOptions = computed(() =>
-    this.groups().flatMap((group) => group.items.map((item) => item.option)),
+    orderItems(filterItems(this.allOptions(), this.query(), 'contains')),
   );
 
   private typed = '';
@@ -321,6 +284,11 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
   /** Whether a value is chosen. */
   get hasValue(): boolean {
     return this.selected().length > 0;
+  }
+
+  /** Values of the chosen options, which show a check in the list. */
+  get selectedValues(): SelectValue[] {
+    return this.selected();
   }
 
   /** The chosen options, in the order they were chosen. */
@@ -405,7 +373,6 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
       [`ohmyui-select--${this.variant}`]: true,
       [`ohmyui-select--${this.appearance}`]: true,
       'ohmyui-select--open': this.isOpen(),
-      'ohmyui-select--up': this.placement() === 'top',
       'ohmyui-select--focused': this.isFocused() || this.isOpen(),
       'ohmyui-select--invalid': this.status === 'error',
       'ohmyui-select--valid': this.status === 'success',
@@ -425,7 +392,7 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
     if (changes['options'] && this.isOpen()) {
       const count = this.visibleOptions().length;
       if (this.activeIndex() >= count) {
-        this.activeIndex.set(this.firstEnabled());
+        this.activeIndex.set(firstEnabled(this.visibleOptions()));
       }
     }
   }
@@ -436,16 +403,7 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
    * @param index Index of the option in the list.
    */
   optionId(index: number): string {
-    return `${this.selectId}-option-${index}`;
-  }
-
-  /**
-   * Id of the label of a group.
-   *
-   * @param index Index of the group.
-   */
-  groupId(index: number): string {
-    return `${this.selectId}-group-${index}`;
+    return `${this.listboxId}-option-${index}`;
   }
 
   /**
@@ -465,24 +423,19 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
   open(highlight?: 'first' | 'last' | number): void {
     if (this.isOpen() || this.disabled || this.loading) return;
     this.query.set('');
-    this.placement.set('bottom');
     this.isOpen.set(true);
-    const chosen = this.visibleOptions().findIndex((option) =>
-      this.isSelected(option),
-    );
+    const options = this.visibleOptions();
+    const chosen = options.findIndex((option) => this.isSelected(option));
     if (typeof highlight === 'number') this.activeIndex.set(highlight);
-    else if (highlight === 'last') this.activeIndex.set(this.lastEnabled());
-    else if (highlight === 'first') this.activeIndex.set(this.firstEnabled());
-    else this.activeIndex.set(chosen >= 0 ? chosen : this.firstEnabled());
+    else if (highlight === 'last') this.activeIndex.set(lastEnabled(options));
+    else if (highlight === 'first') this.activeIndex.set(firstEnabled(options));
+    else this.activeIndex.set(chosen >= 0 ? chosen : firstEnabled(options));
     this.cdr.markForCheck();
     afterNextRender(
       () => {
         if (!this.isOpen()) return;
-        this.place();
-        this.scrollToActive();
         const target = this.searchable ? this.search : this.trigger;
         target?.nativeElement.focus({ preventScroll: true });
-        this.cdr.markForCheck();
       },
       { injector: this.injector },
     );
@@ -574,8 +527,10 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
       case 'End': {
         event.preventDefault();
         const first = event.key === 'Home';
+        const options = this.visibleOptions();
         if (!open) this.open(first ? 'first' : 'last');
-        else this.setActive(first ? this.firstEnabled() : this.lastEnabled());
+        else
+          this.setActive(first ? firstEnabled(options) : lastEnabled(options));
         return;
       }
       case 'Enter':
@@ -602,7 +557,7 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
       const text = open ? this.query() + event.key : event.key;
       this.open();
       this.query.set(text);
-      this.activeIndex.set(this.firstEnabled());
+      this.activeIndex.set(firstEnabled(this.visibleOptions()));
       if (open) this.search?.nativeElement.focus({ preventScroll: true });
       return;
     }
@@ -635,37 +590,35 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
   /** Filters the options with the search text. */
   onSearchInput(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
-    this.activeIndex.set(this.firstEnabled());
-    this.scrollToActive();
+    this.activeIndex.set(firstEnabled(this.visibleOptions()));
   }
 
-  /** Chooses an option on click and focuses the field on a label click. */
-  onClick(event: MouseEvent): void {
-    const target = event.target as Element | null;
-    if (target?.closest('.ohmyui-select__label')) {
-      // A label click would click the field and open the list: only focus it.
-      event.preventDefault();
-      this.focus();
-      return;
-    }
-    const option = this.visibleOptions()[this.indexAt(target)];
+  /**
+   * Chooses the option clicked in the list.
+   *
+   * @param index Index of the option in the list.
+   */
+  onChoose(index: number): void {
+    const option = this.visibleOptions()[index];
     if (option) this.selectOption(option);
   }
 
-  /** Keeps the focus in the field while the pointer is in the list. */
-  onMouseDown(event: MouseEvent): void {
-    const target = event.target as Element | null;
-    if (!target?.closest('.ohmyui-select__panel')) return;
-    if (target === this.search?.nativeElement) return;
-    event.preventDefault();
+  /**
+   * Highlights the option under the pointer.
+   *
+   * @param index Index of the option in the list.
+   */
+  onActivate(index: number): void {
+    this.activeIndex.set(index);
   }
 
-  /** Highlights the option under the pointer. */
-  onMouseMove(event: MouseEvent): void {
-    const index = this.indexAt(event.target as Element | null);
-    const option = this.visibleOptions()[index];
-    if (!option || option.disabled) return;
-    if (index !== this.activeIndex()) this.activeIndex.set(index);
+  /** Focuses the field on a label click, without opening the list. */
+  onClick(event: MouseEvent): void {
+    const target = event.target as Element | null;
+    if (!target?.closest('.ohmyui-select__label')) return;
+    // A label click would click the field and open the list: only focus it.
+    event.preventDefault();
+    this.focus();
   }
 
   /** Closes the list and marks the control as touched when the focus leaves. */
@@ -746,12 +699,6 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
     return Array.isArray(value) ? [...value] : [value];
   }
 
-  /** Index in the list of the option that contains an element, or -1. */
-  private indexAt(target: Element | null): number {
-    const element = target?.closest<HTMLElement>('.ohmyui-select__option');
-    return element ? Number(element.dataset['index']) : -1;
-  }
-
   private isPrintable(event: KeyboardEvent): boolean {
     return (
       event.key.length === 1 &&
@@ -761,35 +708,15 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
     );
   }
 
-  private firstEnabled(): number {
-    return this.visibleOptions().findIndex((option) => !option.disabled);
-  }
-
-  private lastEnabled(): number {
-    const options = this.visibleOptions();
-    for (let i = options.length - 1; i >= 0; i--) {
-      if (!options[i].disabled) return i;
-    }
-    return -1;
-  }
-
   /** Highlights the next or the previous enabled option, without wrapping. */
   private move(step: 1 | -1): void {
-    const options = this.visibleOptions();
-    let index = this.activeIndex();
-    if (index < 0 && step < 0) index = options.length;
-    for (index += step; index >= 0 && index < options.length; index += step) {
-      if (!options[index].disabled) {
-        this.setActive(index);
-        return;
-      }
-    }
+    this.setActive(
+      stepEnabled(this.visibleOptions(), this.activeIndex(), step),
+    );
   }
 
   private setActive(index: number): void {
-    if (index < 0) return;
-    this.activeIndex.set(index);
-    this.scrollToActive();
+    if (index >= 0) this.activeIndex.set(index);
   }
 
   /**
@@ -799,7 +726,7 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
    */
   private typeahead(key: string): void {
     clearTimeout(this.typeTimer);
-    this.typed += normalize(key);
+    this.typed += normalizeText(key);
     this.typeTimer = setTimeout(() => (this.typed = ''), TYPEAHEAD_RESET);
     const repeated = [...this.typed].every((char) => char === this.typed[0]);
     const term = repeated ? this.typed[0] : this.typed;
@@ -809,45 +736,12 @@ export class SelectComponent implements ControlValueAccessor, OnChanges {
     for (let step = 0; step < options.length; step++) {
       const index = (start + step) % options.length;
       const option = options[index];
-      if (option.disabled || !normalize(option.label).startsWith(term)) {
+      if (option.disabled || !normalizeText(option.label).startsWith(term)) {
         continue;
       }
       if (this.isOpen()) this.setActive(index);
       else this.open(index);
       return;
     }
-  }
-
-  /** Scrolls the list to the highlighted option after the next render. */
-  private scrollToActive(): void {
-    afterNextRender(
-      () => {
-        const list = this.list?.nativeElement;
-        const option = list?.querySelector<HTMLElement>(
-          `[data-index="${this.activeIndex()}"]`,
-        );
-        if (!list || !option) return;
-        const top = option.offsetTop;
-        const bottom = top + option.offsetHeight;
-        if (top < list.scrollTop) list.scrollTop = top;
-        else if (bottom > list.scrollTop + list.clientHeight) {
-          list.scrollTop = bottom - list.clientHeight;
-        }
-      },
-      { injector: this.injector },
-    );
-  }
-
-  /** Opens the list above the field when it does not fit below. */
-  private place(): void {
-    const view = this.document.defaultView;
-    const panel = this.panel?.nativeElement;
-    const field = this.trigger?.nativeElement;
-    if (!view || !panel || !field) return;
-    const rect = field.getBoundingClientRect();
-    const below = view.innerHeight - rect.bottom - PANEL_OFFSET;
-    const above = rect.top - PANEL_OFFSET;
-    const height = panel.offsetHeight;
-    this.placement.set(below < height && above > below ? 'top' : 'bottom');
   }
 }

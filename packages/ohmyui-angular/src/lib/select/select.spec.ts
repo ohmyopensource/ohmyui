@@ -12,8 +12,8 @@
  * @file select.spec.ts
  * @description Unit tests of SelectComponent: the field and its label, the
  * list, choosing with the pointer and the keyboard, typed letters, multiple
- * choice, search, groups, clearing, the disabled and loading states, the
- * messages, Angular forms, closing, the placement and the texts.
+ * choice, search, groups, second lines, clearing, the disabled and loading
+ * states, the messages, Angular forms, closing, the placement and the texts.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -121,6 +121,9 @@ describe('SelectComponent', () => {
     fixture = TestBed.createComponent(SelectComponent);
     component = fixture.componentInstance;
     set({ options, label: 'City' });
+    // jsdom does not open popovers and keeps the focus out of a closed one:
+    // the list becomes a plain element, as it behaves in a browser once open.
+    query('.ohmyui-listbox').removeAttribute('popover');
   });
 
   afterEach(() => {
@@ -262,6 +265,16 @@ describe('SelectComponent', () => {
     const search = query<HTMLInputElement>('.ohmyui-select__search-input');
     expect(document.activeElement).toBe(search);
     expect(search.getAttribute('aria-controls')).toBe(list()?.id);
+    const press = (target: HTMLElement) => {
+      const event = new MouseEvent('mousedown', {
+        bubbles: true,
+        cancelable: true,
+      });
+      target.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    expect(press(search)).toBe(false);
+    expect(press(option('Roma'))).toBe(true);
     expect(field().getAttribute('aria-activedescendant')).toBeNull();
     search.value = 'CANTU';
     search.dispatchEvent(new Event('input'));
@@ -276,7 +289,7 @@ describe('SelectComponent', () => {
     search.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     expect(labels()).toEqual([]);
-    expect(query('.ohmyui-select__empty').textContent?.trim()).toBe(
+    expect(query('.ohmyui-listbox__note').textContent?.trim()).toBe(
       'No options found',
     );
     expect(query('[role="status"]').textContent?.trim()).toBe(
@@ -319,6 +332,25 @@ describe('SelectComponent', () => {
     expect(active()).toBe('React');
     key(field(), 'ArrowDown');
     expect(active()).toBe('Spring');
+  });
+
+  it('should show second lines and the searched text in bold', async () => {
+    set({
+      searchable: true,
+      options: [
+        { label: 'Angular', value: 'angular', description: 'Signals' },
+        { label: 'React', value: 'react' },
+      ],
+    });
+    await open();
+    expect(query('.ohmyui-listbox__description').textContent?.trim()).toBe(
+      'Signals',
+    );
+    const search = query<HTMLInputElement>('.ohmyui-select__search-input');
+    search.value = 'ang';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(query('.ohmyui-listbox__match').textContent).toBe('Ang');
   });
 
   it('should clear the value', () => {
@@ -430,21 +462,27 @@ describe('SelectComponent', () => {
   });
 
   it('should open the list above the field when it does not fit below', async () => {
-    vi.spyOn(field(), 'getBoundingClientRect').mockReturnValue(
-      new DOMRect(0, 660, 300, 44),
+    let top = 660;
+    const rect = HTMLElement.prototype.getBoundingClientRect;
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+      function (this: HTMLElement): DOMRect {
+        if (this.classList.contains('ohmyui-select__field')) {
+          return new DOMRect(0, top, 300, 44);
+        }
+        if (this.classList.contains('ohmyui-listbox')) {
+          return new DOMRect(0, 0, 300, 200);
+        }
+        return rect.call(this);
+      },
     );
-    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(200);
+    const panel = query('.ohmyui-listbox');
     await open();
-    expect(query('.ohmyui-select').classList).toContain('ohmyui-select--up');
+    expect(panel.dataset['side']).toBe('top');
     component.close();
     fixture.detectChanges();
-    vi.spyOn(field(), 'getBoundingClientRect').mockReturnValue(
-      new DOMRect(0, 100, 300, 44),
-    );
+    top = 100;
     await open();
-    expect(query('.ohmyui-select').classList).not.toContain(
-      'ohmyui-select--up',
-    );
+    expect(panel.dataset['side']).toBe('bottom');
   });
 
   it('should name the field without a label', () => {

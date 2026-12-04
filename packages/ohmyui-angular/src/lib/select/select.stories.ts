@@ -56,13 +56,48 @@ const cities: SelectOption[] = [
 ].map((city) => ({ label: city, value: city.toLowerCase() }));
 
 const stack: SelectOption[] = [
-  { label: 'Angular', value: 'angular', group: 'Frontend' },
-  { label: 'React', value: 'react', group: 'Frontend' },
-  { label: 'Flutter', value: 'flutter', group: 'Frontend' },
-  { label: 'Spring Boot', value: 'spring', group: 'Backend' },
-  { label: 'NestJS', value: 'nest', group: 'Backend' },
-  { label: 'PostgreSQL', value: 'postgres', group: 'Database' },
-  { label: 'MongoDB', value: 'mongo', group: 'Database' },
+  {
+    label: 'Angular',
+    value: 'angular',
+    group: 'Frontend',
+    description: 'Signals, standalone components',
+  },
+  {
+    label: 'React',
+    value: 'react',
+    group: 'Frontend',
+    description: 'Hooks and server components',
+  },
+  {
+    label: 'Flutter',
+    value: 'flutter',
+    group: 'Frontend',
+    description: 'One code base for mobile and web',
+  },
+  {
+    label: 'Spring Boot',
+    value: 'spring',
+    group: 'Backend',
+    description: 'Java and Kotlin services',
+  },
+  {
+    label: 'NestJS',
+    value: 'nest',
+    group: 'Backend',
+    description: 'TypeScript on Node.js',
+  },
+  {
+    label: 'PostgreSQL',
+    value: 'postgres',
+    group: 'Database',
+    description: 'Relational',
+  },
+  {
+    label: 'MongoDB',
+    value: 'mongo',
+    group: 'Database',
+    description: 'Documents',
+  },
 ];
 
 const variants: SelectVariant[] = [
@@ -262,8 +297,16 @@ export const ReactiveForm: Story = {
 
 /* Content */
 export const Groups: Story = {
-  name: 'Content / Groups',
+  name: 'Content / Groups and second lines',
   args: { options: stack, label: 'Technology', searchable: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Options with a `group` gather under its name; a `description` adds a second line. The search shows the typed text in bold.',
+      },
+    },
+  },
 };
 
 /* Accessibility */
@@ -274,7 +317,7 @@ export const Accessibility: Story = {
     docs: {
       description: {
         story:
-          'The field is a `combobox` named by its label, with `aria-expanded` and `aria-activedescendant`: the focus stays on it while the arrow keys, Home, End and typed letters move through the options, Enter or Space chooses and Escape closes. The list is a `listbox`, with `aria-multiselectable` for multiple choice; each group is a `group` named by its label. With search the focus moves to the search field, and a status region reads how many options match. Messages are linked with `aria-describedby`, and an error sets `aria-invalid`.',
+          'The field is a `combobox` named by its label, with `aria-expanded` and `aria-activedescendant`: the focus stays on it while the arrow keys, Home, End and typed letters move through the options, Enter or Space chooses and Escape closes. The list is a `listbox`, with `aria-multiselectable` for multiple choice; each group is a `group` named by its label. With search the focus moves to the search field, and a status region reads how many options match. Messages are linked with `aria-describedby`, and an error sets `aria-invalid`. The list opens in the top layer of the page, so a dialog or a scrolling container does not cut it.',
       },
     },
   },
