@@ -44,6 +44,7 @@ import {
   LucideCircleCheck,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
+import { FieldValueDirective } from '../field/field-value';
 
 let nextInputId = 0;
 
@@ -86,7 +87,13 @@ export interface InputSelectOption {
 @Component({
   selector: 'ohmyui-input',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, LucideDynamicIcon],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    LucideDynamicIcon,
+    FieldValueDirective,
+  ],
   templateUrl: './input.html',
   styleUrl: './input.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

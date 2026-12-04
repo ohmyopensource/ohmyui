@@ -37,6 +37,7 @@ import {
   LucidePlus,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
+import { FieldValueDirective } from '../field/field-value';
 
 /** Color of the focused field. */
 export type NumberInputVariant =
@@ -82,7 +83,7 @@ let nextNumberInputId = 0;
 @Component({
   selector: 'ohmyui-number-input',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [LucideDynamicIcon, FieldValueDirective],
   templateUrl: './number-input.html',
   styleUrl: './number-input.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

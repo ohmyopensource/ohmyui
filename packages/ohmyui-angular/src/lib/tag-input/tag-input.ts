@@ -43,6 +43,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
+import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '../i18n/messages';
 import {
   filterItems,
@@ -104,7 +105,7 @@ function escapeRegExp(text: string): string {
 @Component({
   selector: 'ohmyui-tag-input',
   standalone: true,
-  imports: [LucideDynamicIcon, ListboxPanelComponent],
+  imports: [LucideDynamicIcon, ListboxPanelComponent, FieldValueDirective],
   templateUrl: './tag-input.html',
   styleUrl: './tag-input.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

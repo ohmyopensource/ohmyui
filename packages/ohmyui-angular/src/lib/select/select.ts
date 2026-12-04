@@ -49,6 +49,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
+import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '../i18n/messages';
 
 /** Value of an option. */
@@ -117,7 +118,7 @@ function normalize(text: string): string {
 @Component({
   selector: 'ohmyui-select',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [LucideDynamicIcon, FieldValueDirective],
   templateUrl: './select.html',
   styleUrl: './select.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

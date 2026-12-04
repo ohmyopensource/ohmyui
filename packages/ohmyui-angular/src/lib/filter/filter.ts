@@ -43,6 +43,7 @@ import {
 } from '@lucide/angular';
 import { ButtonComponent } from '../button/button';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
+import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '../i18n/messages';
 
 /** Option of a select or chip filter. */
@@ -115,7 +116,12 @@ let nextFilterId = 0;
 @Component({
   selector: 'ohmyui-filter',
   standalone: true,
-  imports: [CommonModule, LucideDynamicIcon, ButtonComponent],
+  imports: [
+    CommonModule,
+    LucideDynamicIcon,
+    ButtonComponent,
+    FieldValueDirective,
+  ],
   templateUrl: './filter.html',
   styleUrl: './filter.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

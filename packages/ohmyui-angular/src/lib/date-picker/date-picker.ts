@@ -45,6 +45,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
+import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '../i18n/messages';
 import { placeOverlay } from '../overlay/position';
 import { CalendarComponent } from '../calendar/calendar';
@@ -123,7 +124,7 @@ let nextDatePickerId = 0;
 @Component({
   selector: 'ohmyui-date-picker',
   standalone: true,
-  imports: [LucideDynamicIcon, CalendarComponent],
+  imports: [LucideDynamicIcon, CalendarComponent, FieldValueDirective],
   templateUrl: './date-picker.html',
   styleUrl: './date-picker.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

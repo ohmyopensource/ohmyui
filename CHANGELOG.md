@@ -112,6 +112,15 @@ number.
   `isDateDisabled` apply to the calendar and to the typed dates. It works
   with Angular forms and `[(value)]`.
 
+### Fixed
+
+- Text fields keep the caret where the user types: a character typed in the
+  middle of the text no longer sends the next one to the end of the field.
+  This applies to Input, NumberInput, Combobox, TagInput, DatePicker and the
+  search fields of Select and Filter.
+- The textarea of Input shows a value set after the user typed in it, such
+  as the empty value of a form reset.
+
 ## [0.2.1] - 2026-12-01
 
 Second development release, in place of 0.2.0. No package is published to a

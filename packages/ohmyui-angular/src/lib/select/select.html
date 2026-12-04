@@ -118,7 +118,7 @@
           [attr.aria-controls]="listboxId"
           [attr.aria-activedescendant]="activeId"
           [placeholder]="searchPlaceholderText"
-          [value]="query()"
+          [ohmyuiFieldValue]="query()"
           (input)="onSearchInput($event)"
           (keydown)="onSearchKeydown($event)"
         />

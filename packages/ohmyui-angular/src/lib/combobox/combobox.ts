@@ -45,6 +45,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
+import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '../i18n/messages';
 import {
   filterItems,
@@ -116,7 +117,7 @@ let nextComboboxId = 0;
 @Component({
   selector: 'ohmyui-combobox',
   standalone: true,
-  imports: [LucideDynamicIcon, ListboxPanelComponent],
+  imports: [LucideDynamicIcon, ListboxPanelComponent, FieldValueDirective],
   templateUrl: './combobox.html',
   styleUrl: './combobox.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
