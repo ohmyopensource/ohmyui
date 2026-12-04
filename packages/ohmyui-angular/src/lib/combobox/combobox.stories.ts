@@ -279,7 +279,7 @@ export const Sizes: Story = {
     template: `
       <div style="display: grid; gap: 16px; max-width: 320px">
         @for (size of sizes; track size) {
-          <ohmyui-combobox [label]="'Size ' + size" [size]="size" [options]="cities" value="milano" />
+          <ohmyui-combobox [label]="'Size ' + size" [size]="size" [options]="cities" value="milano" [clearable]="true" />
         }
       </div>
     `,
