@@ -135,6 +135,14 @@ export interface OhmyuiMessages {
     logout: string;
   };
   progress: { label: string };
+  rating: {
+    label: string;
+    star: string;
+    stars: string;
+    outOf: string;
+    rated: string;
+    notRated: string;
+  };
   select: {
     placeholder: string;
     search: string;
@@ -327,6 +335,14 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     progress: {
       label: 'Progress',
+    },
+    rating: {
+      label: 'Rating',
+      star: '{value} star',
+      stars: '{value} stars',
+      outOf: '{value} out of {max}',
+      rated: 'Rated {value} out of {max}',
+      notRated: 'Not rated',
     },
     select: {
       placeholder: 'Select an option',
@@ -526,6 +542,14 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     progress: {
       label: 'Avanzamento',
+    },
+    rating: {
+      label: 'Valutazione',
+      star: '{value} stella',
+      stars: '{value} stelle',
+      outOf: '{value} su {max}',
+      rated: 'Valutazione: {value} su {max}',
+      notRated: 'Nessuna valutazione',
     },
     select: {
       placeholder: "Seleziona un'opzione",

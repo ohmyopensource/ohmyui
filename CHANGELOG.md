@@ -134,6 +134,17 @@ number.
   readers hear the files added and removed, and the focus moves to the next
   remove button after a removal. Seven colors and three sizes, with a label
   and messages; it works with Angular forms and `[(value)]`.
+- Rating (`ohmyui-rating`): a rating with stars, or another Lucide icon
+  (`icon`), 5 by default (`max`), with half values (`allowHalf`), the value
+  as a number (`showValue`) and a text for each value (`labels`, such as
+  "Poor" to "Excellent"). The icons fill under the pointer before the click,
+  and a click on the chosen value, or Space, clears it (`clearable`). Each
+  value is a native radio button: Tab and the arrow keys work as in a radio
+  group, screen readers read "3 stars" with the text of the value, and the
+  form submits it. With `readonly` the rating is an image with any fraction
+  of an icon, for an average ("Rated 4.3 out of 5"). Eight colors and five
+  sizes, with a label and messages; it works with Angular forms and
+  `[(value)]`.
 
 ### Changed
 

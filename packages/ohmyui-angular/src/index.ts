@@ -51,6 +51,7 @@ export * from './lib/popover/popover';
 export * from './lib/popover/popover-trigger';
 export * from './lib/progress/progress';
 export * from './lib/radio/radio-group';
+export * from './lib/rating/rating';
 export * from './lib/select/select';
 export * from './lib/skeleton/skeleton';
 export * from './lib/skeleton/skeleton-card';

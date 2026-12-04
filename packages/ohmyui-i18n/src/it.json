@@ -156,6 +156,14 @@
   "progress": {
     "label": "Avanzamento"
   },
+  "rating": {
+    "label": "Valutazione",
+    "star": "{value} stella",
+    "stars": "{value} stelle",
+    "outOf": "{value} su {max}",
+    "rated": "Valutazione: {value} su {max}",
+    "notRated": "Nessuna valutazione"
+  },
   "select": {
     "placeholder": "Seleziona un'opzione",
     "search": "Cerca tra le opzioni",

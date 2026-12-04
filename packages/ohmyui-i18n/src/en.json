@@ -156,6 +156,14 @@
   "progress": {
     "label": "Progress"
   },
+  "rating": {
+    "label": "Rating",
+    "star": "{value} star",
+    "stars": "{value} stars",
+    "outOf": "{value} out of {max}",
+    "rated": "Rated {value} out of {max}",
+    "notRated": "Not rated"
+  },
   "select": {
     "placeholder": "Select an option",
     "search": "Search options",
