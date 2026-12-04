@@ -24,6 +24,12 @@ number.
   tinted bar and an accent bar, pill with the current page in the gradient of
   the color), eight colors and four sizes; `clicked` emits the clicked page.
 
+### Fixed
+
+- Popover is placed by its layout size. It was measured while its enter
+  animation scaled it down, so it opened a few pixels off: off center, closer
+  to its trigger above it and over the edge of the trigger on its left.
+
 ## [0.3.0] - 2026-12-04
 
 Third development release. No package is published to a registry yet. The
