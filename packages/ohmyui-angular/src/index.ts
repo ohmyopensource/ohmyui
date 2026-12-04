@@ -37,6 +37,7 @@ export * from './lib/date-picker/date-picker';
 export * from './lib/divider/divider';
 export * from './lib/email/email';
 export * from './lib/embed/embed';
+export * from './lib/file-upload/file-upload';
 export * from './lib/filter/filter';
 export * from './lib/image/image';
 export * from './lib/input/input';

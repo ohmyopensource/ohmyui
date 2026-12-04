@@ -69,6 +69,26 @@ export interface OhmyuiMessages {
   };
   email: { send: string; sendLabeled: string };
   embed: { title: string; loading: string; unavailable: string; open: string };
+  fileUpload: {
+    dropMultiple: string;
+    dropSingle: string;
+    dropping: string;
+    or: string;
+    chooseMultiple: string;
+    chooseSingle: string;
+    list: string;
+    remove: string;
+    progress: string;
+    done: string;
+    failed: string;
+    added: string;
+    addedOne: string;
+    removedOne: string;
+    rejectedType: string;
+    rejectedSize: string;
+    rejectedCount: string;
+    rejectedSingle: string;
+  };
   filter: {
     label: string;
     search: string;
@@ -221,6 +241,26 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Loading content',
       unavailable: 'This content could not be loaded.',
       open: 'Open in a new tab',
+    },
+    fileUpload: {
+      dropMultiple: 'Drag and drop files here',
+      dropSingle: 'Drag and drop a file here',
+      dropping: 'Release to add the files',
+      or: 'or',
+      chooseMultiple: 'Choose files',
+      chooseSingle: 'Choose a file',
+      list: 'Chosen files',
+      remove: 'Remove {name}',
+      progress: 'Upload of {name}',
+      done: 'Uploaded',
+      failed: 'Upload failed',
+      added: '{count} files added',
+      addedOne: 'File added: {name}',
+      removedOne: 'File removed: {name}',
+      rejectedType: '{name}: this type of file is not accepted.',
+      rejectedSize: '{name}: the file is larger than {size}.',
+      rejectedCount: '{name}: you can add up to {count} files.',
+      rejectedSingle: '{name}: you can add only one file.',
     },
     filter: {
       label: 'Filters',
@@ -400,6 +440,26 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Caricamento contenuto in corso',
       unavailable: 'Impossibile caricare questo contenuto.',
       open: 'Apri in una nuova scheda',
+    },
+    fileUpload: {
+      dropMultiple: 'Trascina qui i file',
+      dropSingle: 'Trascina qui un file',
+      dropping: 'Rilascia per aggiungere i file',
+      or: 'oppure',
+      chooseMultiple: 'Scegli i file',
+      chooseSingle: 'Scegli un file',
+      list: 'File scelti',
+      remove: 'Rimuovi {name}',
+      progress: 'Caricamento di {name}',
+      done: 'Caricato',
+      failed: 'Caricamento non riuscito',
+      added: '{count} file aggiunti',
+      addedOne: 'File aggiunto: {name}',
+      removedOne: 'File rimosso: {name}',
+      rejectedType: '{name}: questo tipo di file non è accettato.',
+      rejectedSize: '{name}: il file supera {size}.',
+      rejectedCount: '{name}: puoi aggiungere al massimo {count} file.',
+      rejectedSingle: '{name}: puoi aggiungere un solo file.',
     },
     filter: {
       label: 'Filtri',

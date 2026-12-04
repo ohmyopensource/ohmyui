@@ -70,6 +70,26 @@
     "unavailable": "This content could not be loaded.",
     "open": "Open in a new tab"
   },
+  "fileUpload": {
+    "dropMultiple": "Drag and drop files here",
+    "dropSingle": "Drag and drop a file here",
+    "dropping": "Release to add the files",
+    "or": "or",
+    "chooseMultiple": "Choose files",
+    "chooseSingle": "Choose a file",
+    "list": "Chosen files",
+    "remove": "Remove {name}",
+    "progress": "Upload of {name}",
+    "done": "Uploaded",
+    "failed": "Upload failed",
+    "added": "{count} files added",
+    "addedOne": "File added: {name}",
+    "removedOne": "File removed: {name}",
+    "rejectedType": "{name}: this type of file is not accepted.",
+    "rejectedSize": "{name}: the file is larger than {size}.",
+    "rejectedCount": "{name}: you can add up to {count} files.",
+    "rejectedSingle": "{name}: you can add only one file."
+  },
   "filter": {
     "label": "Filters",
     "search": "Search",

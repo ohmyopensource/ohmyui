@@ -1,0 +1,415 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file file-upload.css
+ * @description Styles of FileUploadComponent (`ohmyui-file-upload`): the
+ * label, the drop area with its icon tile and the choose button, the
+ * rejected files, the list of the chosen files with their icon tile, size,
+ * state, progress and remove button, and the message below, in seven colors
+ * and three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-file-upload-zone-bg: var(--ohmyui-color-surface-subtle);
+  --ohmyui-file-upload-zone-bg-hover: var(--ohmyui-color-neutral-100);
+  --ohmyui-file-upload-zone-border: var(--ohmyui-color-border-control);
+  --ohmyui-file-upload-zone-border-hover: var(
+    --ohmyui-color-border-control-hover
+  );
+  --ohmyui-file-upload-item-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-file-upload-item-border: var(--ohmyui-color-border-default);
+  --ohmyui-file-upload-text: var(--ohmyui-color-text-default);
+  --ohmyui-file-upload-muted: var(--ohmyui-color-text-subtle);
+  --ohmyui-file-upload-button-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-file-upload-button-hover-text: var(--ohmyui-color-neutral-700);
+  --ohmyui-file-upload-error: var(--ohmyui-color-error-strong);
+  --ohmyui-file-upload-success: var(--ohmyui-color-success-strong);
+  --ohmyui-file-upload-tile-mix: 14%;
+  --ohmyui-file-upload-drag-mix: 8%;
+  --ohmyui-file-upload-border-width: 1.5px;
+  --ohmyui-file-upload-disabled-opacity: 0.65;
+  --ohmyui-file-upload-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-file-upload-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-file-upload-zone-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-file-upload-item-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-file-upload-button-hover-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-file-upload-button-hover-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-file-upload-tile-mix: 24%;
+  --ohmyui-file-upload-drag-mix: 14%;
+}
+
+/* Base */
+.ohmyui-file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1-5);
+  width: 100%;
+  color: var(--ohmyui-file-upload-text);
+  font-family: inherit;
+}
+.ohmyui-file-upload__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Label */
+.ohmyui-file-upload__label {
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  color: var(--ohmyui-color-neutral-600);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+.ohmyui-file-upload__label--required::after {
+  content: ' *';
+  color: var(--ohmyui-color-error-strong);
+}
+
+/* Drop area */
+.ohmyui-file-upload__zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ohmyui-spacing-2);
+  padding: var(--ohmyui-file-upload-zone-padding);
+  border: var(--ohmyui-file-upload-border-width) dashed
+    var(--ohmyui-file-upload-zone-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-file-upload-zone-bg);
+  text-align: center;
+  cursor: pointer;
+  opacity: var(--ohmyui-file-upload-opacity, 1);
+  transition:
+    border-color var(--ohmyui-file-upload-duration)
+      var(--ohmyui-file-upload-easing),
+    background-color var(--ohmyui-file-upload-duration)
+      var(--ohmyui-file-upload-easing);
+}
+.ohmyui-file-upload__zone-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-file-upload-zone-tile);
+  height: var(--ohmyui-file-upload-zone-tile);
+  border-radius: var(--ohmyui-radius-md);
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-file-upload-accent) var(--ohmyui-file-upload-tile-mix),
+    var(--ohmyui-file-upload-item-bg)
+  );
+  color: var(--ohmyui-file-upload-accent);
+}
+.ohmyui-file-upload__zone-icon svg {
+  width: var(--ohmyui-file-upload-zone-icon-size);
+  height: var(--ohmyui-file-upload-zone-icon-size);
+}
+.ohmyui-file-upload__drop-text {
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-file-upload-title-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+.ohmyui-file-upload__or {
+  color: var(--ohmyui-file-upload-muted);
+  font-size: var(--ohmyui-font-size-sm);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+.ohmyui-file-upload__choose {
+  display: inline-flex;
+}
+
+/* Rejected files */
+.ohmyui-file-upload__rejections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ohmyui-file-upload__rejections[hidden] {
+  display: none;
+}
+.ohmyui-file-upload__rejection {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ohmyui-spacing-1-5);
+  color: var(--ohmyui-file-upload-error);
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-medium);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-file-upload__rejection svg {
+  flex: none;
+  width: var(--ohmyui-icon-size-sm);
+  height: var(--ohmyui-icon-size-sm);
+  margin-top: var(--ohmyui-spacing-0-5);
+}
+
+/* Files */
+.ohmyui-file-upload__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ohmyui-file-upload__list[hidden] {
+  display: none;
+}
+.ohmyui-file-upload__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-3);
+  padding: var(--ohmyui-file-upload-item-padding);
+  border: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-file-upload-item-border);
+  border-radius: var(--ohmyui-radius-md);
+  background: var(--ohmyui-file-upload-item-bg);
+}
+.ohmyui-file-upload__file-icon {
+  --ohmyui-file-upload-tile-color: var(--ohmyui-file-upload-accent);
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-file-upload-file-tile);
+  height: var(--ohmyui-file-upload-file-tile);
+  border-radius: var(--ohmyui-radius-md);
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-file-upload-tile-color) var(--ohmyui-file-upload-tile-mix),
+    var(--ohmyui-file-upload-item-bg)
+  );
+  color: var(--ohmyui-file-upload-tile-color);
+}
+.ohmyui-file-upload__file-icon svg {
+  width: var(--ohmyui-file-upload-file-icon-size);
+  height: var(--ohmyui-file-upload-file-icon-size);
+}
+.ohmyui-file-upload__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1);
+  min-width: 0;
+}
+.ohmyui-file-upload__name {
+  overflow: hidden;
+  font-size: var(--ohmyui-file-upload-name-size);
+  font-weight: var(--ohmyui-font-weight-medium);
+  line-height: var(--ohmyui-font-line-height-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-file-upload__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ohmyui-spacing-2);
+  color: var(--ohmyui-file-upload-muted);
+  font-size: var(--ohmyui-file-upload-meta-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+.ohmyui-file-upload__state[hidden] {
+  display: none;
+}
+
+/* Remove button */
+.ohmyui-file-upload__remove {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-xs);
+  background: transparent;
+  color: var(--ohmyui-file-upload-muted);
+  cursor: pointer;
+  transition:
+    color var(--ohmyui-file-upload-duration) var(--ohmyui-file-upload-easing),
+    background-color var(--ohmyui-file-upload-duration)
+      var(--ohmyui-file-upload-easing);
+}
+.ohmyui-file-upload__remove svg {
+  width: var(--ohmyui-file-upload-file-icon-size);
+  height: var(--ohmyui-file-upload-file-icon-size);
+}
+
+/* Message */
+.ohmyui-file-upload__hint {
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-file-upload-muted);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-file-upload__hint--error {
+  color: var(--ohmyui-file-upload-error);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-file-upload__hint--success {
+  color: var(--ohmyui-file-upload-success);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+
+/* Sizes */
+.ohmyui-file-upload--sm {
+  --ohmyui-file-upload-zone-padding: var(--ohmyui-spacing-4);
+  --ohmyui-file-upload-zone-tile: var(--ohmyui-spacing-8);
+  --ohmyui-file-upload-zone-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-file-upload-title-size: var(--ohmyui-font-size-sm);
+  --ohmyui-file-upload-item-padding: var(--ohmyui-spacing-1-5)
+    var(--ohmyui-spacing-2);
+  --ohmyui-file-upload-file-tile: var(--ohmyui-spacing-7);
+  --ohmyui-file-upload-file-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-file-upload-name-size: var(--ohmyui-font-size-sm);
+  --ohmyui-file-upload-meta-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-file-upload--md {
+  --ohmyui-file-upload-zone-padding: var(--ohmyui-spacing-6);
+  --ohmyui-file-upload-zone-tile: var(--ohmyui-spacing-11);
+  --ohmyui-file-upload-zone-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-file-upload-title-size: var(--ohmyui-font-size-md);
+  --ohmyui-file-upload-item-padding: var(--ohmyui-spacing-2)
+    var(--ohmyui-spacing-3);
+  --ohmyui-file-upload-file-tile: var(--ohmyui-spacing-9);
+  --ohmyui-file-upload-file-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-file-upload-name-size: var(--ohmyui-font-size-sm);
+  --ohmyui-file-upload-meta-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-file-upload--lg {
+  --ohmyui-file-upload-zone-padding: var(--ohmyui-spacing-8);
+  --ohmyui-file-upload-zone-tile: var(--ohmyui-spacing-12);
+  --ohmyui-file-upload-zone-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-file-upload-title-size: var(--ohmyui-font-size-lg);
+  --ohmyui-file-upload-item-padding: var(--ohmyui-spacing-3)
+    var(--ohmyui-spacing-4);
+  --ohmyui-file-upload-file-tile: var(--ohmyui-spacing-11);
+  --ohmyui-file-upload-file-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-file-upload-name-size: var(--ohmyui-font-size-md);
+  --ohmyui-file-upload-meta-size: var(--ohmyui-font-size-sm);
+}
+
+/* Variants */
+.ohmyui-file-upload--primary {
+  --ohmyui-file-upload-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-file-upload-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-file-upload--secondary {
+  --ohmyui-file-upload-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-file-upload-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-file-upload--tertiary {
+  --ohmyui-file-upload-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-file-upload-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-file-upload--success {
+  --ohmyui-file-upload-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-file-upload-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-file-upload--warning {
+  --ohmyui-file-upload-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-file-upload-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-file-upload--error {
+  --ohmyui-file-upload-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-file-upload-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-file-upload--info {
+  --ohmyui-file-upload-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-file-upload-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* States */
+.ohmyui-file-upload__zone:hover {
+  border-color: var(--ohmyui-file-upload-zone-border-hover);
+  background-color: var(--ohmyui-file-upload-zone-bg-hover);
+}
+.ohmyui-file-upload__remove:not(:disabled):hover {
+  background-color: var(--ohmyui-file-upload-button-hover-bg);
+  color: var(--ohmyui-file-upload-button-hover-text);
+}
+.ohmyui-file-upload__remove:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-file-upload-focus-color);
+  outline-offset: var(--ohmyui-spacing-px);
+}
+.ohmyui-file-upload--dragging {
+  --ohmyui-file-upload-zone-border: var(--ohmyui-file-upload-accent);
+  --ohmyui-file-upload-zone-border-hover: var(--ohmyui-file-upload-accent);
+  --ohmyui-file-upload-zone-bg: color-mix(
+    in srgb,
+    var(--ohmyui-file-upload-accent) var(--ohmyui-file-upload-drag-mix),
+    var(--ohmyui-color-surface-subtle)
+  );
+  --ohmyui-file-upload-zone-bg-hover: var(--ohmyui-file-upload-zone-bg);
+}
+.ohmyui-file-upload--dragging .ohmyui-file-upload__zone {
+  border-style: solid;
+}
+.ohmyui-file-upload__item--done .ohmyui-file-upload__file-icon {
+  --ohmyui-file-upload-tile-color: var(--ohmyui-file-upload-success);
+}
+.ohmyui-file-upload__item--done .ohmyui-file-upload__state {
+  color: var(--ohmyui-file-upload-success);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-file-upload__item--error {
+  border-color: var(--ohmyui-file-upload-error);
+}
+.ohmyui-file-upload__item--error .ohmyui-file-upload__file-icon {
+  --ohmyui-file-upload-tile-color: var(--ohmyui-file-upload-error);
+}
+.ohmyui-file-upload__item--error .ohmyui-file-upload__state {
+  color: var(--ohmyui-file-upload-error);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-file-upload--valid {
+  --ohmyui-file-upload-zone-border: var(--ohmyui-file-upload-success);
+  --ohmyui-file-upload-zone-border-hover: var(--ohmyui-file-upload-success);
+}
+.ohmyui-file-upload--invalid {
+  --ohmyui-file-upload-zone-border: var(--ohmyui-file-upload-error);
+  --ohmyui-file-upload-zone-border-hover: var(--ohmyui-file-upload-error);
+}
+.ohmyui-file-upload--disabled {
+  --ohmyui-file-upload-zone-bg-hover: var(--ohmyui-file-upload-zone-bg);
+  --ohmyui-file-upload-zone-border-hover: var(--ohmyui-file-upload-zone-border);
+  --ohmyui-file-upload-opacity: var(--ohmyui-file-upload-disabled-opacity);
+}
+.ohmyui-file-upload--disabled .ohmyui-file-upload__zone,
+.ohmyui-file-upload__remove:disabled {
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-file-upload-duration: 0ms;
+  }
+}

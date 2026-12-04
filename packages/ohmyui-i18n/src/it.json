@@ -70,6 +70,26 @@
     "unavailable": "Impossibile caricare questo contenuto.",
     "open": "Apri in una nuova scheda"
   },
+  "fileUpload": {
+    "dropMultiple": "Trascina qui i file",
+    "dropSingle": "Trascina qui un file",
+    "dropping": "Rilascia per aggiungere i file",
+    "or": "oppure",
+    "chooseMultiple": "Scegli i file",
+    "chooseSingle": "Scegli un file",
+    "list": "File scelti",
+    "remove": "Rimuovi {name}",
+    "progress": "Caricamento di {name}",
+    "done": "Caricato",
+    "failed": "Caricamento non riuscito",
+    "added": "{count} file aggiunti",
+    "addedOne": "File aggiunto: {name}",
+    "removedOne": "File rimosso: {name}",
+    "rejectedType": "{name}: questo tipo di file non è accettato.",
+    "rejectedSize": "{name}: il file supera {size}.",
+    "rejectedCount": "{name}: puoi aggiungere al massimo {count} file.",
+    "rejectedSingle": "{name}: puoi aggiungere un solo file."
+  },
   "filter": {
     "label": "Filtri",
     "search": "Cerca",

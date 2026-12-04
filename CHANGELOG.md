@@ -122,6 +122,18 @@ number.
   character replaces the one in the box with the focus, and Backspace
   clears the box and goes back. `completed` emits the full code. It works
   with Angular forms and `[(value)]`.
+- FileUpload (`ohmyui-file-upload`): an area to drop files with a button
+  that opens the file picker, and the list of the chosen files with an icon
+  of their type, their size, a remove button and the state of their upload:
+  chosen, uploading with a progress bar, uploaded, or failed with a message.
+  It checks the type (`accept`), the size (`maxSize`) and the number
+  (`maxFiles`) of the files, says why a file was not added and emits it with
+  `rejected`. Without `multiple` a new file replaces the chosen one. The
+  component does not upload: the page uploads the files that `added` emits
+  and sets `status`, `progress` and `error` on the items of `value`. Screen
+  readers hear the files added and removed, and the focus moves to the next
+  remove button after a removal. Seven colors and three sizes, with a label
+  and messages; it works with Angular forms and `[(value)]`.
 
 ### Fixed
 

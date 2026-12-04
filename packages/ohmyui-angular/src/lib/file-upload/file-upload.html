@@ -1,0 +1,152 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file file-upload.html
+  @description Template of FileUploadComponent: the label, the drop area
+  with the choose button and the hidden file input, the rejected files, the
+  list of the chosen files with their state, the message below and the live
+  regions for screen readers.
+-->
+
+<div
+  class="ohmyui-file-upload"
+  role="group"
+  [class]="classes"
+  [attr.aria-labelledby]="label ? labelId : null"
+  [attr.aria-label]="label ? null : ariaLabel || null"
+  [attr.aria-describedby]="hint || errorMessage || successMessage ? hintId : null"
+  [attr.aria-disabled]="disabled || null"
+>
+  <!-- Label -->
+  @if (label) {
+  <span
+    class="ohmyui-file-upload__label"
+    [class.ohmyui-file-upload__label--required]="required"
+    [id]="labelId"
+  >
+    {{ label }}
+  </span>
+  }
+
+  <!-- Drop area -->
+  <div class="ohmyui-file-upload__zone">
+    <span class="ohmyui-file-upload__zone-icon" aria-hidden="true">
+      <svg [lucideIcon]="zoneIcon"></svg>
+    </span>
+    <span class="ohmyui-file-upload__drop-text">{{ dropText }}</span>
+    <span class="ohmyui-file-upload__or">{{ texts.or }}</span>
+    <span class="ohmyui-file-upload__choose">
+      <ohmyui-button
+        variant="outline"
+        [size]="buttonSize"
+        [label]="chooseText"
+        [icon]="uploadIcon"
+        [disabled]="disabled"
+        (clicked)="choose()"
+      />
+    </span>
+    <input
+      #fileInput
+      class="ohmyui-file-upload__input"
+      type="file"
+      hidden
+      [id]="inputId"
+      [accept]="accept"
+      [multiple]="multiple"
+      [disabled]="disabled"
+      (change)="onFilesChosen($event)"
+    />
+  </div>
+
+  <!-- Rejected files -->
+  <ul class="ohmyui-file-upload__rejections" [hidden]="!rejections().length">
+    @for (message of rejections(); track $index) {
+    <li class="ohmyui-file-upload__rejection">
+      <svg [lucideIcon]="errorIcon" aria-hidden="true"></svg>
+      <span>{{ message }}</span>
+    </li>
+    }
+  </ul>
+
+  <!-- Files -->
+  <ul
+    class="ohmyui-file-upload__list"
+    [attr.aria-label]="texts.list"
+    [hidden]="!value.length"
+  >
+    @for (item of value; track item.file) {
+    <li
+      class="ohmyui-file-upload__item"
+      [class.ohmyui-file-upload__item--error]="statusOf(item) === 'error'"
+      [class.ohmyui-file-upload__item--done]="statusOf(item) === 'done'"
+    >
+      <span class="ohmyui-file-upload__file-icon" aria-hidden="true">
+        <svg [lucideIcon]="fileIcon(item)"></svg>
+      </span>
+      <span class="ohmyui-file-upload__body">
+        <span class="ohmyui-file-upload__name">{{ item.file.name }}</span>
+        <span class="ohmyui-file-upload__meta">
+          <span>{{ sizeText(item) }}</span>
+          <span class="ohmyui-file-upload__state" [hidden]="!statusText(item)">
+            {{ statusText(item) }}
+          </span>
+        </span>
+        @if (statusOf(item) === 'uploading') {
+        <ohmyui-progress
+          class="ohmyui-file-upload__progress"
+          size="xs"
+          [value]="item.progress ?? null"
+          [variant]="variant"
+          [ariaLabel]="progressLabel(item)"
+        />
+        }
+      </span>
+      <button
+        class="ohmyui-file-upload__remove"
+        type="button"
+        [disabled]="disabled"
+        [attr.aria-label]="removeLabel(item)"
+        (click)="remove(item)"
+      >
+        <svg [lucideIcon]="removeIcon"></svg>
+      </button>
+    </li>
+    }
+  </ul>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-file-upload__hint ohmyui-file-upload__hint--error"
+    role="alert"
+    [id]="hintId"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-file-upload__hint ohmyui-file-upload__hint--success"
+    [id]="hintId"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-file-upload__hint" [id]="hintId">{{ hint }}</span>
+  }
+
+  <!-- Live regions -->
+  <span class="ohmyui-file-upload__hidden" role="status"
+    >{{ announcement() }}</span
+  >
+  <span class="ohmyui-file-upload__hidden" role="alert"
+    >{{ rejections().join(' ') }}</span
+  >
+</div>
