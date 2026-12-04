@@ -11,6 +11,19 @@ number.
 
 ## [Unreleased]
 
+### Added
+
+- Breadcrumb (`ohmyui-breadcrumb`): the path of pages that leads to the
+  current one, in a navigation landmark with an ordered list. A page is a
+  router link, with an optional query string and fragment, an external link
+  or text, with an optional icon or only an icon, whose label stays for
+  screen readers; the last page is the current one (`aria-current="page"`).
+  Four separators (chevron, slash, dot, arrow), which point the other way in
+  right-to-left pages; with `maxItems` the middle of a long path collapses
+  into a button that shows it again. Three appearances (plain, soft with a
+  tinted bar and an accent bar, pill with the current page in the gradient of
+  the color), eight colors and four sizes; `clicked` emits the clicked page.
+
 ## [0.3.0] - 2026-12-04
 
 Third development release. No package is published to a registry yet. The

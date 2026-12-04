@@ -22,6 +22,10 @@
     "remove": "Remove {label}",
     "removeUnlabeled": "Remove"
   },
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "expand": "Show the full path"
+  },
   "calendar": {
     "previousMonth": "Previous month",
     "nextMonth": "Next month",

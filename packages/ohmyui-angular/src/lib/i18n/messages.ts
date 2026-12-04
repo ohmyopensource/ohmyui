@@ -38,6 +38,7 @@ export interface OhmyuiMessages {
   };
   avatarGroup: { more: string };
   badge: { remove: string; removeUnlabeled: string };
+  breadcrumb: { label: string; expand: string };
   calendar: {
     previousMonth: string;
     nextMonth: string;
@@ -201,6 +202,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     badge: {
       remove: 'Remove {label}',
       removeUnlabeled: 'Remove',
+    },
+    breadcrumb: {
+      label: 'Breadcrumb',
+      expand: 'Show the full path',
     },
     calendar: {
       previousMonth: 'Previous month',
@@ -408,6 +413,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     badge: {
       remove: 'Rimuovi {label}',
       removeUnlabeled: 'Rimuovi',
+    },
+    breadcrumb: {
+      label: 'Percorso',
+      expand: 'Mostra il percorso completo',
     },
     calendar: {
       previousMonth: 'Mese precedente',

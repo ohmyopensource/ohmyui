@@ -22,6 +22,10 @@
     "remove": "Rimuovi {label}",
     "removeUnlabeled": "Rimuovi"
   },
+  "breadcrumb": {
+    "label": "Percorso",
+    "expand": "Mostra il percorso completo"
+  },
   "calendar": {
     "previousMonth": "Mese precedente",
     "nextMonth": "Mese successivo",

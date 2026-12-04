@@ -20,6 +20,7 @@ export * from './lib/avatar/avatar';
 export * from './lib/avatar/avatar-group';
 export * from './lib/avatar/avatar-profile-panel';
 export * from './lib/badge/badge';
+export * from './lib/breadcrumb/breadcrumb';
 export * from './lib/button/button';
 export * from './lib/calendar/calendar';
 export * from './lib/card/card';
