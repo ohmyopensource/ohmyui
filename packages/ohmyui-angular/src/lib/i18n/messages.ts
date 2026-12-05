@@ -76,6 +76,7 @@ export interface OhmyuiMessages {
     clear: string;
     format: string;
   };
+  descriptionList: { empty: string };
   email: { send: string; sendLabeled: string };
   embed: { title: string; loading: string; unavailable: string; open: string };
   fileUpload: {
@@ -294,6 +295,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       changeRange: 'Change dates, {start} to {end}',
       clear: 'Clear',
       format: 'mm/dd/yyyy',
+    },
+    descriptionList: {
+      empty: 'Not provided',
     },
     email: {
       send: 'Send an email to {email}',
@@ -554,6 +558,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       changeRange: 'Cambia le date, da {start} a {end}',
       clear: 'Cancella',
       format: 'gg/mm/aaaa',
+    },
+    descriptionList: {
+      empty: 'Non indicato',
     },
     email: {
       send: 'Invia email a {email}',

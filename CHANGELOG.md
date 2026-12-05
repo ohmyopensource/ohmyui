@@ -118,6 +118,15 @@ number.
   filters, sorts and splits the rows itself, emits each change
   (`filterChange`, `sortChange`, `pageChange`, `selectionChange`), says how
   many rows are left and shows "No results" when the filters leave none.
+- DescriptionList (`ohmyui-description-list`) and its value template
+  (`ohmyuiDescriptionValue`): pairs of a term and its value in a native
+  description list, with the value beside its term, under it, or under it in
+  up to six columns, where a pair can take more than one column. Beside
+  their term, values go under it in a narrow space; a grid loses columns as
+  its width shrinks. A value can be several values, the text of the pair or
+  a template; a pair without a value shows a dash, read as "Not provided".
+  Optional icon tiles, a title with a subtitle and actions, lines or stripes
+  between the pairs, a frame like a card, eight colors and three sizes.
 
 ### Changed
 

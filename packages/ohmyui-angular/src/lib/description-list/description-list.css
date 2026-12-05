@@ -1,0 +1,319 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file description-list.css
+ * @description Styles of DescriptionListComponent
+ * (`ohmyui-description-list`): the header with the title in the heading
+ * font, the pairs side by side, one under the other or in columns, the
+ * lines and stripes between them, the icon tiles and the frame like a card,
+ * in eight colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-description-list-surface: var(--ohmyui-color-neutral-0);
+  --ohmyui-description-list-stripe-bg: var(--ohmyui-color-neutral-50);
+  --ohmyui-description-list-neutral-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-description-list-border: var(--ohmyui-color-border-default);
+  --ohmyui-description-list-border-width: 1.5px;
+  --ohmyui-description-list-line-width: 1px;
+  --ohmyui-description-list-term-width: 33%;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-description-list-surface: var(--ohmyui-color-neutral-100);
+  --ohmyui-description-list-stripe-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-description-list-neutral-bg: var(--ohmyui-color-neutral-300);
+}
+
+/* Base */
+.ohmyui-description-list {
+  --ohmyui-description-list-item-bg: transparent;
+  --ohmyui-description-list-even-bg: transparent;
+  --ohmyui-description-list-line: 0;
+  --ohmyui-description-list-item-padding-x: 0;
+  --ohmyui-description-list-item-radius: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-description-list-header-gap);
+  min-width: 0;
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-description-list-font-size);
+  line-height: var(--ohmyui-font-line-height-normal);
+  color: var(--ohmyui-color-text-default);
+}
+
+/* Header */
+.ohmyui-description-list__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ohmyui-spacing-3);
+}
+.ohmyui-description-list__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  min-width: 0;
+}
+.ohmyui-description-list__title {
+  margin: 0;
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-description-list-title-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-description-list__subtitle {
+  margin: 0;
+  color: var(--ohmyui-color-text-muted);
+}
+.ohmyui-description-list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ohmyui-spacing-2);
+}
+.ohmyui-description-list__actions:empty {
+  display: none;
+}
+
+/* List */
+.ohmyui-description-list__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+/* Item */
+.ohmyui-description-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-description-list-term-gap);
+  min-width: 0;
+  padding: var(--ohmyui-description-list-item-padding-y)
+    var(--ohmyui-description-list-item-padding-x);
+  border-top: var(--ohmyui-description-list-line);
+  border-radius: var(--ohmyui-description-list-item-radius);
+  background: var(--ohmyui-description-list-item-bg);
+}
+.ohmyui-description-list__item:nth-child(even) {
+  background: var(--ohmyui-description-list-even-bg);
+}
+/* Keep after the line: the first row has none. */
+.ohmyui-description-list__item--first {
+  border-top: 0;
+}
+
+/* Term */
+.ohmyui-description-list__term {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-width: 0;
+  color: var(--ohmyui-color-text-subtle);
+  font-family: var(--ohmyui-font-family-heading);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-description-list__tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: var(--ohmyui-radius-sm);
+  background: linear-gradient(
+    135deg,
+    var(--ohmyui-description-list-g1),
+    var(--ohmyui-description-list-g2)
+  );
+  color: var(--ohmyui-description-list-icon);
+}
+.ohmyui-description-list__tile svg {
+  width: var(--ohmyui-description-list-icon-size);
+  height: var(--ohmyui-description-list-icon-size);
+}
+
+/* Value */
+.ohmyui-description-list__value {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ohmyui-description-list__value--empty {
+  color: var(--ohmyui-color-text-subtle);
+}
+.ohmyui-description-list__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layouts */
+.ohmyui-description-list--inline .ohmyui-description-list__item {
+  display: grid;
+  grid-template-columns:
+    minmax(6em, var(--ohmyui-description-list-term-width))
+    minmax(0, 1fr);
+  gap: var(--ohmyui-description-list-term-gap)
+    var(--ohmyui-description-list-column-gap);
+  align-items: start;
+}
+.ohmyui-description-list--inline .ohmyui-description-list__term {
+  grid-column: 1;
+}
+.ohmyui-description-list--inline .ohmyui-description-list__value {
+  grid-column: 2;
+}
+/* Keep after the inline layout: a narrow list puts values under terms. */
+.ohmyui-description-list--narrow .ohmyui-description-list__item {
+  display: flex;
+}
+.ohmyui-description-list--grid .ohmyui-description-list__list {
+  display: grid;
+  grid-template-columns: repeat(
+    var(--ohmyui-description-list-columns),
+    minmax(0, 1fr)
+  );
+  gap: var(--ohmyui-description-list-grid-row-gap)
+    var(--ohmyui-description-list-column-gap);
+}
+.ohmyui-description-list--grid .ohmyui-description-list__item {
+  grid-column: span
+    min(
+      var(--ohmyui-description-list-span),
+      var(--ohmyui-description-list-columns)
+    );
+}
+
+/* Appearances */
+.ohmyui-description-list--divided {
+  --ohmyui-description-list-line: var(--ohmyui-description-list-line-width)
+    solid var(--ohmyui-description-list-border);
+}
+.ohmyui-description-list--striped {
+  --ohmyui-description-list-even-bg: var(--ohmyui-description-list-stripe-bg);
+  --ohmyui-description-list-item-padding-x: var(
+    --ohmyui-description-list-stripe-padding
+  );
+  --ohmyui-description-list-item-radius: var(--ohmyui-radius-sm);
+}
+.ohmyui-description-list--striped.ohmyui-description-list--grid {
+  --ohmyui-description-list-item-bg: var(--ohmyui-description-list-stripe-bg);
+  --ohmyui-description-list-grid-row-gap: var(--ohmyui-spacing-2);
+  --ohmyui-description-list-column-gap: var(--ohmyui-spacing-2);
+  --ohmyui-description-list-item-radius: var(--ohmyui-radius-md);
+}
+
+/* Frame */
+.ohmyui-description-list--framed {
+  padding: var(--ohmyui-description-list-frame-padding);
+  border: var(--ohmyui-description-list-border-width) solid
+    var(--ohmyui-description-list-border);
+  border-radius: var(--ohmyui-radius-md);
+  background: var(--ohmyui-description-list-surface);
+  box-shadow: var(--ohmyui-shadow-sm);
+}
+.ohmyui-description-list--framed .ohmyui-description-list__header {
+  padding-bottom: var(--ohmyui-description-list-header-gap);
+  border-bottom: var(--ohmyui-description-list-line-width) solid
+    var(--ohmyui-description-list-border);
+}
+
+/* Sizes */
+.ohmyui-description-list--sm {
+  --ohmyui-description-list-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-description-list-title-size: var(--ohmyui-font-size-md);
+  --ohmyui-description-list-icon-size: var(--ohmyui-icon-size-2xs);
+  --ohmyui-description-list-term-gap: var(--ohmyui-spacing-0-5);
+  --ohmyui-description-list-item-padding-y: var(--ohmyui-spacing-2);
+  --ohmyui-description-list-stripe-padding: var(--ohmyui-spacing-2);
+  --ohmyui-description-list-column-gap: var(--ohmyui-spacing-4);
+  --ohmyui-description-list-grid-row-gap: 0;
+  --ohmyui-description-list-header-gap: var(--ohmyui-spacing-2);
+  --ohmyui-description-list-frame-padding: var(--ohmyui-spacing-4);
+}
+.ohmyui-description-list--md {
+  --ohmyui-description-list-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-description-list-title-size: var(--ohmyui-font-size-lg);
+  --ohmyui-description-list-icon-size: var(--ohmyui-icon-size-xs);
+  --ohmyui-description-list-term-gap: var(--ohmyui-spacing-1);
+  --ohmyui-description-list-item-padding-y: var(--ohmyui-spacing-3);
+  --ohmyui-description-list-stripe-padding: var(--ohmyui-spacing-3);
+  --ohmyui-description-list-column-gap: var(--ohmyui-spacing-6);
+  --ohmyui-description-list-grid-row-gap: 0;
+  --ohmyui-description-list-header-gap: var(--ohmyui-spacing-3);
+  --ohmyui-description-list-frame-padding: var(--ohmyui-spacing-5);
+}
+.ohmyui-description-list--lg {
+  --ohmyui-description-list-font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-description-list-title-size: var(--ohmyui-font-size-xl);
+  --ohmyui-description-list-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-description-list-term-gap: var(--ohmyui-spacing-1-5);
+  --ohmyui-description-list-item-padding-y: var(--ohmyui-spacing-4);
+  --ohmyui-description-list-stripe-padding: var(--ohmyui-spacing-4);
+  --ohmyui-description-list-column-gap: var(--ohmyui-spacing-8);
+  --ohmyui-description-list-grid-row-gap: 0;
+  --ohmyui-description-list-header-gap: var(--ohmyui-spacing-4);
+  --ohmyui-description-list-frame-padding: var(--ohmyui-spacing-6);
+}
+
+/* Variants */
+.ohmyui-description-list--primary {
+  --ohmyui-description-list-g1: var(--ohmyui-color-primary-light);
+  --ohmyui-description-list-g2: var(--ohmyui-color-primary-dark);
+  --ohmyui-description-list-icon: var(--ohmyui-color-primary-text);
+}
+.ohmyui-description-list--secondary {
+  --ohmyui-description-list-g1: var(--ohmyui-color-secondary-light);
+  --ohmyui-description-list-g2: var(--ohmyui-color-secondary-dark);
+  --ohmyui-description-list-icon: var(--ohmyui-color-secondary-text);
+}
+.ohmyui-description-list--tertiary {
+  --ohmyui-description-list-g1: var(--ohmyui-color-tertiary-light);
+  --ohmyui-description-list-g2: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-description-list-icon: var(--ohmyui-color-tertiary-text);
+}
+.ohmyui-description-list--success {
+  --ohmyui-description-list-g1: var(--ohmyui-color-success-light);
+  --ohmyui-description-list-g2: var(--ohmyui-color-success-dark);
+  --ohmyui-description-list-icon: var(--ohmyui-color-success-text);
+}
+.ohmyui-description-list--warning {
+  --ohmyui-description-list-g1: var(--ohmyui-color-warning-light);
+  --ohmyui-description-list-g2: var(--ohmyui-color-warning-dark);
+  --ohmyui-description-list-icon: var(--ohmyui-color-warning-text);
+}
+.ohmyui-description-list--error {
+  --ohmyui-description-list-g1: var(--ohmyui-color-error-light);
+  --ohmyui-description-list-g2: var(--ohmyui-color-error-dark);
+  --ohmyui-description-list-icon: var(--ohmyui-color-error-text);
+}
+.ohmyui-description-list--info {
+  --ohmyui-description-list-g1: var(--ohmyui-color-info-light);
+  --ohmyui-description-list-g2: var(--ohmyui-color-info-dark);
+  --ohmyui-description-list-icon: var(--ohmyui-color-info-text);
+}
+.ohmyui-description-list--neutral {
+  --ohmyui-description-list-g1: var(--ohmyui-description-list-neutral-bg);
+  --ohmyui-description-list-g2: var(--ohmyui-description-list-neutral-bg);
+  --ohmyui-description-list-icon: var(--ohmyui-color-text-muted);
+}

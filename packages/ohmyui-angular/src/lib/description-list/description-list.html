@@ -1,0 +1,88 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file description-list.html
+  @description Template of DescriptionListComponent: the title, the
+  subtitle and the actions, then the native description list with each pair
+  in a div: the icon and the term, then the values, the template or the
+  text of a pair without a value.
+-->
+
+<div
+  #root
+  class="ohmyui-description-list"
+  [ngClass]="classes"
+  [class.ohmyui-description-list--narrow]="narrow()"
+  [style.--ohmyui-description-list-columns]="shownColumns()"
+>
+  @if (title || subtitle) {
+  <div class="ohmyui-description-list__header">
+    <div class="ohmyui-description-list__heading">
+      @if (title) {
+      <p
+        class="ohmyui-description-list__title"
+        role="heading"
+        [attr.aria-level]="level"
+      >
+        {{ title }}
+      </p>
+      }
+      <!-- Subtitle -->
+      @if (subtitle) {
+      <p class="ohmyui-description-list__subtitle">{{ subtitle }}</p>
+      }
+    </div>
+    <div class="ohmyui-description-list__actions">
+      <ng-content select="[ohmyuiDescriptionListActions]" />
+    </div>
+  </div>
+  }
+  <dl class="ohmyui-description-list__list">
+    @for (item of items; track $index; let i = $index) {
+    <div
+      class="ohmyui-description-list__item"
+      [class.ohmyui-description-list__item--first]="isFirstRow(i)"
+      [style.--ohmyui-description-list-span]="spanOf(item)"
+    >
+      <dt class="ohmyui-description-list__term">
+        @if (item.icon) {
+        <span class="ohmyui-description-list__tile" aria-hidden="true">
+          <svg [lucideIcon]="item.icon"></svg>
+        </span>
+        }
+        <span>{{ item.term }}</span>
+      </dt>
+      @if (templateFor(item); as template) {
+      <dd class="ohmyui-description-list__value">
+        <ng-container *ngTemplateOutlet="template; context: context(item, i)" />
+      </dd>
+      } @else if (valuesOf(item).length) {
+      <ng-container>
+        @for (value of valuesOf(item); track $index) {
+        <dd class="ohmyui-description-list__value">{{ value }}</dd>
+        }
+      </ng-container>
+      } @else {
+      <dd
+        class="ohmyui-description-list__value ohmyui-description-list__value--empty"
+      >
+        @if (emptyText) { {{ emptyText }} } @else {
+        <span aria-hidden="true">—</span>
+        <span class="ohmyui-description-list__hidden">
+          {{ messages.empty }}
+        </span>
+        }
+      </dd>
+      }
+    </div>
+    }
+  </dl>
+</div>

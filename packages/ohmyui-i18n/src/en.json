@@ -72,6 +72,9 @@
     "clear": "Clear",
     "format": "mm/dd/yyyy"
   },
+  "descriptionList": {
+    "empty": "Not provided"
+  },
   "email": {
     "send": "Send an email to {email}",
     "sendLabeled": "{label}, send an email to {email}"

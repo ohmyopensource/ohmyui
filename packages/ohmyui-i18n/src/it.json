@@ -72,6 +72,9 @@
     "clear": "Cancella",
     "format": "gg/mm/aaaa"
   },
+  "descriptionList": {
+    "empty": "Non indicato"
+  },
   "email": {
     "send": "Invia email a {email}",
     "sendLabeled": "{label}, invia email a {email}"
