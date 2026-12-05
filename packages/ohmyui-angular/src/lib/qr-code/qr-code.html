@@ -1,0 +1,90 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file qr-code.html
+  @description Template of QrCodeComponent: the code as an SVG image with
+  its light square, modules, finder patterns and logo, the caption, the
+  download and copy buttons and the live region of their messages.
+-->
+
+<figure class="ohmyui-qr-code" [ngClass]="classes">
+  <div class="ohmyui-qr-code__code">
+    @if (paths) {
+    <svg
+      #svg
+      class="ohmyui-qr-code__svg"
+      role="img"
+      xmlns="http://www.w3.org/2000/svg"
+      [attr.viewBox]="'0 0 ' + paths.extent + ' ' + paths.extent"
+      [attr.aria-label]="label"
+    >
+      <rect
+        class="ohmyui-qr-code__background"
+        rx="2"
+        [attr.width]="paths.extent"
+        [attr.height]="paths.extent"
+      />
+      <path class="ohmyui-qr-code__modules" [attr.d]="paths.modules" />
+      <path
+        class="ohmyui-qr-code__eyes"
+        fill-rule="evenodd"
+        [attr.d]="paths.eyes"
+      />
+      <path class="ohmyui-qr-code__pupils" [attr.d]="paths.pupils" />
+      @if (paths.logo) {
+      <image
+        class="ohmyui-qr-code__logo"
+        preserveAspectRatio="xMidYMid meet"
+        [attr.href]="logo"
+        [attr.x]="paths.logo.x"
+        [attr.y]="paths.logo.y"
+        [attr.width]="paths.logo.size"
+        [attr.height]="paths.logo.size"
+      />
+      }
+    </svg>
+    } @else if (tooLong) {
+    <p class="ohmyui-qr-code__error">{{ messages.tooLong }}</p>
+    }
+  </div>
+  @if (caption) {
+  <figcaption class="ohmyui-qr-code__caption">{{ caption }}</figcaption>
+  }
+  <!-- Actions -->
+  @if ((downloadable || copyable) && paths) {
+  <div class="ohmyui-qr-code__actions">
+    @if (downloadable) {
+    <span>
+      <ohmyui-button
+        variant="outline"
+        size="sm"
+        [label]="messages.download"
+        [icon]="downloadIcon"
+        (clicked)="download()"
+      />
+    </span>
+    }
+    <!-- Copy -->
+    @if (copyable) {
+    <span>
+      <ohmyui-button
+        variant="outline"
+        size="sm"
+        [label]="justCopied ? messages.copiedShort : messages.copy"
+        [icon]="copyIcon"
+        (clicked)="copy()"
+      />
+    </span>
+    }
+  </div>
+  }
+  <span class="ohmyui-qr-code__status" role="status">{{ status }}</span>
+</figure>

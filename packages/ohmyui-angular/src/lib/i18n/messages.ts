@@ -136,6 +136,16 @@ export interface OhmyuiMessages {
     logout: string;
   };
   progress: { label: string };
+  qrCode: {
+    label: string;
+    download: string;
+    copy: string;
+    copiedShort: string;
+    copied: string;
+    copyFailed: string;
+    downloadFailed: string;
+    tooLong: string;
+  };
   rating: {
     label: string;
     star: string;
@@ -353,6 +363,16 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     progress: {
       label: 'Progress',
+    },
+    qrCode: {
+      label: 'QR code: {value}',
+      download: 'Download',
+      copy: 'Copy',
+      copiedShort: 'Copied',
+      copied: 'QR code copied',
+      copyFailed: 'The QR code could not be copied.',
+      downloadFailed: 'The QR code could not be downloaded.',
+      tooLong: 'The text is too long for a QR code.',
     },
     rating: {
       label: 'Rating',
@@ -584,6 +604,16 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     progress: {
       label: 'Avanzamento',
+    },
+    qrCode: {
+      label: 'Codice QR: {value}',
+      download: 'Scarica',
+      copy: 'Copia',
+      copiedShort: 'Copiato',
+      copied: 'Codice QR copiato',
+      copyFailed: 'Non è stato possibile copiare il codice QR.',
+      downloadFailed: 'Non è stato possibile scaricare il codice QR.',
+      tooLong: 'Il testo è troppo lungo per un codice QR.',
     },
     rating: {
       label: 'Valutazione',

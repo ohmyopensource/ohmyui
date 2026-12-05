@@ -160,6 +160,16 @@
   "progress": {
     "label": "Avanzamento"
   },
+  "qrCode": {
+    "label": "Codice QR: {value}",
+    "download": "Scarica",
+    "copy": "Copia",
+    "copiedShort": "Copiato",
+    "copied": "Codice QR copiato",
+    "copyFailed": "Non è stato possibile copiare il codice QR.",
+    "downloadFailed": "Non è stato possibile scaricare il codice QR.",
+    "tooLong": "Il testo è troppo lungo per un codice QR."
+  },
   "rating": {
     "label": "Valutazione",
     "star": "{value} stella",

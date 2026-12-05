@@ -160,6 +160,16 @@
   "progress": {
     "label": "Progress"
   },
+  "qrCode": {
+    "label": "QR code: {value}",
+    "download": "Download",
+    "copy": "Copy",
+    "copiedShort": "Copied",
+    "copied": "QR code copied",
+    "copyFailed": "The QR code could not be copied.",
+    "downloadFailed": "The QR code could not be downloaded.",
+    "tooLong": "The text is too long for a QR code."
+  },
   "rating": {
     "label": "Rating",
     "star": "{value} star",

@@ -56,6 +56,7 @@ export * from './lib/pagination/pagination';
 export * from './lib/popover/popover';
 export * from './lib/popover/popover-trigger';
 export * from './lib/progress/progress';
+export * from './lib/qr-code/qr-code';
 export * from './lib/radio/radio-group';
 export * from './lib/rating/rating';
 export * from './lib/select/select';
