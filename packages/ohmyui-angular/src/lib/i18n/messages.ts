@@ -60,6 +60,14 @@ export interface OhmyuiMessages {
     results: string;
     noResults: string;
   };
+  dataTable: {
+    filterLabel: string;
+    pagesLabel: string;
+    results: string;
+    resultsOne: string;
+    noResultsTitle: string;
+    noResultsDescription: string;
+  };
   datePicker: {
     choose: string;
     chooseRange: string;
@@ -270,6 +278,14 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Loading options…',
       results: 'Options found: {count}',
       noResults: 'No options found',
+    },
+    dataTable: {
+      filterLabel: 'Search in {name}',
+      pagesLabel: 'Pages of {name}',
+      results: '{count} results',
+      resultsOne: '1 result',
+      noResultsTitle: 'No results',
+      noResultsDescription: 'Try other words or clear the filters.',
     },
     datePicker: {
       choose: 'Choose date',
@@ -522,6 +538,14 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Caricamento opzioni…',
       results: 'Opzioni trovate: {count}',
       noResults: 'Nessuna opzione trovata',
+    },
+    dataTable: {
+      filterLabel: 'Cerca in {name}',
+      pagesLabel: 'Pagine di {name}',
+      results: '{count} risultati',
+      resultsOne: '1 risultato',
+      noResultsTitle: 'Nessun risultato',
+      noResultsDescription: 'Prova con altre parole o togli i filtri.',
     },
     datePicker: {
       choose: 'Scegli la data',

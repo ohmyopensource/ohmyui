@@ -56,6 +56,14 @@
     "results": "Opzioni trovate: {count}",
     "noResults": "Nessuna opzione trovata"
   },
+  "dataTable": {
+    "filterLabel": "Cerca in {name}",
+    "pagesLabel": "Pagine di {name}",
+    "results": "{count} risultati",
+    "resultsOne": "1 risultato",
+    "noResultsTitle": "Nessun risultato",
+    "noResultsDescription": "Prova con altre parole o togli i filtri."
+  },
   "datePicker": {
     "choose": "Scegli la data",
     "chooseRange": "Scegli le date",

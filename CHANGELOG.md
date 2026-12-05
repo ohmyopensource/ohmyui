@@ -113,6 +113,11 @@ number.
   densities.
 - Pagination: `ariaLabel`, the name of the navigation, so that more
   paginations in a page have different names.
+- DataTable (`ohmyui-data-table`): a table with a search over the columns,
+  select and chip filters on the properties of the rows, and pages. It
+  filters, sorts and splits the rows itself, emits each change
+  (`filterChange`, `sortChange`, `pageChange`, `selectionChange`), says how
+  many rows are left and shows "No results" when the filters leave none.
 
 ### Changed
 

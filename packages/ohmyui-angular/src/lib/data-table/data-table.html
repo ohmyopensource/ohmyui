@@ -1,0 +1,81 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file data-table.html
+  @description Template of DataTableComponent: the caption, the filters, the
+  table with the rows of the page and the projected templates and actions,
+  the pages and the live region of the results.
+-->
+
+<div class="ohmyui-data-table" [ngClass]="'ohmyui-data-table--' + size">
+  @if (caption) {
+  <p class="ohmyui-data-table__caption">{{ caption }}</p>
+  }
+  <!-- Filters -->
+  @if (hasFilters) {
+  <ohmyui-filter
+    [live]="true"
+    [searchable]="searchable"
+    [searchPlaceholder]="searchPlaceholder"
+    [selects]="selects"
+    [chips]="chips"
+    [variant]="toolVariant"
+    [size]="size"
+    [ariaLabel]="filterLabel"
+    (filterChange)="onFilter($event)"
+  />
+  }
+  <ohmyui-table
+    [columns]="columns"
+    [rows]="pageRows"
+    [rowKey]="rowKey"
+    [rowLabel]="rowLabel"
+    [ariaLabel]="caption || ariaLabel"
+    [sort]="currentSort"
+    [manualSort]="true"
+    [selectable]="selectable"
+    [selection]="selection"
+    [loading]="loading"
+    [loadingRows]="loadingRows"
+    [emptyTitle]="shownEmptyTitle"
+    [emptyDescription]="shownEmptyDescription"
+    [emptyIcon]="shownEmptyIcon"
+    [variant]="variant"
+    [size]="size"
+    [striped]="striped"
+    [maxHeight]="maxHeight"
+    [stackBelow]="stackBelow"
+    [cellTemplates]="cells"
+    (sortChange)="onSort($event)"
+    (selectionChange)="onSelection($event)"
+  >
+    @if (!noResults) {
+    <ng-container ngProjectAs="[ohmyuiTableEmptyActions]">
+      <ng-content select="[ohmyuiTableEmptyActions]" />
+    </ng-container>
+    }
+  </ohmyui-table>
+  <!-- Pages -->
+  @if (filtered.length > 0 && !loading) {
+  <ohmyui-pagination
+    [totalItems]="filtered.length"
+    [pageSize]="currentPageSize"
+    [currentPage]="page"
+    [pageSizeOptions]="pageSizeOptions"
+    [variant]="toolVariant"
+    [size]="paginationSize"
+    [ariaLabel]="pagesLabel"
+    (pageChange)="onPage($event)"
+    (pageSizeChange)="onPageSize($event)"
+  />
+  }
+  <span class="ohmyui-data-table__status" role="status">{{ status }}</span>
+</div>

@@ -34,6 +34,7 @@ export * from './lib/card/card-team';
 export * from './lib/checkbox/checkbox';
 export * from './lib/checkbox/checkbox-group';
 export * from './lib/combobox/combobox';
+export * from './lib/data-table/data-table';
 export * from './lib/date-picker/date-picker';
 export * from './lib/divider/divider';
 export * from './lib/dropdown-menu/context-menu-trigger';

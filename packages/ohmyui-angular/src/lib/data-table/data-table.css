@@ -1,0 +1,64 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file data-table.css
+ * @description Styles of DataTableComponent (`ohmyui-data-table`): the
+ * caption, the filters, the table and the pages in a column, with the
+ * caption in three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-data-table-gap: var(--ohmyui-spacing-4);
+}
+
+/* Base */
+.ohmyui-data-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-data-table-gap);
+  min-width: 0;
+}
+
+/* Caption */
+.ohmyui-data-table__caption {
+  margin: 0;
+  color: var(--ohmyui-color-text-default);
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-data-table-caption-font-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+
+/* Status */
+.ohmyui-data-table__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sizes */
+.ohmyui-data-table--sm {
+  --ohmyui-data-table-caption-font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-data-table--md {
+  --ohmyui-data-table-caption-font-size: var(--ohmyui-font-size-lg);
+}
+.ohmyui-data-table--lg {
+  --ohmyui-data-table-caption-font-size: var(--ohmyui-font-size-xl);
+}
