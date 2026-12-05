@@ -111,6 +111,8 @@ number.
   headers that stay on top while the rows scroll (`maxHeight`) and rows as
   cards below `stackBelow` pixels of width. Eight colors and three
   densities.
+- Pagination: `ariaLabel`, the name of the navigation, so that more
+  paginations in a page have different names.
 
 ### Changed
 

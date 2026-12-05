@@ -118,6 +118,8 @@ export class PaginationComponent implements OnChanges {
    * Whether the first and last page buttons are also shown on small screens.
    */
   @Input() showFirstLastOnMobile = false;
+  /** Name of the navigation for screen readers; "Pagination" by default. */
+  @Input() ariaLabel = '';
 
   /**
    * Emitted with the page to show: the chosen page, 1 after a page size

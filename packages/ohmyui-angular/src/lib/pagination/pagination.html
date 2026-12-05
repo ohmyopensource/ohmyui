@@ -17,7 +17,7 @@
 
 <nav
   [ngClass]="hostClasses"
-  [attr.aria-label]="texts.label"
+  [attr.aria-label]="ariaLabel || texts.label"
   [attr.aria-disabled]="disabled ? 'true' : null"
 >
   <!-- Page size selector -->

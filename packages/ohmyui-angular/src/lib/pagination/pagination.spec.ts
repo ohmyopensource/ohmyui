@@ -13,7 +13,7 @@
  * @description Unit tests of PaginationComponent: the defaults, the number of
  * pages, the range of the current page, the list of the pages and its
  * ellipses, page navigation, the page size change, the correction of a page
- * past the last one and the jump-to-page field.
+ * past the last one, the jump-to-page field and the name of the navigation.
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -190,6 +190,15 @@ describe('PaginationComponent', () => {
       expect(button.getAttribute('role')).toBeNull();
       expect(button.parentElement?.getAttribute('role')).toBe('listitem');
     }
+  });
+
+  it('should name the navigation', () => {
+    fixture.detectChanges();
+    const nav: HTMLElement = fixture.nativeElement.querySelector('nav');
+    expect(nav.getAttribute('aria-label')).toBe('Pagination');
+    fixture.componentRef.setInput('ariaLabel', 'Pages of the exams');
+    fixture.detectChanges();
+    expect(nav.getAttribute('aria-label')).toBe('Pages of the exams');
   });
 
   it('should navigate first/prev/next/last correctly', () => {
