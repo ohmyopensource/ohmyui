@@ -211,6 +211,17 @@
     "next": "Avanti",
     "finish": "Concludi"
   },
+  "table": {
+    "label": "Tabella",
+    "loading": "Caricamento",
+    "emptyTitle": "Niente da mostrare",
+    "emptyDescription": "Non ci sono ancora righe.",
+    "selectAll": "Seleziona tutte le righe",
+    "selectRow": "Seleziona {name}",
+    "sortedAscending": "Ordinata per {column}, crescente",
+    "sortedDescending": "Ordinata per {column}, decrescente",
+    "notSorted": "Ordinamento rimosso"
+  },
   "tabs": {
     "label": "Navigazione tab"
   },

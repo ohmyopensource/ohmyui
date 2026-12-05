@@ -71,6 +71,8 @@ export * from './lib/spinner/spinner';
 export * from './lib/stepper/step';
 export * from './lib/stepper/stepper';
 export * from './lib/switch/switch';
+export * from './lib/table/table';
+export * from './lib/table/table-cell';
 export * from './lib/tabs/tabs';
 export * from './lib/tag-input/tag-input';
 export * from './lib/text/text';

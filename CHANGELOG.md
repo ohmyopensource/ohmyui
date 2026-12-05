@@ -103,6 +103,14 @@ number.
   to download the code as a PNG or an SVG and to copy it as an image
   (`downloadable`, `copyable`, `toSvg()`, `toBlob()`). Eight colors and
   three sizes.
+- Table (`ohmyui-table`): a native table in a frame like a card. Sortable
+  headers (`aria-sort`, `sortChange`, or `manualSort` to sort the rows
+  elsewhere), rows selected with checkboxes (`selectable`, `selection`),
+  cell templates (`ohmyuiTableCell`), rows that shimmer while `loading`, an
+  empty state with projected actions (`ohmyuiTableEmptyActions`), stripes,
+  headers that stay on top while the rows scroll (`maxHeight`) and rows as
+  cards below `stackBelow` pixels of width. Eight colors and three
+  densities.
 
 ### Changed
 

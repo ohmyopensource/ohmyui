@@ -178,6 +178,17 @@ export interface OhmyuiMessages {
     next: string;
     finish: string;
   };
+  table: {
+    label: string;
+    loading: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    selectAll: string;
+    selectRow: string;
+    sortedAscending: string;
+    sortedDescending: string;
+    notSorted: string;
+  };
   tabs: { label: string };
   tagInput: {
     remove: string;
@@ -414,6 +425,17 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       back: 'Back',
       next: 'Next',
       finish: 'Finish',
+    },
+    table: {
+      label: 'Table',
+      loading: 'Loading',
+      emptyTitle: 'Nothing to show',
+      emptyDescription: 'There are no rows yet.',
+      selectAll: 'Select all rows',
+      selectRow: 'Select {name}',
+      sortedAscending: 'Sorted by {column}, ascending',
+      sortedDescending: 'Sorted by {column}, descending',
+      notSorted: 'Sort removed',
     },
     tabs: {
       label: 'Tabs',
@@ -655,6 +677,17 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       back: 'Indietro',
       next: 'Avanti',
       finish: 'Concludi',
+    },
+    table: {
+      label: 'Tabella',
+      loading: 'Caricamento',
+      emptyTitle: 'Niente da mostrare',
+      emptyDescription: 'Non ci sono ancora righe.',
+      selectAll: 'Seleziona tutte le righe',
+      selectRow: 'Seleziona {name}',
+      sortedAscending: 'Ordinata per {column}, crescente',
+      sortedDescending: 'Ordinata per {column}, decrescente',
+      notSorted: 'Ordinamento rimosso',
     },
     tabs: {
       label: 'Navigazione tab',

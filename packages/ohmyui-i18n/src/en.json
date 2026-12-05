@@ -211,6 +211,17 @@
     "next": "Next",
     "finish": "Finish"
   },
+  "table": {
+    "label": "Table",
+    "loading": "Loading",
+    "emptyTitle": "Nothing to show",
+    "emptyDescription": "There are no rows yet.",
+    "selectAll": "Select all rows",
+    "selectRow": "Select {name}",
+    "sortedAscending": "Sorted by {column}, ascending",
+    "sortedDescending": "Sorted by {column}, descending",
+    "notSorted": "Sort removed"
+  },
   "tabs": {
     "label": "Tabs"
   },
