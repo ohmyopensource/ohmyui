@@ -280,6 +280,19 @@ number.
   zone, as `YYYY-MM-DDTHH:mm` or `YYYY-MM-DDTHH:mm:ss`. A Now button, a
   label, messages and a clear button, seven colors, three appearances and
   five sizes; it works with Angular forms.
+- ColorPicker (`ohmyui-color-picker`): a text field for a color, with a
+  swatch of it, and a button that opens a dialog with the color area, a
+  slider described as a 2D slider where the pointer or the arrows change
+  the saturation and the brightness, the hue slider and, with `alpha`, the
+  opacity slider over a checkerboard. Where the browser has an eye dropper
+  a button picks a color from the screen, and `swatches` adds suggested
+  colors, with names, in a listbox. Every change sets the value at once;
+  Enter closes the dialog and Escape gives back the color it had. The
+  field reads hex, `rgb()` and `hsl()` colors, and `format` writes the
+  value as `#3b82f6`, `rgb(59, 130, 246)` or `hsl(217, 91%, 60%)`, with the
+  opacity when it is below 100%. A label, messages and a clear button,
+  seven colors, three appearances and five sizes; it works with Angular
+  forms.
 
 ### Changed
 

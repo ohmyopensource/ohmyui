@@ -112,6 +112,20 @@
     "label": "Codice",
     "labelNamed": "Codice: {name}"
   },
+  "colorPicker": {
+    "choose": "Scegli il colore",
+    "change": "Cambia il colore, {color}",
+    "clear": "Cancella",
+    "format": "#rrggbb, rgb() o hsl()",
+    "area": "Saturazione e luminosità",
+    "areaRole": "cursore 2D",
+    "areaValue": "Saturazione {saturation}%, luminosità {brightness}%",
+    "hue": "Tonalità",
+    "hueValue": "{hue} gradi",
+    "alpha": "Opacità",
+    "eyeDropper": "Preleva un colore dallo schermo",
+    "swatches": "Colori suggeriti"
+  },
   "combobox": {
     "clear": "Cancella",
     "toggle": "Mostra opzioni",

@@ -112,6 +112,20 @@
     "label": "Code",
     "labelNamed": "Code: {name}"
   },
+  "colorPicker": {
+    "choose": "Choose color",
+    "change": "Change color, {color}",
+    "clear": "Clear",
+    "format": "#rrggbb, rgb() or hsl()",
+    "area": "Saturation and brightness",
+    "areaRole": "2D slider",
+    "areaValue": "Saturation {saturation}%, brightness {brightness}%",
+    "hue": "Hue",
+    "hueValue": "{hue} degrees",
+    "alpha": "Opacity",
+    "eyeDropper": "Pick a color from the screen",
+    "swatches": "Suggested colors"
+  },
   "combobox": {
     "clear": "Clear",
     "toggle": "Show options",

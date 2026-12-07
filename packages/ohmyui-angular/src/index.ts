@@ -39,6 +39,7 @@ export * from './lib/chat-thread/chat-thread';
 export * from './lib/checkbox/checkbox';
 export * from './lib/checkbox/checkbox-group';
 export * from './lib/code-block/code-block';
+export * from './lib/color-picker/color-picker';
 export * from './lib/combobox/combobox';
 export * from './lib/conversation-item/conversation-item';
 export * from './lib/copy-button/copy-button';

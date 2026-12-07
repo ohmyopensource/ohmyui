@@ -112,6 +112,20 @@ export interface OhmyuiMessages {
     emptyDescription: string;
   };
   codeBlock: { copy: string; label: string; labelNamed: string };
+  colorPicker: {
+    choose: string;
+    change: string;
+    clear: string;
+    format: string;
+    area: string;
+    areaRole: string;
+    areaValue: string;
+    hue: string;
+    hueValue: string;
+    alpha: string;
+    eyeDropper: string;
+    swatches: string;
+  };
   combobox: {
     clear: string;
     toggle: string;
@@ -453,6 +467,20 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       copy: 'Copy code',
       label: 'Code',
       labelNamed: 'Code: {name}',
+    },
+    colorPicker: {
+      choose: 'Choose color',
+      change: 'Change color, {color}',
+      clear: 'Clear',
+      format: '#rrggbb, rgb() or hsl()',
+      area: 'Saturation and brightness',
+      areaRole: '2D slider',
+      areaValue: 'Saturation {saturation}%, brightness {brightness}%',
+      hue: 'Hue',
+      hueValue: '{hue} degrees',
+      alpha: 'Opacity',
+      eyeDropper: 'Pick a color from the screen',
+      swatches: 'Suggested colors',
     },
     combobox: {
       clear: 'Clear',
@@ -853,6 +881,20 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       copy: 'Copia il codice',
       label: 'Codice',
       labelNamed: 'Codice: {name}',
+    },
+    colorPicker: {
+      choose: 'Scegli il colore',
+      change: 'Cambia il colore, {color}',
+      clear: 'Cancella',
+      format: '#rrggbb, rgb() o hsl()',
+      area: 'Saturazione e luminosità',
+      areaRole: 'cursore 2D',
+      areaValue: 'Saturazione {saturation}%, luminosità {brightness}%',
+      hue: 'Tonalità',
+      hueValue: '{hue} gradi',
+      alpha: 'Opacità',
+      eyeDropper: 'Preleva un colore dallo schermo',
+      swatches: 'Colori suggeriti',
     },
     combobox: {
       clear: 'Cancella',

@@ -1,0 +1,248 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file color-picker.html
+  @description Template of ColorPickerComponent: the label, the text field
+  with the swatch, its icons and the button that opens the dialog, the
+  accepted forms for screen readers, the dialog with the color area, the eye
+  dropper, the preview, the hue and opacity sliders and the suggested
+  colors, and the message below.
+-->
+
+<div class="ohmyui-color-picker" [class]="classes">
+  <!-- Label -->
+  @if (label) {
+  <label
+    class="ohmyui-color-picker__label"
+    [class.ohmyui-color-picker__label--required]="required"
+    [id]="labelId"
+    [for]="inputId"
+  >
+    {{ label }}
+  </label>
+  }
+
+  <!-- Field -->
+  <div #field class="ohmyui-color-picker__field">
+    <span class="ohmyui-color-picker__swatch" aria-hidden="true">
+      <span
+        class="ohmyui-color-picker__swatch-fill"
+        [class.ohmyui-color-picker__swatch-fill--empty]="!swatchColor()"
+        [style.background-color]="swatchColor()"
+      ></span>
+    </span>
+    <input
+      #input
+      class="ohmyui-color-picker__input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      [id]="inputId"
+      [ohmyuiFieldValue]="text()"
+      [placeholder]="placeholderText"
+      [disabled]="disabled"
+      [attr.aria-label]="fieldLabel"
+      [attr.aria-required]="required || null"
+      [attr.aria-invalid]="status === 'error' ? 'true' : null"
+      [attr.aria-describedby]="describedById"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur($event)"
+    />
+
+    <!-- Icons -->
+    <span class="ohmyui-color-picker__icons">
+      @if (showClear) {
+      <button
+        class="ohmyui-color-picker__button"
+        type="button"
+        [attr.aria-label]="texts.clear"
+        (click)="clear()"
+      >
+        <svg [lucideIcon]="clearIcon"></svg>
+      </button>
+      } @else if (showStatusIcon) {
+      <span
+        class="ohmyui-color-picker__icon ohmyui-color-picker__status"
+        aria-hidden="true"
+      >
+        <svg [lucideIcon]="status === 'error' ? errorIcon : successIcon"></svg>
+      </span>
+      }
+      <button
+        #toggleButton
+        class="ohmyui-color-picker__button ohmyui-color-picker__toggle"
+        type="button"
+        aria-haspopup="dialog"
+        [disabled]="disabled"
+        [attr.aria-label]="toggleLabel"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="isOpen() ? panelId : null"
+        (click)="toggle()"
+      >
+        <svg [lucideIcon]="paletteIcon"></svg>
+      </button>
+    </span>
+  </div>
+
+  <!-- Accepted forms, for screen readers -->
+  <span class="ohmyui-color-picker__hidden" [id]="formatId"
+    >{{ texts.format }}</span
+  >
+
+  <!-- Dialog -->
+  <div
+    #panel
+    class="ohmyui-color-picker__panel"
+    popover="manual"
+    role="dialog"
+    tabindex="-1"
+    [id]="panelId"
+    [attr.aria-label]="texts.choose"
+    [style.--ohmyui-color-picker-hue]="hueColor()"
+    (keydown)="onPanelKeydown($event)"
+  >
+    <!-- Color area -->
+    <div
+      #area
+      class="ohmyui-color-picker__area"
+      [class.ohmyui-color-picker__area--dragging]="dragging()"
+      (pointerdown)="onAreaPointerDown($event)"
+      (pointermove)="onAreaPointerMove($event)"
+      (pointerup)="onAreaPointerUp()"
+      (pointercancel)="onAreaPointerUp()"
+      (lostpointercapture)="onAreaPointerUp()"
+    >
+      <div
+        #thumb
+        class="ohmyui-color-picker__thumb"
+        role="slider"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.tabindex]="disabled ? -1 : 0"
+        [attr.aria-label]="texts.area"
+        [attr.aria-roledescription]="texts.areaRole"
+        [attr.aria-valuenow]="saturation"
+        [attr.aria-valuetext]="areaText"
+        [attr.aria-disabled]="disabled || null"
+        [style.left.%]="saturation"
+        [style.top.%]="100 - brightness"
+        [style.background-color]="opaqueColor()"
+        (keydown)="onAreaKeydown($event)"
+      ></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="ohmyui-color-picker__controls">
+      @if (showEyeDropper) {
+      <button
+        class="ohmyui-color-picker__eye-dropper"
+        type="button"
+        [disabled]="disabled"
+        [attr.aria-label]="texts.eyeDropper"
+        (click)="pickFromScreen()"
+      >
+        <svg [lucideIcon]="pipetteIcon"></svg>
+      </button>
+      }
+      <span class="ohmyui-color-picker__preview" aria-hidden="true">
+        <span
+          class="ohmyui-color-picker__preview-fill"
+          [style.background-color]="dialogColor()"
+        ></span>
+      </span>
+      <span class="ohmyui-color-picker__sliders">
+        <input
+          class="ohmyui-color-picker__slider ohmyui-color-picker__slider--hue"
+          type="range"
+          min="0"
+          max="359"
+          step="1"
+          [value]="hue"
+          [disabled]="disabled"
+          [attr.aria-label]="texts.hue"
+          [attr.aria-valuetext]="hueText"
+          (input)="onHueInput($event)"
+          (keydown)="onSliderKeydown($event)"
+        />
+        @if (alpha) {
+        <input
+          class="ohmyui-color-picker__slider ohmyui-color-picker__slider--alpha"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          [value]="opacity"
+          [disabled]="disabled"
+          [style.--ohmyui-color-picker-opaque]="opaqueColor()"
+          [attr.aria-label]="texts.alpha"
+          [attr.aria-valuetext]="opacity + '%'"
+          (input)="onAlphaInput($event)"
+          (keydown)="onSliderKeydown($event)"
+        />
+        }
+      </span>
+    </div>
+
+    <!-- Suggested colors -->
+    @if (swatchViews().length) {
+    <div
+      class="ohmyui-color-picker__swatches"
+      role="listbox"
+      aria-orientation="horizontal"
+      [attr.aria-label]="texts.swatches"
+    >
+      @for (swatch of swatchViews(); track $index; let index = $index) {
+      <div
+        class="ohmyui-color-picker__option"
+        role="option"
+        [class.ohmyui-color-picker__option--selected]="swatch.selected"
+        [class.ohmyui-color-picker__option--dark]="swatch.dark"
+        [attr.aria-selected]="swatch.selected"
+        [attr.aria-label]="swatch.label"
+        [attr.aria-disabled]="disabled || null"
+        [attr.tabindex]="index === swatchTabStop() ? 0 : -1"
+        (click)="chooseSwatch(index)"
+        (keydown)="onSwatchKeydown($event, index)"
+      >
+        <span
+          class="ohmyui-color-picker__option-fill"
+          [style.background-color]="swatch.css"
+        >
+          <svg [lucideIcon]="checkIcon"></svg>
+        </span>
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-color-picker__hint ohmyui-color-picker__hint--error"
+    role="alert"
+    [id]="hintId"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-color-picker__hint ohmyui-color-picker__hint--success"
+    [id]="hintId"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-color-picker__hint" [id]="hintId">{{ hint }}</span>
+  }
+</div>
