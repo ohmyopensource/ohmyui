@@ -293,6 +293,24 @@ number.
   opacity when it is below 100%. A label, messages and a clear button,
   seven colors, three appearances and five sizes; it works with Angular
   forms.
+- CommandPalette (`ohmyui-command-palette`): a search dialog for the
+  commands of an application, opened with Ctrl+K, or Cmd+K on Apple
+  devices (`hotkey`), or by a button with `[ohmyuiCommandPaletteTrigger]`,
+  which gets `aria-haspopup`, `aria-expanded` and `aria-keyshortcuts`. The
+  field filters the commands as the user types, ignoring case and accents,
+  orders them by how well they match and shows the match in bold; the
+  commands keep their groups and show their icon, description and
+  shortcut, and `keywords` find them by other words. Without text the
+  `recent` commands come first. The arrows move through the commands,
+  skipping the disabled ones, Enter chooses one and Escape closes the
+  palette. A command with `children` opens a page of more commands, also
+  found from the first page with the page before their name; Escape,
+  Backspace in the empty field or the button of the page go back. The
+  palette emits the chosen command and its path with `selected` and the
+  application runs it; `filter="none"`, `searchChange` and `loading` let
+  the application filter the commands itself. It is a native modal dialog
+  with a combobox field, a live region with the number of results and the
+  keys shown at the bottom; eight colors and three sizes.
 
 ### Changed
 

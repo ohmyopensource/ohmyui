@@ -133,6 +133,26 @@
     "results": "Options found: {count}",
     "noResults": "No options found"
   },
+  "commandPalette": {
+    "label": "Command palette",
+    "search": "Search commands",
+    "searchIn": "Search in {page}",
+    "placeholder": "Type a command or search…",
+    "commands": "Commands",
+    "recent": "Recent",
+    "back": "Back",
+    "more": "more commands",
+    "clear": "Clear",
+    "loading": "Loading…",
+    "empty": "No commands",
+    "noResults": "No results for “{query}”",
+    "results": "{count} results",
+    "resultsOne": "1 result",
+    "hintMove": "Move",
+    "hintChoose": "Choose",
+    "hintClose": "Close",
+    "enterKey": "Enter"
+  },
   "conversationItem": {
     "you": "You",
     "typing": "typing…",

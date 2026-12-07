@@ -1,0 +1,526 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file command-palette.css
+ * @description Styles of CommandPaletteComponent (`ohmyui-command-palette`):
+ * the dialog near the top of the page over a dark backdrop, the field with
+ * the button of the page, the list of commands in groups with their icon
+ * tiles, descriptions and shortcuts, the highlighted command tinted with an
+ * accent bar, the loading or empty row and the keys at the bottom, in
+ * eight colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: contents;
+  --ohmyui-command-palette-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-command-palette-border: var(--ohmyui-color-border-default);
+  --ohmyui-command-palette-shadow: var(--ohmyui-shadow-lg);
+  --ohmyui-command-palette-text: var(--ohmyui-color-text-default);
+  --ohmyui-command-palette-subtle: var(--ohmyui-color-text-subtle);
+  --ohmyui-command-palette-backdrop: rgba(0, 0, 0, 0.5);
+  /* A tint of the text over the palette, visible in both themes. */
+  --ohmyui-command-palette-tile-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-text-default) 7%,
+    var(--ohmyui-color-surface-default)
+  );
+  --ohmyui-command-palette-button-hover-bg: var(
+    --ohmyui-command-palette-tile-bg
+  );
+  --ohmyui-command-palette-top: 12vh;
+  --ohmyui-command-palette-margin: var(--ohmyui-spacing-4);
+  --ohmyui-command-palette-list-height: 400px;
+  --ohmyui-command-palette-bar-width: 3px;
+  --ohmyui-command-palette-tint: 10%;
+  --ohmyui-command-palette-tile-tint: 18%;
+  --ohmyui-command-palette-disabled-opacity: 0.45;
+  --ohmyui-command-palette-flip: 1;
+  --ohmyui-command-palette-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-command-palette-spin-duration: 0.8s;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-command-palette-backdrop: rgba(0, 0, 0, 0.7);
+}
+
+/* Base */
+.ohmyui-command-palette {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(
+    var(--ohmyui-command-palette-width),
+    calc(100vw - 2 * var(--ohmyui-command-palette-margin))
+  );
+  max-width: none;
+  height: fit-content;
+  max-height: calc(
+    100dvh - var(--ohmyui-command-palette-top) -
+      var(--ohmyui-command-palette-margin)
+  );
+  margin: var(--ohmyui-command-palette-top) auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-command-palette-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-command-palette-bg);
+  color: var(--ohmyui-command-palette-text);
+  box-shadow: var(--ohmyui-command-palette-shadow);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-command-palette-font-size);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-command-palette[open] {
+  display: flex;
+  flex-direction: column;
+  animation: ohmyui-command-palette-in var(--ohmyui-command-palette-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+.ohmyui-command-palette::backdrop {
+  background: var(--ohmyui-command-palette-backdrop);
+}
+.ohmyui-command-palette:dir(rtl) {
+  --ohmyui-command-palette-flip: -1;
+}
+.ohmyui-command-palette__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Field */
+.ohmyui-command-palette__search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ohmyui-spacing-2);
+  min-height: var(--ohmyui-command-palette-input-height);
+  padding: 0 var(--ohmyui-command-palette-padding-x);
+  border-bottom: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-command-palette-border);
+  transition:
+    border-color var(--ohmyui-command-palette-duration)
+      var(--ohmyui-transition-easing-ease-in-out),
+    box-shadow var(--ohmyui-command-palette-duration)
+      var(--ohmyui-transition-easing-ease-in-out);
+}
+.ohmyui-command-palette__search-icon {
+  display: flex;
+  flex: none;
+  color: var(--ohmyui-command-palette-subtle);
+}
+.ohmyui-command-palette__search-icon svg {
+  width: var(--ohmyui-command-palette-icon-size);
+  height: var(--ohmyui-command-palette-icon-size);
+}
+.ohmyui-command-palette__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--ohmyui-command-palette-input-height);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ohmyui-command-palette-text);
+  font: inherit;
+  font-size: 1.1em;
+  outline: none;
+}
+.ohmyui-command-palette__input::placeholder {
+  color: var(--ohmyui-command-palette-subtle);
+  opacity: 1;
+}
+
+/* Page */
+.ohmyui-command-palette__page {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ohmyui-spacing-1);
+  max-width: 40%;
+  min-height: var(--ohmyui-control-target-min);
+  margin: 0;
+  padding: 0 0.65em 0 0.35em;
+  border: none;
+  border-radius: var(--ohmyui-radius-full);
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-command-palette-accent) var(--ohmyui-command-palette-tint),
+    var(--ohmyui-command-palette-bg)
+  );
+  color: var(--ohmyui-command-palette-text);
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: var(--ohmyui-font-weight-semibold);
+  cursor: pointer;
+}
+.ohmyui-command-palette__back {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--ohmyui-command-palette-strong);
+  transform: scaleX(var(--ohmyui-command-palette-flip));
+}
+.ohmyui-command-palette__page-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Clear button */
+.ohmyui-command-palette__clear {
+  display: flex;
+  flex: none;
+}
+.ohmyui-command-palette__clear:empty {
+  display: none;
+}
+.ohmyui-command-palette__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-sm);
+  background: transparent;
+  color: var(--ohmyui-command-palette-subtle);
+  cursor: pointer;
+}
+.ohmyui-command-palette__button svg {
+  width: var(--ohmyui-command-palette-icon-size);
+  height: var(--ohmyui-command-palette-icon-size);
+}
+
+/* List */
+.ohmyui-command-palette__list {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: var(--ohmyui-command-palette-list-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--ohmyui-spacing-1-5);
+  scroll-padding: var(--ohmyui-spacing-1-5);
+}
+.ohmyui-command-palette__list:empty {
+  display: none;
+}
+.ohmyui-command-palette__group + .ohmyui-command-palette__group {
+  margin-top: var(--ohmyui-spacing-1);
+}
+.ohmyui-command-palette__group-label[hidden] {
+  display: none;
+}
+.ohmyui-command-palette__group-label {
+  padding: 0.75em 0.75em 0.35em;
+  color: var(--ohmyui-command-palette-subtle);
+  font-size: var(--ohmyui-font-size-xs);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  letter-spacing: var(--ohmyui-font-letter-spacing-wider);
+  text-transform: uppercase;
+}
+
+/* Command */
+.ohmyui-command-palette__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: var(--ohmyui-command-palette-option-height);
+  padding: 0.35em 0.75em;
+  border-radius: var(--ohmyui-radius-md);
+  cursor: pointer;
+}
+.ohmyui-command-palette__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-command-palette-tile-size);
+  height: var(--ohmyui-command-palette-tile-size);
+  border-radius: var(--ohmyui-radius-sm);
+  background: var(--ohmyui-command-palette-tile-bg);
+  color: var(--ohmyui-command-palette-subtle);
+}
+.ohmyui-command-palette__icon:empty {
+  display: none;
+}
+.ohmyui-command-palette__icon svg {
+  width: var(--ohmyui-command-palette-icon-size);
+  height: var(--ohmyui-command-palette-icon-size);
+}
+.ohmyui-command-palette__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1em;
+  min-width: 0;
+}
+.ohmyui-command-palette__label {
+  overflow-wrap: anywhere;
+}
+.ohmyui-command-palette__trail {
+  color: var(--ohmyui-command-palette-subtle);
+}
+.ohmyui-command-palette__trail:empty {
+  display: none;
+}
+.ohmyui-command-palette__separator {
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.1em;
+  transform: scaleX(var(--ohmyui-command-palette-flip));
+}
+.ohmyui-command-palette__match {
+  font-weight: var(--ohmyui-font-weight-bold);
+}
+.ohmyui-command-palette__description {
+  color: var(--ohmyui-command-palette-subtle);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+.ohmyui-command-palette__description:empty {
+  display: none;
+}
+.ohmyui-command-palette__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  color: var(--ohmyui-command-palette-subtle);
+}
+.ohmyui-command-palette__end:empty {
+  display: none;
+}
+.ohmyui-command-palette__more {
+  width: var(--ohmyui-command-palette-icon-size);
+  height: var(--ohmyui-command-palette-icon-size);
+  transform: scaleX(var(--ohmyui-command-palette-flip));
+}
+
+/* Loading and empty rows */
+.ohmyui-command-palette__notes:empty {
+  display: none;
+}
+.ohmyui-command-palette__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ohmyui-spacing-2);
+  padding: var(--ohmyui-spacing-6) var(--ohmyui-spacing-4);
+  color: var(--ohmyui-command-palette-subtle);
+  font-size: var(--ohmyui-font-size-sm);
+  text-align: center;
+}
+.ohmyui-command-palette__note svg {
+  flex: none;
+  width: var(--ohmyui-icon-size-lg);
+  height: var(--ohmyui-icon-size-lg);
+}
+.ohmyui-command-palette__spinner {
+  animation: ohmyui-command-palette-spin
+    var(--ohmyui-command-palette-spin-duration) linear infinite;
+}
+
+/* Keys */
+.ohmyui-command-palette__footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ohmyui-spacing-1-5) var(--ohmyui-spacing-5);
+  padding: var(--ohmyui-spacing-2) var(--ohmyui-command-palette-padding-x);
+  border-top: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-command-palette-border);
+  color: var(--ohmyui-command-palette-subtle);
+  font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-command-palette__footer[hidden] {
+  display: none;
+}
+.ohmyui-command-palette__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-1);
+}
+
+/* Sizes */
+.ohmyui-command-palette--sm {
+  --ohmyui-command-palette-width: 480px;
+  --ohmyui-command-palette-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-command-palette-input-height: var(--ohmyui-spacing-12);
+  --ohmyui-command-palette-option-height: var(--ohmyui-control-height-sm);
+  --ohmyui-command-palette-tile-size: var(--ohmyui-spacing-6);
+  --ohmyui-command-palette-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-command-palette-padding-x: var(--ohmyui-spacing-3);
+}
+.ohmyui-command-palette--md {
+  --ohmyui-command-palette-width: 640px;
+  --ohmyui-command-palette-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-command-palette-input-height: var(--ohmyui-spacing-14);
+  --ohmyui-command-palette-option-height: var(--ohmyui-control-height-md);
+  --ohmyui-command-palette-tile-size: var(--ohmyui-spacing-7);
+  --ohmyui-command-palette-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-command-palette-padding-x: var(--ohmyui-spacing-4);
+}
+.ohmyui-command-palette--lg {
+  --ohmyui-command-palette-width: 800px;
+  --ohmyui-command-palette-font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-command-palette-input-height: var(--ohmyui-spacing-16);
+  --ohmyui-command-palette-option-height: var(--ohmyui-control-height-lg);
+  --ohmyui-command-palette-tile-size: var(--ohmyui-spacing-8);
+  --ohmyui-command-palette-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-command-palette-padding-x: var(--ohmyui-spacing-5);
+}
+
+/* Variants */
+.ohmyui-command-palette--primary {
+  --ohmyui-command-palette-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-command-palette-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-command-palette-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-command-palette--secondary {
+  --ohmyui-command-palette-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-command-palette-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-command-palette-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-command-palette--tertiary {
+  --ohmyui-command-palette-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-command-palette-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-command-palette-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-command-palette--success {
+  --ohmyui-command-palette-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-command-palette-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-command-palette-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-command-palette--warning {
+  --ohmyui-command-palette-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-command-palette-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-command-palette-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-command-palette--error {
+  --ohmyui-command-palette-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-command-palette-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-command-palette-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-command-palette--info {
+  --ohmyui-command-palette-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-command-palette-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-command-palette-focus-color: var(--ohmyui-color-info-focus);
+}
+.ohmyui-command-palette--neutral {
+  --ohmyui-command-palette-accent: var(--ohmyui-color-neutral-500);
+  --ohmyui-command-palette-strong: var(--ohmyui-color-text-default);
+  --ohmyui-command-palette-focus-color: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+.ohmyui-command-palette__button:hover {
+  background-color: var(--ohmyui-command-palette-button-hover-bg);
+  color: var(--ohmyui-command-palette-text);
+}
+.ohmyui-command-palette__page:hover {
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-command-palette-accent) var(--ohmyui-command-palette-tile-tint),
+    var(--ohmyui-command-palette-bg)
+  );
+}
+.ohmyui-command-palette__search:focus-within {
+  border-bottom-color: var(--ohmyui-command-palette-accent);
+  box-shadow: inset 0 calc(-1 * var(--ohmyui-border-width-xs)) 0
+    var(--ohmyui-command-palette-accent);
+}
+.ohmyui-command-palette__page:focus-visible,
+.ohmyui-command-palette__button:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-command-palette-focus-color);
+  outline-offset: var(--ohmyui-spacing-px);
+}
+.ohmyui-command-palette__option--active {
+  background-color: color-mix(
+    in srgb,
+    var(--ohmyui-command-palette-accent) var(--ohmyui-command-palette-tint),
+    var(--ohmyui-command-palette-bg)
+  );
+}
+.ohmyui-command-palette__option--active::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.5em;
+  inset-inline-start: 0;
+  width: var(--ohmyui-command-palette-bar-width);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-command-palette-accent);
+}
+.ohmyui-command-palette__option--active .ohmyui-command-palette__icon {
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-command-palette-accent) var(--ohmyui-command-palette-tile-tint),
+    var(--ohmyui-command-palette-bg)
+  );
+  color: var(--ohmyui-command-palette-strong);
+}
+.ohmyui-command-palette__option--disabled {
+  opacity: var(--ohmyui-command-palette-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 599px) {
+  :host {
+    --ohmyui-command-palette-top: var(--ohmyui-spacing-2);
+    --ohmyui-command-palette-margin: var(--ohmyui-spacing-2);
+  }
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .ohmyui-command-palette__footer {
+    display: none;
+  }
+  .ohmyui-command-palette__button:hover {
+    background-color: transparent;
+    color: var(--ohmyui-command-palette-subtle);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-command-palette-duration: 0ms;
+    --ohmyui-command-palette-spin-duration: 1.6s;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-command-palette-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes ohmyui-command-palette-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

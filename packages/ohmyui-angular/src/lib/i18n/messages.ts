@@ -133,6 +133,26 @@ export interface OhmyuiMessages {
     results: string;
     noResults: string;
   };
+  commandPalette: {
+    label: string;
+    search: string;
+    searchIn: string;
+    placeholder: string;
+    commands: string;
+    recent: string;
+    back: string;
+    more: string;
+    clear: string;
+    loading: string;
+    empty: string;
+    noResults: string;
+    results: string;
+    resultsOne: string;
+    hintMove: string;
+    hintChoose: string;
+    hintClose: string;
+    enterKey: string;
+  };
   conversationItem: {
     you: string;
     typing: string;
@@ -488,6 +508,26 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Loading options…',
       results: 'Options found: {count}',
       noResults: 'No options found',
+    },
+    commandPalette: {
+      label: 'Command palette',
+      search: 'Search commands',
+      searchIn: 'Search in {page}',
+      placeholder: 'Type a command or search…',
+      commands: 'Commands',
+      recent: 'Recent',
+      back: 'Back',
+      more: 'more commands',
+      clear: 'Clear',
+      loading: 'Loading…',
+      empty: 'No commands',
+      noResults: 'No results for “{query}”',
+      results: '{count} results',
+      resultsOne: '1 result',
+      hintMove: 'Move',
+      hintChoose: 'Choose',
+      hintClose: 'Close',
+      enterKey: 'Enter',
     },
     conversationItem: {
       you: 'You',
@@ -902,6 +942,26 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Caricamento opzioni…',
       results: 'Opzioni trovate: {count}',
       noResults: 'Nessuna opzione trovata',
+    },
+    commandPalette: {
+      label: 'Palette dei comandi',
+      search: 'Cerca comandi',
+      searchIn: 'Cerca in {page}',
+      placeholder: 'Scrivi un comando o cerca…',
+      commands: 'Comandi',
+      recent: 'Recenti',
+      back: 'Indietro',
+      more: 'altri comandi',
+      clear: 'Cancella',
+      loading: 'Caricamento…',
+      empty: 'Nessun comando',
+      noResults: 'Nessun risultato per “{query}”',
+      results: '{count} risultati',
+      resultsOne: '1 risultato',
+      hintMove: 'Muoviti',
+      hintChoose: 'Scegli',
+      hintClose: 'Chiudi',
+      enterKey: 'Invio',
     },
     conversationItem: {
       you: 'Tu',

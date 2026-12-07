@@ -41,6 +41,8 @@ export * from './lib/checkbox/checkbox-group';
 export * from './lib/code-block/code-block';
 export * from './lib/color-picker/color-picker';
 export * from './lib/combobox/combobox';
+export * from './lib/command-palette/command-palette';
+export * from './lib/command-palette/command-palette-trigger';
 export * from './lib/conversation-item/conversation-item';
 export * from './lib/copy-button/copy-button';
 export * from './lib/data-table/data-table';

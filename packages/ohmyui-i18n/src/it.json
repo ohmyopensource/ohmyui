@@ -133,6 +133,26 @@
     "results": "Opzioni trovate: {count}",
     "noResults": "Nessuna opzione trovata"
   },
+  "commandPalette": {
+    "label": "Palette dei comandi",
+    "search": "Cerca comandi",
+    "searchIn": "Cerca in {page}",
+    "placeholder": "Scrivi un comando o cerca…",
+    "commands": "Comandi",
+    "recent": "Recenti",
+    "back": "Indietro",
+    "more": "altri comandi",
+    "clear": "Cancella",
+    "loading": "Caricamento…",
+    "empty": "Nessun comando",
+    "noResults": "Nessun risultato per “{query}”",
+    "results": "{count} risultati",
+    "resultsOne": "1 risultato",
+    "hintMove": "Muoviti",
+    "hintChoose": "Scegli",
+    "hintClose": "Chiudi",
+    "enterKey": "Invio"
+  },
   "conversationItem": {
     "you": "Tu",
     "typing": "sta scrivendo…",
