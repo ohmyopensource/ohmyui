@@ -151,6 +151,10 @@
     "clear": "Cancella",
     "format": "gg/mm/aaaa"
   },
+  "dateTimePicker": {
+    "choose": "Scegli data e ora",
+    "change": "Cambia data e ora, {date}, {time}"
+  },
   "descriptionList": {
     "empty": "Non indicato"
   },

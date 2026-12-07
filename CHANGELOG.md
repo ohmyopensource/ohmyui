@@ -266,6 +266,20 @@ number.
   Italian, or `hourCycle`; the value is `HH:mm` or `HH:mm:ss`. A Now button,
   `defaultTime`, a label, messages and a clear button, seven colors, three
   appearances and five sizes; it works with Angular forms.
+- DateTimePicker (`ohmyui-date-time-picker`): a text field for a day and a
+  time with a button that opens a dialog with a Calendar and, beside it,
+  the columns of TimePicker, one above the other on narrow screens.
+  Choosing a day or a time changes the value and keeps the dialog open;
+  Enter in the columns or Done closes it and Escape gives back the value it
+  had. A day chosen first takes `defaultTime` or the current time. The day
+  and the time can be typed in the format of the language
+  (`12/07/2026, 2:30 PM`, `07/12/2026, 14:30`), and a day alone keeps the
+  chosen time. `min` and `max` limit the days and, on their days, the
+  times; `isDateDisabled`, the steps and the hour cycle work as in
+  DatePicker and TimePicker. The value is a day and a time without a time
+  zone, as `YYYY-MM-DDTHH:mm` or `YYYY-MM-DDTHH:mm:ss`. A Now button, a
+  label, messages and a clear button, seven colors, three appearances and
+  five sizes; it works with Angular forms.
 
 ### Changed
 

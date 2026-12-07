@@ -44,6 +44,7 @@ export * from './lib/conversation-item/conversation-item';
 export * from './lib/copy-button/copy-button';
 export * from './lib/data-table/data-table';
 export * from './lib/date-picker/date-picker';
+export * from './lib/date-time-picker/date-time-picker';
 export * from './lib/description-list/description-list';
 export * from './lib/description-list/description-value';
 export * from './lib/divider/divider';

@@ -151,6 +151,7 @@ export interface OhmyuiMessages {
     clear: string;
     format: string;
   };
+  dateTimePicker: { choose: string; change: string };
   descriptionList: { empty: string };
   email: { send: string; sendLabeled: string };
   embed: { title: string; loading: string; unavailable: string; open: string };
@@ -491,6 +492,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       changeRange: 'Change dates, {start} to {end}',
       clear: 'Clear',
       format: 'mm/dd/yyyy',
+    },
+    dateTimePicker: {
+      choose: 'Choose date and time',
+      change: 'Change date and time, {date}, {time}',
     },
     descriptionList: {
       empty: 'Not provided',
@@ -887,6 +892,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       changeRange: 'Cambia le date, da {start} a {end}',
       clear: 'Cancella',
       format: 'gg/mm/aaaa',
+    },
+    dateTimePicker: {
+      choose: 'Scegli data e ora',
+      change: 'Cambia data e ora, {date}, {time}',
     },
     descriptionList: {
       empty: 'Non indicato',

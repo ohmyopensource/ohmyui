@@ -151,6 +151,10 @@
     "clear": "Clear",
     "format": "mm/dd/yyyy"
   },
+  "dateTimePicker": {
+    "choose": "Choose date and time",
+    "change": "Change date and time, {date}, {time}"
+  },
   "descriptionList": {
     "empty": "Not provided"
   },
