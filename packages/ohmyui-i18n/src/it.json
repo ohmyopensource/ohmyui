@@ -63,6 +63,25 @@
     "stop": "Ferma la rotazione automatica",
     "status": "Diapositiva {index} di {count}"
   },
+  "chatComposer": {
+    "label": "Messaggio",
+    "placeholder": "Scrivi un messaggio",
+    "hint": "Invio invia, Maiusc+Invio va a capo",
+    "hintModifier": "Ctrl+Invio invia",
+    "send": "Invia",
+    "save": "Salva",
+    "attach": "Allega file",
+    "replyTo": "Risposta a {name}",
+    "editing": "Modifica del messaggio",
+    "cancelReply": "Annulla la risposta",
+    "cancelEdit": "Annulla la modifica",
+    "remove": "Rimuovi {name}",
+    "uploading": "Caricamento di {name}",
+    "failed": "Caricamento non riuscito",
+    "charactersLeft": "{count} caratteri rimasti",
+    "charactersOver": "{count} caratteri di troppo",
+    "drop": "Rilascia i file per allegarli"
+  },
   "chatMessage": {
     "you": "Tu",
     "edited": "modificato",

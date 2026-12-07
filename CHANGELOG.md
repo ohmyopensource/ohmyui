@@ -231,6 +231,20 @@ number.
   it; reactions, attachments and retries are emitted with their message.
   Templates for the actions beside the bubbles and for the whole message,
   a place for a TypingIndicator, an empty thread and eight colors.
+- ChatComposer (`ohmyui-chat-composer`): the field where a message is
+  written, a `textarea` that grows with the text up to `maxRows` lines.
+  Enter sends and Shift+Enter adds a line, or with `sendOnEnter` set to
+  false Ctrl+Enter or Cmd+Enter sends, without breaking the input methods
+  of other alphabets; the keys are described to screen readers. A button,
+  a paste or a drop of files emit `filesAdded`, and `attachments` shows
+  them with the progress or the error of their upload, with a button to
+  remove each. A bar shows the message the user replies to or the edit in
+  progress, closed by Escape or its button (`cancelled`). Near
+  `maxLength` a count shows the characters left, and past it the message
+  cannot be sent. `sent` gives the text and the attachments and empties
+  the field; `typingChange` says when the user starts and stops writing.
+  Projected actions, `[(value)]` and Angular forms, eight colors and three
+  sizes.
 
 ### Changed
 

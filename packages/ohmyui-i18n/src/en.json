@@ -63,6 +63,25 @@
     "stop": "Stop automatic slide show",
     "status": "Slide {index} of {count}"
   },
+  "chatComposer": {
+    "label": "Message",
+    "placeholder": "Write a message",
+    "hint": "Enter sends, Shift+Enter adds a new line",
+    "hintModifier": "Ctrl+Enter sends",
+    "send": "Send",
+    "save": "Save",
+    "attach": "Attach files",
+    "replyTo": "Reply to {name}",
+    "editing": "Edit message",
+    "cancelReply": "Cancel the reply",
+    "cancelEdit": "Cancel editing",
+    "remove": "Remove {name}",
+    "uploading": "Uploading {name}",
+    "failed": "Upload failed",
+    "charactersLeft": "{count} characters left",
+    "charactersOver": "{count} characters too many",
+    "drop": "Drop the files to attach them"
+  },
   "chatMessage": {
     "you": "You",
     "edited": "edited",

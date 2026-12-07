@@ -67,6 +67,25 @@ export interface OhmyuiMessages {
     stop: string;
     status: string;
   };
+  chatComposer: {
+    label: string;
+    placeholder: string;
+    hint: string;
+    hintModifier: string;
+    send: string;
+    save: string;
+    attach: string;
+    replyTo: string;
+    editing: string;
+    cancelReply: string;
+    cancelEdit: string;
+    remove: string;
+    uploading: string;
+    failed: string;
+    charactersLeft: string;
+    charactersOver: string;
+    drop: string;
+  };
   chatMessage: {
     you: string;
     edited: string;
@@ -360,6 +379,25 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       start: 'Start automatic slide show',
       stop: 'Stop automatic slide show',
       status: 'Slide {index} of {count}',
+    },
+    chatComposer: {
+      label: 'Message',
+      placeholder: 'Write a message',
+      hint: 'Enter sends, Shift+Enter adds a new line',
+      hintModifier: 'Ctrl+Enter sends',
+      send: 'Send',
+      save: 'Save',
+      attach: 'Attach files',
+      replyTo: 'Reply to {name}',
+      editing: 'Edit message',
+      cancelReply: 'Cancel the reply',
+      cancelEdit: 'Cancel editing',
+      remove: 'Remove {name}',
+      uploading: 'Uploading {name}',
+      failed: 'Upload failed',
+      charactersLeft: '{count} characters left',
+      charactersOver: '{count} characters too many',
+      drop: 'Drop the files to attach them',
     },
     chatMessage: {
       you: 'You',
@@ -713,6 +751,25 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       start: 'Avvia la rotazione automatica',
       stop: 'Ferma la rotazione automatica',
       status: 'Diapositiva {index} di {count}',
+    },
+    chatComposer: {
+      label: 'Messaggio',
+      placeholder: 'Scrivi un messaggio',
+      hint: 'Invio invia, Maiusc+Invio va a capo',
+      hintModifier: 'Ctrl+Invio invia',
+      send: 'Invia',
+      save: 'Salva',
+      attach: 'Allega file',
+      replyTo: 'Risposta a {name}',
+      editing: 'Modifica del messaggio',
+      cancelReply: 'Annulla la risposta',
+      cancelEdit: 'Annulla la modifica',
+      remove: 'Rimuovi {name}',
+      uploading: 'Caricamento di {name}',
+      failed: 'Caricamento non riuscito',
+      charactersLeft: '{count} caratteri rimasti',
+      charactersOver: '{count} caratteri di troppo',
+      drop: 'Rilascia i file per allegarli',
     },
     chatMessage: {
       you: 'Tu',

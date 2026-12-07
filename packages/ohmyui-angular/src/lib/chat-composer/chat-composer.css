@@ -1,0 +1,455 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file chat-composer.css
+ * @description Styles of ChatComposerComponent (`ohmyui-chat-composer`): the
+ * frame with the focus ring, the bar of the reply or of the edit, the chips
+ * of the attachments with their upload, the field that grows, the round
+ * buttons to attach and to send in the gradient of the color, the count of
+ * the characters and the area of the dragged files, in eight colors and
+ * three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-chat-composer-surface: var(--ohmyui-color-surface-default);
+  --ohmyui-chat-composer-subtle-surface: var(--ohmyui-color-surface-subtle);
+  --ohmyui-chat-composer-border: var(--ohmyui-color-border-control);
+  --ohmyui-chat-composer-border-hover: var(--ohmyui-color-border-control-hover);
+  --ohmyui-chat-composer-border-width: var(--ohmyui-border-width-xs);
+  --ohmyui-chat-composer-text: var(--ohmyui-color-text-default);
+  --ohmyui-chat-composer-subtle: var(--ohmyui-color-text-subtle);
+  --ohmyui-chat-composer-focus-ring-width: 3px;
+  --ohmyui-chat-composer-bar-width: 3px;
+  --ohmyui-chat-composer-hover-amount: 10%;
+  --ohmyui-chat-composer-drop-amount: 10%;
+  --ohmyui-chat-composer-disabled-opacity: 0.5;
+  --ohmyui-chat-composer-neutral-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-chat-composer-chip-width: 16rem;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-chat-composer-hover-amount: 18%;
+  --ohmyui-chat-composer-drop-amount: 20%;
+  --ohmyui-chat-composer-neutral-bg: var(--ohmyui-color-neutral-300);
+}
+
+/* Base */
+.ohmyui-chat-composer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-2);
+  box-sizing: border-box;
+  padding: var(--ohmyui-chat-composer-padding);
+  border: var(--ohmyui-chat-composer-border-width) solid
+    var(--ohmyui-chat-composer-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-chat-composer-surface);
+  color: var(--ohmyui-chat-composer-text);
+  font-family: var(--ohmyui-font-family-body);
+  transition:
+    border-color var(--ohmyui-transition-duration-fast)
+      var(--ohmyui-transition-easing-ease-in-out),
+    box-shadow var(--ohmyui-transition-duration-fast)
+      var(--ohmyui-transition-easing-ease-in-out);
+}
+.ohmyui-chat-composer:hover {
+  --ohmyui-chat-composer-border: var(--ohmyui-chat-composer-border-hover);
+}
+.ohmyui-chat-composer:focus-within {
+  --ohmyui-chat-composer-border: var(--ohmyui-chat-composer-strong);
+  box-shadow: 0 0 0 var(--ohmyui-chat-composer-focus-ring-width)
+    var(--ohmyui-chat-composer-focus);
+}
+
+/* Context */
+.ohmyui-chat-composer__context {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-2);
+  min-width: 0;
+  padding: var(--ohmyui-spacing-1) var(--ohmyui-spacing-1)
+    var(--ohmyui-spacing-1) var(--ohmyui-spacing-2-5);
+  border-inline-start: var(--ohmyui-chat-composer-bar-width) solid
+    var(--ohmyui-chat-composer-strong);
+  border-radius: var(--ohmyui-radius-sm);
+  background: var(--ohmyui-chat-composer-subtle-surface);
+}
+.ohmyui-chat-composer__context-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ohmyui-chat-composer-strong);
+}
+.ohmyui-chat-composer__context-icon svg {
+  width: var(--ohmyui-icon-size-md);
+  height: var(--ohmyui-icon-size-md);
+}
+.ohmyui-chat-composer__context-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--ohmyui-chat-composer-small-size);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-chat-composer__context-title {
+  color: var(--ohmyui-chat-composer-strong);
+  font-weight: var(--ohmyui-font-weight-semibold);
+}
+.ohmyui-chat-composer__context-quote {
+  overflow: hidden;
+  color: var(--ohmyui-chat-composer-subtle);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-chat-composer__context-quote:empty {
+  display: none;
+}
+
+/* Attachments */
+.ohmyui-chat-composer__attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ohmyui-spacing-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ohmyui-chat-composer__attachments:empty {
+  display: none;
+}
+.ohmyui-chat-composer__attachment {
+  --ohmyui-chat-composer-meta: var(--ohmyui-chat-composer-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-2);
+  box-sizing: border-box;
+  max-width: min(100%, var(--ohmyui-chat-composer-chip-width));
+  padding: var(--ohmyui-spacing-1) var(--ohmyui-spacing-1)
+    var(--ohmyui-spacing-1) var(--ohmyui-spacing-1-5);
+  border: var(--ohmyui-chat-composer-border-width) solid
+    var(--ohmyui-color-border-default);
+  border-radius: var(--ohmyui-radius-md);
+  background: var(--ohmyui-chat-composer-subtle-surface);
+}
+.ohmyui-chat-composer__attachment--error {
+  --ohmyui-chat-composer-meta: var(--ohmyui-color-error-strong);
+  border-color: var(--ohmyui-color-error-strong);
+}
+.ohmyui-chat-composer__thumbnail {
+  flex-shrink: 0;
+  width: var(--ohmyui-spacing-8);
+  height: var(--ohmyui-spacing-8);
+  border-radius: var(--ohmyui-radius-sm);
+  object-fit: cover;
+}
+.ohmyui-chat-composer__file-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-spacing-8);
+  height: var(--ohmyui-spacing-8);
+  border-radius: var(--ohmyui-radius-sm);
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-chat-composer-strong) var(--ohmyui-chat-composer-hover-amount),
+    transparent
+  );
+  color: var(--ohmyui-chat-composer-strong);
+}
+.ohmyui-chat-composer__attachment--error .ohmyui-chat-composer__file-icon {
+  --ohmyui-chat-composer-strong: var(--ohmyui-color-error-strong);
+}
+.ohmyui-chat-composer__file-icon svg {
+  width: var(--ohmyui-icon-size-md);
+  height: var(--ohmyui-icon-size-md);
+}
+.ohmyui-chat-composer__attachment-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-0-5);
+  min-width: 0;
+  font-size: var(--ohmyui-chat-composer-small-size);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+.ohmyui-chat-composer__attachment-name {
+  overflow: hidden;
+  font-weight: var(--ohmyui-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-chat-composer__attachment-meta {
+  color: var(--ohmyui-chat-composer-meta);
+}
+.ohmyui-chat-composer__attachment-meta:empty {
+  display: none;
+}
+
+/* Row */
+.ohmyui-chat-composer__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--ohmyui-spacing-1-5);
+}
+.ohmyui-chat-composer__field {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: var(--ohmyui-chat-composer-field-padding-y) var(--ohmyui-spacing-1);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--ohmyui-chat-composer-font-size);
+  line-height: var(--ohmyui-font-line-height-normal);
+  overflow-y: hidden;
+  resize: none;
+  outline: none;
+}
+.ohmyui-chat-composer__field::placeholder {
+  color: var(--ohmyui-chat-composer-subtle);
+  opacity: 1;
+}
+.ohmyui-chat-composer__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-0-5);
+}
+.ohmyui-chat-composer__actions:empty {
+  display: none;
+}
+.ohmyui-chat-composer__count {
+  align-self: center;
+  color: var(--ohmyui-chat-composer-subtle);
+  font-size: var(--ohmyui-chat-composer-small-size);
+  font-variant-numeric: tabular-nums;
+}
+.ohmyui-chat-composer__count:empty {
+  display: none;
+}
+.ohmyui-chat-composer--invalid .ohmyui-chat-composer__count {
+  color: var(--ohmyui-color-error-strong);
+  font-weight: var(--ohmyui-font-weight-bold);
+}
+
+/* Buttons */
+.ohmyui-chat-composer__icon-button,
+.ohmyui-chat-composer__send {
+  --ohmyui-chat-composer-layer: transparent;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ohmyui-chat-composer-button-size);
+  height: var(--ohmyui-chat-composer-button-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-chat-composer-layer);
+  color: var(--ohmyui-chat-composer-subtle);
+  cursor: pointer;
+  transition: box-shadow var(--ohmyui-transition-duration-fast)
+    var(--ohmyui-transition-easing-ease-in-out);
+}
+.ohmyui-chat-composer__context .ohmyui-chat-composer__icon-button,
+.ohmyui-chat-composer__remove {
+  width: var(--ohmyui-control-target-min);
+  height: var(--ohmyui-control-target-min);
+}
+.ohmyui-chat-composer__send {
+  background:
+    linear-gradient(
+      var(--ohmyui-chat-composer-layer),
+      var(--ohmyui-chat-composer-layer)
+    ),
+    linear-gradient(
+      135deg,
+      var(--ohmyui-chat-composer-light),
+      var(--ohmyui-chat-composer-dark)
+    );
+  color: var(--ohmyui-chat-composer-on-light);
+}
+.ohmyui-chat-composer__icon {
+  display: inline-flex;
+}
+.ohmyui-chat-composer__icon svg {
+  width: var(--ohmyui-chat-composer-icon-size);
+  height: var(--ohmyui-chat-composer-icon-size);
+}
+.ohmyui-chat-composer__context .ohmyui-chat-composer__icon svg,
+.ohmyui-chat-composer__remove svg {
+  width: var(--ohmyui-icon-size-sm);
+  height: var(--ohmyui-icon-size-sm);
+}
+
+/* Drop */
+.ohmyui-chat-composer__drop {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--ohmyui-chat-composer-strong);
+  border-radius: inherit;
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-chat-composer-strong) var(--ohmyui-chat-composer-drop-amount),
+    var(--ohmyui-chat-composer-surface)
+  );
+  color: var(--ohmyui-chat-composer-strong);
+  font-size: var(--ohmyui-chat-composer-font-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  pointer-events: none;
+}
+.ohmyui-chat-composer--dragging .ohmyui-chat-composer__drop {
+  display: flex;
+}
+
+/* Hidden texts */
+.ohmyui-chat-composer__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sizes */
+.ohmyui-chat-composer--sm {
+  --ohmyui-chat-composer-padding: var(--ohmyui-spacing-1-5);
+  --ohmyui-chat-composer-button-size: var(--ohmyui-control-height-xs);
+  --ohmyui-chat-composer-field-padding-y: var(--ohmyui-spacing-1);
+  --ohmyui-chat-composer-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-chat-composer-small-size: var(--ohmyui-font-size-xs);
+  --ohmyui-chat-composer-icon-size: var(--ohmyui-icon-size-md);
+}
+.ohmyui-chat-composer--md {
+  --ohmyui-chat-composer-padding: var(--ohmyui-spacing-2);
+  --ohmyui-chat-composer-button-size: var(--ohmyui-control-height-sm);
+  --ohmyui-chat-composer-field-padding-y: var(--ohmyui-spacing-1-5);
+  --ohmyui-chat-composer-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-chat-composer-small-size: var(--ohmyui-font-size-xs);
+  --ohmyui-chat-composer-icon-size: var(--ohmyui-icon-size-lg);
+}
+.ohmyui-chat-composer--lg {
+  --ohmyui-chat-composer-padding: var(--ohmyui-spacing-2-5);
+  --ohmyui-chat-composer-button-size: var(--ohmyui-control-height-md);
+  --ohmyui-chat-composer-field-padding-y: var(--ohmyui-spacing-2);
+  --ohmyui-chat-composer-font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-chat-composer-small-size: var(--ohmyui-font-size-sm);
+  --ohmyui-chat-composer-icon-size: var(--ohmyui-icon-size-xl);
+}
+
+/* Variants */
+.ohmyui-chat-composer--primary {
+  --ohmyui-chat-composer-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-chat-composer-light: var(--ohmyui-color-primary-light);
+  --ohmyui-chat-composer-dark: var(--ohmyui-color-primary-dark);
+  --ohmyui-chat-composer-on-light: var(--ohmyui-color-primary-text);
+  --ohmyui-chat-composer-focus: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-chat-composer--secondary {
+  --ohmyui-chat-composer-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-chat-composer-light: var(--ohmyui-color-secondary-light);
+  --ohmyui-chat-composer-dark: var(--ohmyui-color-secondary-dark);
+  --ohmyui-chat-composer-on-light: var(--ohmyui-color-secondary-text);
+  --ohmyui-chat-composer-focus: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-chat-composer--tertiary {
+  --ohmyui-chat-composer-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-chat-composer-light: var(--ohmyui-color-tertiary-light);
+  --ohmyui-chat-composer-dark: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-chat-composer-on-light: var(--ohmyui-color-tertiary-text);
+  --ohmyui-chat-composer-focus: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-chat-composer--success {
+  --ohmyui-chat-composer-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-chat-composer-light: var(--ohmyui-color-success-light);
+  --ohmyui-chat-composer-dark: var(--ohmyui-color-success-dark);
+  --ohmyui-chat-composer-on-light: var(--ohmyui-color-success-text);
+  --ohmyui-chat-composer-focus: var(--ohmyui-color-success-focus);
+}
+.ohmyui-chat-composer--warning {
+  --ohmyui-chat-composer-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-chat-composer-light: var(--ohmyui-color-warning-light);
+  --ohmyui-chat-composer-dark: var(--ohmyui-color-warning-dark);
+  --ohmyui-chat-composer-on-light: var(--ohmyui-color-warning-text);
+  --ohmyui-chat-composer-focus: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-chat-composer--error {
+  --ohmyui-chat-composer-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-chat-composer-light: var(--ohmyui-color-error-light);
+  --ohmyui-chat-composer-dark: var(--ohmyui-color-error-dark);
+  --ohmyui-chat-composer-on-light: var(--ohmyui-color-error-text);
+  --ohmyui-chat-composer-focus: var(--ohmyui-color-error-focus);
+}
+.ohmyui-chat-composer--info {
+  --ohmyui-chat-composer-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-chat-composer-light: var(--ohmyui-color-info-light);
+  --ohmyui-chat-composer-dark: var(--ohmyui-color-info-dark);
+  --ohmyui-chat-composer-on-light: var(--ohmyui-color-info-text);
+  --ohmyui-chat-composer-focus: var(--ohmyui-color-info-focus);
+}
+.ohmyui-chat-composer--neutral {
+  --ohmyui-chat-composer-strong: var(--ohmyui-color-text-default);
+  --ohmyui-chat-composer-light: var(--ohmyui-chat-composer-neutral-bg);
+  --ohmyui-chat-composer-dark: var(--ohmyui-chat-composer-neutral-bg);
+  --ohmyui-chat-composer-on-light: var(--ohmyui-color-text-default);
+  --ohmyui-chat-composer-focus: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+.ohmyui-chat-composer__icon-button:hover:not(:disabled),
+.ohmyui-chat-composer__send:hover:not(:disabled) {
+  --ohmyui-chat-composer-layer: color-mix(
+    in srgb,
+    var(--ohmyui-chat-composer-strong) var(--ohmyui-chat-composer-hover-amount),
+    transparent
+  );
+}
+.ohmyui-chat-composer__icon-button:focus-visible,
+.ohmyui-chat-composer__send:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--ohmyui-chat-composer-focus-ring-width)
+    var(--ohmyui-chat-composer-focus);
+}
+.ohmyui-chat-composer__icon-button:disabled,
+.ohmyui-chat-composer__send:disabled {
+  opacity: var(--ohmyui-chat-composer-disabled-opacity);
+  cursor: not-allowed;
+}
+.ohmyui-chat-composer--disabled {
+  --ohmyui-chat-composer-border: var(--ohmyui-color-border-default);
+  background: var(--ohmyui-chat-composer-subtle-surface);
+}
+.ohmyui-chat-composer__field:disabled {
+  cursor: not-allowed;
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .ohmyui-chat-composer__icon-button:hover:not(:disabled),
+  .ohmyui-chat-composer__send:hover:not(:disabled) {
+    --ohmyui-chat-composer-layer: transparent;
+  }
+}
