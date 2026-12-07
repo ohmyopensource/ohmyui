@@ -137,6 +137,18 @@ export interface OhmyuiMessages {
     hidePassword: string;
     clear: string;
   };
+  lightbox: {
+    label: string;
+    close: string;
+    previous: string;
+    next: string;
+    zoomIn: string;
+    zoomOut: string;
+    image: string;
+    thumbnails: string;
+    thumbnail: string;
+    error: string;
+  };
   link: { opensInNewTab: string };
   list: {
     label: string;
@@ -407,6 +419,18 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       showPassword: 'Show password',
       hidePassword: 'Hide password',
       clear: 'Clear field',
+    },
+    lightbox: {
+      label: 'Image viewer',
+      close: 'Close',
+      previous: 'Previous image',
+      next: 'Next image',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      image: 'Image {index} of {count}: {alt}',
+      thumbnails: 'Thumbnails',
+      thumbnail: 'Show image {index}',
+      error: 'Image not available',
     },
     link: {
       opensInNewTab: '{label} (opens in a new tab)',
@@ -712,6 +736,18 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       showPassword: 'Mostra password',
       hidePassword: 'Nascondi password',
       clear: 'Svuota campo',
+    },
+    lightbox: {
+      label: 'Visualizzatore di immagini',
+      close: 'Chiudi',
+      previous: 'Immagine precedente',
+      next: 'Immagine successiva',
+      zoomIn: 'Ingrandisci',
+      zoomOut: 'Riduci',
+      image: 'Immagine {index} di {count}: {alt}',
+      thumbnails: 'Miniature',
+      thumbnail: "Mostra l'immagine {index}",
+      error: 'Immagine non disponibile',
     },
     link: {
       opensInNewTab: '{label} (si apre in una nuova scheda)',

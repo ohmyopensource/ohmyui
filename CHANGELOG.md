@@ -175,11 +175,21 @@ number.
   enters the carousel or with less motion, and a button starts and stops
   it. Named carousel and slides ("2 of 5") as in the WAI-ARIA carousel
   pattern, a live region after each move and eight colors.
+- Lightbox (`ohmyui-lightbox`): images over the whole page in a native
+  modal dialog, opened with `open(index)` or `visible`, that keeps the
+  focus, closes with Escape, its button or a click beside the image, and
+  gives the focus back. Arrows, Left and Right, swipes and thumbnails
+  change image, with captions, looping and the next images loaded ahead.
+  Zoom with buttons, `+` and `-`, a double click or tap, Ctrl and the wheel
+  or two fingers, then drag the image. A spinner while an image loads, a
+  message when it is missing, and a live region that says each image.
 
 ### Changed
 
 - Breadcrumb splits the `href` of its pages with a router helper shared with
   DropdownMenu. Nothing changes in its behavior.
+- Modal stops the scroll of the page with a lock shared with Lightbox, so
+  the page scrolls again only when the last of them closes.
 
 ### Fixed
 

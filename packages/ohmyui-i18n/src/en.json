@@ -149,6 +149,18 @@
     "hidePassword": "Hide password",
     "clear": "Clear field"
   },
+  "lightbox": {
+    "label": "Image viewer",
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "image": "Image {index} of {count}: {alt}",
+    "thumbnails": "Thumbnails",
+    "thumbnail": "Show image {index}",
+    "error": "Image not available"
+  },
   "link": {
     "opensInNewTab": "{label} (opens in a new tab)"
   },

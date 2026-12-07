@@ -39,6 +39,7 @@ import { LucideDynamicIcon, LucideIconData, LucideX } from '@lucide/angular';
 import { ButtonComponent } from '../button/button';
 import type { ButtonVariant } from '../button/button';
 import { OhmyuiI18n } from '../i18n/i18n';
+import { lockPageScroll, unlockPageScroll } from '../overlay/page-scroll';
 
 /** Layout of a modal: centered, as a drawer on one side, or fullscreen. */
 export type ModalType =
@@ -71,9 +72,6 @@ const FOCUSABLE = [
 const CLOSE_DELAY_MS = 300;
 /** Length of the shake animation. */
 const SHAKE_MS = 400;
-
-/** Scroll lock of the page, shared by every open modal. */
-const pageScroll = { locks: 0, overflow: '', paddingRight: '' };
 
 let nextModalId = 0;
 
@@ -446,28 +444,13 @@ export class ModalComponent implements OnChanges, OnDestroy {
   private lockPageScroll(): void {
     if (this.scrollLocked) return;
     this.scrollLocked = true;
-    if (pageScroll.locks++ > 0) return;
-    const body = this.document.body;
-    const view = this.document.defaultView;
-    pageScroll.overflow = body.style.overflow;
-    pageScroll.paddingRight = body.style.paddingRight;
-    const scrollbar = view
-      ? view.innerWidth - this.document.documentElement.clientWidth
-      : 0;
-    if (view && scrollbar > 0) {
-      const padding = parseFloat(view.getComputedStyle(body).paddingRight);
-      body.style.paddingRight = `${(padding || 0) + scrollbar}px`;
-    }
-    body.style.overflow = 'hidden';
+    lockPageScroll(this.document);
   }
 
   private unlockPageScroll(): void {
     if (!this.scrollLocked) return;
     this.scrollLocked = false;
-    if (--pageScroll.locks > 0) return;
-    const body = this.document.body;
-    body.style.overflow = pageScroll.overflow;
-    body.style.paddingRight = pageScroll.paddingRight;
+    unlockPageScroll(this.document);
   }
 }
 

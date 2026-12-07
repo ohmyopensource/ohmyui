@@ -55,6 +55,7 @@ export * from './lib/filter/filter';
 export * from './lib/image/image';
 export * from './lib/input/input';
 export * from './lib/kbd/kbd';
+export * from './lib/lightbox/lightbox';
 export * from './lib/link/link';
 export * from './lib/list/list';
 export * from './lib/modal/modal';

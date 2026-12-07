@@ -1,0 +1,154 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file lightbox.html
+  @description Template of LightboxComponent: the native dialog with the
+  counter, the zoom and close buttons, the stage of the image with its
+  spinner or error, the arrows, the caption, the thumbnails and the live
+  region.
+-->
+
+<dialog
+  #dialog
+  class="ohmyui-lightbox"
+  [attr.aria-label]="label || messages.label"
+  (close)="onClose()"
+>
+  @if (active && image) {
+  <div class="ohmyui-lightbox__bar">
+    <span class="ohmyui-lightbox__counter" aria-hidden="true"
+      >{{ current + 1 }} / {{ images.length }}</span
+    >
+    <div class="ohmyui-lightbox__actions">
+      @if (zoomable) {
+      <button
+        type="button"
+        class="ohmyui-lightbox__button"
+        [attr.aria-label]="messages.zoomOut"
+        [disabled]="!canZoomOut"
+        (click)="zoomOut()"
+      >
+        <svg [lucideIcon]="zoomOutIcon" aria-hidden="true"></svg>
+      </button>
+      <button
+        type="button"
+        class="ohmyui-lightbox__button"
+        [attr.aria-label]="messages.zoomIn"
+        [disabled]="!canZoomIn"
+        (click)="zoomIn()"
+      >
+        <svg [lucideIcon]="zoomInIcon" aria-hidden="true"></svg>
+      </button>
+      }
+      <button
+        type="button"
+        class="ohmyui-lightbox__button"
+        autofocus
+        [attr.aria-label]="messages.close"
+        (click)="close()"
+      >
+        <svg [lucideIcon]="closeIcon" aria-hidden="true"></svg>
+      </button>
+    </div>
+  </div>
+  <div
+    #stage
+    class="ohmyui-lightbox__stage"
+    [class.ohmyui-lightbox__stage--zoomable]="zoomable && status === 'loaded'"
+    [class.ohmyui-lightbox__stage--zoomed]="zoom > 1"
+    [class.ohmyui-lightbox__stage--dragging]="dragging"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+    (wheel)="onWheel($event)"
+  >
+    @for (item of shown; track item.index) {
+    <img
+      #image
+      class="ohmyui-lightbox__image"
+      draggable="false"
+      [class.ohmyui-lightbox__image--loaded]="status === 'loaded'"
+      [src]="item.image.src"
+      [attr.srcset]="item.image.srcset || null"
+      [attr.sizes]="item.image.sizes || null"
+      [alt]="item.image.alt"
+      [style.transform]="transform"
+      (load)="onImageLoad()"
+      (error)="onImageError()"
+    />
+    } @if (status === 'loading') {
+    <ohmyui-spinner
+      class="ohmyui-lightbox__spinner"
+      size="lg"
+      variant="current"
+      [decorative]="true"
+    />
+    } @if (status === 'error') {
+    <p class="ohmyui-lightbox__error">
+      <svg [lucideIcon]="errorIcon" aria-hidden="true"></svg>
+      <span>{{ messages.error }}</span>
+    </p>
+    }
+  </div>
+  @if (images.length > 1) {
+  <button
+    type="button"
+    class="ohmyui-lightbox__button ohmyui-lightbox__arrow ohmyui-lightbox__arrow--previous"
+    [attr.aria-label]="messages.previous"
+    [disabled]="!canPrevious"
+    (click)="previous()"
+  >
+    <svg [lucideIcon]="previousIcon" aria-hidden="true"></svg>
+  </button>
+  <button
+    type="button"
+    class="ohmyui-lightbox__button ohmyui-lightbox__arrow ohmyui-lightbox__arrow--next"
+    [attr.aria-label]="messages.next"
+    [disabled]="!canNext"
+    (click)="next()"
+  >
+    <svg [lucideIcon]="nextIcon" aria-hidden="true"></svg>
+  </button>
+  } @if (image.caption || (thumbnails && images.length > 1)) {
+  <div class="ohmyui-lightbox__footer">
+    @if (image.caption) {
+    <p class="ohmyui-lightbox__caption">{{ image.caption }}</p>
+    } @if (thumbnails && images.length > 1) {
+    <div
+      class="ohmyui-lightbox__thumbnails"
+      role="group"
+      [attr.aria-label]="messages.thumbnails"
+    >
+      @for (item of images; track $index) {
+      <button
+        type="button"
+        class="ohmyui-lightbox__thumbnail"
+        [class.ohmyui-lightbox__thumbnail--current]="$index === current"
+        [attr.aria-label]="thumbnailLabel($index)"
+        [attr.aria-current]="$index === current ? 'true' : null"
+        (click)="show($index)"
+      >
+        <img
+          alt=""
+          loading="lazy"
+          draggable="false"
+          [src]="item.thumbnail || item.src"
+        />
+      </button>
+      }
+    </div>
+    }
+  </div>
+  }
+  <span class="ohmyui-lightbox__status" role="status">{{ announcement }}</span>
+  }
+</dialog>

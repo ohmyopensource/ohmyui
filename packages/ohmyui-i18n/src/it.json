@@ -149,6 +149,18 @@
     "hidePassword": "Nascondi password",
     "clear": "Svuota campo"
   },
+  "lightbox": {
+    "label": "Visualizzatore di immagini",
+    "close": "Chiudi",
+    "previous": "Immagine precedente",
+    "next": "Immagine successiva",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "image": "Immagine {index} di {count}: {alt}",
+    "thumbnails": "Miniature",
+    "thumbnail": "Mostra l'immagine {index}",
+    "error": "Immagine non disponibile"
+  },
   "link": {
     "opensInNewTab": "{label} (si apre in una nuova scheda)"
   },
