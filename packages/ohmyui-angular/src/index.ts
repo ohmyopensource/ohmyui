@@ -68,6 +68,7 @@ export * from './lib/progress/progress';
 export * from './lib/qr-code/qr-code';
 export * from './lib/radio/radio-group';
 export * from './lib/rating/rating';
+export * from './lib/relative-time/relative-time';
 export * from './lib/select/select';
 export * from './lib/skeleton/skeleton';
 export * from './lib/skeleton/skeleton-card';

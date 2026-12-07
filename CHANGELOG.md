@@ -183,6 +183,13 @@ number.
   Zoom with buttons, `+` and `-`, a double click or tap, Ctrl and the wheel
   or two fingers, then drag the image. A spinner while an image loads, a
   message when it is missing, and a live region that says each image.
+- RelativeTime (`ohmyui-relative-time`): the time passed since an instant,
+  or left until it, written by `Intl.RelativeTimeFormat` in the language of
+  the page ("now", "5 minutes ago", "in 2 days") in three lengths. It
+  updates itself with one clock shared by the page, which ticks only while
+  a time is shown; after a number of days (`threshold`, 30 by default) it
+  writes the date instead. A `time` element with the instant in ISO 8601
+  and the full date and time as its title.
 
 ### Changed
 
