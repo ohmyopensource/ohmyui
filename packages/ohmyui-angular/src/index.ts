@@ -33,6 +33,7 @@ export * from './lib/card/card-status';
 export * from './lib/card/card-team';
 export * from './lib/checkbox/checkbox';
 export * from './lib/checkbox/checkbox-group';
+export * from './lib/code-block/code-block';
 export * from './lib/combobox/combobox';
 export * from './lib/copy-button/copy-button';
 export * from './lib/data-table/data-table';

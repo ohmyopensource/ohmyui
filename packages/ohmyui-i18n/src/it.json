@@ -49,6 +49,11 @@
     "trendDown": "In calo",
     "trendNeutral": "Invariato"
   },
+  "codeBlock": {
+    "copy": "Copia il codice",
+    "label": "Codice",
+    "labelNamed": "Codice: {name}"
+  },
   "combobox": {
     "clear": "Cancella",
     "toggle": "Mostra opzioni",

@@ -53,6 +53,7 @@ export interface OhmyuiMessages {
   card: { newTab: string };
   cardReview: { rating: string; verified: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
+  codeBlock: { copy: string; label: string; labelNamed: string };
   combobox: {
     clear: string;
     toggle: string;
@@ -291,6 +292,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       trendUp: 'Increase',
       trendDown: 'Decrease',
       trendNeutral: 'No change',
+    },
+    codeBlock: {
+      copy: 'Copy code',
+      label: 'Code',
+      labelNamed: 'Code: {name}',
     },
     combobox: {
       clear: 'Clear',
@@ -573,6 +579,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       trendUp: 'In aumento',
       trendDown: 'In calo',
       trendNeutral: 'Invariato',
+    },
+    codeBlock: {
+      copy: 'Copia il codice',
+      label: 'Codice',
+      labelNamed: 'Codice: {name}',
     },
     combobox: {
       clear: 'Cancella',

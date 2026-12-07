@@ -1,0 +1,71 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file code-block.html
+  @description Template of CodeBlockComponent: the header with the title,
+  the language and the copy button, and the frame that scrolls with the
+  lines, their numbers and their colored pieces.
+-->
+
+<div class="ohmyui-code-block" [ngClass]="classes">
+  @if (hasHeader) {
+  <div class="ohmyui-code-block__header">
+    <span
+      class="ohmyui-code-block__title"
+      [class.ohmyui-code-block__title--file]="!!filename"
+      >{{ title }}</span
+    >
+    @if (filename && languageName) {
+    <span class="ohmyui-code-block__language">{{ languageName }}</span>
+    } @if (copyable) {
+    <ohmyui-copy-button
+      class="ohmyui-code-block__copy"
+      size="xs"
+      [value]="text"
+      [label]="messages.copy"
+      (copied)="copied.emit($event)"
+    />
+    }
+  </div>
+  }
+  <div
+    #scroll
+    class="ohmyui-code-block__scroll"
+    [style.max-height]="maxHeight || null"
+    [attr.tabindex]="scrolls ? 0 : null"
+    [attr.role]="scrolls ? 'region' : null"
+    [attr.aria-label]="scrolls ? name : null"
+  >
+    <code
+      class="ohmyui-code-block__code"
+      [style.--ohmyui-code-block-digits]="digits"
+    >
+      @for (line of lines; track $index) {
+      <span
+        class="ohmyui-code-block__line"
+        [class.ohmyui-code-block__line--highlighted]="line.highlighted"
+      >
+        @if (lineNumbers) {
+        <span
+          class="ohmyui-code-block__gutter"
+          aria-hidden="true"
+          [attr.data-line]="line.number"
+        ></span>
+        } @for (token of line.tokens; track $index) {
+        <span [attr.class]="token.className">{{ token.text }}</span>
+        }
+      </span>
+      @if (!$last) {
+      <span class="ohmyui-code-block__break">{{ newline }}</span>
+      } }
+    </code>
+  </div>
+</div>

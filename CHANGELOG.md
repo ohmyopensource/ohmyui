@@ -149,6 +149,13 @@ number.
   failed. An icon button named "Copy" by default, or with its text; ghost,
   outline and filled looks, eight colors and four sizes. `copied` and
   `failed` say how it went; `copy()` copies from code.
+- CodeBlock (`ohmyui-code-block`): a block of code with colors for
+  TypeScript, JavaScript, JSON, HTML, CSS, Bash, Python, Java, Dart, SQL and
+  YAML, with no dependencies. A header with the file name or the language
+  and a CopyButton that copies the code without its last line break.
+  Optional line numbers, not copied nor read by screen readers, highlighted
+  lines, wrapping and a maximum height; when the code scrolls the block can
+  be reached with Tab and is a named region.
 
 ### Changed
 

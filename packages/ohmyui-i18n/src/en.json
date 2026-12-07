@@ -49,6 +49,11 @@
     "trendDown": "Decrease",
     "trendNeutral": "No change"
   },
+  "codeBlock": {
+    "copy": "Copy code",
+    "label": "Code",
+    "labelNamed": "Code: {name}"
+  },
   "combobox": {
     "clear": "Clear",
     "toggle": "Show options",
