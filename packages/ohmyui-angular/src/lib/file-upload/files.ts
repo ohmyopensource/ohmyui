@@ -10,11 +10,21 @@
 
 /**
  * @file files.ts
- * @description Helpers of FileUpload for the chosen files: the size of a
- * file in the current language and the check of a file against an `accept`
- * list. They are not part of the public API.
+ * @description Helpers of FileUpload and of the chat components for files:
+ * the size of a file in the current language, the check of a file against
+ * an `accept` list and the icon of a file type. They are not part of the
+ * public API.
  */
 
+import {
+  LucideFile,
+  LucideFileArchive,
+  LucideFileHeadphone,
+  LucideFileImage,
+  LucideFilePlay,
+  LucideFileText,
+  LucideIconData,
+} from '@lucide/angular';
 import type { OhmyuiLocale } from '../i18n/messages';
 
 /** Symbols of the units of the file sizes, by powers of 1000 (SI). */
@@ -62,4 +72,29 @@ export function acceptsFile(file: File, accept: string): boolean {
     if (token.endsWith('/*')) return type.startsWith(token.slice(0, -1));
     return type === token;
   });
+}
+
+/** Icons of the file types, by the first part of the MIME type. */
+const TYPE_ICONS: Record<string, LucideIconData> = {
+  image: LucideFileImage.icon,
+  video: LucideFilePlay.icon,
+  audio: LucideFileHeadphone.icon,
+  text: LucideFileText.icon,
+};
+
+/** Archive types, which have their own icon. */
+const ARCHIVE = /zip|compressed|tar|gzip|7z|rar/;
+
+/**
+ * Icon of a file type: images, videos, audio, texts and PDF, archives, or a
+ * generic file.
+ *
+ * @param type The MIME type of the file.
+ * @returns The Lucide icon.
+ */
+export function fileTypeIcon(type: string): LucideIconData {
+  const lower = type.toLowerCase();
+  if (ARCHIVE.test(lower)) return LucideFileArchive.icon;
+  if (lower === 'application/pdf') return LucideFileText.icon;
+  return TYPE_ICONS[lower.split('/')[0]] ?? LucideFile.icon;
 }

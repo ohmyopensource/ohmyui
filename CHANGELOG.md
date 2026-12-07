@@ -205,6 +205,19 @@ number.
   End, that keeps the focus when a reaction goes away. The component does
   not change the reactions: `toggled` says which emoji the user added or
   removed. Read-only reactions, eight colors and three sizes.
+- ChatMessage (`ohmyui-chat-message`): a message of a conversation in a
+  bubble, incoming on the start side with the avatar and the name of the
+  author, or outgoing on the end side in the gradient of the color.
+  Messages of the same author in a row share the name and the avatar and
+  their bubbles join. The bubble holds a quoted reply, which can emit
+  `replyClicked`, previews of the images and the other files with their
+  icon and size, as links or buttons (`attachmentClicked`), the text with
+  its line breaks and any projected content, and the time with "edited"
+  and the state of delivery (sending, sent, delivered, read), read by
+  screen readers as words. A failed message says so with a button that
+  emits `retried`; a deleted one keeps only a note. Reactions go under the
+  bubble and actions beside it, shown on hover and focus. Highlighted
+  messages, eight colors and three sizes.
 
 ### Changed
 
@@ -212,6 +225,8 @@ number.
   DropdownMenu. Nothing changes in its behavior.
 - Modal stops the scroll of the page with a lock shared with Lightbox, so
   the page scrolls again only when the last of them closes.
+- FileUpload picks the icon of a file type with a helper shared with
+  ChatMessage. Nothing changes in its behavior.
 
 ### Fixed
 

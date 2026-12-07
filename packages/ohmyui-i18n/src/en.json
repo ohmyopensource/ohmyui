@@ -63,6 +63,19 @@
     "stop": "Stop automatic slide show",
     "status": "Slide {index} of {count}"
   },
+  "chatMessage": {
+    "you": "You",
+    "edited": "edited",
+    "deleted": "This message was deleted",
+    "sending": "Sending",
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "read": "Read",
+    "failed": "Not sent",
+    "retry": "Retry",
+    "inReplyTo": "In reply to",
+    "newTab": "(opens in a new tab)"
+  },
   "codeBlock": {
     "copy": "Copy code",
     "label": "Code",

@@ -63,6 +63,19 @@
     "stop": "Ferma la rotazione automatica",
     "status": "Diapositiva {index} di {count}"
   },
+  "chatMessage": {
+    "you": "Tu",
+    "edited": "modificato",
+    "deleted": "Questo messaggio è stato eliminato",
+    "sending": "Invio in corso",
+    "sent": "Inviato",
+    "delivered": "Consegnato",
+    "read": "Letto",
+    "failed": "Non inviato",
+    "retry": "Riprova",
+    "inReplyTo": "In risposta a",
+    "newTab": "(si apre in una nuova scheda)"
+  },
   "codeBlock": {
     "copy": "Copia il codice",
     "label": "Codice",

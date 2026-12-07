@@ -67,6 +67,19 @@ export interface OhmyuiMessages {
     stop: string;
     status: string;
   };
+  chatMessage: {
+    you: string;
+    edited: string;
+    deleted: string;
+    sending: string;
+    sent: string;
+    delivered: string;
+    read: string;
+    failed: string;
+    retry: string;
+    inReplyTo: string;
+    newTab: string;
+  };
   codeBlock: { copy: string; label: string; labelNamed: string };
   combobox: {
     clear: string;
@@ -335,6 +348,19 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       start: 'Start automatic slide show',
       stop: 'Stop automatic slide show',
       status: 'Slide {index} of {count}',
+    },
+    chatMessage: {
+      you: 'You',
+      edited: 'edited',
+      deleted: 'This message was deleted',
+      sending: 'Sending',
+      sent: 'Sent',
+      delivered: 'Delivered',
+      read: 'Read',
+      failed: 'Not sent',
+      retry: 'Retry',
+      inReplyTo: 'In reply to',
+      newTab: '(opens in a new tab)',
     },
     codeBlock: {
       copy: 'Copy code',
@@ -663,6 +689,19 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       start: 'Avvia la rotazione automatica',
       stop: 'Ferma la rotazione automatica',
       status: 'Diapositiva {index} di {count}',
+    },
+    chatMessage: {
+      you: 'Tu',
+      edited: 'modificato',
+      deleted: 'Questo messaggio è stato eliminato',
+      sending: 'Invio in corso',
+      sent: 'Inviato',
+      delivered: 'Consegnato',
+      read: 'Letto',
+      failed: 'Non inviato',
+      retry: 'Riprova',
+      inReplyTo: 'In risposta a',
+      newTab: '(si apre in una nuova scheda)',
     },
     codeBlock: {
       copy: 'Copia il codice',

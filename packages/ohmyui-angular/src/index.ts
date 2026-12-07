@@ -33,6 +33,7 @@ export * from './lib/card/card-status';
 export * from './lib/card/card-team';
 export * from './lib/carousel/carousel';
 export * from './lib/carousel/carousel-slide';
+export * from './lib/chat-message/chat-message';
 export * from './lib/checkbox/checkbox';
 export * from './lib/checkbox/checkbox-group';
 export * from './lib/code-block/code-block';

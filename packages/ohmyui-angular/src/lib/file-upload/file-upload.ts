@@ -36,12 +36,6 @@ import {
   LucideCircleExclamationPoint,
   LucideCloudUpload,
   LucideDynamicIcon,
-  LucideFile,
-  LucideFileArchive,
-  LucideFileHeadphone,
-  LucideFileImage,
-  LucideFilePlay,
-  LucideFileText,
   LucideIconData,
   LucideUpload,
   LucideX,
@@ -51,7 +45,7 @@ import type { OhmyuiMessages } from '../i18n/messages';
 import { ButtonComponent } from '../button/button';
 import type { ButtonSize } from '../button/button';
 import { ProgressComponent } from '../progress/progress';
-import { acceptsFile, formatFileSize } from './files';
+import { acceptsFile, fileTypeIcon, formatFileSize } from './files';
 
 /** State of a file: chosen, uploading, uploaded or failed. */
 export type FileUploadStatus = 'ready' | 'uploading' | 'done' | 'error';
@@ -102,17 +96,6 @@ const BUTTON_SIZES: Record<FileUploadSize, ButtonSize> = {
   md: 'sm',
   lg: 'md',
 };
-
-/** Icons of the file types, by the first part of the MIME type. */
-const TYPE_ICONS: Record<string, LucideIconData> = {
-  image: LucideFileImage.icon,
-  video: LucideFilePlay.icon,
-  audio: LucideFileHeadphone.icon,
-  text: LucideFileText.icon,
-};
-
-/** Archive types, which have their own icon. */
-const ARCHIVE = /zip|compressed|tar|gzip|7z|rar/;
 
 let nextFileUploadId = 0;
 
@@ -409,10 +392,7 @@ export class FileUploadComponent implements ControlValueAccessor {
   fileIcon(item: FileUploadItem): LucideIconData {
     if (this.statusOf(item) === 'error') return this.errorIcon;
     if (this.statusOf(item) === 'done') return this.doneIcon;
-    const type = item.file.type.toLowerCase();
-    if (ARCHIVE.test(type)) return LucideFileArchive.icon;
-    if (type === 'application/pdf') return LucideFileText.icon;
-    return TYPE_ICONS[type.split('/')[0]] ?? LucideFile.icon;
+    return fileTypeIcon(item.file.type);
   }
 
   /** Adds the files chosen in the picker. */
