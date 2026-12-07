@@ -119,6 +119,15 @@ export interface OhmyuiMessages {
     results: string;
     noResults: string;
   };
+  conversationItem: {
+    you: string;
+    typing: string;
+    empty: string;
+    unreadOne: string;
+    unreadMany: string;
+    muted: string;
+    yesterday: string;
+  };
   copyButton: {
     copy: string;
     copied: string;
@@ -435,6 +444,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Loading options…',
       results: 'Options found: {count}',
       noResults: 'No options found',
+    },
+    conversationItem: {
+      you: 'You',
+      typing: 'typing…',
+      empty: 'No messages yet',
+      unreadOne: '1 unread message',
+      unreadMany: '{count} unread messages',
+      muted: 'muted',
+      yesterday: 'Yesterday',
     },
     copyButton: {
       copy: 'Copy',
@@ -807,6 +825,15 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Caricamento opzioni…',
       results: 'Opzioni trovate: {count}',
       noResults: 'Nessuna opzione trovata',
+    },
+    conversationItem: {
+      you: 'Tu',
+      typing: 'sta scrivendo…',
+      empty: 'Ancora nessun messaggio',
+      unreadOne: '1 messaggio non letto',
+      unreadMany: '{count} messaggi non letti',
+      muted: 'silenziata',
+      yesterday: 'Ieri',
     },
     copyButton: {
       copy: 'Copia',

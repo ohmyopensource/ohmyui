@@ -119,6 +119,15 @@
     "results": "Options found: {count}",
     "noResults": "No options found"
   },
+  "conversationItem": {
+    "you": "You",
+    "typing": "typing…",
+    "empty": "No messages yet",
+    "unreadOne": "1 unread message",
+    "unreadMany": "{count} unread messages",
+    "muted": "muted",
+    "yesterday": "Yesterday"
+  },
   "copyButton": {
     "copy": "Copy",
     "copied": "Copied",

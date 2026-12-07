@@ -245,6 +245,15 @@ number.
   the field; `typingChange` says when the user starts and stops writing.
   Projected actions, `[(value)]` and Angular forms, eight colors and three
   sizes.
+- ConversationItem (`ohmyui-conversation-item`): a conversation in a list
+  of chats, as a button, a router link or a plain link, with the avatar and
+  its presence, the name and the time of the last message, shorter as it
+  gets older (the hour today, "Yesterday", the weekday, then the date).
+  Under them the last message, introduced by its author or "You", or who
+  is writing, the muted icon and the count of the unread messages, which
+  makes the name bold. The open conversation is tinted and marked with
+  `aria-current`; screen readers read the row as one text. Eight colors
+  and three sizes.
 
 ### Changed
 
