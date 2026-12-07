@@ -254,6 +254,18 @@ number.
   makes the name bold. The open conversation is tinted and marked with
   `aria-current`; screen readers read the row as one text. Eight colors
   and three sizes.
+- TimePicker (`ohmyui-time-picker`): a text field for a time of the day
+  with a button that opens a dialog with a column for the hours, the
+  minutes, the seconds (`showSeconds`) and AM or PM, each a listbox whose
+  chosen option scrolls to the top. The arrows choose at once, Left and
+  Right move between the columns, typed digits find an option, Enter or
+  Done closes the dialog and Escape closes it and gives back the time it
+  had. The time can be typed (`2:30 pm`, `14:30`, `1430`) and is rounded to
+  `minuteStep` and `secondStep`; `min` and `max` disable the times outside
+  them. The hour cycle follows the language, 12 hours in English and 24 in
+  Italian, or `hourCycle`; the value is `HH:mm` or `HH:mm:ss`. A Now button,
+  `defaultTime`, a label, messages and a clear button, seven colors, three
+  appearances and five sizes; it works with Angular forms.
 
 ### Changed
 

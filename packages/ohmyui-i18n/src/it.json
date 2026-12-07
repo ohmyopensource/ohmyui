@@ -353,6 +353,21 @@
     "current": "In corso",
     "upcoming": "Da fare"
   },
+  "timePicker": {
+    "choose": "Scegli l'ora",
+    "change": "Cambia l'ora, {time}",
+    "clear": "Cancella",
+    "format": "hh:mm",
+    "formatSeconds": "hh:mm:ss",
+    "hours": "Ore",
+    "minutes": "Minuti",
+    "seconds": "Secondi",
+    "period": "AM o PM",
+    "am": "AM",
+    "pm": "PM",
+    "now": "Adesso",
+    "done": "Fatto"
+  },
   "toast": {
     "label": "Notifiche",
     "close": "Chiudi notifica",

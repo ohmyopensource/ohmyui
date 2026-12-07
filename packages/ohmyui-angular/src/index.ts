@@ -91,6 +91,7 @@ export * from './lib/table/table-cell';
 export * from './lib/tabs/tabs';
 export * from './lib/tag-input/tag-input';
 export * from './lib/text/text';
+export * from './lib/time-picker/time-picker';
 export * from './lib/timeline/timeline';
 export * from './lib/toast/toast';
 export * from './lib/toast/toast-container';

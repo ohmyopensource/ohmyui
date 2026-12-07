@@ -303,6 +303,21 @@ export interface OhmyuiMessages {
     count: string;
   };
   timeline: { label: string; done: string; current: string; upcoming: string };
+  timePicker: {
+    choose: string;
+    change: string;
+    clear: string;
+    format: string;
+    formatSeconds: string;
+    hours: string;
+    minutes: string;
+    seconds: string;
+    period: string;
+    am: string;
+    pm: string;
+    now: string;
+    done: string;
+  };
   toast: {
     label: string;
     close: string;
@@ -678,6 +693,21 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       done: 'Completed',
       current: 'In progress',
       upcoming: 'Upcoming',
+    },
+    timePicker: {
+      choose: 'Choose time',
+      change: 'Change time, {time}',
+      clear: 'Clear',
+      format: 'hh:mm',
+      formatSeconds: 'hh:mm:ss',
+      hours: 'Hours',
+      minutes: 'Minutes',
+      seconds: 'Seconds',
+      period: 'AM or PM',
+      am: 'AM',
+      pm: 'PM',
+      now: 'Now',
+      done: 'Done',
     },
     toast: {
       label: 'Notifications',
@@ -1059,6 +1089,21 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       done: 'Completato',
       current: 'In corso',
       upcoming: 'Da fare',
+    },
+    timePicker: {
+      choose: "Scegli l'ora",
+      change: "Cambia l'ora, {time}",
+      clear: 'Cancella',
+      format: 'hh:mm',
+      formatSeconds: 'hh:mm:ss',
+      hours: 'Ore',
+      minutes: 'Minuti',
+      seconds: 'Secondi',
+      period: 'AM o PM',
+      am: 'AM',
+      pm: 'PM',
+      now: 'Adesso',
+      done: 'Fatto',
     },
     toast: {
       label: 'Notifiche',

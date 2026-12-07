@@ -1,0 +1,42 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file time-columns.html
+  @description Template of TimeColumnsComponent: a listbox for each part of
+  the time, with one option in the Tab sequence.
+-->
+
+<div class="ohmyui-time-columns" [class]="classes">
+  @for (column of columns(); track column.kind) {
+  <div
+    class="ohmyui-time-columns__column"
+    role="listbox"
+    [attr.aria-label]="column.label"
+    [attr.aria-disabled]="disabled || null"
+  >
+    @for (option of column.options; track option.value; let index = $index) {
+    <div
+      class="ohmyui-time-columns__option"
+      role="option"
+      [id]="optionId(column.kind, option.value)"
+      [class.ohmyui-time-columns__option--selected]="option.selected"
+      [attr.aria-selected]="option.selected"
+      [attr.aria-disabled]="option.disabled || disabled || null"
+      [attr.tabindex]="option.value === column.tabStop ? 0 : -1"
+      (click)="onClick(column, option)"
+      (keydown)="onKeydown($event, column, index)"
+    >
+      {{ option.text }}
+    </div>
+    }
+  </div>
+  }
+</div>

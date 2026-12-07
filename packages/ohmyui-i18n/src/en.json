@@ -353,6 +353,21 @@
     "current": "In progress",
     "upcoming": "Upcoming"
   },
+  "timePicker": {
+    "choose": "Choose time",
+    "change": "Change time, {time}",
+    "clear": "Clear",
+    "format": "hh:mm",
+    "formatSeconds": "hh:mm:ss",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "period": "AM or PM",
+    "am": "AM",
+    "pm": "PM",
+    "now": "Now",
+    "done": "Done"
+  },
   "toast": {
     "label": "Notifications",
     "close": "Dismiss notification",
