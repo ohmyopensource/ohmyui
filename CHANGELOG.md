@@ -166,6 +166,15 @@ number.
   `activated`; a node with `hasChildren` emits `loadChildren` when opened
   and shows a spinner until its children arrive. Disabled nodes, an empty
   text, eight colors and three sizes.
+- Carousel (`ohmyui-carousel`) and its slides (`ohmyui-carousel-slide`):
+  slides in a row that scrolls and snaps, so it can be swiped, with arrows
+  over the slides or under them, dots and the arrow keys on the row. One or
+  more slides in view (`perView`), a peek of the next one, a start position
+  (`index`, `indexChange`) and looping. With `autoplay` the slides change
+  by themselves; the rotation pauses under the mouse, stops when the focus
+  enters the carousel or with less motion, and a button starts and stops
+  it. Named carousel and slides ("2 of 5") as in the WAI-ARIA carousel
+  pattern, a live region after each move and eight colors.
 
 ### Changed
 

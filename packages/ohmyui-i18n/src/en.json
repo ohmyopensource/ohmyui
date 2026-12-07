@@ -49,6 +49,20 @@
     "trendDown": "Decrease",
     "trendNeutral": "No change"
   },
+  "carousel": {
+    "label": "Slide show",
+    "slides": "Slides",
+    "roleDescription": "carousel",
+    "slide": "slide",
+    "slideLabel": "{index} of {count}",
+    "slideNamed": "{name}, {index} of {count}",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "goTo": "Go to slide {index}",
+    "start": "Start automatic slide show",
+    "stop": "Stop automatic slide show",
+    "status": "Slide {index} of {count}"
+  },
   "codeBlock": {
     "copy": "Copy code",
     "label": "Code",

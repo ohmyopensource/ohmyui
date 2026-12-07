@@ -53,6 +53,20 @@ export interface OhmyuiMessages {
   card: { newTab: string };
   cardReview: { rating: string; verified: string };
   cardStat: { trendUp: string; trendDown: string; trendNeutral: string };
+  carousel: {
+    label: string;
+    slides: string;
+    roleDescription: string;
+    slide: string;
+    slideLabel: string;
+    slideNamed: string;
+    previous: string;
+    next: string;
+    goTo: string;
+    start: string;
+    stop: string;
+    status: string;
+  };
   codeBlock: { copy: string; label: string; labelNamed: string };
   combobox: {
     clear: string;
@@ -293,6 +307,20 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       trendUp: 'Increase',
       trendDown: 'Decrease',
       trendNeutral: 'No change',
+    },
+    carousel: {
+      label: 'Slide show',
+      slides: 'Slides',
+      roleDescription: 'carousel',
+      slide: 'slide',
+      slideLabel: '{index} of {count}',
+      slideNamed: '{name}, {index} of {count}',
+      previous: 'Previous slide',
+      next: 'Next slide',
+      goTo: 'Go to slide {index}',
+      start: 'Start automatic slide show',
+      stop: 'Stop automatic slide show',
+      status: 'Slide {index} of {count}',
     },
     codeBlock: {
       copy: 'Copy code',
@@ -584,6 +612,20 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       trendUp: 'In aumento',
       trendDown: 'In calo',
       trendNeutral: 'Invariato',
+    },
+    carousel: {
+      label: 'Presentazione',
+      slides: 'Diapositive',
+      roleDescription: 'carosello',
+      slide: 'diapositiva',
+      slideLabel: '{index} di {count}',
+      slideNamed: '{name}, {index} di {count}',
+      previous: 'Diapositiva precedente',
+      next: 'Diapositiva successiva',
+      goTo: 'Vai alla diapositiva {index}',
+      start: 'Avvia la rotazione automatica',
+      stop: 'Ferma la rotazione automatica',
+      status: 'Diapositiva {index} di {count}',
     },
     codeBlock: {
       copy: 'Copia il codice',

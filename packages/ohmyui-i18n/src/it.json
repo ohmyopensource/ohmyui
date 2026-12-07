@@ -49,6 +49,20 @@
     "trendDown": "In calo",
     "trendNeutral": "Invariato"
   },
+  "carousel": {
+    "label": "Presentazione",
+    "slides": "Diapositive",
+    "roleDescription": "carosello",
+    "slide": "diapositiva",
+    "slideLabel": "{index} di {count}",
+    "slideNamed": "{name}, {index} di {count}",
+    "previous": "Diapositiva precedente",
+    "next": "Diapositiva successiva",
+    "goTo": "Vai alla diapositiva {index}",
+    "start": "Avvia la rotazione automatica",
+    "stop": "Ferma la rotazione automatica",
+    "status": "Diapositiva {index} di {count}"
+  },
   "codeBlock": {
     "copy": "Copia il codice",
     "label": "Codice",
