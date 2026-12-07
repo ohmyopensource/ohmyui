@@ -126,6 +126,12 @@
   "link": {
     "opensInNewTab": "{label} (opens in a new tab)"
   },
+  "list": {
+    "label": "List",
+    "loading": "Loading",
+    "emptyTitle": "Nothing to show",
+    "emptyDescription": "There are no items yet."
+  },
   "modal": {
     "label": "Dialog",
     "close": "Close",

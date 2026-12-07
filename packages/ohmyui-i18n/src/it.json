@@ -126,6 +126,12 @@
   "link": {
     "opensInNewTab": "{label} (si apre in una nuova scheda)"
   },
+  "list": {
+    "label": "Elenco",
+    "loading": "Caricamento",
+    "emptyTitle": "Niente da mostrare",
+    "emptyDescription": "Non ci sono ancora elementi."
+  },
   "modal": {
     "label": "Finestra di dialogo",
     "close": "Chiudi",

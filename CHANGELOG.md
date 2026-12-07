@@ -127,6 +127,13 @@ number.
   a template; a pair without a value shows a dash, read as "Not provided".
   Optional icon tiles, a title with a subtitle and actions, lines or stripes
   between the pairs, a frame like a card, eight colors and three sizes.
+- List (`ohmyui-list`): rows with an avatar with its presence or an icon
+  tile, a title, a text, a short text at the end and a badge, or a template.
+  Rows are router or external links, buttons that emit `clicked`, or options
+  of a listbox to choose one or more rows with the keyboard, as in the
+  WAI-ARIA pattern; `current` marks the row of the page. Rows that shimmer
+  while loading, an empty state with actions, lines between the rows or rows
+  as cards, a frame like a card, eight colors and three sizes.
 
 ### Changed
 

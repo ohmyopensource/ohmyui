@@ -1,0 +1,204 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file list.html
+  @description Template of ListComponent: the rows that shimmer while
+  loading, the empty state, the listbox of the rows to choose or the list of
+  links, buttons and rows, the content of a row and the live region.
+-->
+
+<div
+  class="ohmyui-list"
+  [ngClass]="classes"
+  [attr.aria-busy]="loading ? 'true' : null"
+>
+  @if (loading) {
+  <div class="ohmyui-list__loading" aria-hidden="true">
+    @for (index of loadingIndexes; track index) {
+    <div class="ohmyui-list__row">
+      <ohmyui-skeleton-list-item
+        class="ohmyui-list__skeleton"
+        [avatarSize]="size"
+      />
+    </div>
+    }
+  </div>
+  } @else if (items.length === 0) {
+  <div class="ohmyui-list__empty">
+    <ohmyui-empty-state
+      size="sm"
+      [variant]="variant"
+      [icon]="emptyIcon"
+      [title]="emptyTitle || messages.emptyTitle"
+      [description]="emptyDescription || messages.emptyDescription"
+    >
+      <ng-container ngProjectAs="[ohmyuiEmptyStateActions]">
+        <ng-content select="[ohmyuiListEmptyActions]" />
+      </ng-container>
+    </ohmyui-empty-state>
+  </div>
+  } @else if (selectable) {
+  <ul
+    class="ohmyui-list__list"
+    role="listbox"
+    [attr.aria-label]="name"
+    [attr.aria-multiselectable]="multiple ? 'true' : null"
+  >
+    @for (item of items; track keyOf(item, $index); let i = $index) {
+    <li
+      class="ohmyui-list__item ohmyui-list__row"
+      role="option"
+      [ngClass]="rowClasses(item, i)"
+      [attr.data-index]="i"
+      [attr.tabindex]="i === activeIndex ? 0 : -1"
+      [attr.aria-selected]="isSelected(item, i)"
+      [attr.aria-disabled]="item.disabled ? 'true' : null"
+      [attr.aria-current]="ariaCurrent(item, i)"
+      (click)="onOptionClick(item, i)"
+      (keydown)="onOptionKeydown($event, i)"
+      (focus)="activeIndex = i"
+    >
+      <ng-container *ngTemplateOutlet="content; context: context(item, i)" />
+    </li>
+    }
+  </ul>
+  } @else {
+  <ul
+    class="ohmyui-list__list"
+    role="list"
+    [attr.aria-label]="ariaLabel || null"
+  >
+    @for (item of items; track keyOf(item, $index); let i = $index) {
+    <li class="ohmyui-list__item">
+      @if (item.href && item.disabled) {
+      <a
+        class="ohmyui-list__row"
+        role="link"
+        aria-disabled="true"
+        [ngClass]="rowClasses(item, i)"
+        [attr.aria-current]="ariaCurrent(item, i)"
+      >
+        <ng-container *ngTemplateOutlet="content; context: context(item, i)" />
+      </a>
+      } @else if (item.href && item.external) {
+      <a
+        class="ohmyui-list__row"
+        [ngClass]="rowClasses(item, i)"
+        [href]="item.href"
+        [attr.aria-current]="ariaCurrent(item, i)"
+        (click)="onClick(item, i)"
+      >
+        <ng-container *ngTemplateOutlet="content; context: context(item, i)" />
+      </a>
+      } @else if (item.href) {
+      <a
+        class="ohmyui-list__row"
+        [ngClass]="rowClasses(item, i)"
+        [routerLink]="target(item).path"
+        [queryParams]="target(item).queryParams"
+        [fragment]="target(item).fragment"
+        [attr.aria-current]="ariaCurrent(item, i)"
+        (click)="onClick(item, i)"
+      >
+        <ng-container *ngTemplateOutlet="content; context: context(item, i)" />
+      </a>
+      } @else if (clickable) {
+      <button
+        type="button"
+        class="ohmyui-list__row"
+        [ngClass]="rowClasses(item, i)"
+        [disabled]="!!item.disabled"
+        [attr.aria-current]="ariaCurrent(item, i)"
+        (click)="onClick(item, i)"
+      >
+        <ng-container *ngTemplateOutlet="content; context: context(item, i)" />
+      </button>
+      } @else {
+      <div
+        class="ohmyui-list__row"
+        [ngClass]="rowClasses(item, i)"
+        [attr.aria-current]="ariaCurrent(item, i)"
+      >
+        <ng-container *ngTemplateOutlet="content; context: context(item, i)" />
+      </div>
+      }
+    </li>
+    }
+  </ul>
+  }
+  <span class="ohmyui-list__status" role="status">
+    {{ loading ? messages.loading : '' }}
+  </span>
+</div>
+
+<!-- Content of a row -->
+<ng-template #content let-item let-index="index" let-selected="selected">
+  @if (itemTemplate) {
+  <ng-container
+    *ngTemplateOutlet="
+      itemTemplate;
+      context: { $implicit: item, index: index, selected: selected }
+    "
+  />
+  } @else {
+  <ng-container>
+    @if (item.avatar) {
+    <span class="ohmyui-list__avatar" aria-hidden="true">
+      <ohmyui-avatar
+        [src]="item.avatar.src ?? ''"
+        [name]="item.avatar.name ?? item.title"
+        [dotStatus]="item.avatar.status ?? 'none'"
+        [size]="avatarSize"
+        [variant]="variant"
+      />
+    </span>
+    } @else if (item.icon) {
+    <span class="ohmyui-list__tile" aria-hidden="true">
+      <svg [lucideIcon]="item.icon"></svg>
+    </span>
+    }
+    <span class="ohmyui-list__text">
+      <span class="ohmyui-list__title">
+        <span>{{ item.title }}</span>
+        @if (statusText(item); as status) {
+        <span class="ohmyui-list__hidden">, {{ status }}</span>
+        }
+      </span>
+      @if (item.description) {
+      <span class="ohmyui-list__description">{{ item.description }}</span>
+      }
+    </span>
+    <span class="ohmyui-list__end">
+      @if (item.meta) {
+      <span class="ohmyui-list__meta">{{ item.meta }}</span>
+      }
+      <!-- Badge -->
+      @if (badgeText(item)) {
+      <ohmyui-badge
+        size="sm"
+        [label]="badgeText(item)"
+        [variant]="item.badgeVariant ?? variant"
+      />
+      }
+      <!-- Check of a chosen row, or arrow of a link -->
+      @if (selected) {
+      <span class="ohmyui-list__check" aria-hidden="true">
+        <svg [lucideIcon]="checkIcon"></svg>
+      </span>
+      } @else if (item.href && !item.disabled && !selectable) {
+      <span class="ohmyui-list__chevron" aria-hidden="true">
+        <svg [lucideIcon]="chevronIcon"></svg>
+      </span>
+      }
+    </span>
+  </ng-container>
+  }
+</ng-template>

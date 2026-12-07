@@ -116,6 +116,12 @@ export interface OhmyuiMessages {
     clear: string;
   };
   link: { opensInNewTab: string };
+  list: {
+    label: string;
+    loading: string;
+    emptyTitle: string;
+    emptyDescription: string;
+  };
   modal: { label: string; close: string; cancel: string };
   numberInput: { increase: string; decrease: string };
   otp: { label: string; digits: string; characters: string };
@@ -349,6 +355,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     link: {
       opensInNewTab: '{label} (opens in a new tab)',
+    },
+    list: {
+      label: 'List',
+      loading: 'Loading',
+      emptyTitle: 'Nothing to show',
+      emptyDescription: 'There are no items yet.',
     },
     modal: {
       label: 'Dialog',
@@ -612,6 +624,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     },
     link: {
       opensInNewTab: '{label} (si apre in una nuova scheda)',
+    },
+    list: {
+      label: 'Elenco',
+      loading: 'Caricamento',
+      emptyTitle: 'Niente da mostrare',
+      emptyDescription: 'Non ci sono ancora elementi.',
     },
     modal: {
       label: 'Finestra di dialogo',
