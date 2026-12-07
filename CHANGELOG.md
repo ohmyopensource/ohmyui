@@ -190,6 +190,13 @@ number.
   a time is shown; after a number of days (`threshold`, 30 by default) it
   writes the date instead. A `time` element with the instant in ISO 8601
   and the full date and time as its title.
+- TypingIndicator (`ohmyui-typing-indicator`): three dots that rise in turn
+  while someone writes, in a bubble shaped like an incoming message or
+  alone, with a text that names who is writing ("Luca and Anna are
+  typing", "3 people are typing"). A live region that stays in the page
+  when nobody writes, so screen readers say the text each time someone
+  starts; the text can be visible or only read. With less motion the dots
+  fade without moving. Eight colors and three sizes.
 
 ### Changed
 

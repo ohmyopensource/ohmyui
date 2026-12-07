@@ -259,6 +259,7 @@ export interface OhmyuiMessages {
     neutral: string;
   };
   treeView: { empty: string; loading: string };
+  typingIndicator: { someone: string; one: string; two: string; many: string };
   virtualList: {
     label: string;
     loading: string;
@@ -579,6 +580,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       empty: 'No items',
       loading: 'Loading {name}',
     },
+    typingIndicator: {
+      someone: 'Someone is typing',
+      one: '{name} is typing',
+      two: '{first} and {second} are typing',
+      many: '{count} people are typing',
+    },
     virtualList: {
       label: 'List',
       loading: 'Loading more items',
@@ -895,6 +902,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
     treeView: {
       empty: 'Nessun elemento',
       loading: 'Caricamento di {name}',
+    },
+    typingIndicator: {
+      someone: 'Qualcuno sta scrivendo',
+      one: '{name} sta scrivendo',
+      two: '{first} e {second} stanno scrivendo',
+      many: '{count} persone stanno scrivendo',
     },
     virtualList: {
       label: 'Elenco',

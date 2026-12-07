@@ -308,6 +308,12 @@
     "empty": "Nessun elemento",
     "loading": "Caricamento di {name}"
   },
+  "typingIndicator": {
+    "someone": "Qualcuno sta scrivendo",
+    "one": "{name} sta scrivendo",
+    "two": "{first} e {second} stanno scrivendo",
+    "many": "{count} persone stanno scrivendo"
+  },
   "virtualList": {
     "label": "Elenco",
     "loading": "Caricamento di altri elementi",

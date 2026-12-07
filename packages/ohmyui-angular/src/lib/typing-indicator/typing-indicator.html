@@ -1,0 +1,30 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file typing-indicator.html
+  @description Template of TypingIndicatorComponent: the live region, which
+  stays in the page, with the three dots and the text while someone writes.
+-->
+
+<div class="ohmyui-typing-indicator" role="status" [ngClass]="classes">
+  @if (active) {
+  <span class="ohmyui-typing-indicator__dots" aria-hidden="true">
+    <span class="ohmyui-typing-indicator__dot"></span>
+    <span class="ohmyui-typing-indicator__dot"></span>
+    <span class="ohmyui-typing-indicator__dot"></span>
+  </span>
+  <span
+    class="ohmyui-typing-indicator__text"
+    [class.ohmyui-typing-indicator__text--hidden]="!showText"
+    >{{ text }}</span
+  >
+  }
+</div>

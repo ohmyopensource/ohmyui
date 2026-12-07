@@ -308,6 +308,12 @@
     "empty": "No items",
     "loading": "Loading {name}"
   },
+  "typingIndicator": {
+    "someone": "Someone is typing",
+    "one": "{name} is typing",
+    "two": "{first} and {second} are typing",
+    "many": "{count} people are typing"
+  },
   "virtualList": {
     "label": "List",
     "loading": "Loading more items",
