@@ -197,6 +197,14 @@ number.
   when nobody writes, so screen readers say the text each time someone
   starts; the text can be visible or only read. With less motion the dots
   fade without moving. Eight colors and three sizes.
+- Reactions (`ohmyui-reactions`): the emoji reactions to a message or a
+  post, each a toggle button with its count, written short when large,
+  and a tooltip that says who reacted; the reactions of the current user
+  are tinted with the color. The last button opens a popover with the emoji
+  of `options`. A toolbar with one Tab stop, moved by the arrows, Home and
+  End, that keeps the focus when a reaction goes away. The component does
+  not change the reactions: `toggled` says which emoji the user added or
+  removed. Read-only reactions, eight colors and three sizes.
 
 ### Changed
 

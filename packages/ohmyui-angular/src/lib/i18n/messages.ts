@@ -203,6 +203,7 @@ export interface OhmyuiMessages {
     rated: string;
     notRated: string;
   };
+  reactions: { label: string; add: string; picker: string };
   select: {
     placeholder: string;
     search: string;
@@ -504,6 +505,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       outOf: '{value} out of {max}',
       rated: 'Rated {value} out of {max}',
       notRated: 'Not rated',
+    },
+    reactions: {
+      label: 'Reactions',
+      add: 'Add a reaction',
+      picker: 'Choose a reaction',
     },
     select: {
       placeholder: 'Select an option',
@@ -827,6 +833,11 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       outOf: '{value} su {max}',
       rated: 'Valutazione: {value} su {max}',
       notRated: 'Nessuna valutazione',
+    },
+    reactions: {
+      label: 'Reazioni',
+      add: 'Aggiungi una reazione',
+      picker: 'Scegli una reazione',
     },
     select: {
       placeholder: "Seleziona un'opzione",

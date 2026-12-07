@@ -233,6 +233,11 @@
     "rated": "Rated {value} out of {max}",
     "notRated": "Not rated"
   },
+  "reactions": {
+    "label": "Reactions",
+    "add": "Add a reaction",
+    "picker": "Choose a reaction"
+  },
   "select": {
     "placeholder": "Select an option",
     "search": "Search options",

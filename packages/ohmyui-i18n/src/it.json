@@ -233,6 +233,11 @@
     "rated": "Valutazione: {value} su {max}",
     "notRated": "Nessuna valutazione"
   },
+  "reactions": {
+    "label": "Reazioni",
+    "add": "Aggiungi una reazione",
+    "picker": "Scegli una reazione"
+  },
   "select": {
     "placeholder": "Seleziona un'opzione",
     "search": "Cerca tra le opzioni",

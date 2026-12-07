@@ -1,0 +1,243 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file reactions.css
+ * @description Styles of ReactionsComponent (`ohmyui-reactions`): the row of
+ * pills with an emoji and a count, tinted with the color when the current
+ * user reacted, the button that adds a reaction, the grid of emoji in the
+ * popover, the hover and the focus, in eight colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-reactions-surface: var(--ohmyui-color-surface-default);
+  --ohmyui-reactions-border: var(--ohmyui-color-border-default);
+  --ohmyui-reactions-border-width: var(--ohmyui-border-width-xs);
+  --ohmyui-reactions-text: var(--ohmyui-color-text-default);
+  --ohmyui-reactions-icon-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-reactions-tint-amount: 12%;
+  --ohmyui-reactions-hover-amount: 8%;
+  --ohmyui-reactions-focus-ring-width: 3px;
+  --ohmyui-reactions-gap: var(--ohmyui-spacing-1);
+  --ohmyui-reactions-option-gap: var(--ohmyui-spacing-0-5);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-reactions-tint-amount: 22%;
+  --ohmyui-reactions-hover-amount: 14%;
+}
+
+/* Base */
+.ohmyui-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ohmyui-reactions-gap);
+}
+.ohmyui-reactions__chips {
+  display: contents;
+}
+
+/* Items */
+.ohmyui-reactions__item {
+  --ohmyui-reactions-item-bg: var(--ohmyui-reactions-surface);
+  --ohmyui-reactions-item-border: var(--ohmyui-reactions-border);
+  --ohmyui-reactions-item-color: var(--ohmyui-reactions-text);
+  --ohmyui-reactions-layer: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-1);
+  box-sizing: border-box;
+  height: var(--ohmyui-reactions-height);
+  min-width: var(--ohmyui-reactions-height);
+  margin: 0;
+  padding: 0 var(--ohmyui-reactions-padding-x);
+  border: var(--ohmyui-reactions-border-width) solid
+    var(--ohmyui-reactions-item-border);
+  border-radius: var(--ohmyui-radius-full);
+  background:
+    linear-gradient(
+      var(--ohmyui-reactions-layer),
+      var(--ohmyui-reactions-layer)
+    ),
+    var(--ohmyui-reactions-item-bg);
+  color: var(--ohmyui-reactions-item-color);
+  font-family: var(--ohmyui-font-family-body);
+  line-height: var(--ohmyui-font-line-height-none);
+  white-space: nowrap;
+  transition:
+    border-color var(--ohmyui-transition-duration-fast)
+      var(--ohmyui-transition-easing-ease-in-out),
+    box-shadow var(--ohmyui-transition-duration-fast)
+      var(--ohmyui-transition-easing-ease-in-out);
+}
+button.ohmyui-reactions__item {
+  cursor: pointer;
+}
+.ohmyui-reactions__item--reacted {
+  --ohmyui-reactions-item-bg: color-mix(
+    in srgb,
+    var(--ohmyui-reactions-strong) var(--ohmyui-reactions-tint-amount),
+    var(--ohmyui-reactions-surface)
+  );
+  --ohmyui-reactions-item-border: var(--ohmyui-reactions-strong);
+  --ohmyui-reactions-item-color: var(--ohmyui-reactions-strong);
+}
+.ohmyui-reactions__emoji {
+  font-size: var(--ohmyui-reactions-emoji-size);
+}
+.ohmyui-reactions__count {
+  font-size: var(--ohmyui-reactions-font-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Add */
+.ohmyui-reactions__add {
+  --ohmyui-reactions-item-color: var(--ohmyui-reactions-icon-color);
+  justify-content: center;
+  padding: 0;
+}
+.ohmyui-reactions__icon {
+  display: inline-flex;
+}
+.ohmyui-reactions__icon svg {
+  width: var(--ohmyui-reactions-icon-size);
+  height: var(--ohmyui-reactions-icon-size);
+}
+
+/* Picker */
+.ohmyui-reactions__picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ohmyui-reactions-option-gap);
+}
+.ohmyui-reactions__option {
+  --ohmyui-reactions-layer: transparent;
+  --ohmyui-reactions-option-bg: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ohmyui-reactions-option-size);
+  height: var(--ohmyui-reactions-option-size);
+  margin: 0;
+  padding: 0;
+  border: var(--ohmyui-reactions-border-width) solid transparent;
+  border-radius: var(--ohmyui-radius-md);
+  background:
+    linear-gradient(
+      var(--ohmyui-reactions-layer),
+      var(--ohmyui-reactions-layer)
+    ),
+    var(--ohmyui-reactions-option-bg);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-reactions-option-emoji-size);
+  line-height: var(--ohmyui-font-line-height-none);
+  cursor: pointer;
+}
+.ohmyui-reactions__option[aria-pressed='true'] {
+  --ohmyui-reactions-option-bg: color-mix(
+    in srgb,
+    var(--ohmyui-reactions-strong) var(--ohmyui-reactions-tint-amount),
+    transparent
+  );
+  border-color: var(--ohmyui-reactions-strong);
+}
+
+/* Sizes */
+.ohmyui-reactions--sm {
+  --ohmyui-reactions-height: var(--ohmyui-spacing-6);
+  --ohmyui-reactions-padding-x: var(--ohmyui-spacing-2);
+  --ohmyui-reactions-emoji-size: var(--ohmyui-font-size-sm);
+  --ohmyui-reactions-font-size: var(--ohmyui-font-size-xs);
+  --ohmyui-reactions-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-reactions-option-size: var(--ohmyui-control-height-xs);
+  --ohmyui-reactions-option-emoji-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-reactions--md {
+  --ohmyui-reactions-height: var(--ohmyui-control-height-xs);
+  --ohmyui-reactions-padding-x: var(--ohmyui-spacing-2-5);
+  --ohmyui-reactions-emoji-size: var(--ohmyui-font-size-md);
+  --ohmyui-reactions-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-reactions-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-reactions-option-size: var(--ohmyui-spacing-8);
+  --ohmyui-reactions-option-emoji-size: var(--ohmyui-font-size-lg);
+}
+.ohmyui-reactions--lg {
+  --ohmyui-reactions-height: var(--ohmyui-control-height-sm);
+  --ohmyui-reactions-padding-x: var(--ohmyui-spacing-3);
+  --ohmyui-reactions-emoji-size: var(--ohmyui-font-size-lg);
+  --ohmyui-reactions-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-reactions-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-reactions-option-size: var(--ohmyui-control-height-sm);
+  --ohmyui-reactions-option-emoji-size: var(--ohmyui-font-size-xl);
+}
+
+/* Variants */
+.ohmyui-reactions--primary {
+  --ohmyui-reactions-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-reactions-focus: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-reactions--secondary {
+  --ohmyui-reactions-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-reactions-focus: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-reactions--tertiary {
+  --ohmyui-reactions-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-reactions-focus: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-reactions--success {
+  --ohmyui-reactions-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-reactions-focus: var(--ohmyui-color-success-focus);
+}
+.ohmyui-reactions--warning {
+  --ohmyui-reactions-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-reactions-focus: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-reactions--error {
+  --ohmyui-reactions-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-reactions-focus: var(--ohmyui-color-error-focus);
+}
+.ohmyui-reactions--info {
+  --ohmyui-reactions-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-reactions-focus: var(--ohmyui-color-info-focus);
+}
+.ohmyui-reactions--neutral {
+  --ohmyui-reactions-strong: var(--ohmyui-color-text-default);
+  --ohmyui-reactions-focus: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+button.ohmyui-reactions__item:hover,
+.ohmyui-reactions__option:hover {
+  --ohmyui-reactions-layer: color-mix(
+    in srgb,
+    var(--ohmyui-reactions-strong) var(--ohmyui-reactions-hover-amount),
+    transparent
+  );
+}
+.ohmyui-reactions__item:focus-visible,
+.ohmyui-reactions__option:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--ohmyui-reactions-focus-ring-width)
+    var(--ohmyui-reactions-focus);
+}
+
+/* Touch devices */
+@media (hover: none) {
+  button.ohmyui-reactions__item:hover,
+  .ohmyui-reactions__option:hover {
+    --ohmyui-reactions-layer: transparent;
+  }
+}
