@@ -218,6 +218,19 @@ number.
   emits `retried`; a deleted one keeps only a note. Reactions go under the
   bubble and actions beside it, shown on hover and focus. Highlighted
   messages, eight colors and three sizes.
+- ChatThread (`ohmyui-chat-thread`): the messages of a conversation as
+  ChatMessages in a log (`role="log"`), from data. It groups the messages
+  of the same author close in time, separates the days ("Today",
+  "Yesterday", the weekday or the date) and the first message not read
+  (`unreadFrom`), where it opens. At the end it follows the new messages,
+  and always goes to the end after a message of the user; higher up it
+  keeps its place, also when older messages are added above, and a round
+  button goes back to the end with the number of messages arrived since.
+  Near the start it emits `startReached` and shows a spinner while
+  `loading`. A click on a quote goes to the quoted message and highlights
+  it; reactions, attachments and retries are emitted with their message.
+  Templates for the actions beside the bubbles and for the whole message,
+  a place for a TypingIndicator, an empty thread and eight colors.
 
 ### Changed
 

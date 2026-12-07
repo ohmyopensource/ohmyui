@@ -80,6 +80,18 @@ export interface OhmyuiMessages {
     inReplyTo: string;
     newTab: string;
   };
+  chatThread: {
+    label: string;
+    today: string;
+    yesterday: string;
+    unread: string;
+    jump: string;
+    jumpOne: string;
+    jumpMany: string;
+    loading: string;
+    emptyTitle: string;
+    emptyDescription: string;
+  };
   codeBlock: { copy: string; label: string; labelNamed: string };
   combobox: {
     clear: string;
@@ -361,6 +373,18 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       retry: 'Retry',
       inReplyTo: 'In reply to',
       newTab: '(opens in a new tab)',
+    },
+    chatThread: {
+      label: 'Messages',
+      today: 'Today',
+      yesterday: 'Yesterday',
+      unread: 'New messages',
+      jump: 'Go to the latest message',
+      jumpOne: 'Go to the latest messages, 1 new',
+      jumpMany: 'Go to the latest messages, {count} new',
+      loading: 'Loading earlier messages',
+      emptyTitle: 'No messages yet',
+      emptyDescription: 'Write the first message of the conversation.',
     },
     codeBlock: {
       copy: 'Copy code',
@@ -702,6 +726,18 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       retry: 'Riprova',
       inReplyTo: 'In risposta a',
       newTab: '(si apre in una nuova scheda)',
+    },
+    chatThread: {
+      label: 'Messaggi',
+      today: 'Oggi',
+      yesterday: 'Ieri',
+      unread: 'Nuovi messaggi',
+      jump: "Vai all'ultimo messaggio",
+      jumpOne: 'Vai agli ultimi messaggi, 1 nuovo',
+      jumpMany: 'Vai agli ultimi messaggi, {count} nuovi',
+      loading: 'Caricamento dei messaggi precedenti',
+      emptyTitle: 'Ancora nessun messaggio',
+      emptyDescription: 'Scrivi il primo messaggio della conversazione.',
     },
     codeBlock: {
       copy: 'Copia il codice',

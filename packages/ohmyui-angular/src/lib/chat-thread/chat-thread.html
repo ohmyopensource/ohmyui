@@ -1,0 +1,147 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file chat-thread.html
+  @description Template of ChatThreadComponent: the log with the spinner of
+  the older messages, the separators and the messages with their actions
+  and reactions, or the empty thread; the button that goes to the end, the
+  place of the typing indicator and the live region of the loading.
+-->
+
+<div class="ohmyui-chat-thread" [ngClass]="classes" [style.height]="height">
+  <div class="ohmyui-chat-thread__viewport">
+    <div
+      #log
+      class="ohmyui-chat-thread__log"
+      role="log"
+      tabindex="0"
+      [attr.aria-label]="name"
+      [attr.aria-busy]="loading ? 'true' : null"
+    >
+      <div class="ohmyui-chat-thread__loading" aria-hidden="true">
+        @if (loading) {
+        <ohmyui-spinner size="sm" [variant]="variant" [decorative]="true" />
+        <span>{{ texts.loading }}</span>
+        }
+      </div>
+      <div #content class="ohmyui-chat-thread__content">
+        @for (row of rows; track row.key) {
+        <div class="ohmyui-chat-thread__row" [attr.data-key]="row.key">
+          @if (row.kind === 'day') {
+          <p class="ohmyui-chat-thread__separator">
+            <time
+              class="ohmyui-chat-thread__separator-label"
+              [attr.datetime]="row.day"
+              >{{ dayLabel(row.time) }}</time
+            >
+          </p>
+          } @else if (row.kind === 'unread') {
+          <p
+            class="ohmyui-chat-thread__separator ohmyui-chat-thread__separator--unread"
+          >
+            <span class="ohmyui-chat-thread__separator-label"
+              >{{ texts.unread }}</span
+            >
+          </p>
+          } @else if (messageTemplate) {
+          <ng-container
+            [ngTemplateOutlet]="messageTemplate"
+            [ngTemplateOutletContext]="{
+              $implicit: row.message,
+              position: row.position,
+              index: row.index
+            }"
+          />
+          } @else {
+          <ohmyui-chat-message
+            [text]="row.message.text ?? ''"
+            [direction]="row.message.direction ?? 'incoming'"
+            [author]="row.message.author ?? ''"
+            [avatar]="row.message.avatar ?? ''"
+            [showAvatar]="showAvatars"
+            [time]="row.message.time"
+            [status]="row.message.status ?? null"
+            [edited]="!!row.message.edited"
+            [deleted]="!!row.message.deleted"
+            [reply]="row.message.reply ?? null"
+            [attachments]="row.message.attachments ?? []"
+            [groupPosition]="row.position"
+            [highlighted]="highlighted() === row.message.id"
+            [variant]="variant"
+            [size]="size"
+            (retried)="retried.emit(row.message)"
+            (replyClicked)="onReply(row.message, $event)"
+            (attachmentClicked)="onAttachment(row.message, $event)"
+          >
+            <ng-container ngProjectAs="[ohmyuiChatMessageActions]">
+              @if (actionsTemplate) {
+              <ng-container
+                [ngTemplateOutlet]="actionsTemplate"
+                [ngTemplateOutletContext]="{
+                  $implicit: row.message,
+                  position: row.position,
+                  index: row.index
+                }"
+              />
+              }
+            </ng-container>
+            <ng-container ngProjectAs="ohmyui-reactions">
+              @if (row.message.reactions?.length) {
+              <ohmyui-reactions
+                size="sm"
+                [reactions]="row.message.reactions ?? []"
+                [variant]="variant"
+                (toggled)="onReaction(row.message, $event)"
+              />
+              }
+            </ng-container>
+          </ohmyui-chat-message>
+          }
+        </div>
+        } @empty {
+        <div
+          class="ohmyui-chat-thread__empty"
+          [class.ohmyui-chat-thread__empty--hidden]="loading"
+        >
+          <ohmyui-empty-state
+            size="sm"
+            [variant]="variant"
+            [icon]="emptyIcon"
+            [title]="emptyTitle || texts.emptyTitle"
+            [description]="emptyDescription || texts.emptyDescription"
+          />
+        </div>
+        }
+      </div>
+    </div>
+    @if (!atEnd()) {
+    <button
+      type="button"
+      class="ohmyui-chat-thread__end"
+      [attr.aria-label]="endLabel"
+      (click)="onEnd()"
+    >
+      <span class="ohmyui-chat-thread__end-icon" aria-hidden="true">
+        <svg [lucideIcon]="endIcon"></svg>
+      </span>
+      <span class="ohmyui-chat-thread__count" aria-hidden="true"
+        >{{ unseen() > 0 ? unseenText : '' }}</span
+      >
+    </button>
+    }
+  </div>
+  <div class="ohmyui-chat-thread__typing">
+    <ng-content select="ohmyui-typing-indicator" />
+  </div>
+  <span class="ohmyui-chat-thread__status" role="status"
+    >{{ loading ? texts.loading : '' }}</span
+  >
+</div>

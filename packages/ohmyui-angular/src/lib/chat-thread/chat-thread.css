@@ -1,0 +1,269 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file chat-thread.css
+ * @description Styles of ChatThreadComponent (`ohmyui-chat-thread`): the log
+ * that scrolls with a thin scrollbar, the spinner of the older messages,
+ * the separators of the days and of the new messages, the empty thread,
+ * the round button that goes to the end with its count, the place of the
+ * typing indicator and the focus, in eight colors.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-chat-thread-padding-x: var(--ohmyui-spacing-4);
+  --ohmyui-chat-thread-padding-y: var(--ohmyui-spacing-3);
+  --ohmyui-chat-thread-line: var(--ohmyui-color-border-default);
+  --ohmyui-chat-thread-label-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-chat-thread-subtle: var(--ohmyui-color-text-subtle);
+  --ohmyui-chat-thread-border-width: var(--ohmyui-border-width-xs);
+  --ohmyui-chat-thread-focus-ring-width: 3px;
+  --ohmyui-chat-thread-tint-amount: 12%;
+  --ohmyui-chat-thread-end-size: var(--ohmyui-control-height-md);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-chat-thread-tint-amount: 22%;
+}
+
+/* Base */
+.ohmyui-chat-thread {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  font-family: var(--ohmyui-font-family-body);
+}
+
+/* Log */
+.ohmyui-chat-thread__viewport {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.ohmyui-chat-thread__log {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--ohmyui-chat-thread-padding-y)
+    var(--ohmyui-chat-thread-padding-x);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--ohmyui-radius-md);
+  outline: none;
+  scrollbar-color: var(--ohmyui-color-border-strong) transparent;
+  scrollbar-width: thin;
+}
+.ohmyui-chat-thread__log:focus-visible {
+  box-shadow: inset 0 0 0 var(--ohmyui-chat-thread-focus-ring-width)
+    var(--ohmyui-chat-thread-focus);
+}
+.ohmyui-chat-thread__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* Loading */
+.ohmyui-chat-thread__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ohmyui-spacing-2);
+  padding-block: var(--ohmyui-spacing-2);
+  color: var(--ohmyui-chat-thread-subtle);
+  font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-chat-thread__loading:empty {
+  display: none;
+}
+
+/* Separators */
+.ohmyui-chat-thread__separator {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-3);
+  margin: var(--ohmyui-spacing-4) 0 var(--ohmyui-spacing-1);
+  color: var(--ohmyui-chat-thread-subtle);
+  font-size: var(--ohmyui-font-size-xs);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+.ohmyui-chat-thread__separator::before,
+.ohmyui-chat-thread__separator::after {
+  content: '';
+  flex: 1 1 0;
+  border-top: var(--ohmyui-chat-thread-border-width) solid
+    var(--ohmyui-chat-thread-line);
+}
+.ohmyui-chat-thread__separator-label {
+  padding: var(--ohmyui-spacing-1) var(--ohmyui-spacing-2-5);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-chat-thread-label-bg);
+  white-space: nowrap;
+}
+.ohmyui-chat-thread__separator--unread {
+  --ohmyui-chat-thread-line: var(--ohmyui-chat-thread-strong);
+  --ohmyui-chat-thread-label-bg: color-mix(
+    in srgb,
+    var(--ohmyui-chat-thread-strong) var(--ohmyui-chat-thread-tint-amount),
+    var(--ohmyui-color-surface-default)
+  );
+  color: var(--ohmyui-chat-thread-strong);
+}
+
+/* Empty */
+.ohmyui-chat-thread__empty {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+}
+.ohmyui-chat-thread__empty--hidden {
+  visibility: hidden;
+}
+
+/* End */
+.ohmyui-chat-thread__end {
+  position: absolute;
+  inset-block-end: var(--ohmyui-spacing-3);
+  inset-inline-end: var(--ohmyui-spacing-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ohmyui-chat-thread-end-size);
+  height: var(--ohmyui-chat-thread-end-size);
+  margin: 0;
+  padding: 0;
+  border: var(--ohmyui-chat-thread-border-width) solid
+    var(--ohmyui-color-border-default);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-color-surface-default);
+  box-shadow: var(--ohmyui-shadow-md);
+  color: var(--ohmyui-color-text-default);
+  cursor: pointer;
+  z-index: var(--ohmyui-z-raised);
+}
+.ohmyui-chat-thread__end-icon {
+  display: inline-flex;
+}
+.ohmyui-chat-thread__end-icon svg {
+  width: var(--ohmyui-icon-size-xl);
+  height: var(--ohmyui-icon-size-xl);
+}
+.ohmyui-chat-thread__count {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--ohmyui-spacing-1-5));
+  inset-inline-end: calc(-1 * var(--ohmyui-spacing-1));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--ohmyui-spacing-5);
+  height: var(--ohmyui-spacing-5);
+  padding: 0 var(--ohmyui-spacing-1-5);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-chat-thread-strong);
+  color: var(--ohmyui-chat-thread-on-strong);
+  font-size: var(--ohmyui-font-size-xs);
+  font-weight: var(--ohmyui-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.ohmyui-chat-thread__count:empty {
+  display: none;
+}
+
+/* Typing */
+.ohmyui-chat-thread__typing {
+  padding: 0 var(--ohmyui-chat-thread-padding-x) var(--ohmyui-spacing-1);
+}
+
+/* Status */
+.ohmyui-chat-thread__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Variants */
+.ohmyui-chat-thread--primary {
+  --ohmyui-chat-thread-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-chat-thread-on-strong: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-chat-thread-focus: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-chat-thread--secondary {
+  --ohmyui-chat-thread-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-chat-thread-on-strong: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-chat-thread-focus: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-chat-thread--tertiary {
+  --ohmyui-chat-thread-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-chat-thread-on-strong: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-chat-thread-focus: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-chat-thread--success {
+  --ohmyui-chat-thread-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-chat-thread-on-strong: var(--ohmyui-color-success-on-strong);
+  --ohmyui-chat-thread-focus: var(--ohmyui-color-success-focus);
+}
+.ohmyui-chat-thread--warning {
+  --ohmyui-chat-thread-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-chat-thread-on-strong: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-chat-thread-focus: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-chat-thread--error {
+  --ohmyui-chat-thread-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-chat-thread-on-strong: var(--ohmyui-color-error-on-strong);
+  --ohmyui-chat-thread-focus: var(--ohmyui-color-error-focus);
+}
+.ohmyui-chat-thread--info {
+  --ohmyui-chat-thread-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-chat-thread-on-strong: var(--ohmyui-color-info-on-strong);
+  --ohmyui-chat-thread-focus: var(--ohmyui-color-info-focus);
+}
+.ohmyui-chat-thread--neutral {
+  --ohmyui-chat-thread-strong: var(--ohmyui-color-text-default);
+  --ohmyui-chat-thread-on-strong: var(--ohmyui-color-surface-default);
+  --ohmyui-chat-thread-focus: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+.ohmyui-chat-thread__end:hover {
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-chat-thread-strong) var(--ohmyui-chat-thread-tint-amount),
+    var(--ohmyui-color-surface-default)
+  );
+}
+.ohmyui-chat-thread__end:focus-visible {
+  outline: none;
+  box-shadow:
+    var(--ohmyui-shadow-md),
+    0 0 0 var(--ohmyui-chat-thread-focus-ring-width)
+      var(--ohmyui-chat-thread-focus);
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .ohmyui-chat-thread__end:hover {
+    background: var(--ohmyui-color-surface-default);
+  }
+}

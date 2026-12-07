@@ -76,6 +76,18 @@
     "inReplyTo": "In reply to",
     "newTab": "(opens in a new tab)"
   },
+  "chatThread": {
+    "label": "Messages",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "unread": "New messages",
+    "jump": "Go to the latest message",
+    "jumpOne": "Go to the latest messages, 1 new",
+    "jumpMany": "Go to the latest messages, {count} new",
+    "loading": "Loading earlier messages",
+    "emptyTitle": "No messages yet",
+    "emptyDescription": "Write the first message of the conversation."
+  },
   "codeBlock": {
     "copy": "Copy code",
     "label": "Code",
