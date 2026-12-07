@@ -156,6 +156,16 @@ number.
   Optional line numbers, not copied nor read by screen readers, highlighted
   lines, wrapping and a maximum height; when the code scrolls the block can
   be reached with Tab and is a named region.
+- TreeView (`ohmyui-tree-view`): a tree of nodes with icons, an icon for
+  open folders and a short text, guides between the levels and the
+  keyboard of the WAI-ARIA tree pattern: arrows, Home, End, `*` and the
+  first letters. Nodes open with their arrow, a click or the keys
+  (`expanded`, `expandedChange`); one node can be chosen, or more with
+  checkboxes that check the children and show a mixed state on their
+  parents (`selected`, `selectedChange`). A click and Enter emit
+  `activated`; a node with `hasChildren` emits `loadChildren` when opened
+  and shows a spinner until its children arrive. Disabled nodes, an empty
+  text, eight colors and three sizes.
 
 ### Changed
 

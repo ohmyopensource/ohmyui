@@ -278,6 +278,10 @@
     "info": "Information",
     "neutral": "Notification"
   },
+  "treeView": {
+    "empty": "No items",
+    "loading": "Loading {name}"
+  },
   "virtualList": {
     "label": "List",
     "loading": "Loading more items",

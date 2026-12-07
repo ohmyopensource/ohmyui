@@ -88,6 +88,7 @@ export * from './lib/toast/toast-container';
 export * from './lib/toast/toast-item';
 export * from './lib/toggle-group/toggle-group';
 export * from './lib/tooltip/tooltip';
+export * from './lib/tree-view/tree-view';
 export * from './lib/virtual-list/virtual-item';
 export * from './lib/virtual-list/virtual-list';
 export {

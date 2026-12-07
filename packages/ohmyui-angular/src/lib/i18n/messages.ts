@@ -232,6 +232,7 @@ export interface OhmyuiMessages {
     info: string;
     neutral: string;
   };
+  treeView: { empty: string; loading: string };
   virtualList: {
     label: string;
     loading: string;
@@ -522,6 +523,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       info: 'Information',
       neutral: 'Notification',
     },
+    treeView: {
+      empty: 'No items',
+      loading: 'Loading {name}',
+    },
     virtualList: {
       label: 'List',
       loading: 'Loading more items',
@@ -808,6 +813,10 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       warning: 'Avviso',
       info: 'Informazione',
       neutral: 'Notifica',
+    },
+    treeView: {
+      empty: 'Nessun elemento',
+      loading: 'Caricamento di {name}',
     },
     virtualList: {
       label: 'Elenco',

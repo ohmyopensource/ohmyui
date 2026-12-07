@@ -278,6 +278,10 @@
     "info": "Informazione",
     "neutral": "Notifica"
   },
+  "treeView": {
+    "empty": "Nessun elemento",
+    "loading": "Caricamento di {name}"
+  },
   "virtualList": {
     "label": "Elenco",
     "loading": "Caricamento di altri elementi",
