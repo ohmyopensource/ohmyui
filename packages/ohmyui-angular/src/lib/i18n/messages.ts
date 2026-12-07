@@ -60,6 +60,13 @@ export interface OhmyuiMessages {
     results: string;
     noResults: string;
   };
+  copyButton: {
+    copy: string;
+    copied: string;
+    copiedMessage: string;
+    failed: string;
+    failedShort: string;
+  };
   dataTable: {
     filterLabel: string;
     pagesLabel: string;
@@ -291,6 +298,13 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Loading options…',
       results: 'Options found: {count}',
       noResults: 'No options found',
+    },
+    copyButton: {
+      copy: 'Copy',
+      copied: 'Copied',
+      copiedMessage: 'Copied to the clipboard',
+      failed: 'Copy failed',
+      failedShort: 'Failed',
     },
     dataTable: {
       filterLabel: 'Search in {name}',
@@ -566,6 +580,13 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       loading: 'Caricamento opzioni…',
       results: 'Opzioni trovate: {count}',
       noResults: 'Nessuna opzione trovata',
+    },
+    copyButton: {
+      copy: 'Copia',
+      copied: 'Copiato',
+      copiedMessage: 'Copiato negli appunti',
+      failed: 'Copia non riuscita',
+      failedShort: 'Non riuscita',
     },
     dataTable: {
       filterLabel: 'Cerca in {name}',

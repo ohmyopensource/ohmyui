@@ -143,6 +143,12 @@ number.
   rows, `rangeChange` gives the rows in view, and `scrollToIndex()` and
   `scrollToEnd()` scroll to a row. Screen readers know the position of each
   row and the size of the list; the row with the focus stays drawn.
+- CopyButton (`ohmyui-copy-button`): a button that copies a text to the
+  clipboard and shows a check, and "Copied" when its text is visible, for a
+  moment; a live region says that the text was copied, or that the copy
+  failed. An icon button named "Copy" by default, or with its text; ghost,
+  outline and filled looks, eight colors and four sizes. `copied` and
+  `failed` say how it went; `copy()` copies from code.
 
 ### Changed
 

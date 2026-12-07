@@ -1,0 +1,32 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file copy-button.html
+  @description Template of CopyButtonComponent: the button with the icon of
+  its state and the optional text, and the live region of the result.
+-->
+
+<button
+  type="button"
+  class="ohmyui-copy-button"
+  [ngClass]="classes"
+  [disabled]="disabled"
+  [attr.aria-label]="showLabel ? null : name"
+  (click)="onClick()"
+>
+  <span class="ohmyui-copy-button__icon" aria-hidden="true">
+    <svg [lucideIcon]="icon"></svg>
+  </span>
+  @if (showLabel) {
+  <span class="ohmyui-copy-button__label">{{ text }}</span>
+  }
+</button>
+<span class="ohmyui-copy-button__status" role="status">{{ announcement }}</span>

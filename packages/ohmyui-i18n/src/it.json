@@ -56,6 +56,13 @@
     "results": "Opzioni trovate: {count}",
     "noResults": "Nessuna opzione trovata"
   },
+  "copyButton": {
+    "copy": "Copia",
+    "copied": "Copiato",
+    "copiedMessage": "Copiato negli appunti",
+    "failed": "Copia non riuscita",
+    "failedShort": "Non riuscita"
+  },
   "dataTable": {
     "filterLabel": "Cerca in {name}",
     "pagesLabel": "Pagine di {name}",
