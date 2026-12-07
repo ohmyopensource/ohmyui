@@ -265,5 +265,11 @@
     "warning": "Warning",
     "info": "Information",
     "neutral": "Notification"
+  },
+  "virtualList": {
+    "label": "List",
+    "loading": "Loading more items",
+    "emptyTitle": "Nothing to show",
+    "emptyDescription": "There are no items yet."
   }
 }

@@ -134,6 +134,15 @@ number.
   WAI-ARIA pattern; `current` marks the row of the page. Rows that shimmer
   while loading, an empty state with actions, lines between the rows or rows
   as cards, a frame like a card, eight colors and three sizes.
+- VirtualList (`ohmyui-virtual-list`) and its row template
+  (`ohmyuiVirtualItem`): a long list that draws only the rows in view, each
+  measured as it is drawn, so rows can have different heights. The rows in
+  view stay in place when rows above change height or are added, as older
+  messages in a chat; with `stickToEnd` the list starts at the end and stays
+  there as rows come. `startReached` and `endReached` say when to load more
+  rows, `rangeChange` gives the rows in view, and `scrollToIndex()` and
+  `scrollToEnd()` scroll to a row. Screen readers know the position of each
+  row and the size of the list; the row with the focus stays drawn.
 
 ### Changed
 

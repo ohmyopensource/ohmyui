@@ -224,6 +224,12 @@ export interface OhmyuiMessages {
     info: string;
     neutral: string;
   };
+  virtualList: {
+    label: string;
+    loading: string;
+    emptyTitle: string;
+    emptyDescription: string;
+  };
 }
 
 /** Texts of the components in every language. */
@@ -496,6 +502,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       info: 'Information',
       neutral: 'Notification',
     },
+    virtualList: {
+      label: 'List',
+      loading: 'Loading more items',
+      emptyTitle: 'Nothing to show',
+      emptyDescription: 'There are no items yet.',
+    },
   },
   it: {
     alert: {
@@ -764,6 +776,12 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       warning: 'Avviso',
       info: 'Informazione',
       neutral: 'Notifica',
+    },
+    virtualList: {
+      label: 'Elenco',
+      loading: 'Caricamento di altri elementi',
+      emptyTitle: 'Niente da mostrare',
+      emptyDescription: 'Non ci sono ancora elementi.',
     },
   },
 };

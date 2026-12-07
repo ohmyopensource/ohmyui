@@ -265,5 +265,11 @@
     "warning": "Avviso",
     "info": "Informazione",
     "neutral": "Notifica"
+  },
+  "virtualList": {
+    "label": "Elenco",
+    "loading": "Caricamento di altri elementi",
+    "emptyTitle": "Niente da mostrare",
+    "emptyDescription": "Non ci sono ancora elementi."
   }
 }
