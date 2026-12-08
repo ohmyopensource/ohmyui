@@ -159,19 +159,17 @@ const errors = [];
  * @returns {string} The standard output.
  */
 function run(command, args, cwd) {
-  // npm is a batch file on Windows, which runs only through the shell.
+  // npm is a batch file on Windows, which runs only through the shell. Give the
+  // shell one command line: Node.js deprecates separate arguments with it.
   const shell = process.platform === 'win32' && command === 'npm';
-  const result = spawnSync(
-    command,
-    shell ? args.map((arg) => `"${arg}"`) : args,
-    {
-      cwd,
-      shell,
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-      env: { ...process.env, NG_CLI_ANALYTICS: 'false', CI: 'true' },
-    },
-  );
+  const line = [command, ...args.map((arg) => `"${arg}"`)].join(' ');
+  const result = spawnSync(shell ? line : command, shell ? [] : args, {
+    cwd,
+    shell,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+    env: { ...process.env, NG_CLI_ANALYTICS: 'false', CI: 'true' },
+  });
   if (result.status !== 0) {
     console.error(result.stdout, result.stderr, result.error ?? '');
     console.error(`\nPackage check failed: ${command} ${args.join(' ')}`);
