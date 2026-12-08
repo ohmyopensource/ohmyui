@@ -44,6 +44,7 @@ Open an issue using the **Feature request** template. Describe the component, wh
 - pnpm 12 (the exact version is set in the `packageManager` field of `package.json`)
 - Flutter 3.44, only to work on `packages/ohmyui_flutter`
 - Google Chrome, only for the accessibility check of Storybook (the `CHROME_PATH` variable sets another Chrome executable)
+- npm, which comes with Node.js, and access to the npm registry, only for the package check
 
 Install the dependencies from the repository root:
 
@@ -68,6 +69,17 @@ pnpm install
 
 For the Flutter package, run `flutter analyze` and `flutter test` in `packages/ohmyui_flutter`.
 
+The package check compares the files of each package with the lists in `tools/package-check.mjs`: when a change adds or removes a file of a published package, update the list in the same pull request.
+
+### Continuous integration
+
+Every pull request runs these jobs, and they must pass before it is merged:
+
+- **Web (lint, test, build)**: formatting, lint, unit tests and builds of every project;
+- **Storybook (build)** and **Accessibility**: both Storybooks are built, and every Angular story is checked with axe in the light and in the dark theme;
+- **Package (pack, install, build)**: the packages are packed as npm would publish them, installed in a new Angular application and built with the lowest and the latest versions of Angular and Lucide that the library accepts;
+- **Flutter (analyze, test)**: analysis and tests of the Flutter package.
+
 ### Adding an Angular component
 
 1. Create the folder `packages/ohmyui-angular/src/lib/<component>/` with:
@@ -75,6 +87,9 @@ For the Flutter package, run `flutter analyze` and `flutter test` in `packages/o
    - `<component>.html` and `<component>.css`;
    - `<component>.stories.ts`: stories under `Components/<Name>`, with a `Playground` story first;
    - `<component>.spec.ts`: unit tests.
+
+   Every file starts with the license header and the `@file` and `@description` block, as the existing files do.
+
 2. Style it only with the design tokens. For the dark theme use `:host-context(.dark-theme)`, never `prefers-color-scheme`.
 3. Write no interface text in the component, not even an `aria-label`: add it to `packages/ohmyui-i18n/src/en.json` and `it.json`, under the name of the component, run `pnpm nx run ohmyui-i18n:generate` and read it from `OhmyuiI18n`.
 4. Export the component and its public types from `packages/ohmyui-angular/src/index.ts`.
@@ -89,6 +104,7 @@ For the Flutter package, run `flutter analyze` and `flutter test` in `packages/o
 - **Use design tokens** — never hardcode colors, spacing or typography. Use the `--ohmyui-*` custom properties in CSS and `OhMyUITokens.*` in Dart.
 - **Translate every text** — the texts of the components live in `packages/ohmyui-i18n/src`, in English and Italian.
 - **One component per PR** — keep PRs focused and easy to review.
+- **Add yourself to `AUTHORS`** — in your first PR, append a line `Name <email address>` to [AUTHORS](AUTHORS): the copyright notice of the source files refers to the people listed there.
 - **Follow commit conventions** — see [commit conventions](https://github.com/ohmyopensource/ohmyopensource-guidelines/blob/main/git/commit-conventions.md).
 - **Never push to `main` or `dev` directly** — always open a Pull Request.
 

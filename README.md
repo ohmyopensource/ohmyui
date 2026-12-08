@@ -6,13 +6,15 @@ Design system with design tokens and components for Angular, React and Flutter.
 
 OhMyUI! is the design system of OhMyOpenSource!. This repository is an Nx monorepo, managed with pnpm, that holds the source code of every package:
 
-| Package                          | Folder                    | Contents                                                                                                                        |
-| -------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `@ohmyopensource/ohmyui-tokens`  | `packages/ohmyui-tokens`  | Design tokens generated with Style Dictionary: CSS custom properties for the light and dark theme, Dart constants and the fonts |
-| `ohmyui-i18n`                    | `packages/ohmyui-i18n`    | Texts of the components in English and Italian, the single source of the translations of every library; not published           |
-| `@ohmyopensource/ohmyui-angular` | `packages/ohmyui-angular` | Angular components                                                                                                              |
-| `ohmyui-react`                   | `packages/ohmyui-react`   | React components, at an early stage: Button and Badge                                                                           |
-| `ohmyui_flutter`                 | `packages/ohmyui_flutter` | Flutter widgets, at an early stage: Button and Badge                                                                            |
+| Package                          | Folder                    | Contents                                                                                                                                                                           |
+| -------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@ohmyopensource/ohmyui-tokens`  | `packages/ohmyui-tokens`  | Design tokens generated with Style Dictionary: CSS custom properties for the light and the dark theme, and the fonts; the build also writes Dart constants for the Flutter package |
+| `ohmyui-i18n`                    | `packages/ohmyui-i18n`    | Texts of the components in English and Italian, the single source of the translations of every library; not published                                                              |
+| `@ohmyopensource/ohmyui-angular` | `packages/ohmyui-angular` | Angular components: actions, form fields, navigation, overlays, data display and chat                                                                                              |
+| `ohmyui-react`                   | `packages/ohmyui-react`   | React components, at an early stage: Button and Badge                                                                                                                              |
+| `ohmyui_flutter`                 | `packages/ohmyui_flutter` | Flutter widgets, at an early stage: Button and Badge                                                                                                                               |
+
+The Angular library and the tokens are released together, with one version number. Their READMEs explain how to install and use them: [Angular components](packages/ohmyui-angular/README.md), with the list of the components, and [design tokens](packages/ohmyui-tokens/README.md).
 
 No package is published to a registry yet. The user documentation is written in the [ohmyui-docs](https://github.com/ohmyopensource/ohmyui-docs) repository, and the changes of every version are listed in the [changelog](CHANGELOG.md).
 
@@ -34,7 +36,7 @@ pnpm nx format:check --all
 pnpm nx run-many -t lint test build
 ```
 
-The first command checks the formatting of every file with Prettier, the second runs lint, unit tests and builds of every project, as the CI does. For the Flutter package, run `flutter analyze` and `flutter test` in `packages/ohmyui_flutter`. The other commands are listed in [CONTRIBUTING.md](CONTRIBUTING.md).
+The first command checks the formatting of every file with Prettier, the second runs lint, unit tests and builds of every project, as the CI does. For the Flutter package, run `flutter analyze` and `flutter test` in `packages/ohmyui_flutter`. The other commands, such as the accessibility check of Storybook and the check of the packages as npm would publish them, are listed in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 

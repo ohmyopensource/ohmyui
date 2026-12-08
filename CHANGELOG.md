@@ -353,6 +353,19 @@ number.
   end of their trigger when only that end keeps them inside, instead of
   sliding along it.
 
+### Known issues
+
+- The Dart output of the tokens, `build/dart/tokens.dart`, is not usable yet:
+  the dimensions in pixels are multiplied by 16, the values in `em` are
+  converted as if they were in `rem`, and the font families and shadows are not
+  valid Dart. It is not part of the npm package of the tokens.
+- The React and Flutter packages have only Button and Badge, and are not part
+  of the release. The Flutter tokens are written by hand with an earlier
+  palette, not generated from the token sources.
+- When the dialog of DatePicker, TimePicker, DateTimePicker or ColorPicker is
+  open and Tab moves the focus from its last control out of the page, the
+  dialog stays open.
+
 ## [0.3.0] - 2026-12-04
 
 Third development release. No package is published to a registry yet. The
