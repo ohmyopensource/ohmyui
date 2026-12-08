@@ -53,17 +53,18 @@ pnpm install
 
 ### Commands
 
-| Command                               | What it does                                                                   |
-| ------------------------------------- | ------------------------------------------------------------------------------ |
-| `pnpm nx storybook ohmyui-angular`    | Starts Storybook for the Angular components (it builds the tokens first)       |
-| `pnpm nx storybook ohmyui-react`      | Starts Storybook for the React components                                      |
-| `pnpm nx test ohmyui-angular`         | Runs the unit tests of the Angular library                                     |
-| `pnpm nx build ohmyui-angular`        | Builds the Angular library and checks every template in strict mode            |
-| `pnpm nx build ohmyui-tokens`         | Generates the CSS and Dart tokens in `packages/ohmyui-tokens/build`            |
-| `pnpm nx run ohmyui-i18n:generate`    | Writes the translations of `packages/ohmyui-i18n/src` into the Angular library |
-| `pnpm nx format:check --all`          | Checks the formatting of every file with Prettier, as the CI does              |
-| `pnpm nx run-many -t lint test build` | Runs lint, tests and builds of every project, as the CI does                   |
-| `pnpm nx run ohmyui-angular:a11y`     | Builds Storybook and checks every story with axe, in the light and dark theme  |
+| Command                                    | What it does                                                                   |
+| ------------------------------------------ | ------------------------------------------------------------------------------ |
+| `pnpm nx storybook ohmyui-angular`         | Starts Storybook for the Angular components (it builds the tokens first)       |
+| `pnpm nx storybook ohmyui-react`           | Starts Storybook for the React components                                      |
+| `pnpm nx test ohmyui-angular`              | Runs the unit tests of the Angular library                                     |
+| `pnpm nx build ohmyui-angular`             | Builds the Angular library and checks every template in strict mode            |
+| `pnpm nx build ohmyui-tokens`              | Generates the CSS and Dart tokens in `packages/ohmyui-tokens/build`            |
+| `pnpm nx run ohmyui-i18n:generate`         | Writes the translations of `packages/ohmyui-i18n/src` into the Angular library |
+| `pnpm nx format:check --all`               | Checks the formatting of every file with Prettier, as the CI does              |
+| `pnpm nx run-many -t lint test build`      | Runs lint, tests and builds of every project, as the CI does                   |
+| `pnpm nx run ohmyui-angular:a11y`          | Builds Storybook and checks every story with axe, in the light and dark theme  |
+| `pnpm nx run ohmyui-angular:package-check` | Packs the packages as npm would and builds a new Angular app with them         |
 
 For the Flutter package, run `flutter analyze` and `flutter test` in `packages/ohmyui_flutter`.
 
