@@ -1,0 +1,206 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file qr-code.css
+ * @description Styles of QrCodeComponent (`ohmyui-qr-code`): the code dark
+ * on a light square in both themes, the finder patterns or the whole code in
+ * the dark tone of the color, the frame tinted like a card, the caption and
+ * the buttons, in eight colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: inline-block;
+  max-width: 100%;
+  --ohmyui-qr-code-light: var(--ohmyui-color-neutral-0);
+  --ohmyui-qr-code-dark: var(--ohmyui-color-neutral-900);
+  --ohmyui-qr-code-frame-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-qr-code-neutral-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-qr-code-border-width: 1.5px;
+  --ohmyui-qr-code-tint-amount: 30%;
+  --ohmyui-qr-code-light-radius: var(--ohmyui-radius-md);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  /* The neutral scale is inverted: its lightest step is the darkest. */
+  --ohmyui-qr-code-dark: var(--ohmyui-color-neutral-50);
+  --ohmyui-qr-code-frame-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-qr-code-neutral-border: var(--ohmyui-color-neutral-300);
+  --ohmyui-qr-code-tint-amount: 20%;
+}
+
+/* Base */
+.ohmyui-qr-code {
+  --ohmyui-qr-code-modules-color: var(--ohmyui-qr-code-dark);
+  --ohmyui-qr-code-eyes-color: var(--ohmyui-qr-code-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ohmyui-spacing-3);
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--ohmyui-font-family-body);
+  color: var(--ohmyui-color-text-default);
+}
+
+/* Code */
+.ohmyui-qr-code__code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-qr-code-width);
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+.ohmyui-qr-code__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--ohmyui-qr-code-light-radius);
+}
+.ohmyui-qr-code__background {
+  fill: var(--ohmyui-qr-code-light);
+}
+.ohmyui-qr-code__modules {
+  fill: var(--ohmyui-qr-code-modules-color);
+}
+.ohmyui-qr-code__eyes,
+.ohmyui-qr-code__pupils {
+  fill: var(--ohmyui-qr-code-eyes-color);
+}
+.ohmyui-qr-code__error {
+  margin: 0;
+  padding: var(--ohmyui-spacing-3);
+  color: var(--ohmyui-color-error-strong);
+  font-size: var(--ohmyui-font-size-sm);
+  text-align: center;
+}
+
+/* Caption */
+.ohmyui-qr-code__caption {
+  max-width: var(--ohmyui-qr-code-width);
+  color: var(--ohmyui-color-text-default);
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-qr-code-caption-font-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-snug);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Actions */
+.ohmyui-qr-code__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ohmyui-spacing-2);
+}
+
+/* Status */
+.ohmyui-qr-code__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Framed */
+.ohmyui-qr-code--framed {
+  padding: var(--ohmyui-qr-code-padding);
+  border: var(--ohmyui-qr-code-border-width) solid
+    var(--ohmyui-qr-code-frame-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: linear-gradient(
+    135deg,
+    color-mix(
+      in srgb,
+      var(--ohmyui-qr-code-tint) var(--ohmyui-qr-code-tint-amount),
+      var(--ohmyui-qr-code-frame-bg)
+    ),
+    var(--ohmyui-qr-code-frame-bg)
+  );
+  box-shadow: var(--ohmyui-shadow-sm);
+}
+
+/* Sizes */
+.ohmyui-qr-code--sm {
+  --ohmyui-qr-code-width: 128px;
+  --ohmyui-qr-code-padding: var(--ohmyui-spacing-3);
+  --ohmyui-qr-code-caption-font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-qr-code--md {
+  --ohmyui-qr-code-width: 176px;
+  --ohmyui-qr-code-padding: var(--ohmyui-spacing-4);
+  --ohmyui-qr-code-caption-font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-qr-code--lg {
+  --ohmyui-qr-code-width: 240px;
+  --ohmyui-qr-code-padding: var(--ohmyui-spacing-5);
+  --ohmyui-qr-code-caption-font-size: var(--ohmyui-font-size-lg);
+}
+
+/* Variants */
+.ohmyui-qr-code--primary {
+  --ohmyui-qr-code-accent: var(--ohmyui-color-primary-800);
+  --ohmyui-qr-code-tint: var(--ohmyui-color-primary-light);
+  --ohmyui-qr-code-frame-border: var(--ohmyui-color-primary-light);
+}
+.ohmyui-qr-code--secondary {
+  --ohmyui-qr-code-accent: var(--ohmyui-color-secondary-800);
+  --ohmyui-qr-code-tint: var(--ohmyui-color-secondary-light);
+  --ohmyui-qr-code-frame-border: var(--ohmyui-color-secondary-light);
+}
+.ohmyui-qr-code--tertiary {
+  --ohmyui-qr-code-accent: var(--ohmyui-color-tertiary-800);
+  --ohmyui-qr-code-tint: var(--ohmyui-color-tertiary-light);
+  --ohmyui-qr-code-frame-border: var(--ohmyui-color-tertiary-light);
+}
+.ohmyui-qr-code--success {
+  --ohmyui-qr-code-accent: var(--ohmyui-color-success-800);
+  --ohmyui-qr-code-tint: var(--ohmyui-color-success-light);
+  --ohmyui-qr-code-frame-border: var(--ohmyui-color-success-light);
+}
+.ohmyui-qr-code--warning {
+  --ohmyui-qr-code-accent: var(--ohmyui-color-warning-800);
+  --ohmyui-qr-code-tint: var(--ohmyui-color-warning-light);
+  --ohmyui-qr-code-frame-border: var(--ohmyui-color-warning-light);
+}
+.ohmyui-qr-code--error {
+  --ohmyui-qr-code-accent: var(--ohmyui-color-error-800);
+  --ohmyui-qr-code-tint: var(--ohmyui-color-error-light);
+  --ohmyui-qr-code-frame-border: var(--ohmyui-color-error-light);
+}
+.ohmyui-qr-code--info {
+  --ohmyui-qr-code-accent: var(--ohmyui-color-info-800);
+  --ohmyui-qr-code-tint: var(--ohmyui-color-info-light);
+  --ohmyui-qr-code-frame-border: var(--ohmyui-color-info-light);
+}
+.ohmyui-qr-code--neutral {
+  --ohmyui-qr-code-accent: var(--ohmyui-qr-code-dark);
+  --ohmyui-qr-code-tint: var(--ohmyui-qr-code-frame-bg);
+  --ohmyui-qr-code-frame-border: var(--ohmyui-qr-code-neutral-border);
+}
+
+/* Colored */
+.ohmyui-qr-code--colored-eyes {
+  --ohmyui-qr-code-eyes-color: var(--ohmyui-qr-code-accent);
+}
+.ohmyui-qr-code--colored-all {
+  --ohmyui-qr-code-modules-color: var(--ohmyui-qr-code-accent);
+  --ohmyui-qr-code-eyes-color: var(--ohmyui-qr-code-accent);
+}

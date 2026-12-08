@@ -1,0 +1,88 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file tree-view.html
+  @description Template of TreeViewComponent: the shown nodes as tree items
+  with their level, guides, arrow or spinner, checkbox, icon, text and short
+  text, the empty text and the live region of the loading nodes.
+-->
+
+@if (rows.length) {
+<ul
+  class="ohmyui-tree-view"
+  role="tree"
+  [ngClass]="classes"
+  [attr.aria-label]="label || null"
+>
+  @for (row of rows; track row.node.id; let i = $index) {
+  <li
+    class="ohmyui-tree-view__item"
+    role="treeitem"
+    [class.ohmyui-tree-view__item--selected]="isSelected(row.node)"
+    [class.ohmyui-tree-view__item--disabled]="!!row.node.disabled"
+    [style.--ohmyui-tree-view-level]="row.level - 1"
+    [attr.data-index]="i"
+    [attr.tabindex]="row.node.id === activeId ? 0 : -1"
+    [attr.aria-level]="row.level"
+    [attr.aria-setsize]="row.setSize"
+    [attr.aria-posinset]="row.position"
+    [attr.aria-expanded]="row.expandable ? row.expanded : null"
+    [attr.aria-selected]="ariaSelected(row.node)"
+    [attr.aria-checked]="ariaChecked(row.node)"
+    [attr.aria-disabled]="row.node.disabled ? 'true' : null"
+    [attr.aria-busy]="row.loading ? 'true' : null"
+    (click)="onRowClick(row)"
+    (focus)="onFocus(row)"
+    (keydown)="onKeydown($event, i)"
+  >
+    <span class="ohmyui-tree-view__guides" aria-hidden="true"></span>
+    <span
+      class="ohmyui-tree-view__toggle"
+      [class.ohmyui-tree-view__toggle--open]="row.expanded"
+      aria-hidden="true"
+      (click)="onToggleClick($event, row)"
+    >
+      @if (row.loading) {
+      <ohmyui-spinner size="xs" [variant]="variant" [decorative]="true" />
+      } @else if (row.expandable) {
+      <svg [lucideIcon]="chevronIcon"></svg>
+      }
+    </span>
+    @if (selection === 'multiple') { @let check = checkOf(row.node);
+    <span
+      class="ohmyui-tree-view__check"
+      [class.ohmyui-tree-view__check--on]="check !== 'unchecked'"
+      aria-hidden="true"
+    >
+      @if (check === 'checked') {
+      <svg [lucideIcon]="checkIcon"></svg>
+      } @else if (check === 'mixed') {
+      <svg [lucideIcon]="mixedIcon"></svg>
+      }
+    </span>
+    } @if (iconOf(row); as icon) {
+    <span class="ohmyui-tree-view__icon" aria-hidden="true">
+      <svg [lucideIcon]="icon"></svg>
+    </span>
+    }
+    <span class="ohmyui-tree-view__label">{{ row.node.label }}</span>
+    @if (row.node.description) {
+    <span class="ohmyui-tree-view__description"
+      >{{ row.node.description }}</span
+    >
+    }
+  </li>
+  }
+</ul>
+} @else {
+<p class="ohmyui-tree-view__empty">{{ messages.empty }}</p>
+}
+<span class="ohmyui-tree-view__status" role="status">{{ announcement }}</span>

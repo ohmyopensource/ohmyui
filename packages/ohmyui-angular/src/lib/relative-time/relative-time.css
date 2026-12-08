@@ -1,0 +1,30 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file relative-time.css
+ * @description Styles of RelativeTimeComponent (`ohmyui-relative-time`): the
+ * text takes the font and the color of the place where it is written, does
+ * not break, and has digits of the same width, so it does not move when it
+ * updates.
+ */
+
+/* Host */
+:host {
+  display: inline;
+}
+
+/* Base */
+.ohmyui-relative-time {
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

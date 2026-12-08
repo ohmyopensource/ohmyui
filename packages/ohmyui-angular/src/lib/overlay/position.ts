@@ -11,15 +11,19 @@
 /**
  * @file position.ts
  * @description Placement of an overlay next to its anchor in the viewport,
- * shared by Popover and Tooltip: the overlay moves to the opposite side when
- * its side has no room, and slides along the anchor to stay inside the
- * viewport.
+ * shared by the overlays of the library: the overlay moves to the opposite
+ * side when its side has no room, aligns with the other end of the anchor
+ * when only that end keeps it inside the viewport, and otherwise slides
+ * along the anchor to stay inside.
  */
 
 /** Side of the anchor where an overlay opens. */
 export type OverlaySide = 'top' | 'bottom' | 'left' | 'right';
 
-/** Alignment of the overlay along the side of the anchor. */
+/**
+ * Alignment of the overlay along the side of the anchor. Above or below the
+ * anchor, `start` and `end` follow the reading direction.
+ */
 export type OverlayAlign = 'start' | 'center' | 'end';
 
 /**
@@ -55,6 +59,12 @@ const OPPOSITE: Record<OverlaySide, OverlaySide> = {
   right: 'left',
 };
 
+const MIRROR: Record<OverlayAlign, OverlayAlign> = {
+  start: 'end',
+  center: 'center',
+  end: 'start',
+};
+
 /**
  * Places an overlay next to its anchor.
  *
@@ -65,6 +75,7 @@ const OPPOSITE: Record<OverlaySide, OverlaySide> = {
  * @param align Alignment along the side.
  * @param offset Distance between the anchor and the overlay.
  * @param margin Minimum distance between the overlay and the viewport edges.
+ * @param rtl Whether the page reads from right to left.
  */
 export function placeOverlay(
   anchor: OverlayAnchorBox,
@@ -74,6 +85,7 @@ export function placeOverlay(
   align: OverlayAlign,
   offset: number,
   margin: number,
+  rtl = false,
 ): OverlayPlacement {
   const room: Record<OverlaySide, number> = {
     top: anchor.top,
@@ -95,15 +107,27 @@ export function placeOverlay(
       placed === 'top'
         ? anchor.top - offset - overlay.height
         : anchor.bottom + offset;
-    left = alignAlong(anchor.left, anchor.width, overlay.width, align);
-    left = clamp(left, margin, viewport.width - overlay.width - margin);
+    left = placeAlong(
+      anchor.left,
+      anchor.width,
+      overlay.width,
+      rtl ? MIRROR[align] : align,
+      viewport.width,
+      margin,
+    );
   } else {
     left =
       placed === 'left'
         ? anchor.left - offset - overlay.width
         : anchor.right + offset;
-    top = alignAlong(anchor.top, anchor.height, overlay.height, align);
-    top = clamp(top, margin, viewport.height - overlay.height - margin);
+    top = placeAlong(
+      anchor.top,
+      anchor.height,
+      overlay.height,
+      align,
+      viewport.height,
+      margin,
+    );
   }
   return { top: Math.round(top), left: Math.round(left), side: placed };
 }
@@ -122,6 +146,32 @@ function alignAlong(
     return start + length - size;
   }
   return start + (length - size) / 2;
+}
+
+/**
+ * Start of the overlay along the anchor: aligned as asked, aligned with the
+ * other end of the anchor when only that keeps it inside the viewport (a
+ * menu opened near the right edge of the page opens to the left of the
+ * pointer), or else slid inside the viewport.
+ */
+function placeAlong(
+  start: number,
+  length: number,
+  size: number,
+  align: OverlayAlign,
+  limit: number,
+  margin: number,
+): number {
+  const inside = (begin: number): boolean =>
+    begin >= margin && begin + size <= limit - margin;
+  let begin = alignAlong(start, length, size, align);
+  if (!inside(begin)) {
+    const other = alignAlong(start, length, size, MIRROR[align]);
+    if (inside(other)) {
+      begin = other;
+    }
+  }
+  return clamp(begin, margin, limit - size - margin);
 }
 
 /** Keeps a value between a minimum and a maximum, the minimum winning. */

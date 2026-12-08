@@ -1,0 +1,72 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file virtual-list.html
+  @description Template of VirtualListComponent: the empty state, or the
+  list that scrolls with the space of all the rows, the rows drawn in their
+  place, the row of the rows that load, and the live region.
+-->
+
+<div class="ohmyui-virtual-list" [ngClass]="classes">
+  @if (!loading && items.length === 0) {
+  <div class="ohmyui-virtual-list__empty">
+    <ohmyui-empty-state
+      size="sm"
+      [variant]="variant"
+      [icon]="emptyIcon"
+      [title]="emptyTitle || messages.emptyTitle"
+      [description]="emptyDescription || messages.emptyDescription"
+    >
+      <ng-container ngProjectAs="[ohmyuiEmptyStateActions]">
+        <ng-content select="[ohmyuiVirtualListEmptyActions]" />
+      </ng-container>
+    </ohmyui-empty-state>
+  </div>
+  } @else {
+  <div
+    #viewport
+    class="ohmyui-virtual-list__viewport"
+    role="list"
+    [style.height]="height"
+    [attr.aria-label]="name"
+    [attr.aria-busy]="loading ? 'true' : null"
+    [attr.tabindex]="scrolls() ? 0 : null"
+  >
+    <div class="ohmyui-virtual-list__sizer" [style.height.px]="layout().total">
+      @for (index of drawn(); track keyAt(index)) {
+      <div
+        class="ohmyui-virtual-list__item"
+        role="listitem"
+        [ohmyuiVirtualRow]="keyAt(index)"
+        [class.ohmyui-virtual-list__item--last]="index === items.length - 1"
+        [style.transform]="'translateY(' + offsetAt(index) + 'px)'"
+        [attr.data-index]="index"
+        [attr.aria-posinset]="index + 1"
+        [attr.aria-setsize]="items.length"
+      >
+        @if (template) {
+        <ng-container *ngTemplateOutlet="template; context: context(index)" />
+        } @else { {{ textOf(index) }} }
+      </div>
+      }
+    </div>
+    @if (loading) {
+    <div class="ohmyui-virtual-list__loading" aria-hidden="true">
+      <ohmyui-spinner size="sm" [variant]="variant" [decorative]="true" />
+      <span>{{ messages.loading }}</span>
+    </div>
+    }
+  </div>
+  }
+  <span class="ohmyui-virtual-list__status" role="status">
+    {{ loading ? messages.loading : '' }}
+  </span>
+</div>

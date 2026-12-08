@@ -235,10 +235,10 @@ export class PopoverComponent implements OnDestroy {
     if (!panel || !this.anchor || !view || !this.isOpen()) {
       return;
     }
-    const box = panel.getBoundingClientRect();
     const placement = placeOverlay(
       this.anchor.getBoundingClientRect(),
-      { width: box.width, height: box.height },
+      // The layout size: the enter animation scales the popover.
+      { width: panel.offsetWidth, height: panel.offsetHeight },
       {
         width: this.document.documentElement.clientWidth || view.innerWidth,
         height: view.innerHeight,
@@ -247,6 +247,7 @@ export class PopoverComponent implements OnDestroy {
       this.align,
       OFFSET,
       MARGIN,
+      view.getComputedStyle(panel).direction === 'rtl',
     );
     panel.style.top = `${placement.top}px`;
     panel.style.left = `${placement.left}px`;

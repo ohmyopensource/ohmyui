@@ -64,6 +64,12 @@ updates:
           ['version-update:semver-major', 'version-update:semver-minor']
       - dependency-name: '@babel/*'
         update-types: ['version-update:semver-major']
+      - dependency-name: 'storybook'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@storybook/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'eslint-plugin-storybook'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'pub'
     directory: '/packages/ohmyui_flutter'

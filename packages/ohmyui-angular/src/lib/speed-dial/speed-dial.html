@@ -1,0 +1,54 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file speed-dial.html
+  @description Template of SpeedDialComponent: the floating action button
+  that opens the menu, and the menu of the actions, each a button with its
+  label and its round icon.
+-->
+
+<div class="ohmyui-speed-dial" [ngClass]="classes">
+  <ohmyui-fab
+    [icon]="expanded ? openIcon : icon"
+    [label]="triggerLabel"
+    [variant]="variant"
+    [size]="size"
+    [disabled]="disabled"
+    [ariaExpanded]="expanded"
+    [ariaControls]="menuId"
+    ariaHaspopup="menu"
+    (clicked)="onTriggerClick($event)"
+  />
+  <div
+    class="ohmyui-speed-dial__actions"
+    role="menu"
+    [id]="menuId"
+    [attr.aria-label]="triggerLabel"
+    [attr.inert]="expanded ? null : ''"
+  >
+    @for (action of actions; track $index) {
+    <button
+      type="button"
+      role="menuitem"
+      class="ohmyui-speed-dial__action"
+      tabindex="-1"
+      [style.--ohmyui-speed-dial-index]="$index"
+      [attr.aria-disabled]="action.disabled ? 'true' : null"
+      (click)="choose(action)"
+    >
+      <span class="ohmyui-speed-dial__label">{{ action.label }}</span>
+      <span class="ohmyui-speed-dial__icon" aria-hidden="true">
+        <svg [lucideIcon]="action.icon"></svg>
+      </span>
+    </button>
+    }
+  </div>
+</div>

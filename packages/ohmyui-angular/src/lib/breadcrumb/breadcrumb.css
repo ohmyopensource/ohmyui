@@ -1,0 +1,374 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file breadcrumb.css
+ * @description Styles of BreadcrumbComponent (`ohmyui-breadcrumb`): the list
+ * of pages that wraps on narrow screens, the links, the current page, the
+ * icons, the separators and the button of the collapsed pages, in three
+ * appearances (plain, soft with a tinted bar and an accent bar, pill with the
+ * current page in the gradient of the color), eight colors and four sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-breadcrumb-text: var(--ohmyui-color-text-subtle);
+  --ohmyui-breadcrumb-current-text: var(--ohmyui-color-text-default);
+  --ohmyui-breadcrumb-separator-color: var(--ohmyui-color-neutral-400);
+  --ohmyui-breadcrumb-pill-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-breadcrumb-pill-hover-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-breadcrumb-ghost-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-breadcrumb-soft-surface: var(--ohmyui-color-surface-default);
+  --ohmyui-breadcrumb-tint-mix: 25%;
+  /* Share of the light tone in the tint and the accent bar. */
+  --ohmyui-breadcrumb-light-share: 100%;
+  --ohmyui-breadcrumb-bar-width: var(--ohmyui-border-width-md);
+  --ohmyui-breadcrumb-focus-ring-width: 3px;
+  --ohmyui-breadcrumb-shadow-geometry: 0 2px 8px;
+  --ohmyui-breadcrumb-icon-size: 1.1em;
+  --ohmyui-breadcrumb-separator-size: 1em;
+  --ohmyui-breadcrumb-separator-flip: 1;
+  --ohmyui-breadcrumb-label-max-width: none;
+  --ohmyui-breadcrumb-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-breadcrumb-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-breadcrumb-pill-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-breadcrumb-pill-hover-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-breadcrumb-ghost-hover-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-breadcrumb-light-share: 0%;
+}
+
+/* Base */
+.ohmyui-breadcrumb {
+  --ohmyui-breadcrumb-tint: color-mix(
+    in srgb,
+    var(--ohmyui-breadcrumb-light) var(--ohmyui-breadcrumb-light-share),
+    var(--ohmyui-breadcrumb-dark)
+  );
+  --ohmyui-breadcrumb-accent: color-mix(
+    in srgb,
+    var(--ohmyui-breadcrumb-dark) var(--ohmyui-breadcrumb-light-share),
+    var(--ohmyui-breadcrumb-light)
+  );
+  display: block;
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-breadcrumb-font-size);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+
+/* List */
+.ohmyui-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.25em;
+  margin: 0;
+  padding: var(--ohmyui-breadcrumb-list-padding);
+  border-inline-start: var(--ohmyui-breadcrumb-list-bar);
+  border-radius: var(--ohmyui-breadcrumb-list-radius);
+  background: var(--ohmyui-breadcrumb-list-bg);
+  list-style: none;
+}
+.ohmyui-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Page */
+.ohmyui-breadcrumb__page {
+  --ohmyui-breadcrumb-page-bg: var(--ohmyui-breadcrumb-chip-bg);
+  --ohmyui-breadcrumb-page-text: var(--ohmyui-breadcrumb-link-text);
+  --ohmyui-breadcrumb-page-shadow: 0 0 0 0 transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--ohmyui-control-target-min);
+  padding: var(--ohmyui-breadcrumb-page-padding);
+  border-radius: var(--ohmyui-breadcrumb-page-radius);
+  background: var(--ohmyui-breadcrumb-page-bg);
+  color: var(--ohmyui-breadcrumb-page-text);
+  font-weight: var(--ohmyui-font-weight-medium);
+  text-decoration: none;
+  box-shadow: var(--ohmyui-breadcrumb-page-shadow);
+  transition:
+    background-color var(--ohmyui-breadcrumb-duration)
+      var(--ohmyui-breadcrumb-easing),
+    color var(--ohmyui-breadcrumb-duration) var(--ohmyui-breadcrumb-easing),
+    box-shadow var(--ohmyui-breadcrumb-duration) var(--ohmyui-breadcrumb-easing);
+}
+.ohmyui-breadcrumb__page--link {
+  cursor: pointer;
+}
+.ohmyui-breadcrumb__page--current {
+  --ohmyui-breadcrumb-page-bg: var(--ohmyui-breadcrumb-current-bg);
+  --ohmyui-breadcrumb-page-text: var(--ohmyui-breadcrumb-current-color);
+  --ohmyui-breadcrumb-page-shadow: var(--ohmyui-breadcrumb-current-shadow);
+  font-weight: var(--ohmyui-font-weight-semibold);
+}
+
+/* Label */
+.ohmyui-breadcrumb__label {
+  max-width: var(--ohmyui-breadcrumb-label-max-width);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Take the direction of the label from its text, as in a mixed page. */
+  unicode-bidi: plaintext;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--ohmyui-breadcrumb-duration)
+    var(--ohmyui-breadcrumb-easing);
+}
+.ohmyui-breadcrumb__label--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Icon */
+.ohmyui-breadcrumb__icon {
+  display: inline-flex;
+  flex: none;
+}
+.ohmyui-breadcrumb__icon svg {
+  width: var(--ohmyui-breadcrumb-icon-size);
+  height: var(--ohmyui-breadcrumb-icon-size);
+}
+
+/* Separator */
+.ohmyui-breadcrumb__separator {
+  display: inline-flex;
+  flex: none;
+  margin-inline: var(--ohmyui-breadcrumb-separator-space);
+  color: var(--ohmyui-breadcrumb-separator-color);
+}
+.ohmyui-breadcrumb__separator svg {
+  width: var(--ohmyui-breadcrumb-separator-size);
+  height: var(--ohmyui-breadcrumb-separator-size);
+  transform: scaleX(var(--ohmyui-breadcrumb-separator-flip));
+}
+.ohmyui-breadcrumb__item:last-child .ohmyui-breadcrumb__separator {
+  display: none;
+}
+
+/* Collapsed pages button */
+.ohmyui-breadcrumb__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  padding: 0 0.35em;
+  border: none;
+  border-radius: var(--ohmyui-breadcrumb-page-radius);
+  background: var(--ohmyui-breadcrumb-chip-bg);
+  color: var(--ohmyui-breadcrumb-link-text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--ohmyui-breadcrumb-duration)
+      var(--ohmyui-breadcrumb-easing),
+    color var(--ohmyui-breadcrumb-duration) var(--ohmyui-breadcrumb-easing),
+    box-shadow var(--ohmyui-breadcrumb-duration) var(--ohmyui-breadcrumb-easing);
+}
+.ohmyui-breadcrumb__more svg {
+  width: var(--ohmyui-breadcrumb-icon-size);
+  height: var(--ohmyui-breadcrumb-icon-size);
+}
+
+/* Appearances */
+.ohmyui-breadcrumb--plain {
+  --ohmyui-breadcrumb-list-padding: 0;
+  --ohmyui-breadcrumb-list-bar: none;
+  --ohmyui-breadcrumb-list-radius: 0;
+  --ohmyui-breadcrumb-list-bg: transparent;
+  --ohmyui-breadcrumb-page-padding: 0 0.25em;
+  --ohmyui-breadcrumb-page-radius: var(--ohmyui-radius-sm);
+  --ohmyui-breadcrumb-separator-space: 0.3em;
+  --ohmyui-breadcrumb-chip-bg: transparent;
+  --ohmyui-breadcrumb-link-text: var(--ohmyui-breadcrumb-text);
+  --ohmyui-breadcrumb-current-bg: transparent;
+  --ohmyui-breadcrumb-current-color: var(--ohmyui-breadcrumb-current-text);
+  --ohmyui-breadcrumb-current-shadow: 0 0 0 0 transparent;
+  --ohmyui-breadcrumb-hover-bg: transparent;
+  --ohmyui-breadcrumb-hover-text: var(--ohmyui-breadcrumb-strong);
+  --ohmyui-breadcrumb-hover-line: currentColor;
+  --ohmyui-breadcrumb-more-hover-bg: var(--ohmyui-breadcrumb-ghost-hover-bg);
+}
+.ohmyui-breadcrumb--soft {
+  --ohmyui-breadcrumb-list-padding: 0.4em 0.85em;
+  --ohmyui-breadcrumb-list-bar: var(--ohmyui-breadcrumb-bar-width) solid
+    var(--ohmyui-breadcrumb-accent);
+  --ohmyui-breadcrumb-list-radius: var(--ohmyui-radius-md);
+  --ohmyui-breadcrumb-list-bg: color-mix(
+    in srgb,
+    var(--ohmyui-breadcrumb-tint) var(--ohmyui-breadcrumb-tint-mix),
+    var(--ohmyui-breadcrumb-soft-surface)
+  );
+  --ohmyui-breadcrumb-page-padding: 0 0.25em;
+  --ohmyui-breadcrumb-page-radius: var(--ohmyui-radius-sm);
+  --ohmyui-breadcrumb-separator-space: 0.3em;
+  --ohmyui-breadcrumb-chip-bg: transparent;
+  --ohmyui-breadcrumb-link-text: var(--ohmyui-breadcrumb-tint-text);
+  --ohmyui-breadcrumb-current-bg: transparent;
+  --ohmyui-breadcrumb-current-color: var(--ohmyui-breadcrumb-current-text);
+  --ohmyui-breadcrumb-current-shadow: 0 0 0 0 transparent;
+  --ohmyui-breadcrumb-hover-bg: transparent;
+  --ohmyui-breadcrumb-hover-text: var(--ohmyui-breadcrumb-strong);
+  --ohmyui-breadcrumb-hover-line: currentColor;
+  --ohmyui-breadcrumb-more-hover-bg: color-mix(
+    in srgb,
+    var(--ohmyui-breadcrumb-tint) var(--ohmyui-breadcrumb-tint-mix),
+    transparent
+  );
+}
+.ohmyui-breadcrumb--pill {
+  --ohmyui-breadcrumb-list-padding: 0;
+  --ohmyui-breadcrumb-list-bar: none;
+  --ohmyui-breadcrumb-list-radius: 0;
+  --ohmyui-breadcrumb-list-bg: transparent;
+  --ohmyui-breadcrumb-page-padding: 0.2em 0.8em;
+  --ohmyui-breadcrumb-page-radius: var(--ohmyui-radius-full);
+  --ohmyui-breadcrumb-separator-space: 0.25em;
+  --ohmyui-breadcrumb-chip-bg: var(--ohmyui-breadcrumb-pill-bg);
+  --ohmyui-breadcrumb-link-text: var(--ohmyui-breadcrumb-text);
+  --ohmyui-breadcrumb-current-bg: linear-gradient(
+    135deg,
+    var(--ohmyui-breadcrumb-light),
+    var(--ohmyui-breadcrumb-dark)
+  );
+  --ohmyui-breadcrumb-current-color: var(--ohmyui-breadcrumb-tint-text);
+  --ohmyui-breadcrumb-current-shadow: var(--ohmyui-breadcrumb-shadow-geometry)
+    var(--ohmyui-breadcrumb-shadow);
+  --ohmyui-breadcrumb-hover-bg: var(--ohmyui-breadcrumb-pill-hover-bg);
+  --ohmyui-breadcrumb-hover-text: var(--ohmyui-breadcrumb-current-text);
+  --ohmyui-breadcrumb-hover-line: transparent;
+  --ohmyui-breadcrumb-more-hover-bg: var(--ohmyui-breadcrumb-pill-hover-bg);
+}
+
+/* Sizes */
+.ohmyui-breadcrumb--xs {
+  --ohmyui-breadcrumb-font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-breadcrumb--sm {
+  --ohmyui-breadcrumb-font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-breadcrumb--md {
+  --ohmyui-breadcrumb-font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-breadcrumb--lg {
+  --ohmyui-breadcrumb-font-size: var(--ohmyui-font-size-lg);
+}
+
+/* Variants */
+.ohmyui-breadcrumb--primary {
+  --ohmyui-breadcrumb-light: var(--ohmyui-color-primary-light);
+  --ohmyui-breadcrumb-dark: var(--ohmyui-color-primary-dark);
+  --ohmyui-breadcrumb-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-breadcrumb-tint-text: var(--ohmyui-color-primary-text);
+  --ohmyui-breadcrumb-shadow: var(--ohmyui-color-primary-shadow);
+  --ohmyui-breadcrumb-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-breadcrumb--secondary {
+  --ohmyui-breadcrumb-light: var(--ohmyui-color-secondary-light);
+  --ohmyui-breadcrumb-dark: var(--ohmyui-color-secondary-dark);
+  --ohmyui-breadcrumb-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-breadcrumb-tint-text: var(--ohmyui-color-secondary-text);
+  --ohmyui-breadcrumb-shadow: var(--ohmyui-color-secondary-shadow);
+  --ohmyui-breadcrumb-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-breadcrumb--tertiary {
+  --ohmyui-breadcrumb-light: var(--ohmyui-color-tertiary-light);
+  --ohmyui-breadcrumb-dark: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-breadcrumb-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-breadcrumb-tint-text: var(--ohmyui-color-tertiary-text);
+  --ohmyui-breadcrumb-shadow: var(--ohmyui-color-tertiary-shadow);
+  --ohmyui-breadcrumb-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-breadcrumb--success {
+  --ohmyui-breadcrumb-light: var(--ohmyui-color-success-light);
+  --ohmyui-breadcrumb-dark: var(--ohmyui-color-success-dark);
+  --ohmyui-breadcrumb-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-breadcrumb-tint-text: var(--ohmyui-color-success-text);
+  --ohmyui-breadcrumb-shadow: var(--ohmyui-color-success-shadow);
+  --ohmyui-breadcrumb-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-breadcrumb--warning {
+  --ohmyui-breadcrumb-light: var(--ohmyui-color-warning-light);
+  --ohmyui-breadcrumb-dark: var(--ohmyui-color-warning-dark);
+  --ohmyui-breadcrumb-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-breadcrumb-tint-text: var(--ohmyui-color-warning-text);
+  --ohmyui-breadcrumb-shadow: var(--ohmyui-color-warning-shadow);
+  --ohmyui-breadcrumb-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-breadcrumb--error {
+  --ohmyui-breadcrumb-light: var(--ohmyui-color-error-light);
+  --ohmyui-breadcrumb-dark: var(--ohmyui-color-error-dark);
+  --ohmyui-breadcrumb-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-breadcrumb-tint-text: var(--ohmyui-color-error-text);
+  --ohmyui-breadcrumb-shadow: var(--ohmyui-color-error-shadow);
+  --ohmyui-breadcrumb-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-breadcrumb--info {
+  --ohmyui-breadcrumb-light: var(--ohmyui-color-info-light);
+  --ohmyui-breadcrumb-dark: var(--ohmyui-color-info-dark);
+  --ohmyui-breadcrumb-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-breadcrumb-tint-text: var(--ohmyui-color-info-text);
+  --ohmyui-breadcrumb-shadow: var(--ohmyui-color-info-shadow);
+  --ohmyui-breadcrumb-focus-color: var(--ohmyui-color-info-focus);
+}
+.ohmyui-breadcrumb--neutral {
+  --ohmyui-breadcrumb-light: var(--ohmyui-color-neutral-300);
+  --ohmyui-breadcrumb-dark: var(--ohmyui-color-neutral-300);
+  --ohmyui-breadcrumb-accent: var(--ohmyui-color-neutral-500);
+  --ohmyui-breadcrumb-strong: var(--ohmyui-color-text-default);
+  --ohmyui-breadcrumb-tint-text: var(--ohmyui-color-text-default);
+  --ohmyui-breadcrumb-shadow: var(--ohmyui-color-ghost-shadow);
+  --ohmyui-breadcrumb-focus-color: var(--ohmyui-color-ghost-focus);
+}
+
+/* Separators */
+.ohmyui-breadcrumb--directional:dir(rtl) {
+  --ohmyui-breadcrumb-separator-flip: -1;
+}
+
+/* States */
+.ohmyui-breadcrumb__page--link:hover {
+  --ohmyui-breadcrumb-page-bg: var(--ohmyui-breadcrumb-hover-bg);
+  --ohmyui-breadcrumb-page-text: var(--ohmyui-breadcrumb-hover-text);
+}
+.ohmyui-breadcrumb__page--link:hover .ohmyui-breadcrumb__label {
+  text-decoration-color: var(--ohmyui-breadcrumb-hover-line);
+}
+.ohmyui-breadcrumb__more:hover {
+  background: var(--ohmyui-breadcrumb-more-hover-bg);
+  color: var(--ohmyui-breadcrumb-hover-text);
+}
+.ohmyui-breadcrumb__page:focus-visible,
+.ohmyui-breadcrumb__more:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--ohmyui-breadcrumb-focus-ring-width)
+    var(--ohmyui-breadcrumb-focus-color);
+}

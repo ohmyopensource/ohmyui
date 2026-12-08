@@ -1,0 +1,196 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file time-columns.css
+ * @description Styles of TimeColumnsComponent (`ohmyui-time-columns`): the
+ * columns side by side, seven options high or as high as their container,
+ * each scrolling with a thin scrollbar and room below its last option, the
+ * options with the chosen one filled with the color, the hover, the focus
+ * and the disabled options, in seven colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-time-columns-text: var(--ohmyui-color-text-default);
+  --ohmyui-time-columns-divider: var(--ohmyui-color-border-default);
+  --ohmyui-time-columns-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-time-columns-focus-ring-width: 2px;
+  --ohmyui-time-columns-disabled-opacity: 0.4;
+  --ohmyui-time-columns-rows: 7;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-time-columns-hover-bg: var(--ohmyui-color-neutral-200);
+}
+
+/* Base */
+.ohmyui-time-columns {
+  display: flex;
+  height: calc(
+    var(--ohmyui-time-columns-option-height) * var(--ohmyui-time-columns-rows) +
+      2 * var(--ohmyui-spacing-1)
+  );
+  color: var(--ohmyui-time-columns-text);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-time-columns-font-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ohmyui-font-line-height-none);
+  /* Times read from the left in every language. */
+  direction: ltr;
+}
+
+/* Column */
+.ohmyui-time-columns__column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-0-5);
+  box-sizing: border-box;
+  width: var(--ohmyui-time-columns-width);
+  padding: var(--ohmyui-spacing-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ohmyui-color-border-strong) transparent;
+}
+.ohmyui-time-columns__column + .ohmyui-time-columns__column {
+  border-inline-start: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-time-columns-divider);
+}
+.ohmyui-time-columns__column::after {
+  /* Room below the last option, so that it can scroll to the top. */
+  content: '';
+  flex: none;
+  height: calc(100% - var(--ohmyui-time-columns-option-height));
+}
+
+/* Option */
+.ohmyui-time-columns__option {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--ohmyui-time-columns-option-height);
+  border-radius: var(--ohmyui-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--ohmyui-transition-duration-fast)
+    var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Fill */
+.ohmyui-time-columns--fill {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+
+/* Sizes */
+.ohmyui-time-columns--sm {
+  --ohmyui-time-columns-option-height: var(--ohmyui-spacing-7);
+  --ohmyui-time-columns-width: var(--ohmyui-spacing-12);
+  --ohmyui-time-columns-font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-time-columns--md {
+  --ohmyui-time-columns-option-height: var(--ohmyui-spacing-8);
+  --ohmyui-time-columns-width: var(--ohmyui-spacing-14);
+  --ohmyui-time-columns-font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-time-columns--lg {
+  --ohmyui-time-columns-option-height: var(--ohmyui-spacing-10);
+  --ohmyui-time-columns-width: var(--ohmyui-spacing-16);
+  --ohmyui-time-columns-font-size: var(--ohmyui-font-size-md);
+}
+
+/* Variants */
+.ohmyui-time-columns--primary {
+  --ohmyui-time-columns-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-time-columns-on-accent: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-time-columns-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-time-columns--secondary {
+  --ohmyui-time-columns-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-time-columns-on-accent: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-time-columns-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-time-columns--tertiary {
+  --ohmyui-time-columns-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-time-columns-on-accent: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-time-columns-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-time-columns--success {
+  --ohmyui-time-columns-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-time-columns-on-accent: var(--ohmyui-color-success-on-strong);
+  --ohmyui-time-columns-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-time-columns--warning {
+  --ohmyui-time-columns-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-time-columns-on-accent: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-time-columns-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-time-columns--error {
+  --ohmyui-time-columns-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-time-columns-on-accent: var(--ohmyui-color-error-on-strong);
+  --ohmyui-time-columns-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-time-columns--info {
+  --ohmyui-time-columns-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-time-columns-on-accent: var(--ohmyui-color-info-on-strong);
+  --ohmyui-time-columns-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* States */
+.ohmyui-time-columns__option:hover {
+  background-color: var(--ohmyui-time-columns-hover-bg);
+}
+.ohmyui-time-columns__option:focus-visible {
+  outline: var(--ohmyui-time-columns-focus-ring-width) solid
+    var(--ohmyui-time-columns-focus-color);
+  outline-offset: calc(-1 * var(--ohmyui-time-columns-focus-ring-width));
+}
+.ohmyui-time-columns__option--selected,
+.ohmyui-time-columns__option--selected:hover {
+  background-color: var(--ohmyui-time-columns-accent);
+  color: var(--ohmyui-time-columns-on-accent);
+  font-weight: var(--ohmyui-font-weight-semibold);
+}
+.ohmyui-time-columns__option--selected:focus-visible {
+  outline-color: var(--ohmyui-time-columns-on-accent);
+  box-shadow: 0 0 0 var(--ohmyui-time-columns-focus-ring-width)
+    var(--ohmyui-time-columns-focus-color);
+}
+.ohmyui-time-columns__option[aria-disabled='true'] {
+  opacity: var(--ohmyui-time-columns-disabled-opacity);
+  cursor: not-allowed;
+}
+.ohmyui-time-columns__option[aria-disabled='true']:not(
+    .ohmyui-time-columns__option--selected
+  ):hover {
+  background-color: transparent;
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .ohmyui-time-columns__option:not(
+      .ohmyui-time-columns__option--selected
+    ):hover {
+    background-color: transparent;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ohmyui-time-columns__option {
+    transition: none;
+  }
+}

@@ -1,0 +1,178 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file date-time-picker.html
+  @description Template of DateTimePickerComponent: the label, the text field
+  with its icons and the button that opens the dialog, the format for screen
+  readers, the dialog with the calendar, the columns of the time and the Now
+  and Done buttons, and the message below.
+-->
+
+<div class="ohmyui-date-time-picker" [class]="classes">
+  <!-- Label -->
+  @if (label) {
+  <label
+    class="ohmyui-date-time-picker__label"
+    [class.ohmyui-date-time-picker__label--required]="required"
+    [id]="labelId"
+    [for]="inputId"
+  >
+    {{ label }}
+  </label>
+  }
+
+  <!-- Field -->
+  <div #field class="ohmyui-date-time-picker__field">
+    <input
+      #input
+      class="ohmyui-date-time-picker__input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      [id]="inputId"
+      [ohmyuiFieldValue]="text()"
+      [placeholder]="placeholderText"
+      [disabled]="disabled"
+      [attr.aria-label]="fieldLabel"
+      [attr.aria-required]="required || null"
+      [attr.aria-invalid]="status === 'error' ? 'true' : null"
+      [attr.aria-describedby]="describedById"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur($event)"
+    />
+
+    <!-- Icons -->
+    <span class="ohmyui-date-time-picker__icons">
+      @if (showClear) {
+      <button
+        class="ohmyui-date-time-picker__button"
+        type="button"
+        [attr.aria-label]="timeTexts.clear"
+        (click)="clear()"
+      >
+        <svg [lucideIcon]="clearIcon"></svg>
+      </button>
+      } @else if (showStatusIcon) {
+      <span
+        class="ohmyui-date-time-picker__icon ohmyui-date-time-picker__status"
+        aria-hidden="true"
+      >
+        <svg [lucideIcon]="status === 'error' ? errorIcon : successIcon"></svg>
+      </span>
+      }
+      <button
+        #toggleButton
+        class="ohmyui-date-time-picker__button ohmyui-date-time-picker__toggle"
+        type="button"
+        aria-haspopup="dialog"
+        [disabled]="disabled"
+        [attr.aria-label]="toggleLabel"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="isOpen() ? panelId : null"
+        (click)="toggle()"
+      >
+        <svg [lucideIcon]="dialogIcon"></svg>
+      </button>
+    </span>
+  </div>
+
+  <!-- Format, for screen readers -->
+  <span class="ohmyui-date-time-picker__hidden" [id]="formatId"
+    >{{ formatText }}</span
+  >
+
+  <!-- Dialog -->
+  <div
+    #panel
+    class="ohmyui-date-time-picker__panel"
+    popover="manual"
+    role="dialog"
+    tabindex="-1"
+    [id]="panelId"
+    [attr.aria-label]="texts.choose"
+    (keydown)="onPanelKeydown($event)"
+  >
+    <div class="ohmyui-date-time-picker__body">
+      <ohmyui-calendar
+        [value]="calendarValue()"
+        [min]="minDate"
+        [max]="maxDate"
+        [isDateDisabled]="isDateDisabled"
+        [firstDayOfWeek]="firstDayOfWeek"
+        [showWeekNumbers]="showWeekNumbers"
+        [defaultMonth]="defaultMonth"
+        [variant]="variant"
+        [size]="panelSize"
+        [disabled]="disabled"
+        (valueChange)="onCalendarChange($event)"
+      />
+      <div class="ohmyui-date-time-picker__time">
+        <ohmyui-time-columns
+          class="ohmyui-date-time-picker__columns"
+          [fill]="true"
+          [value]="timeValue()"
+          [reference]="reference()"
+          [min]="timeMin()"
+          [max]="timeMax()"
+          [minuteStep]="minuteStep"
+          [secondStep]="secondStep"
+          [seconds]="showSeconds"
+          [hourCycle]="cycle()"
+          [variant]="variant"
+          [size]="panelSize"
+          [disabled]="disabled"
+          [idPrefix]="panelId"
+          (valueChange)="onColumnsChange($event)"
+          (done)="close(true)"
+        />
+      </div>
+    </div>
+    <div class="ohmyui-date-time-picker__footer">
+      <button
+        class="ohmyui-date-time-picker__action"
+        type="button"
+        [disabled]="!nowAllowed"
+        (click)="chooseNow()"
+      >
+        {{ timeTexts.now }}
+      </button>
+      <button
+        class="ohmyui-date-time-picker__action ohmyui-date-time-picker__action--done"
+        type="button"
+        (click)="close(true)"
+      >
+        {{ timeTexts.done }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-date-time-picker__hint ohmyui-date-time-picker__hint--error"
+    role="alert"
+    [id]="hintId"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-date-time-picker__hint ohmyui-date-time-picker__hint--success"
+    [id]="hintId"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-date-time-picker__hint" [id]="hintId">{{ hint }}</span>
+  }
+</div>

@@ -1,0 +1,229 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file copy-button.css
+ * @description Styles of CopyButtonComponent (`ohmyui-copy-button`): the
+ * button without a background, with a border or tinted, its icon and text,
+ * the colors of the copy and of the failure, the hover and the focus, in
+ * eight colors and four sizes.
+ */
+
+/* Host */
+:host {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+  --ohmyui-copy-button-border-width: 1.5px;
+  --ohmyui-copy-button-focus-ring-width: 3px;
+  --ohmyui-copy-button-hover-amount: 12%;
+  --ohmyui-copy-button-disabled-opacity: 0.5;
+  --ohmyui-copy-button-neutral-bg: var(--ohmyui-color-neutral-200);
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-copy-button-hover-amount: 20%;
+  --ohmyui-copy-button-neutral-bg: var(--ohmyui-color-neutral-300);
+}
+
+/* Base */
+.ohmyui-copy-button {
+  --ohmyui-copy-button-bg: transparent;
+  --ohmyui-copy-button-border: transparent;
+  --ohmyui-copy-button-color: var(--ohmyui-copy-button-strong);
+  --ohmyui-copy-button-layer: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375em;
+  box-sizing: border-box;
+  height: var(--ohmyui-copy-button-height);
+  min-width: var(--ohmyui-copy-button-height);
+  margin: 0;
+  padding: 0 var(--ohmyui-copy-button-padding-x);
+  border: var(--ohmyui-copy-button-border-width) solid
+    var(--ohmyui-copy-button-border);
+  border-radius: var(--ohmyui-radius-md);
+  background:
+    linear-gradient(
+      var(--ohmyui-copy-button-layer),
+      var(--ohmyui-copy-button-layer)
+    ),
+    var(--ohmyui-copy-button-bg);
+  color: var(--ohmyui-copy-button-color);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-copy-button-font-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-none);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--ohmyui-transition-duration-fast)
+      var(--ohmyui-transition-easing-ease-in-out),
+    box-shadow var(--ohmyui-transition-duration-fast)
+      var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Icon */
+.ohmyui-copy-button__icon {
+  display: inline-flex;
+}
+.ohmyui-copy-button__icon svg {
+  width: var(--ohmyui-copy-button-icon-size);
+  height: var(--ohmyui-copy-button-icon-size);
+}
+
+/* Status */
+.ohmyui-copy-button__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Icon only */
+.ohmyui-copy-button--icon-only {
+  width: var(--ohmyui-copy-button-height);
+  padding: 0;
+}
+
+/* Appearances */
+.ohmyui-copy-button--outline {
+  --ohmyui-copy-button-border: var(--ohmyui-copy-button-strong);
+}
+.ohmyui-copy-button--filled {
+  --ohmyui-copy-button-bg: linear-gradient(
+    135deg,
+    var(--ohmyui-copy-button-light),
+    var(--ohmyui-copy-button-dark)
+  );
+  --ohmyui-copy-button-color: var(--ohmyui-copy-button-text);
+}
+
+/* Sizes */
+.ohmyui-copy-button--xs {
+  --ohmyui-copy-button-height: var(--ohmyui-control-height-xs);
+  --ohmyui-copy-button-padding-x: var(--ohmyui-spacing-2);
+  --ohmyui-copy-button-font-size: var(--ohmyui-font-size-xs);
+  --ohmyui-copy-button-icon-size: var(--ohmyui-icon-size-sm);
+}
+.ohmyui-copy-button--sm {
+  --ohmyui-copy-button-height: var(--ohmyui-control-height-sm);
+  --ohmyui-copy-button-padding-x: var(--ohmyui-spacing-2-5);
+  --ohmyui-copy-button-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-copy-button-icon-size: var(--ohmyui-icon-size-md);
+}
+.ohmyui-copy-button--md {
+  --ohmyui-copy-button-height: var(--ohmyui-control-height-md);
+  --ohmyui-copy-button-padding-x: var(--ohmyui-spacing-3);
+  --ohmyui-copy-button-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-copy-button-icon-size: var(--ohmyui-icon-size-lg);
+}
+.ohmyui-copy-button--lg {
+  --ohmyui-copy-button-height: var(--ohmyui-control-height-lg);
+  --ohmyui-copy-button-padding-x: var(--ohmyui-spacing-4);
+  --ohmyui-copy-button-font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-copy-button-icon-size: var(--ohmyui-icon-size-xl);
+}
+
+/* Variants */
+.ohmyui-copy-button--primary {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-copy-button-light: var(--ohmyui-color-primary-light);
+  --ohmyui-copy-button-dark: var(--ohmyui-color-primary-dark);
+  --ohmyui-copy-button-text: var(--ohmyui-color-primary-text);
+  --ohmyui-copy-button-focus: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-copy-button--secondary {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-copy-button-light: var(--ohmyui-color-secondary-light);
+  --ohmyui-copy-button-dark: var(--ohmyui-color-secondary-dark);
+  --ohmyui-copy-button-text: var(--ohmyui-color-secondary-text);
+  --ohmyui-copy-button-focus: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-copy-button--tertiary {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-copy-button-light: var(--ohmyui-color-tertiary-light);
+  --ohmyui-copy-button-dark: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-copy-button-text: var(--ohmyui-color-tertiary-text);
+  --ohmyui-copy-button-focus: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-copy-button--success {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-copy-button-light: var(--ohmyui-color-success-light);
+  --ohmyui-copy-button-dark: var(--ohmyui-color-success-dark);
+  --ohmyui-copy-button-text: var(--ohmyui-color-success-text);
+  --ohmyui-copy-button-focus: var(--ohmyui-color-success-focus);
+}
+.ohmyui-copy-button--warning {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-copy-button-light: var(--ohmyui-color-warning-light);
+  --ohmyui-copy-button-dark: var(--ohmyui-color-warning-dark);
+  --ohmyui-copy-button-text: var(--ohmyui-color-warning-text);
+  --ohmyui-copy-button-focus: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-copy-button--error {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-copy-button-light: var(--ohmyui-color-error-light);
+  --ohmyui-copy-button-dark: var(--ohmyui-color-error-dark);
+  --ohmyui-copy-button-text: var(--ohmyui-color-error-text);
+  --ohmyui-copy-button-focus: var(--ohmyui-color-error-focus);
+}
+.ohmyui-copy-button--info {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-copy-button-light: var(--ohmyui-color-info-light);
+  --ohmyui-copy-button-dark: var(--ohmyui-color-info-dark);
+  --ohmyui-copy-button-text: var(--ohmyui-color-info-text);
+  --ohmyui-copy-button-focus: var(--ohmyui-color-info-focus);
+}
+.ohmyui-copy-button--neutral {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-text-muted);
+  --ohmyui-copy-button-light: var(--ohmyui-copy-button-neutral-bg);
+  --ohmyui-copy-button-dark: var(--ohmyui-copy-button-neutral-bg);
+  --ohmyui-copy-button-text: var(--ohmyui-color-text-default);
+  --ohmyui-copy-button-focus: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+.ohmyui-copy-button:hover:not(:disabled) {
+  --ohmyui-copy-button-layer: color-mix(
+    in srgb,
+    var(--ohmyui-copy-button-strong) var(--ohmyui-copy-button-hover-amount),
+    transparent
+  );
+}
+.ohmyui-copy-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--ohmyui-copy-button-focus-ring-width)
+    var(--ohmyui-copy-button-focus);
+}
+/* Keep after the variants: the result wins over the color. */
+.ohmyui-copy-button--copied {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-copy-button-light: var(--ohmyui-color-success-light);
+  --ohmyui-copy-button-dark: var(--ohmyui-color-success-dark);
+  --ohmyui-copy-button-text: var(--ohmyui-color-success-text);
+}
+.ohmyui-copy-button--failed {
+  --ohmyui-copy-button-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-copy-button-light: var(--ohmyui-color-error-light);
+  --ohmyui-copy-button-dark: var(--ohmyui-color-error-dark);
+  --ohmyui-copy-button-text: var(--ohmyui-color-error-text);
+}
+.ohmyui-copy-button:disabled {
+  opacity: var(--ohmyui-copy-button-disabled-opacity);
+  cursor: not-allowed;
+}

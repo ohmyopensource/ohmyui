@@ -1,0 +1,81 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file carousel.html
+  @description Template of CarouselComponent: the button of the rotation,
+  the arrows over the row of the slides, the dots and the live region.
+-->
+
+<section
+  class="ohmyui-carousel"
+  [ngClass]="classes"
+  [attr.aria-roledescription]="messages.roleDescription"
+  [attr.aria-label]="label || messages.label"
+  (pointerenter)="onHover($event, true)"
+  (pointerleave)="onHover($event, false)"
+  (focusin)="onFocusIn($event)"
+>
+  @if (autoplay > 0 && positions > 1) {
+  <button
+    type="button"
+    class="ohmyui-carousel__button ohmyui-carousel__rotation"
+    [attr.aria-label]="playing ? messages.stop : messages.start"
+    (click)="toggleRotation()"
+  >
+    <svg [lucideIcon]="playing ? pauseIcon : playIcon" aria-hidden="true"></svg>
+  </button>
+  } @if (arrows && positions > 1) {
+  <button
+    type="button"
+    class="ohmyui-carousel__button ohmyui-carousel__arrow ohmyui-carousel__arrow--previous"
+    [attr.aria-label]="messages.previous"
+    [disabled]="!canPrevious"
+    (click)="previous()"
+  >
+    <svg [lucideIcon]="previousIcon" aria-hidden="true"></svg>
+  </button>
+  <button
+    type="button"
+    class="ohmyui-carousel__button ohmyui-carousel__arrow ohmyui-carousel__arrow--next"
+    [attr.aria-label]="messages.next"
+    [disabled]="!canNext"
+    (click)="next()"
+  >
+    <svg [lucideIcon]="nextIcon" aria-hidden="true"></svg>
+  </button>
+  }
+  <div
+    #track
+    class="ohmyui-carousel__track"
+    [style.--ohmyui-carousel-per-view]="perView"
+    [attr.tabindex]="positions > 1 ? 0 : null"
+    [attr.role]="positions > 1 ? 'group' : null"
+    [attr.aria-label]="positions > 1 ? messages.slides : null"
+    (keydown)="onKeydown($event)"
+  >
+    <ng-content />
+  </div>
+  @if (indicators && positions > 1) {
+  <div class="ohmyui-carousel__dots">
+    @for (page of pages; track page) {
+    <button
+      type="button"
+      class="ohmyui-carousel__dot"
+      [class.ohmyui-carousel__dot--current]="page === current"
+      [attr.aria-label]="dotLabel(page)"
+      [attr.aria-current]="page === current ? 'true' : null"
+      (click)="goTo(page)"
+    ></button>
+    }
+  </div>
+  }
+  <span class="ohmyui-carousel__status" role="status">{{ announcement }}</span>
+</section>

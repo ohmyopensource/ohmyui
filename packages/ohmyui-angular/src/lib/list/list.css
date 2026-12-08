@@ -1,0 +1,388 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file list.css
+ * @description Styles of ListComponent (`ohmyui-list`): the rows with the
+ * avatar or the icon tile, the title in the heading font, the text, the
+ * meta text and the badge, the lines between them or the rows as cards, the
+ * tinted chosen and current rows with the accent bar, the hover, the focus,
+ * the frame like a card, in eight colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-list-surface: var(--ohmyui-color-neutral-0);
+  --ohmyui-list-border: var(--ohmyui-color-border-default);
+  --ohmyui-list-border-width: 1.5px;
+  --ohmyui-list-line-width: 1px;
+  --ohmyui-list-neutral-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-list-hover-amount: 10%;
+  --ohmyui-list-selected-amount: 24%;
+  --ohmyui-list-accent-width: 3px;
+  --ohmyui-list-focus-ring-width: 3px;
+  --ohmyui-list-disabled-opacity: 0.5;
+  --ohmyui-list-title-lines: 1;
+  --ohmyui-list-description-lines: 2;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-list-surface: var(--ohmyui-color-neutral-100);
+  --ohmyui-list-neutral-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-list-hover-amount: 14%;
+  --ohmyui-list-selected-amount: 28%;
+}
+
+/* Base */
+.ohmyui-list {
+  --ohmyui-list-hover-tint: color-mix(
+    in srgb,
+    var(--ohmyui-list-light) var(--ohmyui-list-hover-amount),
+    transparent
+  );
+  --ohmyui-list-selected-tint: color-mix(
+    in srgb,
+    var(--ohmyui-list-light) var(--ohmyui-list-selected-amount),
+    transparent
+  );
+  --ohmyui-list-line: 0;
+  --ohmyui-list-gap: 0;
+  --ohmyui-list-row-bg: transparent;
+  --ohmyui-list-row-border: 0;
+  --ohmyui-list-row-radius: 0;
+  --ohmyui-list-row-shadow: 0 0 transparent;
+  min-width: 0;
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-list-font-size);
+  line-height: var(--ohmyui-font-line-height-normal);
+  color: var(--ohmyui-color-text-default);
+}
+
+/* List */
+.ohmyui-list__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-list-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ohmyui-list__item + .ohmyui-list__item {
+  border-top: var(--ohmyui-list-line);
+}
+
+/* Row */
+.ohmyui-list__row {
+  --ohmyui-list-row-tint: transparent;
+  --ohmyui-list-row-layer: transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-list-row-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--ohmyui-list-padding-y) var(--ohmyui-list-padding-x);
+  border: var(--ohmyui-list-row-border);
+  border-radius: var(--ohmyui-list-row-radius);
+  /* Hover adds a layer, so it tints chosen and current rows too. */
+  background:
+    linear-gradient(var(--ohmyui-list-row-layer), var(--ohmyui-list-row-layer)),
+    linear-gradient(var(--ohmyui-list-row-tint), var(--ohmyui-list-row-tint)),
+    var(--ohmyui-list-row-bg);
+  box-shadow: var(--ohmyui-list-row-shadow);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+.ohmyui-list__row--selected,
+.ohmyui-list__row--current {
+  --ohmyui-list-row-tint: var(--ohmyui-list-selected-tint);
+}
+.ohmyui-list__row--selected::before,
+.ohmyui-list__row--current::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--ohmyui-list-accent-width);
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+  background: var(--ohmyui-list-strong);
+}
+
+/* Leading */
+.ohmyui-list__avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.ohmyui-list__tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-list-tile-size);
+  height: var(--ohmyui-list-tile-size);
+  border-radius: var(--ohmyui-radius-md);
+  background: linear-gradient(
+    135deg,
+    var(--ohmyui-list-g1),
+    var(--ohmyui-list-g2)
+  );
+  color: var(--ohmyui-list-icon);
+}
+.ohmyui-list__tile svg {
+  width: var(--ohmyui-list-icon-size);
+  height: var(--ohmyui-list-icon-size);
+}
+
+/* Text */
+.ohmyui-list__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125em;
+  min-width: 0;
+}
+.ohmyui-list__title,
+.ohmyui-list__description {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+}
+.ohmyui-list__title {
+  -webkit-line-clamp: var(--ohmyui-list-title-lines);
+  line-clamp: var(--ohmyui-list-title-lines);
+  font-family: var(--ohmyui-font-family-heading);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-list__description {
+  -webkit-line-clamp: var(--ohmyui-list-description-lines);
+  line-clamp: var(--ohmyui-list-description-lines);
+  color: var(--ohmyui-color-text-subtle);
+  font-size: var(--ohmyui-list-description-size);
+}
+.ohmyui-list__hidden,
+.ohmyui-list__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* End */
+.ohmyui-list__end {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ohmyui-spacing-2);
+}
+.ohmyui-list__end:empty {
+  display: none;
+}
+.ohmyui-list__meta {
+  color: var(--ohmyui-color-text-subtle);
+  font-size: var(--ohmyui-list-meta-size);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ohmyui-list__check,
+.ohmyui-list__chevron {
+  display: inline-flex;
+}
+.ohmyui-list__check {
+  color: var(--ohmyui-list-strong);
+}
+.ohmyui-list__chevron {
+  color: var(--ohmyui-color-text-subtle);
+}
+.ohmyui-list__chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+.ohmyui-list__check svg,
+.ohmyui-list__chevron svg {
+  width: var(--ohmyui-list-end-icon-size);
+  height: var(--ohmyui-list-end-icon-size);
+}
+
+/* Loading and empty */
+.ohmyui-list__skeleton {
+  flex: 1;
+  min-width: 0;
+}
+.ohmyui-list__empty {
+  padding: var(--ohmyui-spacing-2);
+}
+
+/* Appearances */
+.ohmyui-list--divided {
+  --ohmyui-list-line: var(--ohmyui-list-line-width) solid
+    var(--ohmyui-list-border);
+}
+.ohmyui-list--cards {
+  --ohmyui-list-gap: var(--ohmyui-list-card-gap);
+  --ohmyui-list-row-bg: var(--ohmyui-list-surface);
+  --ohmyui-list-row-border: var(--ohmyui-list-border-width) solid
+    var(--ohmyui-list-border);
+  --ohmyui-list-row-radius: var(--ohmyui-radius-md);
+  --ohmyui-list-row-shadow: var(--ohmyui-shadow-sm);
+}
+
+/* Frame */
+.ohmyui-list--framed {
+  overflow: hidden;
+  border: var(--ohmyui-list-border-width) solid var(--ohmyui-list-border);
+  border-radius: var(--ohmyui-radius-md);
+  background: var(--ohmyui-list-surface);
+  box-shadow: var(--ohmyui-shadow-sm);
+}
+.ohmyui-list--framed.ohmyui-list--cards {
+  padding: var(--ohmyui-list-card-gap);
+}
+
+/* Sizes */
+.ohmyui-list--sm {
+  --ohmyui-list-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-list-description-size: var(--ohmyui-font-size-sm);
+  --ohmyui-list-meta-size: var(--ohmyui-font-size-xs);
+  --ohmyui-list-padding-y: var(--ohmyui-spacing-2);
+  --ohmyui-list-padding-x: var(--ohmyui-spacing-3);
+  --ohmyui-list-row-gap: var(--ohmyui-spacing-2-5);
+  --ohmyui-list-card-gap: var(--ohmyui-spacing-2);
+  --ohmyui-list-tile-size: var(--ohmyui-control-height-xs);
+  --ohmyui-list-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-list-end-icon-size: var(--ohmyui-icon-size-sm);
+}
+.ohmyui-list--md {
+  --ohmyui-list-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-list-description-size: var(--ohmyui-font-size-sm);
+  --ohmyui-list-meta-size: var(--ohmyui-font-size-sm);
+  --ohmyui-list-padding-y: var(--ohmyui-spacing-3);
+  --ohmyui-list-padding-x: var(--ohmyui-spacing-4);
+  --ohmyui-list-row-gap: var(--ohmyui-spacing-3);
+  --ohmyui-list-card-gap: var(--ohmyui-spacing-3);
+  --ohmyui-list-tile-size: var(--ohmyui-control-height-sm);
+  --ohmyui-list-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-list-end-icon-size: var(--ohmyui-icon-size-md);
+}
+.ohmyui-list--lg {
+  --ohmyui-list-font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-list-description-size: var(--ohmyui-font-size-md);
+  --ohmyui-list-meta-size: var(--ohmyui-font-size-sm);
+  --ohmyui-list-padding-y: var(--ohmyui-spacing-4);
+  --ohmyui-list-padding-x: var(--ohmyui-spacing-5);
+  --ohmyui-list-row-gap: var(--ohmyui-spacing-4);
+  --ohmyui-list-card-gap: var(--ohmyui-spacing-4);
+  --ohmyui-list-tile-size: var(--ohmyui-control-height-md);
+  --ohmyui-list-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-list-end-icon-size: var(--ohmyui-icon-size-lg);
+}
+
+/* Variants */
+.ohmyui-list--primary {
+  --ohmyui-list-light: var(--ohmyui-color-primary-light);
+  --ohmyui-list-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-list-focus: var(--ohmyui-color-primary-focus);
+  --ohmyui-list-g1: var(--ohmyui-color-primary-light);
+  --ohmyui-list-g2: var(--ohmyui-color-primary-dark);
+  --ohmyui-list-icon: var(--ohmyui-color-primary-text);
+}
+.ohmyui-list--secondary {
+  --ohmyui-list-light: var(--ohmyui-color-secondary-light);
+  --ohmyui-list-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-list-focus: var(--ohmyui-color-secondary-focus);
+  --ohmyui-list-g1: var(--ohmyui-color-secondary-light);
+  --ohmyui-list-g2: var(--ohmyui-color-secondary-dark);
+  --ohmyui-list-icon: var(--ohmyui-color-secondary-text);
+}
+.ohmyui-list--tertiary {
+  --ohmyui-list-light: var(--ohmyui-color-tertiary-light);
+  --ohmyui-list-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-list-focus: var(--ohmyui-color-tertiary-focus);
+  --ohmyui-list-g1: var(--ohmyui-color-tertiary-light);
+  --ohmyui-list-g2: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-list-icon: var(--ohmyui-color-tertiary-text);
+}
+.ohmyui-list--success {
+  --ohmyui-list-light: var(--ohmyui-color-success-light);
+  --ohmyui-list-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-list-focus: var(--ohmyui-color-success-focus);
+  --ohmyui-list-g1: var(--ohmyui-color-success-light);
+  --ohmyui-list-g2: var(--ohmyui-color-success-dark);
+  --ohmyui-list-icon: var(--ohmyui-color-success-text);
+}
+.ohmyui-list--warning {
+  --ohmyui-list-light: var(--ohmyui-color-warning-light);
+  --ohmyui-list-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-list-focus: var(--ohmyui-color-warning-focus);
+  --ohmyui-list-g1: var(--ohmyui-color-warning-light);
+  --ohmyui-list-g2: var(--ohmyui-color-warning-dark);
+  --ohmyui-list-icon: var(--ohmyui-color-warning-text);
+}
+.ohmyui-list--error {
+  --ohmyui-list-light: var(--ohmyui-color-error-light);
+  --ohmyui-list-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-list-focus: var(--ohmyui-color-error-focus);
+  --ohmyui-list-g1: var(--ohmyui-color-error-light);
+  --ohmyui-list-g2: var(--ohmyui-color-error-dark);
+  --ohmyui-list-icon: var(--ohmyui-color-error-text);
+}
+.ohmyui-list--info {
+  --ohmyui-list-light: var(--ohmyui-color-info-light);
+  --ohmyui-list-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-list-focus: var(--ohmyui-color-info-focus);
+  --ohmyui-list-g1: var(--ohmyui-color-info-light);
+  --ohmyui-list-g2: var(--ohmyui-color-info-dark);
+  --ohmyui-list-icon: var(--ohmyui-color-info-text);
+}
+.ohmyui-list--neutral {
+  --ohmyui-list-light: var(--ohmyui-color-neutral-300);
+  --ohmyui-list-strong: var(--ohmyui-color-text-default);
+  --ohmyui-list-focus: var(--ohmyui-color-ghost-focus);
+  --ohmyui-list-g1: var(--ohmyui-list-neutral-bg);
+  --ohmyui-list-g2: var(--ohmyui-list-neutral-bg);
+  --ohmyui-list-icon: var(--ohmyui-color-text-muted);
+}
+
+/* States */
+.ohmyui-list__row--interactive {
+  cursor: pointer;
+}
+.ohmyui-list__row--interactive:hover {
+  --ohmyui-list-row-layer: var(--ohmyui-list-hover-tint);
+}
+.ohmyui-list__row:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 var(--ohmyui-list-focus-ring-width) var(--ohmyui-list-focus),
+    var(--ohmyui-list-row-shadow);
+}
+.ohmyui-list__row--disabled {
+  opacity: var(--ohmyui-list-disabled-opacity);
+  cursor: default;
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .ohmyui-list__row--interactive:hover {
+    --ohmyui-list-row-layer: transparent;
+  }
+}

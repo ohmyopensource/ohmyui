@@ -1,0 +1,102 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file breadcrumb.html
+  @description Template of BreadcrumbComponent: the landmark with the ordered
+  list of pages, each a router link, an external link or text, the current
+  page, the button that shows the collapsed pages and the separators.
+-->
+
+<nav class="ohmyui-breadcrumb" [ngClass]="classes" [attr.aria-label]="navLabel">
+  <ol class="ohmyui-breadcrumb__list">
+    @for (entry of entries; track entry.index) {
+    <li class="ohmyui-breadcrumb__item">
+      @if (!entry.item) {
+      <!-- Collapsed pages -->
+      <button
+        type="button"
+        class="ohmyui-breadcrumb__more"
+        [attr.aria-label]="expandLabel"
+        (click)="expand()"
+      >
+        <svg [lucideIcon]="moreIcon"></svg>
+      </button>
+      } @else if (entry.current) {
+      <!-- Current page -->
+      <span
+        class="ohmyui-breadcrumb__page ohmyui-breadcrumb__page--current"
+        aria-current="page"
+        tabindex="-1"
+        [attr.data-index]="entry.index"
+      >
+        <ng-container
+          *ngTemplateOutlet="pageContent; context: { $implicit: entry.item }"
+        />
+      </span>
+      } @else if (entry.item.href && entry.item.external) {
+      <!-- External link -->
+      <a
+        class="ohmyui-breadcrumb__page ohmyui-breadcrumb__page--link"
+        [href]="entry.item.href"
+        [attr.data-index]="entry.index"
+        (click)="onClick(entry, $event)"
+      >
+        <ng-container
+          *ngTemplateOutlet="pageContent; context: { $implicit: entry.item }"
+        />
+      </a>
+      } @else if (entry.item.href) {
+      <!-- Router link -->
+      <a
+        class="ohmyui-breadcrumb__page ohmyui-breadcrumb__page--link"
+        [routerLink]="entry.path"
+        [queryParams]="entry.queryParams"
+        [fragment]="entry.fragment"
+        [attr.data-index]="entry.index"
+        (click)="onClick(entry, $event)"
+      >
+        <ng-container
+          *ngTemplateOutlet="pageContent; context: { $implicit: entry.item }"
+        />
+      </a>
+      } @else {
+      <!-- Page without a link -->
+      <span
+        class="ohmyui-breadcrumb__page"
+        tabindex="-1"
+        [attr.data-index]="entry.index"
+      >
+        <ng-container
+          *ngTemplateOutlet="pageContent; context: { $implicit: entry.item }"
+        />
+      </span>
+      }
+      <span class="ohmyui-breadcrumb__separator" aria-hidden="true">
+        <svg [lucideIcon]="separatorIcon"></svg>
+      </span>
+    </li>
+    }
+  </ol>
+</nav>
+
+<!-- Icon and label of a page -->
+<ng-template #pageContent let-item>
+  @if (item.icon) {
+  <span class="ohmyui-breadcrumb__icon" aria-hidden="true">
+    <svg [lucideIcon]="item.icon"></svg>
+  </span>
+  }
+  <span
+    class="ohmyui-breadcrumb__label"
+    [class.ohmyui-breadcrumb__label--hidden]="item.iconOnly && item.icon"
+    >{{ item.label }}</span
+  >
+</ng-template>

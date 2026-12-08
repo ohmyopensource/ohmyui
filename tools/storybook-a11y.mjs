@@ -16,9 +16,12 @@
  * violation or does not load.
  *
  * Usage: node tools/storybook-a11y.mjs <storybook-dir> [--filter <text>]
+ * [--shard <index>/<count>]
  *
  * - `<storybook-dir>` is the output folder of `build-storybook`.
  * - `--filter` checks only the stories whose id contains the text.
+ * - `--shard` checks one part of the stories, such as `2/4` for the second
+ *   of four, so that parallel jobs share the check.
  *
  * The browser is the Google Chrome installed on the system; the environment
  * variable `CHROME_PATH` sets another executable. Requests to other hosts are
@@ -94,16 +97,23 @@ const NO_MOTION_CSS =
 /* Arguments */
 
 const {
-  values: { filter },
+  values: { filter, shard },
   positionals: [rootArg],
 } = parseArgs({
   allowPositionals: true,
-  options: { filter: { type: 'string', default: '' } },
+  options: {
+    filter: { type: 'string', default: '' },
+    shard: { type: 'string', default: '1/1' },
+  },
 });
 
-if (!rootArg) {
+const [shardIndex, shardCount] = /^\d+\/\d+$/.test(shard)
+  ? shard.split('/').map(Number)
+  : [0, 0];
+
+if (!rootArg || shardIndex < 1 || shardIndex > shardCount) {
   console.error(
-    'Usage: node tools/storybook-a11y.mjs <storybook-dir> [--filter <text>]',
+    'Usage: node tools/storybook-a11y.mjs <storybook-dir> [--filter <text>] [--shard <index>/<count>]',
   );
   process.exit(2);
 }
@@ -229,9 +239,11 @@ async function isolate(context, base) {
 
 const { server, base } = await serve();
 const index = JSON.parse(await readFile(join(root, 'index.json'), 'utf8'));
+// Deal the stories in turn, so that every part has some of each component.
 const ids = Object.values(index.entries)
   .filter((entry) => entry.type === 'story' && entry.id.includes(filter))
-  .map((entry) => entry.id);
+  .map((entry) => entry.id)
+  .filter((_, position) => position % shardCount === shardIndex - 1);
 
 const browser = await chromium.launch({
   ...(process.env.CHROME_PATH
@@ -307,12 +319,13 @@ for (const failure of failures) {
 }
 
 const stories = ids.length;
+const part = shardCount > 1 ? `, part ${shard}` : '';
 if (failures.length) {
   console.error(
-    `\nAccessibility check failed: ${failures.length} of ${total} checks (${stories} stories, ${THEMES.length} themes).`,
+    `\nAccessibility check failed: ${failures.length} of ${total} checks (${stories} stories, ${THEMES.length} themes${part}).`,
   );
   process.exit(1);
 }
 console.log(
-  `\nAccessibility check passed: ${total} checks (${stories} stories, ${THEMES.length} themes).`,
+  `\nAccessibility check passed: ${total} checks (${stories} stories, ${THEMES.length} themes${part}).`,
 );

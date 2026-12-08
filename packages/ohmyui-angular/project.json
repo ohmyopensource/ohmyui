@@ -64,6 +64,16 @@
         "command": "node tools/storybook-a11y.mjs dist/storybook/ohmyui-angular"
       }
     },
+    "package-check": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "build",
+        { "projects": ["ohmyui-tokens"], "target": "build" }
+      ],
+      "options": {
+        "command": "node tools/package-check.mjs"
+      }
+    },
     "test-storybook": {
       "executor": "nx:run-commands",
       "options": {

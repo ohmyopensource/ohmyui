@@ -507,10 +507,10 @@ export class DatePickerComponent
     const anchor = this.field?.nativeElement;
     const view = this.document.defaultView;
     if (!panel || !anchor || !view || !this.isOpen()) return;
-    const box = panel.getBoundingClientRect();
     const placement = placeOverlay(
       anchor.getBoundingClientRect(),
-      { width: box.width, height: box.height },
+      // The layout size, as for every overlay: an animation can transform it.
+      { width: panel.offsetWidth, height: panel.offsetHeight },
       {
         width: this.document.documentElement.clientWidth || view.innerWidth,
         height: view.innerHeight,
@@ -519,6 +519,7 @@ export class DatePickerComponent
       'start',
       OFFSET,
       MARGIN,
+      view.getComputedStyle(panel).direction === 'rtl',
     );
     panel.style.top = `${placement.top}px`;
     panel.style.left = `${placement.left}px`;

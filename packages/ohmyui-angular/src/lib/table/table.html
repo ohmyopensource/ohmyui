@@ -1,0 +1,186 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file table.html
+  @description Template of TableComponent: the caption, the frame that
+  scrolls, the native table with the headers, the checkboxes, the cells, the
+  rows that shimmer while loading and the empty state, and the live region
+  of the sort.
+-->
+
+<div #root class="ohmyui-table" [ngClass]="classes">
+  @if (caption) {
+  <p class="ohmyui-table__caption" [id]="captionId">{{ caption }}</p>
+  }
+  <div
+    #scroll
+    class="ohmyui-table__scroll"
+    [style.max-height]="maxHeight || null"
+    [attr.tabindex]="scrolls ? 0 : null"
+    [attr.role]="scrolls ? 'region' : null"
+    [attr.aria-labelledby]="scrolls && caption ? captionId : null"
+    [attr.aria-label]="scrolls && !caption ? name : null"
+  >
+    <table
+      class="ohmyui-table__table"
+      [attr.role]="stacked ? 'table' : null"
+      [attr.aria-labelledby]="caption ? captionId : null"
+      [attr.aria-label]="caption ? null : ariaLabel || null"
+      [attr.aria-busy]="loading ? 'true' : null"
+    >
+      <thead [attr.role]="stacked ? 'rowgroup' : null">
+        <tr [attr.role]="stacked ? 'row' : null">
+          @if (selectable) {
+          <th
+            scope="col"
+            class="ohmyui-table__select"
+            [attr.role]="stacked ? 'columnheader' : null"
+          >
+            <ohmyui-checkbox
+              size="sm"
+              [variant]="variant"
+              [checked]="allSelected"
+              [indeterminate]="someSelected"
+              [disabled]="loading || viewRows.length === 0"
+              [ariaLabel]="messages.selectAll"
+              (checkedChange)="toggleAll()"
+            />
+          </th>
+          }
+          <!-- Headers -->
+          @for (column of columns; track column.key) {
+          <th
+            scope="col"
+            class="ohmyui-table__header"
+            [ngClass]="headerClasses(column)"
+            [style.width]="column.width || null"
+            [attr.role]="stacked ? 'columnheader' : null"
+            [attr.aria-sort]="ariaSort(column)"
+          >
+            @if (column.sortable) {
+            <button
+              type="button"
+              class="ohmyui-table__sort"
+              [disabled]="loading"
+              (click)="toggleSort(column)"
+            >
+              <span>{{ column.label }}</span>
+              <span class="ohmyui-table__sort-icon" aria-hidden="true">
+                <svg [lucideIcon]="sortIcon(column)"></svg>
+              </span>
+            </button>
+            } @else {
+            <span [class.ohmyui-table__hidden]="column.labelHidden">
+              {{ column.label }}
+            </span>
+            }
+          </th>
+          }
+        </tr>
+      </thead>
+      <tbody [attr.role]="stacked ? 'rowgroup' : null">
+        @if (loading) {
+        <ng-container>
+          @for (index of loadingIndexes; track index) {
+          <tr
+            class="ohmyui-table__row ohmyui-table__row--loading"
+            aria-hidden="true"
+          >
+            @if (selectable) {
+            <td class="ohmyui-table__select">
+              <span class="ohmyui-table__bar ohmyui-table__bar--box"></span>
+            </td>
+            }
+            <!-- Loading cells -->
+            @for (column of columns; track column.key) {
+            <td class="ohmyui-table__cell" [ngClass]="cellClasses(column)">
+              <span class="ohmyui-table__bar"></span>
+            </td>
+            }
+          </tr>
+          }
+        </ng-container>
+        } @else if (viewRows.length === 0) {
+        <tr
+          class="ohmyui-table__row--empty"
+          [attr.role]="stacked ? 'row' : null"
+        >
+          <td
+            class="ohmyui-table__empty"
+            [attr.colspan]="columnCount"
+            [attr.role]="stacked ? 'cell' : null"
+          >
+            <ohmyui-empty-state
+              size="sm"
+              [variant]="variant"
+              [icon]="emptyIcon"
+              [title]="emptyTitle || messages.emptyTitle"
+              [description]="emptyDescription || messages.emptyDescription"
+            >
+              <ng-container ngProjectAs="[ohmyuiEmptyStateActions]">
+                <ng-content select="[ohmyuiTableEmptyActions]" />
+              </ng-container>
+            </ohmyui-empty-state>
+          </td>
+        </tr>
+        } @else {
+        <ng-container>
+          @for (row of viewRows; track trackRow(row, $index); let i = $index) {
+          <tr
+            class="ohmyui-table__row"
+            [class.ohmyui-table__row--striped]="striped && i % 2 === 1"
+            [class.ohmyui-table__row--selected]="selectable && isSelected(row)"
+            [attr.role]="stacked ? 'row' : null"
+          >
+            @if (selectable) {
+            <td
+              class="ohmyui-table__select"
+              [attr.role]="stacked ? 'cell' : null"
+            >
+              <ohmyui-checkbox
+                size="sm"
+                [variant]="variant"
+                [checked]="isSelected(row)"
+                [ariaLabel]="selectLabel(row)"
+                (checkedChange)="toggleRow(row, $event)"
+              />
+            </td>
+            }
+            <!-- Cells -->
+            @for (column of columns; track column.key) {
+            <td
+              class="ohmyui-table__cell"
+              [ngClass]="cellClasses(column)"
+              [attr.role]="stacked ? 'cell' : null"
+            >
+              <span class="ohmyui-table__label" aria-hidden="true">
+                {{ column.label }}
+              </span>
+              <span class="ohmyui-table__value">
+                @if (templateFor(column.key); as template) {
+                <ng-container
+                  *ngTemplateOutlet="template; context: context(row, column, i)"
+                />
+                } @else { {{ text(row, column) }} }
+              </span>
+            </td>
+            }
+          </tr>
+          }
+        </ng-container>
+        }
+      </tbody>
+    </table>
+  </div>
+  <span class="ohmyui-table__status" role="status">
+    {{ loading ? messages.loading : status }}
+  </span>
+</div>

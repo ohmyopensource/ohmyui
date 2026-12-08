@@ -1,0 +1,341 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file speed-dial.css
+ * @description Styles of SpeedDialComponent (`ohmyui-speed-dial`): the menu
+ * of the actions in four directions, the round icons and the labels beside
+ * them or shown on hover and focus, the opening one after the other, the four
+ * corners of the viewport, eight colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  --ohmyui-speed-dial-offset: var(--ohmyui-spacing-6);
+  --ohmyui-speed-dial-gap: var(--ohmyui-spacing-3);
+  --ohmyui-speed-dial-action-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-speed-dial-action-border: var(--ohmyui-color-border-default);
+  --ohmyui-speed-dial-label-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-speed-dial-tint-mix: 35%;
+  --ohmyui-speed-dial-focus-ring-width: 3px;
+  --ohmyui-speed-dial-from-scale: 0.6;
+  --ohmyui-speed-dial-distance: calc(var(--ohmyui-speed-dial-action-size) / 2);
+  --ohmyui-speed-dial-flip: 1;
+  --ohmyui-speed-dial-stagger: 30ms;
+  --ohmyui-speed-dial-duration: var(--ohmyui-transition-duration-normal);
+  --ohmyui-speed-dial-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Placements */
+:host([data-placement='bottom-end']),
+:host([data-placement='bottom-start']),
+:host([data-placement='top-end']),
+:host([data-placement='top-start']) {
+  position: fixed;
+  z-index: var(--ohmyui-z-sticky);
+  --ohmyui-speed-dial-inline-offset: calc(
+    var(--ohmyui-speed-dial-offset) +
+      max(env(safe-area-inset-left), env(safe-area-inset-right))
+  );
+}
+:host([data-placement='bottom-end']),
+:host([data-placement='bottom-start']) {
+  bottom: calc(var(--ohmyui-speed-dial-offset) + env(safe-area-inset-bottom));
+}
+:host([data-placement='top-end']),
+:host([data-placement='top-start']) {
+  top: calc(var(--ohmyui-speed-dial-offset) + env(safe-area-inset-top));
+}
+:host([data-placement='bottom-end']),
+:host([data-placement='top-end']) {
+  inset-inline-end: var(--ohmyui-speed-dial-inline-offset);
+}
+:host([data-placement='bottom-start']),
+:host([data-placement='top-start']) {
+  inset-inline-start: var(--ohmyui-speed-dial-inline-offset);
+}
+
+/* Base */
+.ohmyui-speed-dial {
+  /* Distance from the edge of the button to the axis of the actions. */
+  --ohmyui-speed-dial-inset: calc(
+    (
+        var(--ohmyui-speed-dial-trigger-size) -
+          var(--ohmyui-speed-dial-action-size)
+      ) /
+      2
+  );
+  position: relative;
+  display: inline-flex;
+  font-family: var(--ohmyui-font-family-body);
+}
+
+/* Actions */
+.ohmyui-speed-dial__actions {
+  position: absolute;
+  z-index: var(--ohmyui-z-dropdown);
+  display: flex;
+  gap: var(--ohmyui-speed-dial-gap);
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear var(--ohmyui-speed-dial-duration);
+}
+.ohmyui-speed-dial__action {
+  --ohmyui-speed-dial-label-opacity: 1;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0;
+  scale: var(--ohmyui-speed-dial-from-scale);
+  translate: var(--ohmyui-speed-dial-from);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity var(--ohmyui-speed-dial-duration) var(--ohmyui-speed-dial-easing),
+    scale var(--ohmyui-speed-dial-duration) var(--ohmyui-speed-dial-easing),
+    translate var(--ohmyui-speed-dial-duration) var(--ohmyui-speed-dial-easing);
+}
+
+/* Icon */
+.ohmyui-speed-dial__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ohmyui-speed-dial-action-size);
+  height: var(--ohmyui-speed-dial-action-size);
+  border: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-speed-dial-action-border);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-speed-dial-action-bg);
+  color: var(--ohmyui-speed-dial-strong);
+  box-shadow: var(--ohmyui-shadow-md);
+  transition:
+    background-color var(--ohmyui-speed-dial-duration)
+      var(--ohmyui-speed-dial-easing),
+    box-shadow var(--ohmyui-speed-dial-duration) var(--ohmyui-speed-dial-easing);
+}
+.ohmyui-speed-dial__icon svg {
+  width: var(--ohmyui-speed-dial-icon-size);
+  height: var(--ohmyui-speed-dial-icon-size);
+}
+
+/* Label */
+.ohmyui-speed-dial__label {
+  padding: 0.375em 0.75em;
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-speed-dial-label-bg);
+  color: var(--ohmyui-color-text-default);
+  font-size: var(--ohmyui-speed-dial-label-font-size);
+  font-weight: var(--ohmyui-font-weight-medium);
+  line-height: var(--ohmyui-font-line-height-snug);
+  white-space: nowrap;
+  /* Take the direction of the label from its text, as in a mixed page. */
+  unicode-bidi: plaintext;
+  box-shadow: var(--ohmyui-shadow-sm);
+  opacity: var(--ohmyui-speed-dial-label-opacity);
+  transition: opacity var(--ohmyui-speed-dial-duration)
+    var(--ohmyui-speed-dial-easing);
+}
+
+/* Directions */
+.ohmyui-speed-dial--up .ohmyui-speed-dial__actions {
+  bottom: calc(100% + var(--ohmyui-speed-dial-gap));
+  flex-direction: column-reverse;
+  --ohmyui-speed-dial-from: 0 var(--ohmyui-speed-dial-distance);
+}
+.ohmyui-speed-dial--down .ohmyui-speed-dial__actions {
+  top: calc(100% + var(--ohmyui-speed-dial-gap));
+  flex-direction: column;
+  --ohmyui-speed-dial-from: 0 calc(-1 * var(--ohmyui-speed-dial-distance));
+}
+.ohmyui-speed-dial--start .ohmyui-speed-dial__actions {
+  top: var(--ohmyui-speed-dial-inset);
+  inset-inline-end: calc(100% + var(--ohmyui-speed-dial-gap));
+  flex-direction: row-reverse;
+  --ohmyui-speed-dial-from: calc(
+      var(--ohmyui-speed-dial-flip) * var(--ohmyui-speed-dial-distance)
+    )
+    0;
+}
+.ohmyui-speed-dial--end .ohmyui-speed-dial__actions {
+  top: var(--ohmyui-speed-dial-inset);
+  inset-inline-start: calc(100% + var(--ohmyui-speed-dial-gap));
+  flex-direction: row;
+  --ohmyui-speed-dial-from: calc(
+      -1 * var(--ohmyui-speed-dial-flip) * var(--ohmyui-speed-dial-distance)
+    )
+    0;
+}
+.ohmyui-speed-dial--start .ohmyui-speed-dial__label,
+.ohmyui-speed-dial--end .ohmyui-speed-dial__label {
+  position: absolute;
+  bottom: calc(100% + 0.5em);
+  left: 50%;
+  translate: -50% 0;
+}
+.ohmyui-speed-dial:dir(rtl) {
+  --ohmyui-speed-dial-flip: -1;
+}
+
+/* Label sides */
+.ohmyui-speed-dial--labels-start .ohmyui-speed-dial__actions {
+  inset-inline-end: var(--ohmyui-speed-dial-inset);
+  align-items: flex-end;
+}
+.ohmyui-speed-dial--labels-end .ohmyui-speed-dial__actions {
+  inset-inline-start: var(--ohmyui-speed-dial-inset);
+  align-items: flex-start;
+}
+.ohmyui-speed-dial--labels-end .ohmyui-speed-dial__action {
+  flex-direction: row-reverse;
+}
+
+/* Hover labels */
+.ohmyui-speed-dial--hover-labels .ohmyui-speed-dial__action {
+  --ohmyui-speed-dial-label-opacity: 0;
+}
+.ohmyui-speed-dial--hover-labels .ohmyui-speed-dial__label {
+  pointer-events: none;
+}
+
+/* Sizes */
+.ohmyui-speed-dial--sm {
+  --ohmyui-speed-dial-trigger-size: var(--ohmyui-spacing-10);
+  --ohmyui-speed-dial-action-size: var(--ohmyui-spacing-8);
+  --ohmyui-speed-dial-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-speed-dial-label-font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-speed-dial--md {
+  --ohmyui-speed-dial-trigger-size: var(--ohmyui-spacing-14);
+  --ohmyui-speed-dial-action-size: var(--ohmyui-spacing-10);
+  --ohmyui-speed-dial-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-speed-dial-label-font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-speed-dial--lg {
+  --ohmyui-speed-dial-trigger-size: var(--ohmyui-spacing-16);
+  --ohmyui-speed-dial-action-size: var(--ohmyui-spacing-12);
+  --ohmyui-speed-dial-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-speed-dial-label-font-size: var(--ohmyui-font-size-md);
+}
+
+/* Variants */
+.ohmyui-speed-dial--primary {
+  --ohmyui-speed-dial-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-speed-dial-tint: var(--ohmyui-color-primary-light);
+  --ohmyui-speed-dial-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-speed-dial--secondary {
+  --ohmyui-speed-dial-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-speed-dial-tint: var(--ohmyui-color-secondary-light);
+  --ohmyui-speed-dial-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-speed-dial--tertiary {
+  --ohmyui-speed-dial-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-speed-dial-tint: var(--ohmyui-color-tertiary-light);
+  --ohmyui-speed-dial-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-speed-dial--success {
+  --ohmyui-speed-dial-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-speed-dial-tint: var(--ohmyui-color-success-light);
+  --ohmyui-speed-dial-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-speed-dial--warning {
+  --ohmyui-speed-dial-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-speed-dial-tint: var(--ohmyui-color-warning-light);
+  --ohmyui-speed-dial-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-speed-dial--error {
+  --ohmyui-speed-dial-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-speed-dial-tint: var(--ohmyui-color-error-light);
+  --ohmyui-speed-dial-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-speed-dial--info {
+  --ohmyui-speed-dial-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-speed-dial-tint: var(--ohmyui-color-info-light);
+  --ohmyui-speed-dial-focus-color: var(--ohmyui-color-info-focus);
+}
+.ohmyui-speed-dial--neutral {
+  --ohmyui-speed-dial-strong: var(--ohmyui-color-text-default);
+  --ohmyui-speed-dial-tint: var(--ohmyui-color-neutral-300);
+  --ohmyui-speed-dial-focus-color: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+.ohmyui-speed-dial__action:hover .ohmyui-speed-dial__icon {
+  background: color-mix(
+    in srgb,
+    var(--ohmyui-speed-dial-tint) var(--ohmyui-speed-dial-tint-mix),
+    var(--ohmyui-speed-dial-action-bg)
+  );
+}
+/* Keep the root class: it outweighs the hover labels rule once encapsulated. */
+.ohmyui-speed-dial .ohmyui-speed-dial__action:hover,
+.ohmyui-speed-dial .ohmyui-speed-dial__action:focus-visible {
+  --ohmyui-speed-dial-label-opacity: 1;
+}
+.ohmyui-speed-dial__action:focus-visible {
+  outline: none;
+}
+.ohmyui-speed-dial__action:focus-visible .ohmyui-speed-dial__icon {
+  box-shadow:
+    0 0 0 var(--ohmyui-speed-dial-focus-ring-width)
+      var(--ohmyui-speed-dial-focus-color),
+    var(--ohmyui-shadow-md);
+}
+.ohmyui-speed-dial__action[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+.ohmyui-speed-dial__action[aria-disabled='true'] .ohmyui-speed-dial__label {
+  color: var(--ohmyui-color-text-subtle);
+}
+.ohmyui-speed-dial__action[aria-disabled='true'] .ohmyui-speed-dial__icon {
+  opacity: 0.5;
+  box-shadow: none;
+}
+.ohmyui-speed-dial--expanded .ohmyui-speed-dial__actions {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.ohmyui-speed-dial--expanded .ohmyui-speed-dial__action {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition-delay: calc(
+    var(--ohmyui-speed-dial-index) * var(--ohmyui-speed-dial-stagger)
+  );
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .ohmyui-speed-dial__action:hover .ohmyui-speed-dial__icon {
+    background: var(--ohmyui-speed-dial-action-bg);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-speed-dial-from-scale: 1;
+    --ohmyui-speed-dial-distance: 0px;
+    --ohmyui-speed-dial-stagger: 0ms;
+  }
+}

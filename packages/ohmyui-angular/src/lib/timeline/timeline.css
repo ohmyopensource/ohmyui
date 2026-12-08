@@ -1,0 +1,372 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file timeline.css
+ * @description Styles of TimelineComponent (`ohmyui-timeline`): the events
+ * along a line in a column, on both sides of it or in a row, the dots and the
+ * icon markers of done, current and upcoming events, the colored line after
+ * the done ones, the dates and the texts, in eight colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-timeline-line: var(--ohmyui-color-border-default);
+  --ohmyui-timeline-upcoming-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-timeline-upcoming-ring: var(--ohmyui-color-border-control);
+  --ohmyui-timeline-line-width: var(--ohmyui-border-width-sm);
+  --ohmyui-timeline-ring-width: var(--ohmyui-border-width-sm);
+  --ohmyui-timeline-gap: 0.875em;
+  --ohmyui-timeline-item-gap: 1.5em;
+  --ohmyui-timeline-item-min-width: 11em;
+  --ohmyui-timeline-title-line-height: var(--ohmyui-font-line-height-snug);
+  --ohmyui-timeline-halo-mix: 45%;
+  --ohmyui-timeline-focus-ring-width: 3px;
+  --ohmyui-timeline-pulse-duration: 2s;
+}
+
+/* Base */
+.ohmyui-timeline {
+  /* Center the first line of the title on the marker. */
+  --ohmyui-timeline-text-offset: calc(
+    (
+        var(--ohmyui-timeline-marker-size) -
+          var(--ohmyui-timeline-title-line-height) * 1em
+      ) /
+      2
+  );
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-timeline-font-size);
+  line-height: var(--ohmyui-font-line-height-normal);
+  color: var(--ohmyui-color-text-default);
+}
+
+/* Item */
+.ohmyui-timeline__item {
+  /* Set on each event, so that the color of an event changes its marker. */
+  --ohmyui-timeline-fill: linear-gradient(
+    135deg,
+    var(--ohmyui-timeline-light),
+    var(--ohmyui-timeline-dark)
+  );
+  --ohmyui-timeline-on-fill: var(--ohmyui-timeline-tint-text);
+  --ohmyui-timeline-ring: transparent;
+  --ohmyui-timeline-line-color: var(--ohmyui-timeline-line);
+  --ohmyui-timeline-halo: 0 0 0 0 transparent;
+  --ohmyui-timeline-columns: var(--ohmyui-timeline-marker-size) minmax(0, 1fr);
+  --ohmyui-timeline-areas: 'rail body';
+  --ohmyui-timeline-body-align: start;
+  --ohmyui-timeline-opposite-align: start;
+  display: grid;
+  grid-template-columns: var(--ohmyui-timeline-columns);
+  grid-template-areas: var(--ohmyui-timeline-areas);
+  column-gap: var(--ohmyui-timeline-gap);
+}
+
+/* Rail */
+.ohmyui-timeline__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  grid-area: rail;
+}
+.ohmyui-timeline__line {
+  flex: 1 1 auto;
+  width: var(--ohmyui-timeline-line-width);
+  min-height: var(--ohmyui-timeline-item-gap);
+  margin-block: 0.25em;
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-timeline-line-color);
+}
+.ohmyui-timeline__item:last-child .ohmyui-timeline__line {
+  visibility: hidden;
+}
+
+/* Marker */
+.ohmyui-timeline__marker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ohmyui-timeline-marker-size);
+  height: var(--ohmyui-timeline-marker-size);
+  border-radius: var(--ohmyui-radius-full);
+}
+.ohmyui-timeline__marker--icon,
+.ohmyui-timeline__dot {
+  border: var(--ohmyui-timeline-ring-width) solid var(--ohmyui-timeline-ring);
+  background: var(--ohmyui-timeline-fill);
+  color: var(--ohmyui-timeline-on-fill);
+  box-shadow: var(--ohmyui-timeline-halo);
+}
+.ohmyui-timeline__marker--icon svg {
+  width: var(--ohmyui-timeline-icon-size);
+  height: var(--ohmyui-timeline-icon-size);
+}
+.ohmyui-timeline__dot {
+  box-sizing: border-box;
+  width: var(--ohmyui-timeline-dot-size);
+  height: var(--ohmyui-timeline-dot-size);
+  border-radius: var(--ohmyui-radius-full);
+}
+
+/* Body */
+.ohmyui-timeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  grid-area: body;
+  min-width: 0;
+  padding-top: var(--ohmyui-timeline-text-offset);
+  padding-bottom: var(--ohmyui-timeline-item-gap);
+  text-align: var(--ohmyui-timeline-body-align);
+}
+.ohmyui-timeline__item:last-child .ohmyui-timeline__body {
+  padding-bottom: 0;
+}
+.ohmyui-timeline__title {
+  margin: 0;
+  font-family: var(--ohmyui-font-family-heading);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-timeline-title-line-height);
+  /* Take the direction of the title from its text, as in a mixed page. */
+  unicode-bidi: plaintext;
+}
+.ohmyui-timeline__date {
+  color: var(--ohmyui-color-text-subtle);
+  font-size: var(--ohmyui-timeline-note-font-size);
+}
+.ohmyui-timeline__description {
+  margin: 0;
+  color: var(--ohmyui-color-text-muted);
+  line-height: var(--ohmyui-font-line-height-relaxed);
+}
+.ohmyui-timeline__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Opposite */
+.ohmyui-timeline__opposite {
+  grid-area: opposite;
+  min-width: 0;
+  padding-top: var(--ohmyui-timeline-text-offset);
+  text-align: var(--ohmyui-timeline-opposite-align);
+}
+
+/* Alignments */
+.ohmyui-timeline--alternate .ohmyui-timeline__item {
+  --ohmyui-timeline-columns: minmax(0, 1fr) var(--ohmyui-timeline-marker-size)
+    minmax(0, 1fr);
+  --ohmyui-timeline-areas: 'opposite rail body';
+  --ohmyui-timeline-opposite-align: end;
+}
+.ohmyui-timeline--alternate .ohmyui-timeline__item:nth-child(even) {
+  --ohmyui-timeline-areas: 'body rail opposite';
+  --ohmyui-timeline-body-align: end;
+  --ohmyui-timeline-opposite-align: start;
+}
+/* Keep after the alternate rules: a narrow timeline keeps one side. */
+.ohmyui-timeline--alternate.ohmyui-timeline--narrow .ohmyui-timeline__item {
+  --ohmyui-timeline-columns: var(--ohmyui-timeline-marker-size) minmax(0, 1fr);
+  --ohmyui-timeline-areas: 'rail opposite' 'rail body';
+  --ohmyui-timeline-body-align: start;
+  --ohmyui-timeline-opposite-align: start;
+}
+.ohmyui-timeline--narrow .ohmyui-timeline__body {
+  padding-top: 0.25em;
+}
+
+/* Orientations */
+.ohmyui-timeline--horizontal {
+  flex-direction: row;
+  overflow-x: auto;
+  border-radius: var(--ohmyui-radius-md);
+}
+.ohmyui-timeline--horizontal .ohmyui-timeline__item {
+  display: flex;
+  flex: 1 0 var(--ohmyui-timeline-item-min-width);
+  flex-direction: column;
+}
+.ohmyui-timeline--horizontal .ohmyui-timeline__rail {
+  flex-direction: row;
+}
+.ohmyui-timeline--horizontal .ohmyui-timeline__line {
+  width: auto;
+  height: var(--ohmyui-timeline-line-width);
+  min-width: var(--ohmyui-timeline-item-gap);
+  min-height: 0;
+  margin-block: 0;
+  margin-inline: 0.25em;
+}
+.ohmyui-timeline--horizontal .ohmyui-timeline__body {
+  padding-top: 0.75em;
+  padding-bottom: 0.25em;
+  padding-inline-end: var(--ohmyui-timeline-item-gap);
+}
+
+/* Sizes */
+.ohmyui-timeline--sm {
+  --ohmyui-timeline-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-timeline-note-font-size: var(--ohmyui-font-size-xs);
+  --ohmyui-timeline-marker-size: var(--ohmyui-spacing-6);
+  --ohmyui-timeline-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-timeline-dot-size: var(--ohmyui-spacing-2-5);
+}
+.ohmyui-timeline--md {
+  --ohmyui-timeline-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-timeline-note-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-timeline-marker-size: var(--ohmyui-spacing-8);
+  --ohmyui-timeline-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-timeline-dot-size: var(--ohmyui-spacing-3);
+}
+.ohmyui-timeline--lg {
+  --ohmyui-timeline-font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-timeline-note-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-timeline-marker-size: var(--ohmyui-spacing-10);
+  --ohmyui-timeline-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-timeline-dot-size: var(--ohmyui-spacing-3-5);
+}
+
+/* Variants */
+.ohmyui-timeline--primary,
+.ohmyui-timeline__item--primary {
+  --ohmyui-timeline-light: var(--ohmyui-color-primary-light);
+  --ohmyui-timeline-dark: var(--ohmyui-color-primary-dark);
+  --ohmyui-timeline-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-timeline-on-strong: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-timeline-tint-text: var(--ohmyui-color-primary-text);
+  --ohmyui-timeline-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-timeline--secondary,
+.ohmyui-timeline__item--secondary {
+  --ohmyui-timeline-light: var(--ohmyui-color-secondary-light);
+  --ohmyui-timeline-dark: var(--ohmyui-color-secondary-dark);
+  --ohmyui-timeline-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-timeline-on-strong: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-timeline-tint-text: var(--ohmyui-color-secondary-text);
+  --ohmyui-timeline-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-timeline--tertiary,
+.ohmyui-timeline__item--tertiary {
+  --ohmyui-timeline-light: var(--ohmyui-color-tertiary-light);
+  --ohmyui-timeline-dark: var(--ohmyui-color-tertiary-dark);
+  --ohmyui-timeline-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-timeline-on-strong: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-timeline-tint-text: var(--ohmyui-color-tertiary-text);
+  --ohmyui-timeline-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-timeline--success,
+.ohmyui-timeline__item--success {
+  --ohmyui-timeline-light: var(--ohmyui-color-success-light);
+  --ohmyui-timeline-dark: var(--ohmyui-color-success-dark);
+  --ohmyui-timeline-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-timeline-on-strong: var(--ohmyui-color-success-on-strong);
+  --ohmyui-timeline-tint-text: var(--ohmyui-color-success-text);
+  --ohmyui-timeline-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-timeline--warning,
+.ohmyui-timeline__item--warning {
+  --ohmyui-timeline-light: var(--ohmyui-color-warning-light);
+  --ohmyui-timeline-dark: var(--ohmyui-color-warning-dark);
+  --ohmyui-timeline-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-timeline-on-strong: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-timeline-tint-text: var(--ohmyui-color-warning-text);
+  --ohmyui-timeline-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-timeline--error,
+.ohmyui-timeline__item--error {
+  --ohmyui-timeline-light: var(--ohmyui-color-error-light);
+  --ohmyui-timeline-dark: var(--ohmyui-color-error-dark);
+  --ohmyui-timeline-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-timeline-on-strong: var(--ohmyui-color-error-on-strong);
+  --ohmyui-timeline-tint-text: var(--ohmyui-color-error-text);
+  --ohmyui-timeline-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-timeline--info,
+.ohmyui-timeline__item--info {
+  --ohmyui-timeline-light: var(--ohmyui-color-info-light);
+  --ohmyui-timeline-dark: var(--ohmyui-color-info-dark);
+  --ohmyui-timeline-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-timeline-on-strong: var(--ohmyui-color-info-on-strong);
+  --ohmyui-timeline-tint-text: var(--ohmyui-color-info-text);
+  --ohmyui-timeline-focus-color: var(--ohmyui-color-info-focus);
+}
+.ohmyui-timeline--neutral,
+.ohmyui-timeline__item--neutral {
+  --ohmyui-timeline-light: var(--ohmyui-color-neutral-300);
+  --ohmyui-timeline-dark: var(--ohmyui-color-neutral-300);
+  --ohmyui-timeline-strong: var(--ohmyui-color-text-default);
+  --ohmyui-timeline-on-strong: var(--ohmyui-color-surface-default);
+  --ohmyui-timeline-tint-text: var(--ohmyui-color-text-default);
+  --ohmyui-timeline-focus-color: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+.ohmyui-timeline:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--ohmyui-timeline-focus-ring-width)
+    var(--ohmyui-timeline-focus-color);
+}
+.ohmyui-timeline__item--done {
+  --ohmyui-timeline-fill: var(--ohmyui-timeline-strong);
+  --ohmyui-timeline-on-fill: var(--ohmyui-timeline-on-strong);
+  --ohmyui-timeline-line-color: var(--ohmyui-timeline-strong);
+}
+.ohmyui-timeline__item--current {
+  --ohmyui-timeline-halo: 0 0 0 0.25em
+    color-mix(
+      in srgb,
+      var(--ohmyui-timeline-light) var(--ohmyui-timeline-halo-mix),
+      transparent
+    );
+}
+.ohmyui-timeline__item--current .ohmyui-timeline__dot,
+.ohmyui-timeline__item--current .ohmyui-timeline__marker--icon {
+  animation: ohmyui-timeline-pulse var(--ohmyui-timeline-pulse-duration)
+    var(--ohmyui-transition-easing-ease-in-out) infinite;
+}
+.ohmyui-timeline__item--upcoming {
+  --ohmyui-timeline-fill: var(--ohmyui-timeline-upcoming-bg);
+  --ohmyui-timeline-on-fill: var(--ohmyui-color-text-subtle);
+  --ohmyui-timeline-ring: var(--ohmyui-timeline-upcoming-ring);
+}
+.ohmyui-timeline__item--upcoming .ohmyui-timeline__title {
+  color: var(--ohmyui-color-text-muted);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ohmyui-timeline__item--current .ohmyui-timeline__dot,
+  .ohmyui-timeline__item--current .ohmyui-timeline__marker--icon {
+    animation: none;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-timeline-pulse {
+  50% {
+    box-shadow: 0 0 0 0.45em transparent;
+  }
+}

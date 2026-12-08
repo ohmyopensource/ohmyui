@@ -11,6 +11,374 @@ number.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
+Fourth development release. No package is published to a registry yet. The
+Angular library adds thirty components: navigation (Breadcrumb, DropdownMenu,
+ContextMenu, Stepper, FloatingActionButton, SpeedDial, CommandPalette), data
+display (EmptyState, Timeline, QRCode, Table, DataTable, DescriptionList,
+List, VirtualList, CopyButton, CodeBlock, TreeView, Carousel, Lightbox), chat
+(RelativeTime, TypingIndicator, Reactions, ChatMessage, ChatThread,
+ChatComposer, ConversationItem) and form fields (TimePicker, DateTimePicker,
+ColorPicker). The packages are ready for npm: the Angular library requires the
+token package of the same version, which exports one stylesheet with the
+tokens, the dark theme and the fonts.
+
+### Added
+
+- Breadcrumb (`ohmyui-breadcrumb`): the path of pages that leads to the
+  current one, in a navigation landmark with an ordered list. A page is a
+  router link, with an optional query string and fragment, an external link
+  or text, with an optional icon or only an icon, whose label stays for
+  screen readers; the last page is the current one (`aria-current="page"`).
+  Four separators (chevron, slash, dot, arrow), which point the other way in
+  right-to-left pages; with `maxItems` the middle of a long path collapses
+  into a button that shows it again. Three appearances (plain, soft with a
+  tinted bar and an accent bar, pill with the current page in the gradient of
+  the color), eight colors and four sizes; `clicked` emits the clicked page.
+- DropdownMenu (`ohmyui-dropdown-menu`) and its trigger directive
+  (`[ohmyuiMenuTrigger]`): a menu of actions that opens from a button, in the
+  top layer of the page on the chosen side and alignment, moving to the other
+  side when there is no room. Items with an icon and a shortcut, router or
+  external links, checkbox and radio items whose state the menu keeps,
+  groups with labels and separators, destructive and disabled items, and
+  submenus that open beside their item, with the keyboard or after a pause
+  under the pointer. It follows the WAI-ARIA menu button pattern: arrow keys,
+  Home, End and typed letters move through the items, Escape gives the focus
+  back to the button. Eight colors and four sizes; `selected` emits the
+  chosen item and its new state.
+- ContextMenu: the `[ohmyuiContextMenu]` directive opens a DropdownMenu as
+  the context menu of an area, at the pointer with a right click, below the
+  focused element with Shift+F10 or the Menu key, and at the finger with a
+  long press on touch screens. A right click with Shift keeps the menu of the
+  browser; Escape gives the focus back to the element that had it. Near the
+  edges of the viewport the menu opens to the left of the pointer or above
+  it. `[ohmyuiContextMenuData]` and `[ohmyuiMenuTriggerData]` give the menu a
+  value, such as the row of a list, that `selected` returns in `context`;
+  `openAt()` opens a DropdownMenu at a point of the viewport.
+- Stepper (`ohmyui-stepper`) and its steps (`ohmyui-step`): a process split
+  into steps, such as a wizard. The steps are an ordered list, each with a
+  circle that shows its number or an icon, a check when it is completed and
+  a cross when it has an error, its label, an optional description, the
+  "Optional" text and an error message. The active step is marked as the
+  current one (`aria-current="step"`); the others open from their header.
+  The content of the active step shows below the list, or under the step in
+  a vertical stepper, and ends with the buttons to go back, forward and
+  finish; after a move made by the user, the focus goes to the new content.
+  The content of a step stays, with the values of its forms, when the user
+  moves to another one. A linear stepper opens a step only when the steps
+  before it are completed, and emits `blocked` with the step that stops it.
+  Labels beside or below the circles; a horizontal stepper without room for
+  its labels shows only the circles, with the active step under them. Eight
+  colors and four sizes; `previous()`, `next()`, `goTo()`, `finish()` and
+  `reset()` serve buttons placed by the page.
+- FloatingActionButton (`ohmyui-fab`): the main action of a page, as a
+  round button with an icon or, with `extended`, a pill with the icon and the
+  label, in the gradient of its color with a colored shadow, lifting on
+  hover. The label is always the accessible name, hidden on screen when the
+  button is round. In the flow of the page or, with `placement`, fixed to a
+  corner of the viewport, away from the safe areas of the screen;
+  `ariaExpanded`, `ariaControls` and `ariaHaspopup` describe a menu or a
+  dialog that it opens. Eight colors and three sizes.
+- SpeedDial (`ohmyui-speed-dial`): a floating action button that opens a
+  few related actions, each with a round icon and a label, up, down or
+  toward the start or the end of the line, one after the other. It follows
+  the WAI-ARIA menu button pattern: Enter, Space or the arrow key that points
+  away from the button open it on the first action, the arrow keys move
+  along the actions and skip the disabled ones, Escape gives the focus back
+  to the button; a click outside, Tab and the chosen action close it. The
+  labels show beside the actions, toward the middle of the viewport, or on
+  hover and focus. `[(expanded)]` and `selected`; eight colors and three
+  sizes, in the flow of the page or fixed to a corner.
+- EmptyState (`ohmyui-empty-state`): the message shown in place of an empty
+  list, a table without rows or a search without results, with an icon in a
+  colored tile, a title as a heading of `headingLevel`, a description,
+  projected content and actions (`ohmyuiEmptyStateActions`), plain or inside
+  a dashed border. Eight colors and three sizes.
+- Timeline (`ohmyui-timeline`): events in order along a line, as an ordered
+  list, each with a dot or an icon, a title, a date in a `time` element
+  written in the language of the page, and a text or the content of
+  `itemTemplate`. Events with a `status` show a process: done events fill
+  their marker and the line after them, the event in progress is the current
+  one (`aria-current="step"`) and pulses, the upcoming ones are outlined,
+  and screen readers read the state. Vertical, with the events after the
+  line or on both sides of it in turn (one side when narrow), or horizontal,
+  scrolling with the keyboard when the events do not fit. Eight colors, also
+  for a single event, and three sizes.
+- QRCode (`ohmyui-qr-code`): a QR code generated by the component in SVG,
+  without dependencies or network requests: the text as UTF-8 bytes,
+  versions 1 to 40, error correction `L`, `M`, `Q` or `H`. The modules are
+  dark on a light square in both themes; square, rounded or dotted modules,
+  square, rounded or round finder patterns, and the dark tone of the color
+  on the finder patterns or on the whole code (`colored`). A logo in the
+  center (`logo`, `logoSize`) raises the error correction to `H` and the
+  version until the logo fits. A frame like a card, a caption, and buttons
+  to download the code as a PNG or an SVG and to copy it as an image
+  (`downloadable`, `copyable`, `toSvg()`, `toBlob()`). Eight colors and
+  three sizes.
+- Table (`ohmyui-table`): a native table in a frame like a card. Sortable
+  headers (`aria-sort`, `sortChange`, or `manualSort` to sort the rows
+  elsewhere), rows selected with checkboxes (`selectable`, `selection`),
+  cell templates (`ohmyuiTableCell`), rows that shimmer while `loading`, an
+  empty state with projected actions (`ohmyuiTableEmptyActions`), stripes,
+  headers that stay on top while the rows scroll (`maxHeight`) and rows as
+  cards below `stackBelow` pixels of width. Eight colors and three
+  densities.
+- Pagination: `ariaLabel`, the name of the navigation, so that more
+  paginations in a page have different names.
+- DataTable (`ohmyui-data-table`): a table with a search over the columns,
+  select and chip filters on the properties of the rows, and pages. It
+  filters, sorts and splits the rows itself, emits each change
+  (`filterChange`, `sortChange`, `pageChange`, `selectionChange`), says how
+  many rows are left and shows "No results" when the filters leave none.
+- DescriptionList (`ohmyui-description-list`) and its value template
+  (`ohmyuiDescriptionValue`): pairs of a term and its value in a native
+  description list, with the value beside its term, under it, or under it in
+  up to six columns, where a pair can take more than one column. Beside
+  their term, values go under it in a narrow space; a grid loses columns as
+  its width shrinks. A value can be several values, the text of the pair or
+  a template; a pair without a value shows a dash, read as "Not provided".
+  Optional icon tiles, a title with a subtitle and actions, lines or stripes
+  between the pairs, a frame like a card, eight colors and three sizes.
+- List (`ohmyui-list`): rows with an avatar with its presence or an icon
+  tile, a title, a text, a short text at the end and a badge, or a template.
+  Rows are router or external links, buttons that emit `clicked`, or options
+  of a listbox to choose one or more rows with the keyboard, as in the
+  WAI-ARIA pattern; `current` marks the row of the page. Rows that shimmer
+  while loading, an empty state with actions, lines between the rows or rows
+  as cards, a frame like a card, eight colors and three sizes.
+- VirtualList (`ohmyui-virtual-list`) and its row template
+  (`ohmyuiVirtualItem`): a long list that draws only the rows in view, each
+  measured as it is drawn, so rows can have different heights. The rows in
+  view stay in place when rows above change height or are added, as older
+  messages in a chat; with `stickToEnd` the list starts at the end and stays
+  there as rows come. `startReached` and `endReached` say when to load more
+  rows, `rangeChange` gives the rows in view, and `scrollToIndex()` and
+  `scrollToEnd()` scroll to a row. Screen readers know the position of each
+  row and the size of the list; the row with the focus stays drawn.
+- CopyButton (`ohmyui-copy-button`): a button that copies a text to the
+  clipboard and shows a check, and "Copied" when its text is visible, for a
+  moment; a live region says that the text was copied, or that the copy
+  failed. An icon button named "Copy" by default, or with its text; ghost,
+  outline and filled looks, eight colors and four sizes. `copied` and
+  `failed` say how it went; `copy()` copies from code.
+- CodeBlock (`ohmyui-code-block`): a block of code with colors for
+  TypeScript, JavaScript, JSON, HTML, CSS, Bash, Python, Java, Dart, SQL and
+  YAML, with no dependencies. A header with the file name or the language
+  and a CopyButton that copies the code without its last line break.
+  Optional line numbers, not copied nor read by screen readers, highlighted
+  lines, wrapping and a maximum height; when the code scrolls the block can
+  be reached with Tab and is a named region.
+- TreeView (`ohmyui-tree-view`): a tree of nodes with icons, an icon for
+  open folders and a short text, guides between the levels and the
+  keyboard of the WAI-ARIA tree pattern: arrows, Home, End, `*` and the
+  first letters. Nodes open with their arrow, a click or the keys
+  (`expanded`, `expandedChange`); one node can be chosen, or more with
+  checkboxes that check the children and show a mixed state on their
+  parents (`selected`, `selectedChange`). A click and Enter emit
+  `activated`; a node with `hasChildren` emits `loadChildren` when opened
+  and shows a spinner until its children arrive. Disabled nodes, an empty
+  text, eight colors and three sizes.
+- Carousel (`ohmyui-carousel`) and its slides (`ohmyui-carousel-slide`):
+  slides in a row that scrolls and snaps, so it can be swiped, with arrows
+  over the slides or under them, dots and the arrow keys on the row. One or
+  more slides in view (`perView`), a peek of the next one, a start position
+  (`index`, `indexChange`) and looping. With `autoplay` the slides change
+  by themselves; the rotation pauses under the mouse, stops when the focus
+  enters the carousel or with less motion, and a button starts and stops
+  it. Named carousel and slides ("2 of 5") as in the WAI-ARIA carousel
+  pattern, a live region after each move and eight colors.
+- Lightbox (`ohmyui-lightbox`): images over the whole page in a native
+  modal dialog, opened with `open(index)` or `visible`, that keeps the
+  focus, closes with Escape, its button or a click beside the image, and
+  gives the focus back. Arrows, Left and Right, swipes and thumbnails
+  change image, with captions, looping and the next images loaded ahead.
+  Zoom with buttons, `+` and `-`, a double click or tap, Ctrl and the wheel
+  or two fingers, then drag the image. A spinner while an image loads, a
+  message when it is missing, and a live region that says each image.
+- RelativeTime (`ohmyui-relative-time`): the time passed since an instant,
+  or left until it, written by `Intl.RelativeTimeFormat` in the language of
+  the page ("now", "5 minutes ago", "in 2 days") in three lengths. It
+  updates itself with one clock shared by the page, which ticks only while
+  a time is shown; after a number of days (`threshold`, 30 by default) it
+  writes the date instead. A `time` element with the instant in ISO 8601
+  and the full date and time as its title.
+- TypingIndicator (`ohmyui-typing-indicator`): three dots that rise in turn
+  while someone writes, in a bubble shaped like an incoming message or
+  alone, with a text that names who is writing ("Luca and Anna are
+  typing", "3 people are typing"). A live region that stays in the page
+  when nobody writes, so screen readers say the text each time someone
+  starts; the text can be visible or only read. With less motion the dots
+  fade without moving. Eight colors and three sizes.
+- Reactions (`ohmyui-reactions`): the emoji reactions to a message or a
+  post, each a toggle button with its count, written short when large,
+  and a tooltip that says who reacted; the reactions of the current user
+  are tinted with the color. The last button opens a popover with the emoji
+  of `options`. A toolbar with one Tab stop, moved by the arrows, Home and
+  End, that keeps the focus when a reaction goes away. The component does
+  not change the reactions: `toggled` says which emoji the user added or
+  removed. Read-only reactions, eight colors and three sizes.
+- ChatMessage (`ohmyui-chat-message`): a message of a conversation in a
+  bubble, incoming on the start side with the avatar and the name of the
+  author, or outgoing on the end side in the gradient of the color.
+  Messages of the same author in a row share the name and the avatar and
+  their bubbles join. The bubble holds a quoted reply, which can emit
+  `replyClicked`, previews of the images and the other files with their
+  icon and size, as links or buttons (`attachmentClicked`), the text with
+  its line breaks and any projected content, and the time with "edited"
+  and the state of delivery (sending, sent, delivered, read), read by
+  screen readers as words. A failed message says so with a button that
+  emits `retried`; a deleted one keeps only a note. Reactions go under the
+  bubble and actions beside it, shown on hover and focus. Highlighted
+  messages, eight colors and three sizes.
+- ChatThread (`ohmyui-chat-thread`): the messages of a conversation as
+  ChatMessages in a log (`role="log"`), from data. It groups the messages
+  of the same author close in time, separates the days ("Today",
+  "Yesterday", the weekday or the date) and the first message not read
+  (`unreadFrom`), where it opens. At the end it follows the new messages,
+  and always goes to the end after a message of the user; higher up it
+  keeps its place, also when older messages are added above, and a round
+  button goes back to the end with the number of messages arrived since.
+  Near the start it emits `startReached` and shows a spinner while
+  `loading`. A click on a quote goes to the quoted message and highlights
+  it; reactions, attachments and retries are emitted with their message.
+  Templates for the actions beside the bubbles and for the whole message,
+  a place for a TypingIndicator, an empty thread and eight colors.
+- ChatComposer (`ohmyui-chat-composer`): the field where a message is
+  written, a `textarea` that grows with the text up to `maxRows` lines.
+  Enter sends and Shift+Enter adds a line, or with `sendOnEnter` set to
+  false Ctrl+Enter or Cmd+Enter sends, without breaking the input methods
+  of other alphabets; the keys are described to screen readers. A button,
+  a paste or a drop of files emit `filesAdded`, and `attachments` shows
+  them with the progress or the error of their upload, with a button to
+  remove each. A bar shows the message the user replies to or the edit in
+  progress, closed by Escape or its button (`cancelled`). Near
+  `maxLength` a count shows the characters left, and past it the message
+  cannot be sent. `sent` gives the text and the attachments and empties
+  the field; `typingChange` says when the user starts and stops writing.
+  Projected actions, `[(value)]` and Angular forms, eight colors and three
+  sizes.
+- ConversationItem (`ohmyui-conversation-item`): a conversation in a list
+  of chats, as a button, a router link or a plain link, with the avatar and
+  its presence, the name and the time of the last message, shorter as it
+  gets older (the hour today, "Yesterday", the weekday, then the date).
+  Under them the last message, introduced by its author or "You", or who
+  is writing, the muted icon and the count of the unread messages, which
+  makes the name bold. The open conversation is tinted and marked with
+  `aria-current`; screen readers read the row as one text. Eight colors
+  and three sizes.
+- TimePicker (`ohmyui-time-picker`): a text field for a time of the day
+  with a button that opens a dialog with a column for the hours, the
+  minutes, the seconds (`showSeconds`) and AM or PM, each a listbox whose
+  chosen option scrolls to the top. The arrows choose at once, Left and
+  Right move between the columns, typed digits find an option, Enter or
+  Done closes the dialog and Escape closes it and gives back the time it
+  had. The time can be typed (`2:30 pm`, `14:30`, `1430`) and is rounded to
+  `minuteStep` and `secondStep`; `min` and `max` disable the times outside
+  them. The hour cycle follows the language, 12 hours in English and 24 in
+  Italian, or `hourCycle`; the value is `HH:mm` or `HH:mm:ss`. A Now button,
+  `defaultTime`, a label, messages and a clear button, seven colors, three
+  appearances and five sizes; it works with Angular forms.
+- DateTimePicker (`ohmyui-date-time-picker`): a text field for a day and a
+  time with a button that opens a dialog with a Calendar and, beside it,
+  the columns of TimePicker, one above the other on narrow screens.
+  Choosing a day or a time changes the value and keeps the dialog open;
+  Enter in the columns or Done closes it and Escape gives back the value it
+  had. A day chosen first takes `defaultTime` or the current time. The day
+  and the time can be typed in the format of the language
+  (`12/07/2026, 2:30 PM`, `07/12/2026, 14:30`), and a day alone keeps the
+  chosen time. `min` and `max` limit the days and, on their days, the
+  times; `isDateDisabled`, the steps and the hour cycle work as in
+  DatePicker and TimePicker. The value is a day and a time without a time
+  zone, as `YYYY-MM-DDTHH:mm` or `YYYY-MM-DDTHH:mm:ss`. A Now button, a
+  label, messages and a clear button, seven colors, three appearances and
+  five sizes; it works with Angular forms.
+- ColorPicker (`ohmyui-color-picker`): a text field for a color, with a
+  swatch of it, and a button that opens a dialog with the color area, a
+  slider described as a 2D slider where the pointer or the arrows change
+  the saturation and the brightness, the hue slider and, with `alpha`, the
+  opacity slider over a checkerboard. Where the browser has an eye dropper
+  a button picks a color from the screen, and `swatches` adds suggested
+  colors, with names, in a listbox. Every change sets the value at once;
+  Enter closes the dialog and Escape gives back the color it had. The
+  field reads hex, `rgb()` and `hsl()` colors, and `format` writes the
+  value as `#3b82f6`, `rgb(59, 130, 246)` or `hsl(217, 91%, 60%)`, with the
+  opacity when it is below 100%. A label, messages and a clear button,
+  seven colors, three appearances and five sizes; it works with Angular
+  forms.
+- CommandPalette (`ohmyui-command-palette`): a search dialog for the
+  commands of an application, opened with Ctrl+K, or Cmd+K on Apple
+  devices (`hotkey`), or by a button with `[ohmyuiCommandPaletteTrigger]`,
+  which gets `aria-haspopup`, `aria-expanded` and `aria-keyshortcuts`. The
+  field filters the commands as the user types, ignoring case and accents,
+  orders them by how well they match and shows the match in bold; the
+  commands keep their groups and show their icon, description and
+  shortcut, and `keywords` find them by other words. Without text the
+  `recent` commands come first. The arrows move through the commands,
+  skipping the disabled ones, Enter chooses one and Escape closes the
+  palette. A command with `children` opens a page of more commands, also
+  found from the first page with the page before their name; Escape,
+  Backspace in the empty field or the button of the page go back. The
+  palette emits the chosen command and its path with `selected` and the
+  application runs it; `filter="none"`, `searchChange` and `loading` let
+  the application filter the commands itself. It is a native modal dialog
+  with a combobox field, a live region with the number of results and the
+  keys shown at the bottom; eight colors and three sizes.
+- `@ohmyopensource/ohmyui-tokens/styles.css`: one stylesheet that loads the
+  custom properties of the light theme, their dark values under the
+  `.dark-theme` class and the fonts. The three stylesheets that it loads are
+  also available on their own, for an application that leaves out some of
+  them, such as the fonts: `css/variables.css`, `css/theme-dark.css` and
+  `css/fonts.css`.
+
+### Changed
+
+- `@ohmyopensource/ohmyui-angular` declares `@ohmyopensource/ohmyui-tokens`
+  as a peer dependency with the same version: the application installs both
+  and includes the stylesheet of the tokens, whose custom properties the
+  components read.
+- The token package exports only its stylesheets: a path inside the package,
+  such as `@ohmyopensource/ohmyui-tokens/build/css/variables.css`, can no
+  longer be imported; use `@ohmyopensource/ohmyui-tokens/styles.css` or
+  `@ohmyopensource/ohmyui-tokens/css/variables.css`. The package contains only
+  the stylesheets and the fonts, without the token sources, the build
+  configuration and the Dart output.
+- The fonts load only in WOFF2, which every browser supported by Angular
+  reads: the TrueType files are no longer in the package, and the build of an
+  application no longer copies them.
+- Breadcrumb splits the `href` of its pages with a router helper shared with
+  DropdownMenu. Nothing changes in its behavior.
+- Modal stops the scroll of the page with a lock shared with Lightbox, so
+  the page scrolls again only when the last of them closes.
+- FileUpload picks the icon of a file type with a helper shared with
+  ChatMessage. Nothing changes in its behavior.
+
+### Fixed
+
+- An application no longer bundles the default icons of Alert, CardStatus,
+  ChatMessage, FileUpload and Toast when it does not use these components.
+- Popover is placed by its layout size. It was measured while its enter
+  animation scaled it down, so it opened a few pixels off: off center, closer
+  to its trigger above it and over the edge of the trigger on its left.
+- Popover and DatePicker follow the reading direction of the page: above or
+  below their trigger, `start` aligns them with its right edge in a
+  right-to-left page. Near the edge of the viewport they align with the other
+  end of their trigger when only that end keeps them inside, instead of
+  sliding along it.
+
+### Known issues
+
+- The Dart output of the tokens, `build/dart/tokens.dart`, is not usable yet:
+  the dimensions in pixels are multiplied by 16, the values in `em` are
+  converted as if they were in `rem`, and the font families and shadows are not
+  valid Dart. It is not part of the npm package of the tokens.
+- The React and Flutter packages have only Button and Badge, and are not part
+  of the release. The Flutter tokens are written by hand with an earlier
+  palette, not generated from the token sources.
+- When the dialog of DatePicker, TimePicker, DateTimePicker or ColorPicker is
+  open and Tab moves the focus from its last control out of the page, the
+  dialog stays open.
+
 ## [0.3.0] - 2026-12-04
 
 Third development release. No package is published to a registry yet. The
@@ -666,7 +1034,8 @@ repository, never released, were under the GNU Affero General Public License
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
-[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.4.0
 [0.3.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.3.0
 [0.2.1]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.0

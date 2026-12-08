@@ -36,6 +36,7 @@ import {
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
 import { CardIconComponent } from '../card/card-icon';
+import type { LucideIconClass } from '../icon/lucide-icon-class';
 
 /** Color of the alert, which tells the kind of message. */
 export type AlertVariant =
@@ -61,16 +62,19 @@ export type AlertAppearance = 'soft' | 'outline' | 'filled';
  */
 export type AlertLive = 'auto' | 'assertive' | 'polite' | 'off';
 
-/** Icons shown when no icon is set, one for each variant. */
-const DEFAULT_ICONS: Record<AlertVariant, LucideIconData> = {
-  primary: LucideInfo.icon,
-  secondary: LucideInfo.icon,
-  tertiary: LucideInfo.icon,
-  success: LucideCircleCheck.icon,
-  warning: LucideTriangleExclamationPoint.icon,
-  error: LucideCircleX.icon,
-  info: LucideInfo.icon,
-  neutral: LucideInfo.icon,
+/**
+ * Icons shown when no icon is set, one for each variant, as classes (see
+ * `LucideIconClass`).
+ */
+const DEFAULT_ICONS: Record<AlertVariant, LucideIconClass> = {
+  primary: LucideInfo,
+  secondary: LucideInfo,
+  tertiary: LucideInfo,
+  success: LucideCircleCheck,
+  warning: LucideTriangleExclamationPoint,
+  error: LucideCircleX,
+  info: LucideInfo,
+  neutral: LucideInfo,
 };
 
 /**
@@ -118,7 +122,7 @@ export class AlertComponent {
 
   /** Icon of the tile: the one set, or the icon of the variant. */
   get tileIcon(): LucideIconData {
-    return this.icon ?? DEFAULT_ICONS[this.variant];
+    return this.icon ?? DEFAULT_ICONS[this.variant].icon;
   }
 
   /**

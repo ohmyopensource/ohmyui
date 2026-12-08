@@ -1,0 +1,161 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file chat-composer.html
+  @description Template of ChatComposerComponent: the bar of the reply or of
+  the edit, the attachments with their upload, the row with the attach
+  button, the field, the projected actions, the count and the send button,
+  the descriptions of the field and the area shown while files are dragged.
+-->
+
+<div
+  class="ohmyui-chat-composer"
+  [ngClass]="classes"
+  (dragenter)="onDragEnter($event)"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  @if (contextTitle) {
+  <div class="ohmyui-chat-composer__context">
+    <span class="ohmyui-chat-composer__context-icon" aria-hidden="true">
+      <svg [lucideIcon]="editing ? editIcon : replyIcon"></svg>
+    </span>
+    <span class="ohmyui-chat-composer__context-text">
+      <span class="ohmyui-chat-composer__context-title">{{ contextTitle }}</span
+      >&ngsp;
+      <span class="ohmyui-chat-composer__context-quote">{{ quote }}</span>
+    </span>
+    <button
+      type="button"
+      class="ohmyui-chat-composer__icon-button"
+      [attr.aria-label]="editing ? texts.cancelEdit : texts.cancelReply"
+      (click)="cancel()"
+    >
+      <span class="ohmyui-chat-composer__icon" aria-hidden="true">
+        <svg [lucideIcon]="closeIcon"></svg>
+      </span>
+    </button>
+  </div>
+  }
+  <ul class="ohmyui-chat-composer__attachments">
+    @for (file of attachments; track $index) {
+    <li
+      class="ohmyui-chat-composer__attachment"
+      [class.ohmyui-chat-composer__attachment--error]="file.status === 'error'"
+    >
+      @if (file.thumbnail && file.status !== 'error') {
+      <img
+        class="ohmyui-chat-composer__thumbnail"
+        alt=""
+        [src]="file.thumbnail"
+      />
+      } @else {
+      <span class="ohmyui-chat-composer__file-icon" aria-hidden="true">
+        <svg [lucideIcon]="fileIcon(file)"></svg>
+      </span>
+      }
+      <span class="ohmyui-chat-composer__attachment-text">
+        <span class="ohmyui-chat-composer__attachment-name"
+          >{{ file.name }}</span
+        >&ngsp;
+        <span class="ohmyui-chat-composer__attachment-meta"
+          >{{ file.status === 'error' ? file.error || texts.failed :
+          fileSize(file) }}</span
+        >
+        @if (file.status === 'uploading') {
+        <ohmyui-progress
+          class="ohmyui-chat-composer__progress"
+          size="xs"
+          [value]="file.progress ?? null"
+          [variant]="variant"
+          [ariaLabel]="uploadLabel(file)"
+        />
+        }
+      </span>
+      <button
+        type="button"
+        class="ohmyui-chat-composer__icon-button ohmyui-chat-composer__remove"
+        [attr.aria-label]="removeLabel(file)"
+        (click)="remove(file, $index)"
+      >
+        <span class="ohmyui-chat-composer__icon" aria-hidden="true">
+          <svg [lucideIcon]="closeIcon"></svg>
+        </span>
+      </button>
+    </li>
+    }
+  </ul>
+  <div class="ohmyui-chat-composer__row">
+    @if (attachable) {
+    <button
+      type="button"
+      class="ohmyui-chat-composer__icon-button ohmyui-chat-composer__attach"
+      [attr.aria-label]="texts.attach"
+      [disabled]="disabled"
+      (click)="openPicker()"
+    >
+      <span class="ohmyui-chat-composer__icon" aria-hidden="true">
+        <svg [lucideIcon]="attachIcon"></svg>
+      </span>
+    </button>
+    <input
+      #picker
+      type="file"
+      hidden
+      [accept]="accept"
+      [multiple]="multiple"
+      (change)="onPicked($event)"
+    />
+    }
+    <textarea
+      #field
+      class="ohmyui-chat-composer__field"
+      rows="1"
+      [ohmyuiFieldValue]="value"
+      [disabled]="disabled"
+      [attr.placeholder]="placeholder || texts.placeholder"
+      [attr.aria-label]="label || texts.label"
+      [attr.aria-describedby]="id + '-hint ' + id + '-count'"
+      [attr.aria-invalid]="tooLong ? 'true' : null"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (blur)="onBlur()"
+      (paste)="onPaste($event)"
+    ></textarea>
+    <span class="ohmyui-chat-composer__actions">
+      <ng-content select="[ohmyuiChatComposerActions]" />
+    </span>
+    <span class="ohmyui-chat-composer__count" aria-hidden="true"
+      >{{ countVisible ? remaining : '' }}</span
+    >
+    <button
+      type="button"
+      class="ohmyui-chat-composer__send"
+      [attr.aria-label]="sendLabel"
+      [disabled]="!canSend"
+      (click)="send()"
+    >
+      <span class="ohmyui-chat-composer__icon" aria-hidden="true">
+        <svg [lucideIcon]="sendIcon"></svg>
+      </span>
+    </button>
+  </div>
+  <span class="ohmyui-chat-composer__hidden" [id]="id + '-hint'"
+    >{{ sendOnEnter ? texts.hint : texts.hintModifier }}</span
+  >
+  <span class="ohmyui-chat-composer__hidden" [id]="id + '-count'"
+    >{{ countText }}</span
+  >
+  <div class="ohmyui-chat-composer__drop" aria-hidden="true">
+    {{ texts.drop }}
+  </div>
+</div>

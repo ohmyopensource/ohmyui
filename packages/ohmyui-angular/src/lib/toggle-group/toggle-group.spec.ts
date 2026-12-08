@@ -20,7 +20,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { LucideAlignCenter, LucideAlignLeft } from '@lucide/angular';
+import { LucideTextAlignCenter, LucideTextAlignStart } from '@lucide/angular';
 import { ToggleGroupComponent } from './toggle-group';
 import type { ToggleGroupOption, ToggleGroupValue } from './toggle-group';
 
@@ -157,8 +157,8 @@ describe('ToggleGroupComponent', () => {
     set({
       iconOnly: true,
       options: [
-        { label: 'Align left', value: 'left', icon: LucideAlignLeft.icon },
-        { label: 'Center', value: 'center', icon: LucideAlignCenter.icon },
+        { label: 'Align left', value: 'left', icon: LucideTextAlignStart.icon },
+        { label: 'Center', value: 'center', icon: LucideTextAlignCenter.icon },
         { label: 'Justify', value: 'justify' },
       ],
     });

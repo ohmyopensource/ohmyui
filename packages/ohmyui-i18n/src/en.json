@@ -22,6 +22,10 @@
     "remove": "Remove {label}",
     "removeUnlabeled": "Remove"
   },
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "expand": "Show the full path"
+  },
   "calendar": {
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
@@ -45,12 +49,133 @@
     "trendDown": "Decrease",
     "trendNeutral": "No change"
   },
+  "carousel": {
+    "label": "Slide show",
+    "slides": "Slides",
+    "roleDescription": "carousel",
+    "slide": "slide",
+    "slideLabel": "{index} of {count}",
+    "slideNamed": "{name}, {index} of {count}",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "goTo": "Go to slide {index}",
+    "start": "Start automatic slide show",
+    "stop": "Stop automatic slide show",
+    "status": "Slide {index} of {count}"
+  },
+  "chatComposer": {
+    "label": "Message",
+    "placeholder": "Write a message",
+    "hint": "Enter sends, Shift+Enter adds a new line",
+    "hintModifier": "Ctrl+Enter sends",
+    "send": "Send",
+    "save": "Save",
+    "attach": "Attach files",
+    "replyTo": "Reply to {name}",
+    "editing": "Edit message",
+    "cancelReply": "Cancel the reply",
+    "cancelEdit": "Cancel editing",
+    "remove": "Remove {name}",
+    "uploading": "Uploading {name}",
+    "failed": "Upload failed",
+    "charactersLeft": "{count} characters left",
+    "charactersOver": "{count} characters too many",
+    "drop": "Drop the files to attach them"
+  },
+  "chatMessage": {
+    "you": "You",
+    "edited": "edited",
+    "deleted": "This message was deleted",
+    "sending": "Sending",
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "read": "Read",
+    "failed": "Not sent",
+    "retry": "Retry",
+    "inReplyTo": "In reply to",
+    "newTab": "(opens in a new tab)"
+  },
+  "chatThread": {
+    "label": "Messages",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "unread": "New messages",
+    "jump": "Go to the latest message",
+    "jumpOne": "Go to the latest messages, 1 new",
+    "jumpMany": "Go to the latest messages, {count} new",
+    "loading": "Loading earlier messages",
+    "emptyTitle": "No messages yet",
+    "emptyDescription": "Write the first message of the conversation."
+  },
+  "codeBlock": {
+    "copy": "Copy code",
+    "label": "Code",
+    "labelNamed": "Code: {name}"
+  },
+  "colorPicker": {
+    "choose": "Choose color",
+    "change": "Change color, {color}",
+    "clear": "Clear",
+    "format": "#rrggbb, rgb() or hsl()",
+    "area": "Saturation and brightness",
+    "areaRole": "2D slider",
+    "areaValue": "Saturation {saturation}%, brightness {brightness}%",
+    "hue": "Hue",
+    "hueValue": "{hue} degrees",
+    "alpha": "Opacity",
+    "eyeDropper": "Pick a color from the screen",
+    "swatches": "Suggested colors"
+  },
   "combobox": {
     "clear": "Clear",
     "toggle": "Show options",
     "loading": "Loading options…",
     "results": "Options found: {count}",
     "noResults": "No options found"
+  },
+  "commandPalette": {
+    "label": "Command palette",
+    "search": "Search commands",
+    "searchIn": "Search in {page}",
+    "placeholder": "Type a command or search…",
+    "commands": "Commands",
+    "recent": "Recent",
+    "back": "Back",
+    "more": "more commands",
+    "clear": "Clear",
+    "loading": "Loading…",
+    "empty": "No commands",
+    "noResults": "No results for “{query}”",
+    "results": "{count} results",
+    "resultsOne": "1 result",
+    "hintMove": "Move",
+    "hintChoose": "Choose",
+    "hintClose": "Close",
+    "enterKey": "Enter"
+  },
+  "conversationItem": {
+    "you": "You",
+    "typing": "typing…",
+    "empty": "No messages yet",
+    "unreadOne": "1 unread message",
+    "unreadMany": "{count} unread messages",
+    "muted": "muted",
+    "yesterday": "Yesterday"
+  },
+  "copyButton": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copiedMessage": "Copied to the clipboard",
+    "failed": "Copy failed",
+    "failedShort": "Failed"
+  },
+  "dataTable": {
+    "filterLabel": "Search in {name}",
+    "pagesLabel": "Pages of {name}",
+    "results": "{count} results",
+    "resultsOne": "1 result",
+    "noResultsTitle": "No results",
+    "noResultsDescription": "Try other words or clear the filters."
   },
   "datePicker": {
     "choose": "Choose date",
@@ -59,6 +184,13 @@
     "changeRange": "Change dates, {start} to {end}",
     "clear": "Clear",
     "format": "mm/dd/yyyy"
+  },
+  "dateTimePicker": {
+    "choose": "Choose date and time",
+    "change": "Change date and time, {date}, {time}"
+  },
+  "descriptionList": {
+    "empty": "Not provided"
   },
   "email": {
     "send": "Send an email to {email}",
@@ -108,8 +240,26 @@
     "hidePassword": "Hide password",
     "clear": "Clear field"
   },
+  "lightbox": {
+    "label": "Image viewer",
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "image": "Image {index} of {count}: {alt}",
+    "thumbnails": "Thumbnails",
+    "thumbnail": "Show image {index}",
+    "error": "Image not available"
+  },
   "link": {
     "opensInNewTab": "{label} (opens in a new tab)"
+  },
+  "list": {
+    "label": "List",
+    "loading": "Loading",
+    "emptyTitle": "Nothing to show",
+    "emptyDescription": "There are no items yet."
   },
   "modal": {
     "label": "Dialog",
@@ -156,6 +306,16 @@
   "progress": {
     "label": "Progress"
   },
+  "qrCode": {
+    "label": "QR code: {value}",
+    "download": "Download",
+    "copy": "Copy",
+    "copiedShort": "Copied",
+    "copied": "QR code copied",
+    "copyFailed": "The QR code could not be copied.",
+    "downloadFailed": "The QR code could not be downloaded.",
+    "tooLong": "The text is too long for a QR code."
+  },
   "rating": {
     "label": "Rating",
     "star": "{value} star",
@@ -163,6 +323,11 @@
     "outOf": "{value} out of {max}",
     "rated": "Rated {value} out of {max}",
     "notRated": "Not rated"
+  },
+  "reactions": {
+    "label": "Reactions",
+    "add": "Add a reaction",
+    "picker": "Choose a reaction"
   },
   "select": {
     "placeholder": "Select an option",
@@ -180,8 +345,33 @@
     "start": "Minimum",
     "end": "Maximum"
   },
+  "speedDial": {
+    "label": "Actions"
+  },
   "spinner": {
     "label": "Loading"
+  },
+  "stepper": {
+    "label": "Steps",
+    "step": "Step {index} of {total}",
+    "panel": "Step {index} of {total}: {label}",
+    "completed": "Completed",
+    "error": "Error",
+    "optional": "Optional",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish"
+  },
+  "table": {
+    "label": "Table",
+    "loading": "Loading",
+    "emptyTitle": "Nothing to show",
+    "emptyDescription": "There are no rows yet.",
+    "selectAll": "Select all rows",
+    "selectRow": "Select {name}",
+    "sortedAscending": "Sorted by {column}, ascending",
+    "sortedDescending": "Sorted by {column}, descending",
+    "notSorted": "Sort removed"
   },
   "tabs": {
     "label": "Tabs"
@@ -195,6 +385,27 @@
     "limit": "You can add up to {max} tags",
     "count": "{count} of {max} tags"
   },
+  "timeline": {
+    "label": "Timeline",
+    "done": "Completed",
+    "current": "In progress",
+    "upcoming": "Upcoming"
+  },
+  "timePicker": {
+    "choose": "Choose time",
+    "change": "Change time, {time}",
+    "clear": "Clear",
+    "format": "hh:mm",
+    "formatSeconds": "hh:mm:ss",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "period": "AM or PM",
+    "am": "AM",
+    "pm": "PM",
+    "now": "Now",
+    "done": "Done"
+  },
   "toast": {
     "label": "Notifications",
     "close": "Dismiss notification",
@@ -203,5 +414,21 @@
     "warning": "Warning",
     "info": "Information",
     "neutral": "Notification"
+  },
+  "treeView": {
+    "empty": "No items",
+    "loading": "Loading {name}"
+  },
+  "typingIndicator": {
+    "someone": "Someone is typing",
+    "one": "{name} is typing",
+    "two": "{first} and {second} are typing",
+    "many": "{count} people are typing"
+  },
+  "virtualList": {
+    "label": "List",
+    "loading": "Loading more items",
+    "emptyTitle": "Nothing to show",
+    "emptyDescription": "There are no items yet."
   }
 }

@@ -1,0 +1,79 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file timeline.html
+  @description Template of TimelineComponent: the ordered list of the
+  events, each with its date on the other side of an alternate timeline, its
+  marker and line, its title, date and text or the template, and its state.
+-->
+
+<ol class="ohmyui-timeline" [ngClass]="classes" [attr.aria-label]="listLabel">
+  @for (item of items; track $index) {
+  <li
+    class="ohmyui-timeline__item"
+    [ngClass]="itemClasses(item)"
+    [attr.aria-current]="item.status === 'current' ? 'step' : null"
+  >
+    @if (alternate) {
+    <!-- Date on the other side of the line -->
+    <div class="ohmyui-timeline__opposite">
+      <ng-container *ngTemplateOutlet="date; context: { $implicit: item }" />
+    </div>
+    }
+    <div class="ohmyui-timeline__rail" aria-hidden="true">
+      <span
+        class="ohmyui-timeline__marker"
+        [class.ohmyui-timeline__marker--icon]="!!item.icon"
+      >
+        @if (item.icon) {
+        <svg [lucideIcon]="item.icon"></svg>
+        } @else {
+        <span class="ohmyui-timeline__dot"></span>
+        }
+      </span>
+      <span class="ohmyui-timeline__line"></span>
+    </div>
+    <div class="ohmyui-timeline__body">
+      @if (itemTemplate) {
+      <ng-container
+        *ngTemplateOutlet="
+          itemTemplate;
+          context: { $implicit: item, index: $index }
+        "
+      />
+      } @else {
+      <ng-container>
+        <p class="ohmyui-timeline__title">{{ item.title }}</p>
+        <ng-container
+          *ngTemplateOutlet="
+            alternate ? null : date;
+            context: { $implicit: item }
+          "
+        />
+        @if (item.description) {
+        <p class="ohmyui-timeline__description">{{ item.description }}</p>
+        }
+      </ng-container>
+      }
+      <span class="ohmyui-timeline__status">{{ statusText(item) }}</span>
+    </div>
+  </li>
+  }
+</ol>
+
+<!-- Date of an event -->
+<ng-template #date let-item>
+  @if (item.date || item.dateLabel) {
+  <time class="ohmyui-timeline__date" [attr.datetime]="item.date || null"
+    >{{ dateText(item) }}</time
+  >
+  }
+</ng-template>

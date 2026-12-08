@@ -1,0 +1,289 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file conversation-item.css
+ * @description Styles of ConversationItemComponent
+ * (`ohmyui-conversation-item`): the row with the avatar and two lines of
+ * text cut with an ellipsis, the bold name and the colored time of a
+ * conversation with unread messages, the count, the muted icon, the text
+ * of who is writing, the open conversation tinted with the color, the hover
+ * and the focus, in eight colors and three sizes.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-conversation-item-text: var(--ohmyui-color-text-default);
+  --ohmyui-conversation-item-subtle: var(--ohmyui-color-text-subtle);
+  --ohmyui-conversation-item-tint-amount: 12%;
+  --ohmyui-conversation-item-hover-amount: 6%;
+  --ohmyui-conversation-item-focus-ring-width: 3px;
+}
+
+/* Dark theme */
+:host-context(.dark-theme) {
+  --ohmyui-conversation-item-tint-amount: 22%;
+  --ohmyui-conversation-item-hover-amount: 12%;
+}
+
+/* Base */
+.ohmyui-conversation-item {
+  --ohmyui-conversation-item-bg: transparent;
+  --ohmyui-conversation-item-layer: transparent;
+  --ohmyui-conversation-item-line: var(--ohmyui-conversation-item-subtle);
+  --ohmyui-conversation-item-time: var(--ohmyui-conversation-item-subtle);
+  --ohmyui-conversation-item-name-weight: var(--ohmyui-font-weight-semibold);
+  --ohmyui-conversation-item-count-bg: var(--ohmyui-conversation-item-strong);
+  --ohmyui-conversation-item-count-text: var(
+    --ohmyui-conversation-item-on-strong
+  );
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-conversation-item-gap);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--ohmyui-conversation-item-padding-y)
+    var(--ohmyui-conversation-item-padding-x);
+  border: 0;
+  border-radius: var(--ohmyui-radius-md);
+  background:
+    linear-gradient(
+      var(--ohmyui-conversation-item-layer),
+      var(--ohmyui-conversation-item-layer)
+    ),
+    var(--ohmyui-conversation-item-bg);
+  color: var(--ohmyui-conversation-item-text);
+  font-family: var(--ohmyui-font-family-body);
+  line-height: var(--ohmyui-font-line-height-snug);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow var(--ohmyui-transition-duration-fast)
+    var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Avatar */
+.ohmyui-conversation-item__avatar {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Text */
+.ohmyui-conversation-item__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-0-5);
+  min-width: 0;
+}
+.ohmyui-conversation-item__top,
+.ohmyui-conversation-item__bottom {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-2);
+  min-width: 0;
+}
+.ohmyui-conversation-item__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--ohmyui-conversation-item-name-size);
+  font-weight: var(--ohmyui-conversation-item-name-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-conversation-item__time {
+  flex-shrink: 0;
+  color: var(--ohmyui-conversation-item-time);
+  font-size: var(--ohmyui-conversation-item-small-size);
+  font-variant-numeric: tabular-nums;
+}
+.ohmyui-conversation-item__time:empty {
+  display: none;
+}
+.ohmyui-conversation-item__line {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ohmyui-conversation-item-line);
+  font-size: var(--ohmyui-conversation-item-line-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-conversation-item__author {
+  color: var(--ohmyui-conversation-item-text);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-conversation-item__author:empty {
+  display: none;
+}
+.ohmyui-conversation-item__muted {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ohmyui-conversation-item-subtle);
+}
+.ohmyui-conversation-item__muted:empty {
+  display: none;
+}
+.ohmyui-conversation-item__muted svg {
+  width: var(--ohmyui-icon-size-sm);
+  height: var(--ohmyui-icon-size-sm);
+}
+.ohmyui-conversation-item__count {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--ohmyui-spacing-5);
+  height: var(--ohmyui-spacing-5);
+  padding: 0 var(--ohmyui-spacing-1-5);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-conversation-item-count-bg);
+  color: var(--ohmyui-conversation-item-count-text);
+  font-size: var(--ohmyui-font-size-xs);
+  font-weight: var(--ohmyui-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.ohmyui-conversation-item__count:empty {
+  display: none;
+}
+.ohmyui-conversation-item__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* States of the conversation */
+.ohmyui-conversation-item--unread {
+  --ohmyui-conversation-item-name-weight: var(--ohmyui-font-weight-bold);
+  --ohmyui-conversation-item-line: var(--ohmyui-conversation-item-text);
+  --ohmyui-conversation-item-time: var(--ohmyui-conversation-item-strong);
+}
+.ohmyui-conversation-item--muted {
+  --ohmyui-conversation-item-time: var(--ohmyui-conversation-item-subtle);
+  --ohmyui-conversation-item-count-bg: var(--ohmyui-conversation-item-subtle);
+  --ohmyui-conversation-item-count-text: var(--ohmyui-color-surface-default);
+}
+.ohmyui-conversation-item--typing {
+  --ohmyui-conversation-item-line: var(--ohmyui-conversation-item-strong);
+}
+.ohmyui-conversation-item--typing .ohmyui-conversation-item__text {
+  font-style: italic;
+}
+/* Keep after the states: the tint asks for the default text. */
+.ohmyui-conversation-item--active {
+  --ohmyui-conversation-item-bg: color-mix(
+    in srgb,
+    var(--ohmyui-conversation-item-strong)
+      var(--ohmyui-conversation-item-tint-amount),
+    transparent
+  );
+  --ohmyui-conversation-item-line: var(--ohmyui-conversation-item-text);
+  --ohmyui-conversation-item-time: var(--ohmyui-conversation-item-text);
+}
+
+/* Sizes */
+.ohmyui-conversation-item--sm {
+  --ohmyui-conversation-item-gap: var(--ohmyui-spacing-2-5);
+  --ohmyui-conversation-item-padding-y: var(--ohmyui-spacing-1-5);
+  --ohmyui-conversation-item-padding-x: var(--ohmyui-spacing-2);
+  --ohmyui-conversation-item-name-size: var(--ohmyui-font-size-sm);
+  --ohmyui-conversation-item-line-size: var(--ohmyui-font-size-xs);
+  --ohmyui-conversation-item-small-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-conversation-item--md {
+  --ohmyui-conversation-item-gap: var(--ohmyui-spacing-3);
+  --ohmyui-conversation-item-padding-y: var(--ohmyui-spacing-2);
+  --ohmyui-conversation-item-padding-x: var(--ohmyui-spacing-3);
+  --ohmyui-conversation-item-name-size: var(--ohmyui-font-size-md);
+  --ohmyui-conversation-item-line-size: var(--ohmyui-font-size-sm);
+  --ohmyui-conversation-item-small-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-conversation-item--lg {
+  --ohmyui-conversation-item-gap: var(--ohmyui-spacing-3-5);
+  --ohmyui-conversation-item-padding-y: var(--ohmyui-spacing-3);
+  --ohmyui-conversation-item-padding-x: var(--ohmyui-spacing-4);
+  --ohmyui-conversation-item-name-size: var(--ohmyui-font-size-lg);
+  --ohmyui-conversation-item-line-size: var(--ohmyui-font-size-md);
+  --ohmyui-conversation-item-small-size: var(--ohmyui-font-size-sm);
+}
+
+/* Variants */
+.ohmyui-conversation-item--primary {
+  --ohmyui-conversation-item-strong: var(--ohmyui-color-primary-strong);
+  --ohmyui-conversation-item-on-strong: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-conversation-item-focus: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-conversation-item--secondary {
+  --ohmyui-conversation-item-strong: var(--ohmyui-color-secondary-strong);
+  --ohmyui-conversation-item-on-strong: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-conversation-item-focus: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-conversation-item--tertiary {
+  --ohmyui-conversation-item-strong: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-conversation-item-on-strong: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-conversation-item-focus: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-conversation-item--success {
+  --ohmyui-conversation-item-strong: var(--ohmyui-color-success-strong);
+  --ohmyui-conversation-item-on-strong: var(--ohmyui-color-success-on-strong);
+  --ohmyui-conversation-item-focus: var(--ohmyui-color-success-focus);
+}
+.ohmyui-conversation-item--warning {
+  --ohmyui-conversation-item-strong: var(--ohmyui-color-warning-strong);
+  --ohmyui-conversation-item-on-strong: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-conversation-item-focus: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-conversation-item--error {
+  --ohmyui-conversation-item-strong: var(--ohmyui-color-error-strong);
+  --ohmyui-conversation-item-on-strong: var(--ohmyui-color-error-on-strong);
+  --ohmyui-conversation-item-focus: var(--ohmyui-color-error-focus);
+}
+.ohmyui-conversation-item--info {
+  --ohmyui-conversation-item-strong: var(--ohmyui-color-info-strong);
+  --ohmyui-conversation-item-on-strong: var(--ohmyui-color-info-on-strong);
+  --ohmyui-conversation-item-focus: var(--ohmyui-color-info-focus);
+}
+.ohmyui-conversation-item--neutral {
+  --ohmyui-conversation-item-strong: var(--ohmyui-color-text-default);
+  --ohmyui-conversation-item-on-strong: var(--ohmyui-color-surface-default);
+  --ohmyui-conversation-item-focus: var(--ohmyui-color-ghost-focus);
+}
+
+/* States */
+.ohmyui-conversation-item:hover {
+  --ohmyui-conversation-item-layer: color-mix(
+    in srgb,
+    var(--ohmyui-conversation-item-strong)
+      var(--ohmyui-conversation-item-hover-amount),
+    transparent
+  );
+}
+.ohmyui-conversation-item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--ohmyui-conversation-item-focus-ring-width)
+    var(--ohmyui-conversation-item-focus);
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .ohmyui-conversation-item:hover {
+    --ohmyui-conversation-item-layer: transparent;
+  }
+}

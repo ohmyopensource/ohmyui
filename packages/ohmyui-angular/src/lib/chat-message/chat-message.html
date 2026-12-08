@@ -1,0 +1,200 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file chat-message.html
+  @description Template of ChatMessageComponent: the avatar column, the name
+  of the author, the bubble with the quote, the attachments, the text and
+  the time with the state of delivery, the actions beside the bubble, the
+  failure with its retry button and the reactions under it.
+-->
+
+<div class="ohmyui-chat-message" [ngClass]="classes">
+  @if (hasAvatarColumn) {
+  <span class="ohmyui-chat-message__avatar" aria-hidden="true">
+    @if (avatarVisible) {
+    <ohmyui-avatar [src]="avatar" [name]="author" [size]="avatarSize" />
+    }
+  </span>
+  }
+  <span
+    class="ohmyui-chat-message__author"
+    [class.ohmyui-chat-message__author--hidden]="!nameVisible"
+    >{{ authorText }}</span
+  >&ngsp;
+  <div class="ohmyui-chat-message__row">
+    <div class="ohmyui-chat-message__bubble">
+      @if (reply && reply.id !== undefined && !deleted) {
+      <button
+        type="button"
+        class="ohmyui-chat-message__reply"
+        (click)="openReply()"
+      >
+        <ng-container [ngTemplateOutlet]="quote" />
+      </button>
+      } @else if (reply && !deleted) {
+      <div class="ohmyui-chat-message__reply">
+        <ng-container [ngTemplateOutlet]="quote" />
+      </div>
+      }
+      <div class="ohmyui-chat-message__images">
+        @for (item of images; track item.index) {
+        <div class="ohmyui-chat-message__image">
+          @if (item.attachment.url) {
+          <a
+            class="ohmyui-chat-message__media"
+            target="_blank"
+            rel="noopener"
+            [href]="item.attachment.url"
+            (click)="openAttachment(item.index, $event)"
+          >
+            <img
+              [src]="previewOf(item.attachment)"
+              [alt]="item.attachment.alt || item.attachment.name"
+            />&ngsp;
+            <span class="ohmyui-chat-message__hidden"
+              >{{ messages.newTab }}</span
+            >
+          </a>
+          } @else {
+          <button
+            type="button"
+            class="ohmyui-chat-message__media"
+            (click)="openAttachment(item.index, $event)"
+          >
+            <img
+              [src]="previewOf(item.attachment)"
+              [alt]="item.attachment.alt || item.attachment.name"
+            />
+          </button>
+          }
+        </div>
+        }
+      </div>
+      <div class="ohmyui-chat-message__files">
+        @for (item of files; track item.index) {
+        <div class="ohmyui-chat-message__file-item">
+          @if (item.attachment.url) {
+          <a
+            class="ohmyui-chat-message__file"
+            target="_blank"
+            rel="noopener"
+            [href]="item.attachment.url"
+            (click)="openAttachment(item.index, $event)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="file"
+              [ngTemplateOutletContext]="{ $implicit: item.attachment }"
+            />&ngsp;
+            <span class="ohmyui-chat-message__hidden"
+              >{{ messages.newTab }}</span
+            >
+          </a>
+          } @else {
+          <button
+            type="button"
+            class="ohmyui-chat-message__file"
+            (click)="openAttachment(item.index, $event)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="file"
+              [ngTemplateOutletContext]="{ $implicit: item.attachment }"
+            />
+          </button>
+          }
+        </div>
+        }
+      </div>
+      <div class="ohmyui-chat-message__footer">
+        <div class="ohmyui-chat-message__text">
+          @if (deleted) {
+          <span class="ohmyui-chat-message__deleted">
+            <span class="ohmyui-chat-message__deleted-icon" aria-hidden="true">
+              <svg [lucideIcon]="deletedIcon"></svg>
+            </span>
+            <span>{{ messages.deleted }}</span>
+          </span>
+          } @else {
+          <span class="ohmyui-chat-message__words">{{ text }}</span>
+          <ng-content />
+          }
+        </div>
+        &ngsp;
+        <span class="ohmyui-chat-message__meta">
+          <span class="ohmyui-chat-message__edited">{{ editedText }}</span
+          >&ngsp;
+          <time
+            class="ohmyui-chat-message__time"
+            [attr.datetime]="iso"
+            [attr.title]="fullTime"
+            >{{ timeText }}</time
+          >&ngsp;
+          <span class="ohmyui-chat-message__status">
+            @if (statusIcon && shownStatus !== 'failed') {
+            <span
+              class="ohmyui-chat-message__status-icon"
+              aria-hidden="true"
+              [class.ohmyui-chat-message__status-icon--read]="
+                shownStatus === 'read'
+              "
+              [attr.title]="statusText"
+            >
+              <svg [lucideIcon]="statusIcon"></svg>
+            </span>
+            <span class="ohmyui-chat-message__hidden">{{ statusText }}</span>
+            }
+          </span>
+        </span>
+      </div>
+    </div>
+    <div class="ohmyui-chat-message__actions">
+      <ng-content select="[ohmyuiChatMessageActions]" />
+    </div>
+  </div>
+  <div class="ohmyui-chat-message__failure">
+    @if (shownStatus === 'failed') {
+    <span class="ohmyui-chat-message__failure-icon" aria-hidden="true">
+      <svg [lucideIcon]="failedIcon"></svg>
+    </span>
+    <span>{{ messages.failed }}</span>
+    <button
+      type="button"
+      class="ohmyui-chat-message__retry"
+      (click)="retried.emit()"
+    >
+      {{ messages.retry }}
+    </button>
+    }
+  </div>
+  <div class="ohmyui-chat-message__reactions">
+    <ng-content select="ohmyui-reactions" />
+  </div>
+</div>
+
+<ng-template #quote>
+  <span class="ohmyui-chat-message__hidden">{{ messages.inReplyTo }}</span
+  >&ngsp;
+  <span class="ohmyui-chat-message__reply-author">{{ reply?.author }}</span
+  >&ngsp;
+  <span class="ohmyui-chat-message__reply-text">{{ reply?.text }}</span>
+</ng-template>
+
+<ng-template #file let-attachment>
+  <span class="ohmyui-chat-message__file-icon" aria-hidden="true">
+    <svg [lucideIcon]="fileIcon(attachment)"></svg>
+  </span>
+  <span class="ohmyui-chat-message__file-text">
+    <span class="ohmyui-chat-message__file-name">{{ attachment.name }}</span
+    >&ngsp;
+    <span class="ohmyui-chat-message__file-size"
+      >{{ fileSize(attachment) }}</span
+    >
+  </span>
+</ng-template>

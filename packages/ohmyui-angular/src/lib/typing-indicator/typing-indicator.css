@@ -1,0 +1,176 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file typing-indicator.css
+ * @description Styles of TypingIndicatorComponent
+ * (`ohmyui-typing-indicator`): the three dots that rise in turn, the bubble
+ * shaped like an incoming message, the text, the eight colors and the three
+ * sizes. With less motion the dots fade without moving.
+ */
+
+/* Host */
+:host {
+  display: block;
+  --ohmyui-typing-indicator-bubble-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-typing-indicator-bubble-border: var(--ohmyui-color-border-default);
+  --ohmyui-typing-indicator-border-width: var(--ohmyui-border-width-xs);
+  --ohmyui-typing-indicator-text-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-typing-indicator-gap: var(--ohmyui-spacing-2);
+  --ohmyui-typing-indicator-duration: 1.2s;
+  --ohmyui-typing-indicator-lift: -60%;
+  --ohmyui-typing-indicator-rest-opacity: 0.45;
+}
+
+/* Base */
+.ohmyui-typing-indicator {
+  --ohmyui-typing-indicator-accent: var(--ohmyui-color-primary-strong);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-typing-indicator-gap);
+  color: var(--ohmyui-typing-indicator-text-color);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-typing-indicator-font-size);
+  line-height: var(--ohmyui-font-line-height-tight);
+}
+
+/* Dots */
+.ohmyui-typing-indicator__dots {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ohmyui-typing-indicator-dot-gap);
+}
+.ohmyui-typing-indicator__dot {
+  width: var(--ohmyui-typing-indicator-dot-size);
+  height: var(--ohmyui-typing-indicator-dot-size);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-typing-indicator-accent);
+  opacity: var(--ohmyui-typing-indicator-rest-opacity);
+  animation: ohmyui-typing-indicator-rise
+    var(--ohmyui-typing-indicator-duration) ease-in-out infinite;
+}
+.ohmyui-typing-indicator__dot:nth-child(2) {
+  animation-delay: calc(var(--ohmyui-typing-indicator-duration) / 6);
+}
+.ohmyui-typing-indicator__dot:nth-child(3) {
+  animation-delay: calc(var(--ohmyui-typing-indicator-duration) / 3);
+}
+
+@keyframes ohmyui-typing-indicator-rise {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: var(--ohmyui-typing-indicator-rest-opacity);
+  }
+  30% {
+    transform: translateY(var(--ohmyui-typing-indicator-lift));
+    opacity: 1;
+  }
+}
+
+/* Bubble */
+/* As tall as the bubble of a message of one line. */
+.ohmyui-typing-indicator--bubble .ohmyui-typing-indicator__dots {
+  box-sizing: border-box;
+  min-height: calc(
+    var(--ohmyui-typing-indicator-line-size) *
+      var(--ohmyui-font-line-height-normal) + 2 *
+      var(--ohmyui-typing-indicator-bubble-padding-y) + 2 *
+      var(--ohmyui-typing-indicator-border-width)
+  );
+  padding: var(--ohmyui-typing-indicator-bubble-padding-y)
+    var(--ohmyui-typing-indicator-bubble-padding-x);
+  border: var(--ohmyui-typing-indicator-border-width) solid
+    var(--ohmyui-typing-indicator-bubble-border);
+  border-radius: var(--ohmyui-radius-lg);
+  border-end-start-radius: var(--ohmyui-radius-xs);
+  background: var(--ohmyui-typing-indicator-bubble-bg);
+}
+
+/* Text */
+.ohmyui-typing-indicator__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-typing-indicator__text--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sizes */
+.ohmyui-typing-indicator--sm {
+  --ohmyui-typing-indicator-dot-size: var(--ohmyui-spacing-1);
+  --ohmyui-typing-indicator-dot-gap: var(--ohmyui-spacing-1);
+  --ohmyui-typing-indicator-bubble-padding-y: var(--ohmyui-spacing-1-5);
+  --ohmyui-typing-indicator-bubble-padding-x: var(--ohmyui-spacing-2-5);
+  --ohmyui-typing-indicator-line-size: var(--ohmyui-font-size-sm);
+  --ohmyui-typing-indicator-font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-typing-indicator--md {
+  --ohmyui-typing-indicator-dot-size: var(--ohmyui-spacing-1-5);
+  --ohmyui-typing-indicator-dot-gap: var(--ohmyui-spacing-1);
+  --ohmyui-typing-indicator-bubble-padding-y: var(--ohmyui-spacing-2);
+  --ohmyui-typing-indicator-bubble-padding-x: var(--ohmyui-spacing-3);
+  --ohmyui-typing-indicator-line-size: var(--ohmyui-font-size-md);
+  --ohmyui-typing-indicator-font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-typing-indicator--lg {
+  --ohmyui-typing-indicator-dot-size: var(--ohmyui-spacing-2);
+  --ohmyui-typing-indicator-dot-gap: var(--ohmyui-spacing-1-5);
+  --ohmyui-typing-indicator-bubble-padding-y: var(--ohmyui-spacing-2-5);
+  --ohmyui-typing-indicator-bubble-padding-x: var(--ohmyui-spacing-3-5);
+  --ohmyui-typing-indicator-line-size: var(--ohmyui-font-size-lg);
+  --ohmyui-typing-indicator-font-size: var(--ohmyui-font-size-md);
+}
+
+/* Variants */
+.ohmyui-typing-indicator--primary {
+  --ohmyui-typing-indicator-accent: var(--ohmyui-color-primary-strong);
+}
+.ohmyui-typing-indicator--secondary {
+  --ohmyui-typing-indicator-accent: var(--ohmyui-color-secondary-strong);
+}
+.ohmyui-typing-indicator--tertiary {
+  --ohmyui-typing-indicator-accent: var(--ohmyui-color-tertiary-strong);
+}
+.ohmyui-typing-indicator--success {
+  --ohmyui-typing-indicator-accent: var(--ohmyui-color-success-strong);
+}
+.ohmyui-typing-indicator--warning {
+  --ohmyui-typing-indicator-accent: var(--ohmyui-color-warning-strong);
+}
+.ohmyui-typing-indicator--error {
+  --ohmyui-typing-indicator-accent: var(--ohmyui-color-error-strong);
+}
+.ohmyui-typing-indicator--info {
+  --ohmyui-typing-indicator-accent: var(--ohmyui-color-info-strong);
+}
+.ohmyui-typing-indicator--neutral {
+  --ohmyui-typing-indicator-accent: var(--ohmyui-color-text-subtle);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --ohmyui-typing-indicator-lift: 0;
+  }
+}

@@ -1,0 +1,103 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file reactions.html
+  @description Template of ReactionsComponent: the reactions shown as text,
+  or as toggle buttons in a toolbar followed by the button that opens the
+  popover with the emoji to choose.
+-->
+
+@if (readonly) {
+<div
+  class="ohmyui-reactions ohmyui-reactions--readonly"
+  role="group"
+  [ngClass]="classes"
+  [attr.aria-label]="name"
+>
+  @for (reaction of shown; track reaction.emoji) {
+  <span
+    class="ohmyui-reactions__item"
+    [class.ohmyui-reactions__item--reacted]="reaction.reacted"
+    [ohmyuiTooltip]="reaction.label ?? ''"
+  >
+    <span class="ohmyui-reactions__emoji">{{ reaction.emoji }}</span>&ngsp;
+    <span class="ohmyui-reactions__count">{{ countText(reaction.count) }}</span>
+  </span>
+  }
+</div>
+} @else {
+<div
+  class="ohmyui-reactions"
+  role="toolbar"
+  [ngClass]="classes"
+  [attr.aria-label]="name"
+>
+  <span class="ohmyui-reactions__chips">
+    @for (reaction of shown; track reaction.emoji; let index = $index) {
+    <button
+      type="button"
+      class="ohmyui-reactions__item"
+      [class.ohmyui-reactions__item--reacted]="reaction.reacted"
+      [attr.aria-pressed]="reaction.reacted ? 'true' : 'false'"
+      [tabIndex]="index === activeIndex ? 0 : -1"
+      [ohmyuiTooltip]="reaction.label ?? ''"
+      (click)="toggle(reaction, index)"
+      (focus)="onFocus(index, $event)"
+      (focusout)="onFocusout($event)"
+      (keydown)="onKeydown($event)"
+    >
+      <span class="ohmyui-reactions__emoji">{{ reaction.emoji }}</span>&ngsp;
+      <span class="ohmyui-reactions__count"
+        >{{ countText(reaction.count) }}</span
+      >
+    </button>
+    }
+  </span>
+  @if (canAdd) {
+  <button
+    type="button"
+    class="ohmyui-reactions__item ohmyui-reactions__add"
+    [attr.aria-label]="messages.add"
+    [tabIndex]="shown.length === activeIndex ? 0 : -1"
+    [ohmyuiPopoverTrigger]="picker"
+    (focus)="onFocus(shown.length, $event)"
+    (focusout)="onFocusout($event)"
+    (keydown)="onKeydown($event)"
+  >
+    <span class="ohmyui-reactions__icon" aria-hidden="true">
+      <svg [lucideIcon]="addIcon"></svg>
+    </span>
+  </button>
+  }
+</div>
+<ohmyui-popover
+  #picker
+  size="sm"
+  side="top"
+  align="start"
+  [closable]="false"
+  [ariaLabel]="messages.picker"
+>
+  <div class="ohmyui-reactions__picker" [ngClass]="classes">
+    @for (option of options; track option) {
+    <button
+      type="button"
+      class="ohmyui-reactions__option"
+      [attr.aria-pressed]="isReacted(option) ? 'true' : 'false'"
+      (click)="pick(option)"
+      (keydown)="onPickerKeydown($event)"
+    >
+      {{ option }}
+    </button>
+    }
+  </div>
+</ohmyui-popover>
+}

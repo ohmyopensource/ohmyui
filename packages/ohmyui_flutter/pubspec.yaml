@@ -1,11 +1,11 @@
 name: ohmyui_flutter
-description: "A new Flutter package project."
+description: 'Flutter components of OhMyUI!, the OhMyOpenSource! design system.'
 version: 0.0.1
 homepage:
 
 environment:
   sdk: ^3.11.5
-  flutter: ">=1.17.0"
+  flutter: '>=1.17.0'
 
 dependencies:
   flutter:

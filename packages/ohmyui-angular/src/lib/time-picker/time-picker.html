@@ -1,0 +1,159 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file time-picker.html
+  @description Template of TimePickerComponent: the label, the text field
+  with its icons and the button that opens the dialog, the time format for
+  screen readers, the dialog with the columns and the Now and Done buttons,
+  and the message below.
+-->
+
+<div class="ohmyui-time-picker" [class]="classes">
+  <!-- Label -->
+  @if (label) {
+  <label
+    class="ohmyui-time-picker__label"
+    [class.ohmyui-time-picker__label--required]="required"
+    [id]="labelId"
+    [for]="inputId"
+  >
+    {{ label }}
+  </label>
+  }
+
+  <!-- Field -->
+  <div #field class="ohmyui-time-picker__field">
+    <input
+      #input
+      class="ohmyui-time-picker__input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      [id]="inputId"
+      [ohmyuiFieldValue]="text()"
+      [placeholder]="placeholderText"
+      [disabled]="disabled"
+      [attr.aria-label]="fieldLabel"
+      [attr.aria-required]="required || null"
+      [attr.aria-invalid]="status === 'error' ? 'true' : null"
+      [attr.aria-describedby]="describedById"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur($event)"
+    />
+
+    <!-- Icons -->
+    <span class="ohmyui-time-picker__icons">
+      @if (showClear) {
+      <button
+        class="ohmyui-time-picker__button"
+        type="button"
+        [attr.aria-label]="texts.clear"
+        (click)="clear()"
+      >
+        <svg [lucideIcon]="clearIcon"></svg>
+      </button>
+      } @else if (showStatusIcon) {
+      <span
+        class="ohmyui-time-picker__icon ohmyui-time-picker__status"
+        aria-hidden="true"
+      >
+        <svg [lucideIcon]="status === 'error' ? errorIcon : successIcon"></svg>
+      </span>
+      }
+      <button
+        #toggleButton
+        class="ohmyui-time-picker__button ohmyui-time-picker__toggle"
+        type="button"
+        aria-haspopup="dialog"
+        [disabled]="disabled"
+        [attr.aria-label]="toggleLabel"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="isOpen() ? panelId : null"
+        (click)="toggle()"
+      >
+        <svg [lucideIcon]="clockIcon"></svg>
+      </button>
+    </span>
+  </div>
+
+  <!-- Time format, for screen readers -->
+  <span class="ohmyui-time-picker__hidden" [id]="formatId"
+    >{{ formatText }}</span
+  >
+
+  <!-- Dialog -->
+  <div
+    #panel
+    class="ohmyui-time-picker__panel"
+    popover="manual"
+    role="dialog"
+    tabindex="-1"
+    [id]="panelId"
+    [attr.aria-label]="texts.choose"
+    (keydown)="onPanelKeydown($event)"
+  >
+    <ohmyui-time-columns
+      [value]="value"
+      [reference]="reference()"
+      [min]="minSeconds"
+      [max]="maxSeconds"
+      [minuteStep]="minuteStep"
+      [secondStep]="secondStep"
+      [seconds]="showSeconds"
+      [hourCycle]="cycle()"
+      [variant]="variant"
+      [size]="columnsSize"
+      [disabled]="disabled"
+      [idPrefix]="panelId"
+      (valueChange)="onColumnsChange($event)"
+      (done)="close(true)"
+    />
+    <div class="ohmyui-time-picker__footer">
+      <button
+        class="ohmyui-time-picker__action"
+        type="button"
+        [disabled]="!nowAllowed"
+        (click)="chooseNow()"
+      >
+        {{ texts.now }}
+      </button>
+      <button
+        class="ohmyui-time-picker__action ohmyui-time-picker__action--done"
+        type="button"
+        (click)="close(true)"
+      >
+        {{ texts.done }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Error, success or hint message -->
+  @if (errorMessage) {
+  <span
+    class="ohmyui-time-picker__hint ohmyui-time-picker__hint--error"
+    role="alert"
+    [id]="hintId"
+  >
+    {{ errorMessage }}
+  </span>
+  } @else if (successMessage) {
+  <span
+    class="ohmyui-time-picker__hint ohmyui-time-picker__hint--success"
+    [id]="hintId"
+  >
+    {{ successMessage }}
+  </span>
+  } @else if (hint) {
+  <span class="ohmyui-time-picker__hint" [id]="hintId">{{ hint }}</span>
+  }
+</div>

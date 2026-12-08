@@ -11,8 +11,9 @@
 /**
  * @file position.spec.ts
  * @description Unit tests of placeOverlay: the four sides, the three
- * alignments, the move to the opposite side without room, and the slide that
- * keeps the overlay inside the viewport.
+ * alignments, the reading direction, the move to the opposite side without
+ * room, the other end of the anchor near the edges, the slide that keeps the
+ * overlay inside the viewport, and an anchor that is a point.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -85,5 +86,62 @@ describe('placeOverlay', () => {
     expect(
       placeOverlay(nearTop, OVERLAY, VIEWPORT, 'right', 'center', 8, 8).top,
     ).toBe(8);
+  });
+
+  it('should follow the reading direction above and below the anchor', () => {
+    const anchor = anchorAt(400, 300);
+    const align = (value: 'start' | 'center' | 'end') =>
+      placeOverlay(anchor, OVERLAY, VIEWPORT, 'bottom', value, 8, 8, true).left;
+    expect(align('start')).toBe(300);
+    expect(align('center')).toBe(350);
+    expect(align('end')).toBe(400);
+    expect(
+      placeOverlay(anchor, OVERLAY, VIEWPORT, 'right', 'start', 8, 8, true).top,
+    ).toBe(300);
+  });
+
+  it('should align with the other end of the anchor near the edges', () => {
+    const nearRight = anchorAt(850, 300);
+    expect(
+      placeOverlay(nearRight, OVERLAY, VIEWPORT, 'bottom', 'start', 8, 8).left,
+    ).toBe(750);
+    const nearLeft = anchorAt(20, 300);
+    expect(
+      placeOverlay(nearLeft, OVERLAY, VIEWPORT, 'top', 'end', 8, 8).left,
+    ).toBe(20);
+    const nearBottom = anchorAt(400, 700);
+    expect(
+      placeOverlay(nearBottom, OVERLAY, VIEWPORT, 'right', 'start', 8, 8).top,
+    ).toBe(620);
+  });
+
+  it('should open from a point, to its left near the right edge', () => {
+    const point = (left: number, top: number): OverlayAnchorBox => ({
+      top,
+      left,
+      bottom: top,
+      right: left,
+      width: 0,
+      height: 0,
+    });
+    expect(
+      placeOverlay(point(300, 200), OVERLAY, VIEWPORT, 'bottom', 'start', 2, 8),
+    ).toEqual({ top: 202, left: 300, side: 'bottom' });
+    expect(
+      placeOverlay(point(900, 750), OVERLAY, VIEWPORT, 'bottom', 'start', 2, 8),
+    ).toEqual({ top: 628, left: 700, side: 'top' });
+    // From right to left, with no room on the left of the point.
+    expect(
+      placeOverlay(
+        point(150, 200),
+        OVERLAY,
+        VIEWPORT,
+        'bottom',
+        'start',
+        2,
+        8,
+        true,
+      ).left,
+    ).toBe(150);
   });
 });

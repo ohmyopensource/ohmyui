@@ -1,0 +1,95 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file conversation-item.html
+  @description Template of ConversationItemComponent: the row as a plain
+  link, a router link or a button, with the avatar, the name and the time,
+  the last message or who is writing, the muted icon and the count, and the
+  texts read by screen readers.
+-->
+
+@if (href && external) {
+<a
+  class="ohmyui-conversation-item"
+  [ngClass]="classes"
+  [href]="href"
+  [attr.aria-current]="active ? 'page' : null"
+  (click)="clicked.emit($event)"
+>
+  <ng-container [ngTemplateOutlet]="content" />
+</a>
+} @else if (href) {
+<a
+  class="ohmyui-conversation-item"
+  [ngClass]="classes"
+  [routerLink]="target.path"
+  [queryParams]="target.queryParams"
+  [fragment]="target.fragment"
+  [attr.aria-current]="active ? 'page' : null"
+  (click)="clicked.emit($event)"
+>
+  <ng-container [ngTemplateOutlet]="content" />
+</a>
+} @else {
+<button
+  type="button"
+  class="ohmyui-conversation-item"
+  [ngClass]="classes"
+  [attr.aria-current]="active ? 'true' : null"
+  (click)="clicked.emit($event)"
+>
+  <ng-container [ngTemplateOutlet]="content" />
+</button>
+}
+
+<ng-template #content>
+  <span class="ohmyui-conversation-item__avatar" aria-hidden="true">
+    <ohmyui-avatar
+      [src]="avatar"
+      [name]="name"
+      [size]="avatarSize"
+      [dotStatus]="presence"
+    />
+  </span>
+  <span class="ohmyui-conversation-item__body">
+    <span class="ohmyui-conversation-item__top">
+      <span class="ohmyui-conversation-item__name">{{ name }}</span>&ngsp;
+      <span class="ohmyui-conversation-item__hidden">{{ presenceText }}</span
+      >&ngsp;
+      <time
+        class="ohmyui-conversation-item__time"
+        [attr.datetime]="iso"
+        [attr.title]="fullTime"
+        >{{ timeText }}</time
+      > </span
+    >&ngsp;
+    <span class="ohmyui-conversation-item__bottom">
+      <span class="ohmyui-conversation-item__line">
+        <span class="ohmyui-conversation-item__author"
+          >{{ typing || !authorText ? '' : authorText + ':' }}</span
+        >&ngsp;
+        <span class="ohmyui-conversation-item__text">{{ line }}</span> </span
+      >&ngsp;
+      <span class="ohmyui-conversation-item__muted" aria-hidden="true">
+        @if (muted) {
+        <svg [lucideIcon]="mutedIcon"></svg>
+        }
+      </span>
+      <span class="ohmyui-conversation-item__hidden"
+        >{{ muted ? texts.muted : '' }}</span
+      >&ngsp;
+      <span class="ohmyui-conversation-item__count" aria-hidden="true"
+        >{{ count > 0 ? countText : '' }}</span
+      >&ngsp;
+      <span class="ohmyui-conversation-item__hidden">{{ unreadText }}</span>
+    </span>
+  </span>
+</ng-template>

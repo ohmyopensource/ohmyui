@@ -22,6 +22,10 @@
     "remove": "Rimuovi {label}",
     "removeUnlabeled": "Rimuovi"
   },
+  "breadcrumb": {
+    "label": "Percorso",
+    "expand": "Mostra il percorso completo"
+  },
   "calendar": {
     "previousMonth": "Mese precedente",
     "nextMonth": "Mese successivo",
@@ -45,12 +49,133 @@
     "trendDown": "In calo",
     "trendNeutral": "Invariato"
   },
+  "carousel": {
+    "label": "Presentazione",
+    "slides": "Diapositive",
+    "roleDescription": "carosello",
+    "slide": "diapositiva",
+    "slideLabel": "{index} di {count}",
+    "slideNamed": "{name}, {index} di {count}",
+    "previous": "Diapositiva precedente",
+    "next": "Diapositiva successiva",
+    "goTo": "Vai alla diapositiva {index}",
+    "start": "Avvia la rotazione automatica",
+    "stop": "Ferma la rotazione automatica",
+    "status": "Diapositiva {index} di {count}"
+  },
+  "chatComposer": {
+    "label": "Messaggio",
+    "placeholder": "Scrivi un messaggio",
+    "hint": "Invio invia, Maiusc+Invio va a capo",
+    "hintModifier": "Ctrl+Invio invia",
+    "send": "Invia",
+    "save": "Salva",
+    "attach": "Allega file",
+    "replyTo": "Risposta a {name}",
+    "editing": "Modifica del messaggio",
+    "cancelReply": "Annulla la risposta",
+    "cancelEdit": "Annulla la modifica",
+    "remove": "Rimuovi {name}",
+    "uploading": "Caricamento di {name}",
+    "failed": "Caricamento non riuscito",
+    "charactersLeft": "{count} caratteri rimasti",
+    "charactersOver": "{count} caratteri di troppo",
+    "drop": "Rilascia i file per allegarli"
+  },
+  "chatMessage": {
+    "you": "Tu",
+    "edited": "modificato",
+    "deleted": "Questo messaggio è stato eliminato",
+    "sending": "Invio in corso",
+    "sent": "Inviato",
+    "delivered": "Consegnato",
+    "read": "Letto",
+    "failed": "Non inviato",
+    "retry": "Riprova",
+    "inReplyTo": "In risposta a",
+    "newTab": "(si apre in una nuova scheda)"
+  },
+  "chatThread": {
+    "label": "Messaggi",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "unread": "Nuovi messaggi",
+    "jump": "Vai all'ultimo messaggio",
+    "jumpOne": "Vai agli ultimi messaggi, 1 nuovo",
+    "jumpMany": "Vai agli ultimi messaggi, {count} nuovi",
+    "loading": "Caricamento dei messaggi precedenti",
+    "emptyTitle": "Ancora nessun messaggio",
+    "emptyDescription": "Scrivi il primo messaggio della conversazione."
+  },
+  "codeBlock": {
+    "copy": "Copia il codice",
+    "label": "Codice",
+    "labelNamed": "Codice: {name}"
+  },
+  "colorPicker": {
+    "choose": "Scegli il colore",
+    "change": "Cambia il colore, {color}",
+    "clear": "Cancella",
+    "format": "#rrggbb, rgb() o hsl()",
+    "area": "Saturazione e luminosità",
+    "areaRole": "cursore 2D",
+    "areaValue": "Saturazione {saturation}%, luminosità {brightness}%",
+    "hue": "Tonalità",
+    "hueValue": "{hue} gradi",
+    "alpha": "Opacità",
+    "eyeDropper": "Preleva un colore dallo schermo",
+    "swatches": "Colori suggeriti"
+  },
   "combobox": {
     "clear": "Cancella",
     "toggle": "Mostra opzioni",
     "loading": "Caricamento opzioni…",
     "results": "Opzioni trovate: {count}",
     "noResults": "Nessuna opzione trovata"
+  },
+  "commandPalette": {
+    "label": "Palette dei comandi",
+    "search": "Cerca comandi",
+    "searchIn": "Cerca in {page}",
+    "placeholder": "Scrivi un comando o cerca…",
+    "commands": "Comandi",
+    "recent": "Recenti",
+    "back": "Indietro",
+    "more": "altri comandi",
+    "clear": "Cancella",
+    "loading": "Caricamento…",
+    "empty": "Nessun comando",
+    "noResults": "Nessun risultato per “{query}”",
+    "results": "{count} risultati",
+    "resultsOne": "1 risultato",
+    "hintMove": "Muoviti",
+    "hintChoose": "Scegli",
+    "hintClose": "Chiudi",
+    "enterKey": "Invio"
+  },
+  "conversationItem": {
+    "you": "Tu",
+    "typing": "sta scrivendo…",
+    "empty": "Ancora nessun messaggio",
+    "unreadOne": "1 messaggio non letto",
+    "unreadMany": "{count} messaggi non letti",
+    "muted": "silenziata",
+    "yesterday": "Ieri"
+  },
+  "copyButton": {
+    "copy": "Copia",
+    "copied": "Copiato",
+    "copiedMessage": "Copiato negli appunti",
+    "failed": "Copia non riuscita",
+    "failedShort": "Non riuscita"
+  },
+  "dataTable": {
+    "filterLabel": "Cerca in {name}",
+    "pagesLabel": "Pagine di {name}",
+    "results": "{count} risultati",
+    "resultsOne": "1 risultato",
+    "noResultsTitle": "Nessun risultato",
+    "noResultsDescription": "Prova con altre parole o togli i filtri."
   },
   "datePicker": {
     "choose": "Scegli la data",
@@ -59,6 +184,13 @@
     "changeRange": "Cambia le date, da {start} a {end}",
     "clear": "Cancella",
     "format": "gg/mm/aaaa"
+  },
+  "dateTimePicker": {
+    "choose": "Scegli data e ora",
+    "change": "Cambia data e ora, {date}, {time}"
+  },
+  "descriptionList": {
+    "empty": "Non indicato"
   },
   "email": {
     "send": "Invia email a {email}",
@@ -108,8 +240,26 @@
     "hidePassword": "Nascondi password",
     "clear": "Svuota campo"
   },
+  "lightbox": {
+    "label": "Visualizzatore di immagini",
+    "close": "Chiudi",
+    "previous": "Immagine precedente",
+    "next": "Immagine successiva",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "image": "Immagine {index} di {count}: {alt}",
+    "thumbnails": "Miniature",
+    "thumbnail": "Mostra l'immagine {index}",
+    "error": "Immagine non disponibile"
+  },
   "link": {
     "opensInNewTab": "{label} (si apre in una nuova scheda)"
+  },
+  "list": {
+    "label": "Elenco",
+    "loading": "Caricamento",
+    "emptyTitle": "Niente da mostrare",
+    "emptyDescription": "Non ci sono ancora elementi."
   },
   "modal": {
     "label": "Finestra di dialogo",
@@ -156,6 +306,16 @@
   "progress": {
     "label": "Avanzamento"
   },
+  "qrCode": {
+    "label": "Codice QR: {value}",
+    "download": "Scarica",
+    "copy": "Copia",
+    "copiedShort": "Copiato",
+    "copied": "Codice QR copiato",
+    "copyFailed": "Non è stato possibile copiare il codice QR.",
+    "downloadFailed": "Non è stato possibile scaricare il codice QR.",
+    "tooLong": "Il testo è troppo lungo per un codice QR."
+  },
   "rating": {
     "label": "Valutazione",
     "star": "{value} stella",
@@ -163,6 +323,11 @@
     "outOf": "{value} su {max}",
     "rated": "Valutazione: {value} su {max}",
     "notRated": "Nessuna valutazione"
+  },
+  "reactions": {
+    "label": "Reazioni",
+    "add": "Aggiungi una reazione",
+    "picker": "Scegli una reazione"
   },
   "select": {
     "placeholder": "Seleziona un'opzione",
@@ -180,8 +345,33 @@
     "start": "Minimo",
     "end": "Massimo"
   },
+  "speedDial": {
+    "label": "Azioni"
+  },
   "spinner": {
     "label": "Caricamento in corso"
+  },
+  "stepper": {
+    "label": "Passaggi",
+    "step": "Passaggio {index} di {total}",
+    "panel": "Passaggio {index} di {total}: {label}",
+    "completed": "Completato",
+    "error": "Errore",
+    "optional": "Facoltativo",
+    "back": "Indietro",
+    "next": "Avanti",
+    "finish": "Concludi"
+  },
+  "table": {
+    "label": "Tabella",
+    "loading": "Caricamento",
+    "emptyTitle": "Niente da mostrare",
+    "emptyDescription": "Non ci sono ancora righe.",
+    "selectAll": "Seleziona tutte le righe",
+    "selectRow": "Seleziona {name}",
+    "sortedAscending": "Ordinata per {column}, crescente",
+    "sortedDescending": "Ordinata per {column}, decrescente",
+    "notSorted": "Ordinamento rimosso"
   },
   "tabs": {
     "label": "Navigazione tab"
@@ -195,6 +385,27 @@
     "limit": "Puoi aggiungere al massimo {max} tag",
     "count": "{count} tag su {max}"
   },
+  "timeline": {
+    "label": "Cronologia",
+    "done": "Completato",
+    "current": "In corso",
+    "upcoming": "Da fare"
+  },
+  "timePicker": {
+    "choose": "Scegli l'ora",
+    "change": "Cambia l'ora, {time}",
+    "clear": "Cancella",
+    "format": "hh:mm",
+    "formatSeconds": "hh:mm:ss",
+    "hours": "Ore",
+    "minutes": "Minuti",
+    "seconds": "Secondi",
+    "period": "AM o PM",
+    "am": "AM",
+    "pm": "PM",
+    "now": "Adesso",
+    "done": "Fatto"
+  },
   "toast": {
     "label": "Notifiche",
     "close": "Chiudi notifica",
@@ -203,5 +414,21 @@
     "warning": "Avviso",
     "info": "Informazione",
     "neutral": "Notifica"
+  },
+  "treeView": {
+    "empty": "Nessun elemento",
+    "loading": "Caricamento di {name}"
+  },
+  "typingIndicator": {
+    "someone": "Qualcuno sta scrivendo",
+    "one": "{name} sta scrivendo",
+    "two": "{first} e {second} stanno scrivendo",
+    "many": "{count} persone stanno scrivendo"
+  },
+  "virtualList": {
+    "label": "Elenco",
+    "loading": "Caricamento di altri elementi",
+    "emptyTitle": "Niente da mostrare",
+    "emptyDescription": "Non ci sono ancora elementi."
   }
 }

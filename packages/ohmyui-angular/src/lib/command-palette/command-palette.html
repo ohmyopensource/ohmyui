@@ -1,0 +1,207 @@
+<!--
+  Copyright 2026 The OhMyOpenSource! Authors
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  SPDX-License-Identifier: MPL-2.0
+-->
+
+<!--
+  @file command-palette.html
+  @description Template of CommandPaletteComponent: the native dialog with
+  the field and the button of the page, the list of commands in groups,
+  the loading or empty row, the live region and the keys at the bottom.
+-->
+
+<dialog
+  #dialog
+  class="ohmyui-command-palette"
+  [class]="classes"
+  [id]="dialogId"
+  [attr.aria-label]="dialogLabel"
+  (close)="onDialogClose()"
+>
+  @if (isOpen()) {
+  <!-- Field -->
+  <div class="ohmyui-command-palette__search">
+    <span class="ohmyui-command-palette__search-icon" aria-hidden="true">
+      <svg [lucideIcon]="searchIcon"></svg>
+    </span>
+    @if (page; as current) {
+    <button type="button" class="ohmyui-command-palette__page" (click)="back()">
+      <svg
+        class="ohmyui-command-palette__back"
+        aria-hidden="true"
+        [lucideIcon]="backIcon"
+      ></svg>
+      <span class="ohmyui-command-palette__page-label"
+        >{{ current.label }}</span
+      >
+      <span class="ohmyui-command-palette__hidden">, {{ texts.back }}</span>
+    </button>
+    }
+    <input
+      #input
+      class="ohmyui-command-palette__input"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      aria-expanded="true"
+      aria-autocomplete="list"
+      [ohmyuiFieldValue]="query()"
+      [placeholder]="placeholderText"
+      [attr.aria-label]="inputLabel"
+      [attr.aria-controls]="listboxId"
+      [attr.aria-activedescendant]="activeId"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    />
+    <span class="ohmyui-command-palette__clear">
+      @if (query()) {
+      <button
+        type="button"
+        class="ohmyui-command-palette__button"
+        [attr.aria-label]="texts.clear"
+        (click)="clear()"
+      >
+        <svg aria-hidden="true" [lucideIcon]="clearIcon"></svg>
+      </button>
+      }
+    </span>
+  </div>
+
+  <!-- Commands -->
+  <div
+    #list
+    class="ohmyui-command-palette__list"
+    role="listbox"
+    [id]="listboxId"
+    [attr.aria-label]="texts.commands"
+    [attr.aria-busy]="loading || null"
+  >
+    @for (group of groups(); track group.id) {
+    <div
+      class="ohmyui-command-palette__group"
+      [attr.role]="group.label ? 'group' : null"
+      [attr.aria-labelledby]="group.label ? group.id : null"
+    >
+      <div
+        class="ohmyui-command-palette__group-label"
+        [id]="group.id"
+        [hidden]="!group.label"
+      >
+        {{ group.label }}
+      </div>
+      @for (option of group.options; track option.id) {
+      <div
+        class="ohmyui-command-palette__option"
+        role="option"
+        [id]="option.id"
+        [attr.data-index]="option.index"
+        [class.ohmyui-command-palette__option--active]="
+          option.index === activeIndex()
+        "
+        [class.ohmyui-command-palette__option--disabled]="option.item.disabled"
+        [attr.aria-selected]="option.index === activeIndex()"
+        [attr.aria-disabled]="option.item.disabled || null"
+      >
+        <span class="ohmyui-command-palette__icon" aria-hidden="true">
+          @if (option.item.icon) {
+          <svg [lucideIcon]="option.item.icon"></svg>
+          }
+        </span>
+        <span class="ohmyui-command-palette__text">
+          <span class="ohmyui-command-palette__label">
+            <span class="ohmyui-command-palette__trail">
+              @for (step of option.trail; track $index) {
+              <span class="ohmyui-command-palette__step">{{ step }}</span
+              >&ngsp;<svg
+                class="ohmyui-command-palette__separator"
+                aria-hidden="true"
+                [lucideIcon]="pageIcon"
+              ></svg
+              >&ngsp; }
+            </span>
+            <span class="ohmyui-command-palette__name"
+              >@for (part of option.parts; track $index) {<span
+                [class.ohmyui-command-palette__match]="part.match"
+                >{{ part.text }}</span
+              >}</span
+            >
+            @if (option.item.children) {
+            <span class="ohmyui-command-palette__hidden"
+              >, {{ texts.more }}</span
+            >
+            }
+          </span>
+          &ngsp;<span class="ohmyui-command-palette__description"
+            >{{ option.item.description }}</span
+          >
+        </span>
+        &ngsp;<span class="ohmyui-command-palette__end">
+          @if (option.item.children) {
+          <svg
+            class="ohmyui-command-palette__more"
+            aria-hidden="true"
+            [lucideIcon]="pageIcon"
+          ></svg>
+          } @else if (option.keys.length) {
+          <ohmyui-kbd [keys]="option.keys" [size]="kbdSize" />
+          }
+        </span>
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+  <!-- Loading or empty row -->
+  <div class="ohmyui-command-palette__notes">
+    @if (loading) {
+    <div class="ohmyui-command-palette__note">
+      <svg
+        class="ohmyui-command-palette__spinner"
+        aria-hidden="true"
+        [lucideIcon]="loaderIcon"
+      ></svg>
+      {{ texts.loading }}
+    </div>
+    } @else if (!options().length) {
+    <div class="ohmyui-command-palette__note">
+      <svg aria-hidden="true" [lucideIcon]="emptyIcon"></svg>
+      {{ emptyText }}
+    </div>
+    }
+  </div>
+
+  <!-- Live region -->
+  <div class="ohmyui-command-palette__hidden" role="status">
+    {{ announcement() }}
+  </div>
+
+  <!-- Keys -->
+  <div
+    class="ohmyui-command-palette__footer"
+    aria-hidden="true"
+    [hidden]="!showHints"
+  >
+    <span class="ohmyui-command-palette__hint">
+      <ohmyui-kbd size="xs">↑</ohmyui-kbd>
+      <ohmyui-kbd size="xs">↓</ohmyui-kbd>
+      {{ texts.hintMove }}
+    </span>
+    <span class="ohmyui-command-palette__hint">
+      <ohmyui-kbd size="xs">{{ texts.enterKey }}</ohmyui-kbd>
+      {{ texts.hintChoose }}
+    </span>
+    <span class="ohmyui-command-palette__hint">
+      <ohmyui-kbd size="xs">Esc</ohmyui-kbd>
+      {{ page ? texts.back : texts.hintClose }}
+    </span>
+  </div>
+  }
+</dialog>
