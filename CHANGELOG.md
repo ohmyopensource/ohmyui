@@ -323,6 +323,8 @@ number.
 
 ### Fixed
 
+- An application no longer bundles the default icons of Alert, CardStatus,
+  ChatMessage, FileUpload and Toast when it does not use these components.
 - Popover is placed by its layout size. It was measured while its enter
   animation scaled it down, so it opened a few pixels off: off center, closer
   to its trigger above it and over the edge of the trigger on its left.

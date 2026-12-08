@@ -37,6 +37,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
+import type { LucideIconClass } from '../icon/lucide-icon-class';
 import { ToastService } from './toast';
 import type { Toast, ToastVariant } from './toast';
 
@@ -45,12 +46,13 @@ const SWIPE_THRESHOLD = 80;
 /** Distance in pixels at which a dragged toast is fully transparent. */
 const SWIPE_FADE_DISTANCE = 150;
 
-const VARIANT_ICONS: Record<ToastVariant, LucideIconData> = {
-  success: LucideCircleCheck.icon,
-  error: LucideCircleX.icon,
-  warning: LucideTriangleExclamationPoint.icon,
-  info: LucideInfo.icon,
-  neutral: LucideMessageSquare.icon,
+/** Icons of the variants, as classes (see `LucideIconClass`). */
+const VARIANT_ICONS: Record<ToastVariant, LucideIconClass> = {
+  success: LucideCircleCheck,
+  error: LucideCircleX,
+  warning: LucideTriangleExclamationPoint,
+  info: LucideInfo,
+  neutral: LucideMessageSquare,
 };
 
 /**
@@ -93,7 +95,7 @@ export class ToastItemComponent {
 
   /** Icon of the variant. */
   get icon(): LucideIconData {
-    return VARIANT_ICONS[this.toast.variant];
+    return VARIANT_ICONS[this.toast.variant].icon;
   }
 
   /** Name of the variant for screen readers. */

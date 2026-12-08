@@ -40,6 +40,7 @@ import type { AvatarSize } from '../avatar/avatar';
 import { fileTypeIcon, formatFileSize } from '../file-upload/files';
 import { OhmyuiI18n } from '../i18n/i18n';
 import type { OhmyuiMessages } from '../i18n/messages';
+import type { LucideIconClass } from '../icon/lucide-icon-class';
 import { formatInstant, parseTime } from '../relative-time/relative-format';
 import type { RelativeTimeValue } from '../relative-time/relative-format';
 
@@ -106,13 +107,13 @@ export interface ChatAttachmentEvent {
   event: MouseEvent;
 }
 
-/** Icons of the states of delivery. */
-const STATUS_ICONS: Record<ChatMessageStatus, LucideIconData> = {
-  sending: LucideClock.icon,
-  sent: LucideCheck.icon,
-  delivered: LucideCheckCheck.icon,
-  read: LucideCheckCheck.icon,
-  failed: LucideCircleExclamationPoint.icon,
+/** Icons of the states of delivery, as classes (see `LucideIconClass`). */
+const STATUS_ICONS: Record<ChatMessageStatus, LucideIconClass> = {
+  sending: LucideClock,
+  sent: LucideCheck,
+  delivered: LucideCheckCheck,
+  read: LucideCheckCheck,
+  failed: LucideCircleExclamationPoint,
 };
 
 /** Size of the avatar for each size of the message. */
@@ -269,7 +270,7 @@ export class ChatMessageComponent {
   /** Icon of the state of delivery. */
   get statusIcon(): LucideIconData | null {
     const status = this.shownStatus;
-    return status ? STATUS_ICONS[status] : null;
+    return status ? STATUS_ICONS[status].icon : null;
   }
 
   /** Words of the state of delivery. */

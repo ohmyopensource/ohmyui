@@ -26,6 +26,7 @@ import {
   LucideIconData,
 } from '@lucide/angular';
 import type { OhmyuiLocale } from '../i18n/messages';
+import type { LucideIconClass } from '../icon/lucide-icon-class';
 
 /** Symbols of the units of the file sizes, by powers of 1000 (SI). */
 const SIZE_UNITS = ['B', 'kB', 'MB', 'GB'];
@@ -74,12 +75,15 @@ export function acceptsFile(file: File, accept: string): boolean {
   });
 }
 
-/** Icons of the file types, by the first part of the MIME type. */
-const TYPE_ICONS: Record<string, LucideIconData> = {
-  image: LucideFileImage.icon,
-  video: LucideFilePlay.icon,
-  audio: LucideFileHeadphone.icon,
-  text: LucideFileText.icon,
+/**
+ * Icons of the file types, by the first part of the MIME type, as classes (see
+ * `LucideIconClass`).
+ */
+const TYPE_ICONS: Record<string, LucideIconClass> = {
+  image: LucideFileImage,
+  video: LucideFilePlay,
+  audio: LucideFileHeadphone,
+  text: LucideFileText,
 };
 
 /** Archive types, which have their own icon. */
@@ -96,5 +100,5 @@ export function fileTypeIcon(type: string): LucideIconData {
   const lower = type.toLowerCase();
   if (ARCHIVE.test(lower)) return LucideFileArchive.icon;
   if (lower === 'application/pdf') return LucideFileText.icon;
-  return TYPE_ICONS[lower.split('/')[0]] ?? LucideFile.icon;
+  return (TYPE_ICONS[lower.split('/')[0]] ?? LucideFile).icon;
 }
