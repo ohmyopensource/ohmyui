@@ -11,6 +11,19 @@ number.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
+Fourth development release. No package is published to a registry yet. The
+Angular library adds thirty components: navigation (Breadcrumb, DropdownMenu,
+ContextMenu, Stepper, FloatingActionButton, SpeedDial, CommandPalette), data
+display (EmptyState, Timeline, QRCode, Table, DataTable, DescriptionList,
+List, VirtualList, CopyButton, CodeBlock, TreeView, Carousel, Lightbox), chat
+(RelativeTime, TypingIndicator, Reactions, ChatMessage, ChatThread,
+ChatComposer, ConversationItem) and form fields (TimePicker, DateTimePicker,
+ColorPicker). The packages are ready for npm: the Angular library requires the
+token package of the same version, which exports one stylesheet with the
+tokens, the dark theme and the fonts.
+
 ### Added
 
 - Breadcrumb (`ohmyui-breadcrumb`): the path of pages that leads to the
@@ -1021,7 +1034,8 @@ repository, never released, were under the GNU Affero General Public License
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
-[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.4.0
 [0.3.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.3.0
 [0.2.1]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.0

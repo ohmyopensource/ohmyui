@@ -1,6 +1,6 @@
 {
   "name": "@ohmyopensource/ohmyui-tokens",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Design tokens of OhMyUI!, the OhMyOpenSource! design system: CSS custom properties of the light and dark theme, and the fonts.",
   "keywords": [
     "design-tokens",
