@@ -1,9 +1,39 @@
 {
   "name": "@ohmyopensource/ohmyui-tokens",
   "version": "0.3.0",
-  "type": "module",
-  "description": "OhMyUI! design tokens - source of truth for all platforms",
+  "description": "Design tokens of OhMyUI!, the OhMyOpenSource! design system: CSS custom properties of the light and dark theme, and the fonts.",
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "design-system",
+    "theme",
+    "ohmyui"
+  ],
+  "homepage": "https://github.com/ohmyopensource/ohmyui#readme",
+  "bugs": {
+    "url": "https://github.com/ohmyopensource/ohmyui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohmyopensource/ohmyui.git",
+    "directory": "packages/ohmyui-tokens"
+  },
   "license": "MPL-2.0 AND OFL-1.1",
+  "author": "OhMyOpenSource!",
+  "type": "module",
+  "files": [
+    "build/css"
+  ],
+  "exports": {
+    "./styles.css": "./build/css/styles.css",
+    "./css/variables.css": "./build/css/variables.css",
+    "./css/theme-dark.css": "./build/css/theme-dark.css",
+    "./css/fonts.css": "./build/css/fonts/fonts.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "style-dictionary build --config sd.config.js && style-dictionary build --config sd.dark.config.js"
   },

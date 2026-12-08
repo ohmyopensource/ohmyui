@@ -12,41 +12,49 @@
  * @file sd.config.js
  * @description Style Dictionary configuration of the light theme and of the
  * shared tokens. It writes the CSS custom properties on :root
- * (build/css/variables.css), the Dart class (build/dart/tokens.dart) and the
- * fonts. The dark theme is built by sd.dark.config.js.
+ * (build/css/variables.css) and the Dart class (build/dart/tokens.dart), and
+ * copies the entry stylesheet (build/css/styles.css) and the fonts. The dark
+ * theme is built by sd.dark.config.js.
  */
 
 import { copyFileSync, mkdirSync, rmSync } from 'fs';
 import { join } from 'path';
 import StyleDictionary from 'style-dictionary';
 
+/**
+ * Font files and their licenses, copied from src/fonts. The TrueType files stay
+ * in src/fonts: every browser reads WOFF2.
+ */
 const FONT_FILES = [
   'Outfit-VariableFont_wght.woff2',
-  'Outfit-VariableFont_wght.ttf',
   'Quicksand-VariableFont_wght.woff2',
-  'Quicksand-VariableFont_wght.ttf',
   'fonts.css',
   'Outfit-OFL.txt',
   'Quicksand-OFL.txt',
 ];
 
 /**
- * Copies the font files and their licenses to build/css/fonts, and removes
- * them when the build is cleaned.
+ * Copies the entry stylesheet to build/css and the fonts with their licenses to
+ * build/css/fonts, and removes them when the build is cleaned.
  */
 StyleDictionary.registerAction({
-  name: 'copy-fonts',
+  name: 'copy-assets',
   do: () => {
-    const outDir = 'build/css/fonts';
-    mkdirSync(outDir, { recursive: true });
+    const fontsDir = 'build/css/fonts';
+    // Empty the folder, so that no file of an earlier build ends up in the
+    // package.
+    rmSync(fontsDir, { recursive: true, force: true });
+    mkdirSync(fontsDir, { recursive: true });
+    copyFileSync('src/styles.css', 'build/css/styles.css');
     for (const f of FONT_FILES) {
-      copyFileSync(join('src/fonts', f), join(outDir, f));
+      copyFileSync(join('src/fonts', f), join(fontsDir, f));
     }
-    console.log('✓ fonts copied to build/css/fonts/');
+    console.log('✓ styles.css and fonts copied to build/css/');
   },
   undo: () => {
+    rmSync('build/css/styles.css', { force: true });
     rmSync('build/css/fonts', { recursive: true, force: true });
-    console.log('✓ fonts removed from build/css/fonts/');
+    console.log('✓ styles.css and fonts removed from build/css/');
   },
 });
 
@@ -79,7 +87,7 @@ export default {
           format: 'css/variables',
         },
       ],
-      actions: ['copy-fonts'],
+      actions: ['copy-assets'],
     },
     dart: {
       transformGroup: 'flutter',

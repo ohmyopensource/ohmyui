@@ -311,9 +311,28 @@ number.
   the application filter the commands itself. It is a native modal dialog
   with a combobox field, a live region with the number of results and the
   keys shown at the bottom; eight colors and three sizes.
+- `@ohmyopensource/ohmyui-tokens/styles.css`: one stylesheet that loads the
+  custom properties of the light theme, their dark values under the
+  `.dark-theme` class and the fonts. The three stylesheets that it loads are
+  also available on their own, for an application that leaves out some of
+  them, such as the fonts: `css/variables.css`, `css/theme-dark.css` and
+  `css/fonts.css`.
 
 ### Changed
 
+- `@ohmyopensource/ohmyui-angular` declares `@ohmyopensource/ohmyui-tokens`
+  as a peer dependency with the same version: the application installs both
+  and includes the stylesheet of the tokens, whose custom properties the
+  components read.
+- The token package exports only its stylesheets: a path inside the package,
+  such as `@ohmyopensource/ohmyui-tokens/build/css/variables.css`, can no
+  longer be imported; use `@ohmyopensource/ohmyui-tokens/styles.css` or
+  `@ohmyopensource/ohmyui-tokens/css/variables.css`. The package contains only
+  the stylesheets and the fonts, without the token sources, the build
+  configuration and the Dart output.
+- The fonts load only in WOFF2, which every browser supported by Angular
+  reads: the TrueType files are no longer in the package, and the build of an
+  application no longer copies them.
 - Breadcrumb splits the `href` of its pages with a router helper shared with
   DropdownMenu. Nothing changes in its behavior.
 - Modal stops the scroll of the page with a lock shared with Lightbox, so

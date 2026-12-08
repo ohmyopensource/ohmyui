@@ -68,7 +68,8 @@
     "projects": ["ohmyui-angular", "ohmyui-tokens"],
     "projectsRelationship": "fixed",
     "version": {
-      "conventionalCommits": true
+      "conventionalCommits": true,
+      "preserveMatchingDependencyRanges": false
     },
     "changelog": {
       "workspaceChangelog": false,

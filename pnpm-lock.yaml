@@ -405,6 +405,10 @@ importers:
       tslib:
         specifier: ^2.3.0
         version: 2.9.1
+    devDependencies:
+      '@ohmyopensource/ohmyui-tokens':
+        specifier: workspace:*
+        version: link:../ohmyui-tokens
 
   packages/ohmyui-tokens:
     devDependencies:
