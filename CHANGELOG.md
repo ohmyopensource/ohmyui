@@ -11,6 +11,12 @@ number.
 
 ## [Unreleased]
 
+### Fixed
+
+- NumberInput checks a typed number in linear time: a long run of digits
+  followed by a character that is not part of a number no longer slows the
+  page down.
+
 ## [0.4.0] - 2026-12-08
 
 Fourth development release. No package is published to a registry yet. The

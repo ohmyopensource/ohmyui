@@ -435,7 +435,7 @@ export class NumberInputComponent implements ControlValueAccessor, OnDestroy {
         : `${compact.slice(0, last).replace(/[.,]/g, '')}.${compact.slice(
             last + 1,
           )}`;
-    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(normalized)) return undefined;
+    if (!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) return undefined;
     const number = Number(normalized);
     return Number.isFinite(number) ? number : undefined;
   }
