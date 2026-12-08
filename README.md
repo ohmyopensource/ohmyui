@@ -30,10 +30,11 @@ The second command builds the tokens and starts Storybook with the Angular compo
 ## Running the checks
 
 ```bash
+pnpm nx format:check --all
 pnpm nx run-many -t lint test build
 ```
 
-This runs lint, unit tests and builds of every project, as the CI does. For the Flutter package, run `flutter analyze` and `flutter test` in `packages/ohmyui_flutter`. The other commands are listed in [CONTRIBUTING.md](CONTRIBUTING.md).
+The first command checks the formatting of every file with Prettier, the second runs lint, unit tests and builds of every project, as the CI does. For the Flutter package, run `flutter analyze` and `flutter test` in `packages/ohmyui_flutter`. The other commands are listed in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 

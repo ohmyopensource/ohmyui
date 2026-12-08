@@ -61,6 +61,7 @@ pnpm install
 | `pnpm nx build ohmyui-angular`        | Builds the Angular library and checks every template in strict mode            |
 | `pnpm nx build ohmyui-tokens`         | Generates the CSS and Dart tokens in `packages/ohmyui-tokens/build`            |
 | `pnpm nx run ohmyui-i18n:generate`    | Writes the translations of `packages/ohmyui-i18n/src` into the Angular library |
+| `pnpm nx format:check --all`          | Checks the formatting of every file with Prettier, as the CI does              |
 | `pnpm nx run-many -t lint test build` | Runs lint, tests and builds of every project, as the CI does                   |
 | `pnpm nx run ohmyui-angular:a11y`     | Builds Storybook and checks every story with axe, in the light and dark theme  |
 
@@ -76,7 +77,7 @@ For the Flutter package, run `flutter analyze` and `flutter test` in `packages/o
 2. Style it only with the design tokens. For the dark theme use `:host-context(.dark-theme)`, never `prefers-color-scheme`.
 3. Write no interface text in the component, not even an `aria-label`: add it to `packages/ohmyui-i18n/src/en.json` and `it.json`, under the name of the component, run `pnpm nx run ohmyui-i18n:generate` and read it from `OhmyuiI18n`.
 4. Export the component and its public types from `packages/ohmyui-angular/src/index.ts`.
-5. Run `pnpm nx run-many -t lint test build`. Storybook does not check templates strictly: only the library build catches template errors.
+5. Run `pnpm nx format:check --all` and `pnpm nx run-many -t lint test build`. Storybook does not check templates strictly: only the library build catches template errors.
 6. Run `pnpm nx run ohmyui-angular:a11y`: every story must pass axe in the light and in the dark theme. The Accessibility panel of Storybook shows the issues of the open story.
 7. Describe the change for users of the library under `## [Unreleased]` in `CHANGELOG.md`.
 
