@@ -20,7 +20,7 @@ import { Component, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { fn } from 'storybook/test';
-import { LucideSmile } from '@lucide/angular';
+import { LucideFaceSlightlySmiling } from '@lucide/angular';
 import { ButtonComponent } from '../button/button';
 import { ChatThreadComponent } from '../chat-thread/chat-thread';
 import type { ChatThreadMessage } from '../chat-thread/chat-thread';
@@ -344,7 +344,7 @@ export const WithActions: Story = {
     },
   },
   render: () => ({
-    props: { smile: LucideSmile.icon },
+    props: { smile: LucideFaceSlightlySmiling.icon },
     template: `
       <div style="max-width: 560px">
         <ohmyui-chat-composer>

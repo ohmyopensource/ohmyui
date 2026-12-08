@@ -31,7 +31,7 @@ import {
   LucidePencil,
   LucideSettings,
   LucideShare2,
-  LucideTrash2,
+  LucideTrash,
   LucideUser,
 } from '@lucide/angular';
 import { fn } from 'storybook/test';
@@ -94,7 +94,7 @@ const actions: DropdownMenuItem[] = [
     ],
   },
   { type: 'separator' },
-  { id: 'delete', label: 'Delete', icon: LucideTrash2.icon, danger: true },
+  { id: 'delete', label: 'Delete', icon: LucideTrash.icon, danger: true },
 ];
 
 const short: DropdownMenuItem[] = [
@@ -102,7 +102,7 @@ const short: DropdownMenuItem[] = [
   { id: 'duplicate', label: 'Duplicate', icon: LucideCopy.icon },
   { id: 'share', label: 'Share', icon: LucideShare2.icon },
   { type: 'separator' },
-  { id: 'delete', label: 'Delete', icon: LucideTrash2.icon, danger: true },
+  { id: 'delete', label: 'Delete', icon: LucideTrash.icon, danger: true },
 ];
 
 const view: DropdownMenuItem[] = [
@@ -150,7 +150,7 @@ const rtl: DropdownMenuItem[] = [
     ],
   },
   { type: 'separator' },
-  { id: 'delete', label: 'حذف', icon: LucideTrash2.icon, danger: true },
+  { id: 'delete', label: 'حذف', icon: LucideTrash.icon, danger: true },
 ];
 
 const meta: Meta<DropdownMenuComponent> = {

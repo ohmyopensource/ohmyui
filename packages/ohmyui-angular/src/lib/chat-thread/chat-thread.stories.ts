@@ -21,7 +21,7 @@ import { Component, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { fn } from 'storybook/test';
-import { LucideReply, LucideSmilePlus } from '@lucide/angular';
+import { LucideReply, LucideFaceSlightlySmilingPlus } from '@lucide/angular';
 import { ButtonComponent } from '../button/button';
 import { TypingIndicatorComponent } from '../typing-indicator/typing-indicator';
 import { ChatThreadComponent } from './chat-thread';
@@ -359,7 +359,7 @@ export const Actions: Story = {
     props: {
       messages: conversation(),
       replyIcon: LucideReply.icon,
-      reactIcon: LucideSmilePlus.icon,
+      reactIcon: LucideFaceSlightlySmilingPlus.icon,
     },
     template: `
       <div style="max-width: 560px; border: 1px solid var(--ohmyui-color-border-default); border-radius: 16px">

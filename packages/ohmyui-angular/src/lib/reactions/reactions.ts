@@ -33,7 +33,7 @@ import { DOCUMENT, NgClass } from '@angular/common';
 import {
   LucideDynamicIcon,
   LucideIconData,
-  LucideSmilePlus,
+  LucideFaceSlightlySmilingPlus,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
 import type { OhmyuiMessages } from '../i18n/messages';
@@ -142,7 +142,7 @@ export class ReactionsComponent implements OnChanges {
   @ViewChild('picker') picker?: PopoverComponent;
 
   /** Icon of the button that adds a reaction. */
-  readonly addIcon: LucideIconData = LucideSmilePlus.icon;
+  readonly addIcon: LucideIconData = LucideFaceSlightlySmilingPlus.icon;
   /** Index of the item of the toolbar reached with Tab. */
   activeIndex = 0;
 

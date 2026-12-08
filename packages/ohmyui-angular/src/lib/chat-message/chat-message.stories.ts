@@ -20,7 +20,7 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { fn } from 'storybook/test';
-import { LucideReply, LucideSmilePlus } from '@lucide/angular';
+import { LucideReply, LucideFaceSlightlySmilingPlus } from '@lucide/angular';
 import { ButtonComponent } from '../button/button';
 import { ReactionsComponent } from '../reactions/reactions';
 import { ChatMessageComponent } from './chat-message';
@@ -218,7 +218,7 @@ export const ReactionsAndActions: Story = {
     props: {
       time: minutesAgo(3),
       replyIcon: LucideReply.icon,
-      reactIcon: LucideSmilePlus.icon,
+      reactIcon: LucideFaceSlightlySmilingPlus.icon,
       reactions: [
         { emoji: '👍', count: 3, label: 'Luca, Marco and Giulia' },
         { emoji: '🎉', count: 1, reacted: true, label: 'You' },

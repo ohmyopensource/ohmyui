@@ -24,7 +24,7 @@ import {
   LucideFolderOpen,
   LucidePencil,
   LucideShare2,
-  LucideTrash2,
+  LucideTrash,
 } from '@lucide/angular';
 import { fn } from 'storybook/test';
 import { DropdownMenuComponent } from './dropdown-menu';
@@ -130,7 +130,7 @@ const fileActions: DropdownMenuItem[] = [
     ],
   },
   { type: 'separator' },
-  { id: 'delete', label: 'Delete', icon: LucideTrash2.icon, danger: true },
+  { id: 'delete', label: 'Delete', icon: LucideTrash.icon, danger: true },
 ];
 
 const files = [
@@ -152,7 +152,7 @@ const rtlActions: DropdownMenuItem[] = [
     ],
   },
   { type: 'separator' },
-  { id: 'delete', label: 'حذف', icon: LucideTrash2.icon, danger: true },
+  { id: 'delete', label: 'حذف', icon: LucideTrash.icon, danger: true },
 ];
 
 const meta: Meta<DropdownMenuComponent> = {

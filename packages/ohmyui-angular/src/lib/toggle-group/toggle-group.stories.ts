@@ -19,11 +19,11 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  LucideAlignCenter,
-  LucideAlignJustify,
-  LucideAlignLeft,
-  LucideAlignRight,
-  LucideBold,
+  LucideTextAlignCenter,
+  LucideTextAlignJustify,
+  LucideTextAlignStart,
+  LucideTextAlignEnd,
+  LucideLetterB,
   LucideItalic,
   LucideLayoutGrid,
   LucideList,
@@ -61,16 +61,16 @@ const views: ToggleGroupOption[] = [
 ];
 
 const textStyles: ToggleGroupOption[] = [
-  { label: 'Bold', value: 'bold', icon: LucideBold.icon },
+  { label: 'Bold', value: 'bold', icon: LucideLetterB.icon },
   { label: 'Italic', value: 'italic', icon: LucideItalic.icon },
   { label: 'Underline', value: 'underline', icon: LucideUnderline.icon },
 ];
 
 const alignments: ToggleGroupOption[] = [
-  { label: 'Align left', value: 'left', icon: LucideAlignLeft.icon },
-  { label: 'Align center', value: 'center', icon: LucideAlignCenter.icon },
-  { label: 'Align right', value: 'right', icon: LucideAlignRight.icon },
-  { label: 'Justify', value: 'justify', icon: LucideAlignJustify.icon },
+  { label: 'Align left', value: 'left', icon: LucideTextAlignStart.icon },
+  { label: 'Align center', value: 'center', icon: LucideTextAlignCenter.icon },
+  { label: 'Align right', value: 'right', icon: LucideTextAlignEnd.icon },
+  { label: 'Justify', value: 'justify', icon: LucideTextAlignJustify.icon },
 ];
 
 const meta: Meta<ToggleGroupComponent> = {
