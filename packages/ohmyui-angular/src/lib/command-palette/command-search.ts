@@ -21,7 +21,7 @@ import {
   matchRange,
   normalizeText,
   type ListboxTextPart,
-} from '../listbox/listbox';
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** A command with the commands that lead to it. */
 export interface CommandEntry {

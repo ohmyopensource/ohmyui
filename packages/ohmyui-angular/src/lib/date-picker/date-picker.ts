@@ -46,22 +46,22 @@ import {
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { placeOverlay } from '../overlay/position';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  dateLabel,
+  formatTyped,
+  isValidDate,
+  parseTyped,
+  placeOverlay,
+  type CalendarDate,
+  type CalendarWeekday,
+} from '@ohmyopensource/ohmyui-core-js';
 import { CalendarComponent } from '../calendar/calendar';
 import type {
   CalendarRange,
   CalendarSize,
   CalendarValue,
 } from '../calendar/calendar';
-import {
-  dateLabel,
-  formatTyped,
-  isValidDate,
-  parseTyped,
-  type CalendarDate,
-  type CalendarWeekday,
-} from '../calendar/calendar-date';
 
 /**
  * Value of a date picker: a day as `YYYY-MM-DD`, `{ start, end }` with

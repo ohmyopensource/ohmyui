@@ -5,11 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Versions 0.x are development releases: the public API can change from one minor
-version to the next. `@ohmyopensource/ohmyui-angular` and
-`@ohmyopensource/ohmyui-tokens` are released together and share one version
-number.
+version to the next. `@ohmyopensource/ohmyui-angular`,
+`@ohmyopensource/ohmyui-core-js` and `@ohmyopensource/ohmyui-tokens` are
+released together and share one version number.
 
 ## [Unreleased]
+
+### Added
+
+- `@ohmyopensource/ohmyui-core-js`: a new package with the logic and the
+  texts that the JavaScript libraries share, without a framework (dates,
+  times, colors, QR codes, code tokens, lists of options, placement of
+  overlays, scroll lock, relative times, keyboard shortcuts and the
+  translations). The Angular library depends on it, so it is installed with
+  the library; the public API of the Angular library does not change.
 
 ### Fixed
 

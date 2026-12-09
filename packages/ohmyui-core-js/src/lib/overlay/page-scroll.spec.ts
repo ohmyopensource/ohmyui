@@ -15,7 +15,7 @@
  */
 
 import { describe, it, expect, afterEach } from 'vitest';
-import { lockPageScroll, unlockPageScroll } from './page-scroll';
+import { lockPageScroll, unlockPageScroll } from './page-scroll.js';
 
 describe('page scroll lock', () => {
   afterEach(() => {

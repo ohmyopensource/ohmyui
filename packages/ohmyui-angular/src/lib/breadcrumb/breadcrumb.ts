@@ -41,7 +41,7 @@ import {
   LucideSlash,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
-import { splitHref, type RouterTarget } from '../router/split-href';
+import { splitHref, type RouterTarget } from '@ohmyopensource/ohmyui-core-js';
 
 /**
  * Color of the links on hover, the focus ring, the soft bar and the current

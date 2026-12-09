@@ -48,7 +48,7 @@ import {
 import { CheckboxComponent } from '../checkbox/checkbox';
 import { EmptyStateComponent } from '../empty-state/empty-state';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { TableCellDirective } from './table-cell';
 import type { TableCellContext } from './table-cell';
 import { cellValue, sortRows } from './table-sort';

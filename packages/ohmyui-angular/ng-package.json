@@ -3,5 +3,6 @@
   "dest": "../../dist/packages/ohmyui-angular",
   "lib": {
     "entryFile": "src/index.ts"
-  }
+  },
+  "allowedNonPeerDependencies": ["@ohmyopensource/ohmyui-core-js"]
 }

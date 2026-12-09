@@ -22,7 +22,7 @@ import {
   parseColor,
   rgbToHsl,
   rgbToHsv,
-} from './color-convert';
+} from './color-convert.js';
 
 const blue = { r: 59, g: 130, b: 246, a: 1 };
 

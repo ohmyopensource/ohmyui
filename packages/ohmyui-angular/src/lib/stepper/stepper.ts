@@ -44,7 +44,7 @@ import {
 } from '@lucide/angular';
 import { ButtonComponent, type ButtonVariant } from '../button/button';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { StepComponent } from './step';
 import { STEPPER_HOST, type StepperHost } from './stepper-host';
 

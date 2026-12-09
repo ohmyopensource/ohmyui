@@ -35,15 +35,18 @@ import {
 import { AvatarComponent } from '../avatar/avatar';
 import type { AvatarDotStatus, AvatarSize } from '../avatar/avatar';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type {
+  OhmyuiMessages,
+  RelativeTimeValue,
+} from '@ohmyopensource/ohmyui-core-js';
 import {
   DAY_MS,
   formatDay,
   formatInstant,
   parseTime,
-} from '../relative-time/relative-format';
-import type { RelativeTimeValue } from '../relative-time/relative-format';
-import { splitHref, type RouterTarget } from '../router/split-href';
+  splitHref,
+  type RouterTarget,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the count, of the conversation open and of the focus. */
 export type ConversationItemVariant =

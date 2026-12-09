@@ -39,7 +39,10 @@ import { LucideDynamicIcon, LucideIconData, LucideX } from '@lucide/angular';
 import { ButtonComponent } from '../button/button';
 import type { ButtonVariant } from '../button/button';
 import { OhmyuiI18n } from '../i18n/i18n';
-import { lockPageScroll, unlockPageScroll } from '../overlay/page-scroll';
+import {
+  lockPageScroll,
+  unlockPageScroll,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Layout of a modal: centered, as a drawer on one side, or fullscreen. */
 export type ModalType =

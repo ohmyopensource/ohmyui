@@ -44,14 +44,15 @@ import {
   LucideDynamicIcon,
   LucideIconData,
 } from '@lucide/angular';
-import { normalizeText } from '../listbox/listbox';
 import {
+  normalizeText,
   placeOverlay,
+  splitHref,
   type OverlayAlign,
   type OverlayAnchorBox,
   type OverlaySide,
-} from '../overlay/position';
-import { splitHref, type RouterTarget } from '../router/split-href';
+  type RouterTarget,
+} from '@ohmyopensource/ohmyui-core-js';
 import type {
   DropdownMenuItem,
   DropdownMenuSize,

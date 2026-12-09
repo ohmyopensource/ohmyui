@@ -19,7 +19,7 @@
       },
       "inputs": [
         "{projectRoot}/**/*",
-        "{workspaceRoot}/packages/ohmyui-angular/src/lib/i18n/messages.ts"
+        "{workspaceRoot}/packages/ohmyui-core-js/src/lib/i18n/messages.ts"
       ],
       "cache": true
     }

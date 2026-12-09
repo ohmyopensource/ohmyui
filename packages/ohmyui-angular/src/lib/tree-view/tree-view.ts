@@ -39,8 +39,8 @@ import {
   LucideMinus,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { normalizeText } from '../listbox/listbox';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import { normalizeText } from '@ohmyopensource/ohmyui-core-js';
 import { SpinnerComponent } from '../spinner/spinner';
 
 /** A node of the tree. */

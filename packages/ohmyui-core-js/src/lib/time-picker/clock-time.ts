@@ -10,14 +10,14 @@
 
 /**
  * @file clock-time.ts
- * @description Times of the day for TimePickerComponent and
- * DateTimePickerComponent: the value as `HH:mm` or `HH:mm:ss`, the seconds
- * of the day, the steps and limits of the times that can be chosen, the
- * typed text in 12-hour or 24-hour form and the hour cycle of each
- * language. They are not part of the public API.
+ * @description Times of the day for the TimePicker and DateTimePicker
+ * components: the value as `HH:mm` or `HH:mm:ss`, the seconds of the day,
+ * the steps and limits of the times that can be chosen, the typed text in
+ * 12-hour or 24-hour form and the hour cycle of each language. The component
+ * packages export the `ClockTime` type, not the helpers.
  */
 
-import type { OhmyuiLocale } from '../i18n/messages';
+import type { OhmyuiLocale } from '../i18n/messages.js';
 
 /** A time of the day as `HH:mm` or `HH:mm:ss`, from `00:00` to `23:59:59`. */
 export type ClockTime = string;

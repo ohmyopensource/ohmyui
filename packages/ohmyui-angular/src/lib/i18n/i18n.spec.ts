@@ -19,7 +19,7 @@ import { describe, it, expect } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { OhmyuiI18n, interpolate, provideOhmyuiI18n } from './i18n';
-import { OHMYUI_TRANSLATIONS } from './messages';
+import { OHMYUI_TRANSLATIONS } from '@ohmyopensource/ohmyui-core-js';
 import { LinkComponent } from '../link/link';
 
 describe('OhmyuiI18n', () => {

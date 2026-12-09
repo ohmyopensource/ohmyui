@@ -12,8 +12,9 @@
  * @file code-tokens.ts
  * @description Splits code into lines of tokens (comments, strings,
  * numbers, keywords, types, functions, tags, attributes, properties,
- * variables) for CodeBlockComponent, without dependencies, for TypeScript,
- * JavaScript, JSON, HTML, CSS, Bash, Python, Java, Dart, SQL and YAML.
+ * variables) for the CodeBlock components, without dependencies, for
+ * TypeScript, JavaScript, JSON, HTML, CSS, Bash, Python, Java, Dart, SQL and
+ * YAML.
  */
 
 /** Kind of a token; `null` for plain text. */

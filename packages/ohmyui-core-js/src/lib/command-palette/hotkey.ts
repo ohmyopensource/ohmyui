@@ -10,10 +10,11 @@
 
 /**
  * @file hotkey.ts
- * @description Keyboard shortcut of CommandPaletteComponent: the text of a
- * shortcut such as `mod+k`, the check of a key press, the keys shown on
+ * @description Keyboard shortcut of the CommandPalette components: the text
+ * of a shortcut such as `mod+k`, the check of a key press, the keys shown on
  * the screen and the value of `aria-keyshortcuts`, with `mod` as Cmd on
- * Apple devices and Ctrl elsewhere. They are not part of the public API.
+ * Apple devices and Ctrl elsewhere. The component packages do not export
+ * them.
  */
 
 /** A keyboard shortcut read from its text. */

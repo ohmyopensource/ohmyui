@@ -48,26 +48,29 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type {
+  ListboxTextPart,
+  OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
 import { FieldValueDirective } from '../field/field-value';
 import { KbdComponent } from '../kbd/kbd';
 import type { KbdSize } from '../kbd/kbd';
-import type { ListboxTextPart } from '../listbox/listbox';
-import { lockPageScroll, unlockPageScroll } from '../overlay/page-scroll';
+import {
+  hotkeyAria,
+  hotkeyKeys,
+  isApplePlatform,
+  lockPageScroll,
+  matchesHotkey,
+  parseHotkey,
+  unlockPageScroll,
+  type Hotkey,
+} from '@ohmyopensource/ohmyui-core-js';
 import {
   commandScore,
   findCommand,
   flattenCommands,
   highlightLabel,
 } from './command-search';
-import {
-  hotkeyAria,
-  hotkeyKeys,
-  isApplePlatform,
-  matchesHotkey,
-  parseHotkey,
-  type Hotkey,
-} from './hotkey';
 
 /** A command of the palette. */
 export interface CommandPaletteItem {

@@ -35,7 +35,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the button. */
 export type CopyButtonVariant =

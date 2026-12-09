@@ -11,8 +11,9 @@
 /**
  * @file main.ts
  * @description Storybook configuration of the Angular library: the story files,
- * the Accessibility addon, the framework and the token stylesheets served
- * under /tokens.
+ * the Accessibility addon, the framework, the token stylesheets served
+ * under /tokens and the resolution of the `.js` imports of the JavaScript
+ * core.
  */
 
 import { fileURLToPath } from 'node:url';
@@ -27,6 +28,18 @@ const config: StorybookConfig = {
     options: {},
   },
   staticDirs: [{ from: '../../ohmyui-tokens/build/css', to: '/tokens' }],
+  webpackFinal: (webpackConfig) => {
+    // The core imports its files with `.js`, as Node.js wants: let webpack
+    // find the TypeScript sources behind them.
+    webpackConfig.resolve = {
+      ...webpackConfig.resolve,
+      extensionAlias: {
+        ...webpackConfig.resolve?.extensionAlias,
+        '.js': ['.ts', '.js'],
+      },
+    };
+    return webpackConfig;
+  },
 };
 
 export default config;

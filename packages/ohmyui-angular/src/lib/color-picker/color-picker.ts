@@ -50,18 +50,18 @@ import {
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { placeOverlay } from '../overlay/position';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
   formatColor,
   hsvToRgb,
   luminance,
   parseColor,
+  placeOverlay,
   rgbToHsv,
   type ColorFormat,
   type HsvaColor,
   type RgbaColor,
-} from './color-convert';
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Form of the written color: `#3b82f6`, `rgb(59, 130, 246)` or `hsl(…)`. */
 export type ColorPickerFormat = ColorFormat;

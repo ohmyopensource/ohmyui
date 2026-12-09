@@ -40,8 +40,8 @@ import type {
   FilterVariant,
 } from '../filter/filter';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { normalizeText } from '../listbox/listbox';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import { normalizeText } from '@ohmyopensource/ohmyui-core-js';
 import { PaginationComponent } from '../pagination/pagination';
 import type { PaginationSize } from '../pagination/pagination';
 import { TableComponent } from '../table/table';

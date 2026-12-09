@@ -39,10 +39,12 @@ import { AvatarComponent } from '../avatar/avatar';
 import type { AvatarSize } from '../avatar/avatar';
 import { fileTypeIcon, formatFileSize } from '../file-upload/files';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type {
+  OhmyuiMessages,
+  RelativeTimeValue,
+} from '@ohmyopensource/ohmyui-core-js';
 import type { LucideIconClass } from '../icon/lucide-icon-class';
-import { formatInstant, parseTime } from '../relative-time/relative-format';
-import type { RelativeTimeValue } from '../relative-time/relative-format';
+import { formatInstant, parseTime } from '@ohmyopensource/ohmyui-core-js';
 
 /** Who wrote the message: someone else, or the current user. */
 export type ChatMessageDirection = 'incoming' | 'outgoing';

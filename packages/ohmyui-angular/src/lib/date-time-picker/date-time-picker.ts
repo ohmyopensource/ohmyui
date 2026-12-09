@@ -47,33 +47,31 @@ import {
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { placeOverlay } from '../overlay/position';
-import { CalendarComponent } from '../calendar/calendar';
-import type { CalendarSize, CalendarValue } from '../calendar/calendar';
-import {
-  clampDate,
-  dateLabel,
-  formatTyped,
-  isValidDate,
-  parseTyped,
-  todayDate,
-  type CalendarDate,
-  type CalendarWeekday,
-} from '../calendar/calendar-date';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
   DAY_SECONDS,
+  clampDate,
   clockSeconds,
   clockText,
+  dateLabel,
   formatClock,
+  formatTyped,
   hourCycleOf,
+  isValidDate,
   lastAligned,
   nearestAllowed,
   nowSeconds,
   parseClock,
+  parseTyped,
+  placeOverlay,
+  todayDate,
+  type CalendarDate,
+  type CalendarWeekday,
   type ClockOptions,
   type ClockTime,
-} from '../time-picker/clock-time';
+} from '@ohmyopensource/ohmyui-core-js';
+import { CalendarComponent } from '../calendar/calendar';
+import type { CalendarSize, CalendarValue } from '../calendar/calendar';
 import { TimeColumnsComponent } from '../time-picker/time-columns';
 import type { TimeColumnsSize } from '../time-picker/time-columns';
 import type { TimePickerHourCycle } from '../time-picker/time-picker';

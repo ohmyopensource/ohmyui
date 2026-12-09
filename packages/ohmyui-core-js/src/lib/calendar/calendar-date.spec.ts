@@ -29,7 +29,7 @@ import {
   parseTyped,
   startOfWeek,
   weekday,
-} from './calendar-date';
+} from './calendar-date.js';
 
 describe('calendar dates', () => {
   it('should tell the dates that exist', () => {

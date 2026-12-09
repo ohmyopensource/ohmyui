@@ -39,7 +39,7 @@ import {
   placeOverlay,
   type OverlayAlign,
   type OverlaySide,
-} from '../overlay/position';
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Side of the trigger where the popover opens. */
 export type PopoverSide = OverlaySide;

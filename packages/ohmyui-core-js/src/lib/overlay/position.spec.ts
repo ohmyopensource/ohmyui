@@ -17,7 +17,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { placeOverlay, type OverlayAnchorBox } from './position';
+import { placeOverlay, type OverlayAnchorBox } from './position.js';
 
 /** Anchor of 100 × 40 pixels at the given point. */
 function anchorAt(left: number, top: number): OverlayAnchorBox {

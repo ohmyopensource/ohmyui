@@ -10,9 +10,9 @@
 
 /**
  * @file listbox.spec.ts
- * @description Unit tests of the internal list helpers: the comparison
- * without case and accents, the matched part of a label, the filters, the
- * groups and the moves between enabled options.
+ * @description Unit tests of the list helpers: the comparison without case
+ * and accents, the matched part of a label, the filters, the groups and the
+ * moves between enabled options.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -27,7 +27,7 @@ import {
   splitMatch,
   stepEnabled,
   type ListboxItem,
-} from './listbox';
+} from './listbox.js';
 
 const items: ListboxItem[] = [
   { label: 'Ancona', value: 'an', disabled: true },

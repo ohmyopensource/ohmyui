@@ -21,8 +21,8 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { fn } from 'storybook/test';
 import { DatePickerComponent } from './date-picker';
 import type { DatePickerValue, DatePickerVariant } from './date-picker';
-import { addDays, todayDate, weekday } from '../calendar/calendar-date';
-import type { CalendarDate } from '../calendar/calendar-date';
+import { addDays, todayDate, weekday } from '@ohmyopensource/ohmyui-core-js';
+import type { CalendarDate } from '@ohmyopensource/ohmyui-core-js';
 
 /** Days counted from today, so that the stories always show the current month. */
 const today = todayDate();

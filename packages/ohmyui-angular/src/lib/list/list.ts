@@ -44,9 +44,12 @@ import { BadgeComponent } from '../badge/badge';
 import type { BadgeVariant } from '../badge/badge';
 import { EmptyStateComponent } from '../empty-state/empty-state';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { normalizeText } from '../listbox/listbox';
-import { splitHref, type RouterTarget } from '../router/split-href';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  normalizeText,
+  splitHref,
+  type RouterTarget,
+} from '@ohmyopensource/ohmyui-core-js';
 import { SkeletonListItemComponent } from '../skeleton/skeleton-list-item';
 
 /** Color of the chosen and current rows, of the icons and of the focus. */

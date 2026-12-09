@@ -41,7 +41,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { ButtonComponent } from '../button/button';
 import type { ButtonSize } from '../button/button';
 import { ProgressComponent } from '../progress/progress';

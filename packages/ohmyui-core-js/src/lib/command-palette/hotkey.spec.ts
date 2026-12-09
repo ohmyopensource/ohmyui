@@ -23,7 +23,7 @@ import {
   matchesHotkey,
   parseHotkey,
   type Hotkey,
-} from './hotkey';
+} from './hotkey.js';
 
 /** A shortcut that the test knows to be valid. */
 function shortcut(text: string, apple: boolean): Hotkey {

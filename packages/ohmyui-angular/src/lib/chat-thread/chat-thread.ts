@@ -51,14 +51,14 @@ import type {
 } from '../chat-message/chat-message';
 import { EmptyStateComponent } from '../empty-state/empty-state';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { ReactionsComponent } from '../reactions/reactions';
 import type { ReactionToggle } from '../reactions/reactions';
 import {
   DAY_MS,
   formatDay,
   formatInstant,
-} from '../relative-time/relative-format';
+} from '@ohmyopensource/ohmyui-core-js';
 import { SpinnerComponent } from '../spinner/spinner';
 import { buildRows, dayOf } from './chat-rows';
 import type {

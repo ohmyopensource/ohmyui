@@ -31,7 +31,7 @@ import {
   signal,
 } from '@angular/core';
 import { LucideIconData } from '@lucide/angular';
-import type { OverlayAlign, OverlaySide } from '../overlay/position';
+import type { OverlayAlign, OverlaySide } from '@ohmyopensource/ohmyui-core-js';
 import {
   DropdownMenuPanelComponent,
   menuItemKey,

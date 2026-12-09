@@ -39,11 +39,19 @@ import {
 } from '@lucide/angular';
 import { ButtonComponent } from '../button/button';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { encodeQr } from './qr-encode';
-import type { QrErrorCorrection, QrMatrix } from './qr-encode';
-import { qrLogoMinVersion, qrPaths } from './qr-paths';
-import type { QrEyeShape, QrModuleShape, QrPaths } from './qr-paths';
+import type {
+  OhmyuiMessages,
+  QrErrorCorrection,
+  QrEyeShape,
+  QrMatrix,
+  QrModuleShape,
+  QrPaths,
+} from '@ohmyopensource/ohmyui-core-js';
+import {
+  encodeQr,
+  qrLogoMinVersion,
+  qrPaths,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the frame and of the colored parts of the code. */
 export type QrCodeVariant =

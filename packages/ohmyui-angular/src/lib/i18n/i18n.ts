@@ -25,7 +25,11 @@ import {
   makeEnvironmentProviders,
   signal,
 } from '@angular/core';
-import { OHMYUI_TRANSLATIONS, OhmyuiLocale, OhmyuiMessages } from './messages';
+import {
+  OHMYUI_TRANSLATIONS,
+  OhmyuiLocale,
+  OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Texts that replace part of the texts of a language. */
 export type OhmyuiMessagesOverride = {

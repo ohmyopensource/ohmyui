@@ -10,13 +10,14 @@
 
 /**
  * @file package-check.mjs
- * @description Check of the packages as they would be published: the token
- * and Angular packages are packed with npm, their files and manifests are
- * checked, then they are installed in a new Angular application, which is
- * built once with the lowest versions of Angular and Lucide that the Angular
- * package accepts and once with the latest ones. The check fails if a package
- * has a file too many or too few, if the application does not install or
- * build, or if its bundle holds code of components that it does not use.
+ * @description Check of the packages as they would be published: the token,
+ * JavaScript core and Angular packages are packed with npm, their files and
+ * manifests are checked, then they are installed in a new Angular
+ * application, which is built once with the lowest versions of Angular and
+ * Lucide that the Angular package accepts and once with the latest ones. The
+ * check fails if a package has a file too many or too few, if the application
+ * does not install or build, or if its bundle holds code of components that
+ * it does not use.
  *
  * Usage: node tools/package-check.mjs [--versions minimum,latest] [--keep]
  *
@@ -46,6 +47,8 @@ import { parseArgs } from 'node:util';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ANGULAR_DIR = join(ROOT, 'dist/packages/ohmyui-angular');
+const CORE_DIR = join(ROOT, 'dist/packages/ohmyui-core-js');
+const CORE_SOURCE_DIR = join(ROOT, 'packages/ohmyui-core-js/src');
 const TOKENS_DIR = join(ROOT, 'packages/ohmyui-tokens');
 const NG_BIN = join(ROOT, 'node_modules/@angular/cli/bin/ng.js');
 
@@ -73,6 +76,29 @@ const ANGULAR_FILES = [
   'fesm2022/ohmyopensource-ohmyui-angular.mjs.map',
   'types/ohmyopensource-ohmyui-angular.d.ts',
 ];
+
+/**
+ * Every file that the JavaScript core must contain, and nothing else: the
+ * compiled code, its source map and its types for each source file.
+ *
+ * @returns {string[]} The files.
+ */
+function coreFiles() {
+  const modules = readdirSync(CORE_SOURCE_DIR, { recursive: true })
+    .map((path) => path.split('\\').join('/'))
+    .filter((path) => path.endsWith('.ts') && !path.endsWith('.spec.ts'))
+    .map((path) => path.slice(0, -'.ts'.length));
+  return [
+    'LICENSE',
+    'README.md',
+    'package.json',
+    ...modules.flatMap((path) => [
+      `${path}.js`,
+      `${path}.js.map`,
+      `${path}.d.ts`,
+    ]),
+  ];
+}
 
 /** Smallest README that is more than a placeholder, in bytes. */
 const MIN_README_SIZE = 1000;
@@ -138,9 +164,12 @@ if (!scenarios.every((name) => name === 'minimum' || name === 'latest')) {
   process.exit(2);
 }
 
-if (!existsSync(join(ANGULAR_DIR, 'package.json'))) {
+if (
+  !existsSync(join(ANGULAR_DIR, 'package.json')) ||
+  !existsSync(join(CORE_DIR, 'package.json'))
+) {
   console.error(
-    'Build the packages first: pnpm nx run-many -t build -p ohmyui-tokens,ohmyui-angular',
+    'Build the packages first: pnpm nx run-many -t build -p ohmyui-tokens,ohmyui-core-js,ohmyui-angular',
   );
   process.exit(2);
 }
@@ -250,18 +279,24 @@ const work = mkdtempSync(join(tmpdir(), 'ohmyui-package-'));
 const angularManifest = JSON.parse(
   readFileSync(join(ANGULAR_DIR, 'package.json'), 'utf8'),
 );
+const coreManifest = JSON.parse(
+  readFileSync(join(CORE_DIR, 'package.json'), 'utf8'),
+);
 const tokensManifest = JSON.parse(
   readFileSync(join(TOKENS_DIR, 'package.json'), 'utf8'),
 );
 
 console.log('Packing the packages');
 const angular = pack(ANGULAR_DIR, work);
+const core = pack(CORE_DIR, work);
 const tokens = pack(TOKENS_DIR, work);
 checkFiles(angularManifest.name, angular.files, ANGULAR_FILES);
+checkFiles(coreManifest.name, core.files, coreFiles());
 checkFiles(tokensManifest.name, tokens.files, TOKEN_FILES);
 
 for (const [dir, manifest] of [
   [ANGULAR_DIR, angularManifest],
+  [CORE_DIR, coreManifest],
   [TOKENS_DIR, tokensManifest],
 ]) {
   if (JSON.stringify(manifest).includes('workspace:')) {
@@ -274,10 +309,14 @@ for (const [dir, manifest] of [
     errors.push(`${manifest.name} has a placeholder README`);
   }
 }
-if (angularManifest.version !== tokensManifest.version) {
-  errors.push(
-    `The versions differ: ${angularManifest.version} and ${tokensManifest.version}`,
-  );
+const packageVersions = [angularManifest, coreManifest, tokensManifest].map(
+  (manifest) => manifest.version,
+);
+if (new Set(packageVersions).size > 1) {
+  errors.push(`The versions differ: ${packageVersions.join(', ')}`);
+}
+if (angularManifest.dependencies[coreManifest.name] !== coreManifest.version) {
+  errors.push(`${angularManifest.name} does not require the same core`);
 }
 if (
   angularManifest.peerDependencies[tokensManifest.name] !==
@@ -337,10 +376,14 @@ for (const scenario of scenarios) {
     }
   }
   copyFileSync(angular.filename, join(app, 'ohmyui-angular.tgz'));
+  copyFileSync(core.filename, join(app, 'ohmyui-core-js.tgz'));
   copyFileSync(tokens.filename, join(app, 'ohmyui-tokens.tgz'));
+  // Install the packed core too: it satisfies the dependency of the Angular
+  // package without the registry.
   Object.assign(manifest.dependencies, {
     '@lucide/angular': lucideVersion,
     [angularManifest.name]: 'file:ohmyui-angular.tgz',
+    [coreManifest.name]: 'file:ohmyui-core-js.tgz',
     [tokensManifest.name]: 'file:ohmyui-tokens.tgz',
   });
   delete manifest.scripts.test;
@@ -391,5 +434,5 @@ if (errors.length) {
 }
 if (!keep) rmSync(work, { recursive: true, force: true });
 console.log(
-  `\nPackage check passed: ${angularManifest.name} (${angular.files.length} files) and ${tokensManifest.name} (${tokens.files.length} files), applications built with the ${scenarios.join(' and the ')} versions.${keep ? ` Files in ${work}.` : ''}`,
+  `\nPackage check passed: ${angularManifest.name} (${angular.files.length} files), ${coreManifest.name} (${core.files.length} files) and ${tokensManifest.name} (${tokens.files.length} files), applications built with the ${scenarios.join(' and the ')} versions.${keep ? ` Files in ${work}.` : ''}`,
 );

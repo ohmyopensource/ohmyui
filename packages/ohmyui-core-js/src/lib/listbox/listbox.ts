@@ -10,11 +10,11 @@
 
 /**
  * @file listbox.ts
- * @description Internal helpers of the lists of options that open below a
- * text field, shared by Combobox and TagInput: the comparison of texts
- * without case and accents, the filter of the options, the part of a label
- * that matches the typed text and the moves between enabled options. They
- * are not part of the public API.
+ * @description Helpers of the lists of options, shared by Select, Combobox,
+ * TagInput and the menus: the comparison of texts without case and accents,
+ * the filter of the options, the part of a label that matches the typed text
+ * and the moves between enabled options. The component packages do not
+ * export them.
  */
 
 /** Value of an option in a list. */

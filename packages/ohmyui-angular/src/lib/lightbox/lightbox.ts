@@ -44,8 +44,11 @@ import {
   LucideZoomOut,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { lockPageScroll, unlockPageScroll } from '../overlay/page-scroll';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  lockPageScroll,
+  unlockPageScroll,
+} from '@ohmyopensource/ohmyui-core-js';
 import { SpinnerComponent } from '../spinner/spinner';
 
 /** An image of the lightbox. */

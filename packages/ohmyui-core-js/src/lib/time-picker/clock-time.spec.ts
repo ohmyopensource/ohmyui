@@ -30,7 +30,7 @@ import {
   parseClock,
   spanAllowed,
   type ClockOptions,
-} from './clock-time';
+} from './clock-time.js';
 
 const periods = { am: 'AM', pm: 'PM' };
 

@@ -10,9 +10,9 @@
 
 /**
  * @file relative-format.ts
- * @description Helpers of the times written by RelativeTimeComponent and by
- * the chat components: reading an instant, the time passed in the largest
- * unit that fits, and cached `Intl` formatters for the dates and times.
+ * @description Helpers of the times written by the RelativeTime and chat
+ * components: reading an instant, the time passed in the largest unit that
+ * fits, and cached `Intl` formatters for the dates and times.
  */
 
 /** An instant: an ISO 8601 text, milliseconds since 1970 or a `Date`. */

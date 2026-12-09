@@ -1,0 +1,34 @@
+{
+  "name": "@ohmyopensource/ohmyui-core-js",
+  "version": "0.4.0",
+  "description": "Framework-agnostic logic and texts shared by the JavaScript packages of OhMyUI!, the OhMyOpenSource! design system.",
+  "keywords": [
+    "design-system",
+    "ui",
+    "i18n",
+    "ohmyui"
+  ],
+  "homepage": "https://github.com/ohmyopensource/ohmyui#readme",
+  "bugs": {
+    "url": "https://github.com/ohmyopensource/ohmyui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohmyopensource/ohmyui.git",
+    "directory": "packages/ohmyui-core-js"
+  },
+  "license": "MPL-2.0",
+  "author": "OhMyOpenSource!",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

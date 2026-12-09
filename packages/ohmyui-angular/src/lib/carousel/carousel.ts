@@ -45,7 +45,7 @@ import {
   LucidePlay,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { CarouselSlideComponent } from './carousel-slide';
 
 /** Color of the current dot and of the focus. */

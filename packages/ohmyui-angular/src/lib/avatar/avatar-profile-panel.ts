@@ -47,7 +47,7 @@ import type { AvatarDotStatus, AvatarVariant } from './avatar';
 import { BadgeComponent } from '../badge/badge';
 import type { BadgeVariant } from '../badge/badge';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 
 /** Side of the avatar where the panel opens. */
 export type ProfilePanelSide = 'bottom' | 'top' | 'right' | 'left';

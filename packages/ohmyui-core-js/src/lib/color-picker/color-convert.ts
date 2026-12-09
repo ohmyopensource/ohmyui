@@ -10,9 +10,10 @@
 
 /**
  * @file color-convert.ts
- * @description Colors of ColorPickerComponent: the typed CSS colors in hex,
- * `rgb()` and `hsl()` form, the conversions between RGB, HSV and HSL, and
- * the colors written in each form. They are not part of the public API.
+ * @description Colors of the ColorPicker components: the typed CSS colors
+ * in hex, `rgb()` and `hsl()` form, the conversions between RGB, HSV and
+ * HSL, and the colors written in each form. The component packages do not
+ * export them.
  */
 
 /** Form of a written color. */

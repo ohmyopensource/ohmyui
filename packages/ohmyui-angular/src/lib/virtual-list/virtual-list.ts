@@ -46,7 +46,7 @@ import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { LucideIconData, LucideInbox } from '@lucide/angular';
 import { EmptyStateComponent } from '../empty-state/empty-state';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { SpinnerComponent } from '../spinner/spinner';
 import { VirtualItemDirective } from './virtual-item';
 import type { VirtualItemContext } from './virtual-item';

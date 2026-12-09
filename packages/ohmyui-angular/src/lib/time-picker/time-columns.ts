@@ -32,7 +32,7 @@ import {
   signal,
 } from '@angular/core';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
   DAY_SECONDS,
   clockSeconds,
@@ -44,7 +44,7 @@ import {
   type ClockHourCycle,
   type ClockOptions,
   type ClockTime,
-} from './clock-time';
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Kind of a column. */
 export type TimeColumnKind = 'hours' | 'minutes' | 'seconds' | 'period';

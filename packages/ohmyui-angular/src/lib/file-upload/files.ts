@@ -25,7 +25,7 @@ import {
   LucideFileText,
   LucideIconData,
 } from '@lucide/angular';
-import type { OhmyuiLocale } from '../i18n/messages';
+import type { OhmyuiLocale } from '@ohmyopensource/ohmyui-core-js';
 import type { LucideIconClass } from '../icon/lucide-icon-class';
 
 /** Symbols of the units of the file sizes, by powers of 1000 (SI). */

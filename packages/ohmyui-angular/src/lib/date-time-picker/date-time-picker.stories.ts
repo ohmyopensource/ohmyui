@@ -25,8 +25,8 @@ import type {
   DateTimePickerValue,
   DateTimePickerVariant,
 } from './date-time-picker';
-import { addDays, todayDate, weekday } from '../calendar/calendar-date';
-import type { CalendarDate } from '../calendar/calendar-date';
+import { addDays, todayDate, weekday } from '@ohmyopensource/ohmyui-core-js';
+import type { CalendarDate } from '@ohmyopensource/ohmyui-core-js';
 
 /** Days counted from today, so that the stories always show the current month. */
 const today = todayDate();

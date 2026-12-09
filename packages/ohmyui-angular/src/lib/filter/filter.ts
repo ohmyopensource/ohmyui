@@ -44,7 +44,7 @@ import {
 import { ButtonComponent } from '../button/button';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 
 /** Option of a select or chip filter. */
 export interface FilterSelectOption {

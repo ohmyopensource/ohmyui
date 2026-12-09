@@ -17,6 +17,9 @@
       "@ohmyopensource/ohmyui-angular": [
         "./packages/ohmyui-angular/src/index.ts"
       ],
+      "@ohmyopensource/ohmyui-core-js": [
+        "./packages/ohmyui-core-js/src/index.ts"
+      ],
       "ohmyui-react": ["./packages/ohmyui-react/src/index.ts"]
     }
   },

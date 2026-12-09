@@ -23,8 +23,8 @@ import type {
   ChatMessageStatus,
 } from '../chat-message/chat-message';
 import type { Reaction } from '../reactions/reactions';
-import { parseTime } from '../relative-time/relative-format';
-import type { RelativeTimeValue } from '../relative-time/relative-format';
+import { parseTime } from '@ohmyopensource/ohmyui-core-js';
+import type { RelativeTimeValue } from '@ohmyopensource/ohmyui-core-js';
 
 /** Key of a message. */
 export type ChatThreadKey = string | number;

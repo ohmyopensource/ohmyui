@@ -34,8 +34,8 @@ import {
 import { NgClass } from '@angular/common';
 import { CopyButtonComponent } from '../copy-button/copy-button';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { languageLabel, tokenizeCode } from './code-tokens';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import { languageLabel, tokenizeCode } from '@ohmyopensource/ohmyui-core-js';
 
 /** A piece of a shown line, with the CSS class of its kind. */
 export interface CodeBlockToken {

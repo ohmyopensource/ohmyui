@@ -40,7 +40,7 @@ import {
   LucideIconData,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
   addDays,
   addMonths,
@@ -63,13 +63,13 @@ import {
   type CalendarDate,
   type CalendarRange,
   type CalendarWeekday,
-} from './calendar-date';
+} from '@ohmyopensource/ohmyui-core-js';
 
 export type {
   CalendarDate,
   CalendarRange,
   CalendarWeekday,
-} from './calendar-date';
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Value of a calendar: a day, a range with `range`, or null. */
 export type CalendarValue = CalendarDate | CalendarRange | null;

@@ -1,0 +1,35 @@
+# OhMyUI! - JavaScript core
+
+`@ohmyopensource/ohmyui-core-js` holds the logic and the texts that the JavaScript component libraries of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system, share. It does not depend on a framework: the Angular library uses it today, and the React library will use it too.
+
+> **You do not need to install it.** `@ohmyopensource/ohmyui-angular` depends on it, so your package manager installs it with the library. Applications use it through the components, and the component libraries export the types that applications need. Its functions are internal to OhMyUI!: they can change in any release, so do not import them in your code.
+
+Every OhMyUI! release publishes the core, the tokens and the component libraries together, with one version number, and each library requires the core of its own version.
+
+## What it contains
+
+| Area               | Contents                                                                                        | Used by                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Translations       | The texts of the components in English and Italian (`OhmyuiLocale`, `OhmyuiMessages`)           | Every component with a text                               |
+| Dates              | Dates as `YYYY-MM-DD` without time zone: arithmetic, month grid, week numbers, names and format | Calendar, DatePicker, DateTimePicker                      |
+| Times              | Times of the day as `HH:mm` or `HH:mm:ss`: steps, limits, 12-hour and 24-hour text              | TimePicker, DateTimePicker                                |
+| Colors             | Typed CSS colors in hex, `rgb()` and `hsl()` form, and the conversions between RGB, HSV and HSL | ColorPicker                                               |
+| QR codes           | Encoder (ISO/IEC 18004, versions 1 to 40) and the SVG paths of the modules and eyes             | QRCode                                                    |
+| Code               | Tokenizer of eleven languages for the syntax colors                                             | CodeBlock                                                 |
+| Lists of options   | Comparison without case and accents, filters, groups and moves between enabled options          | Select, Combobox, TagInput, the menus, CommandPalette     |
+| Overlays           | Placement next to an anchor inside the viewport, and the scroll lock of the page                | Popover, Tooltip, the menus, the pickers, Modal, Lightbox |
+| Relative time      | Reading of an instant and the time passed in the largest unit that fits                         | RelativeTime, the chat components                         |
+| Keyboard shortcuts | Shortcuts such as `mod+k`, with Cmd on Apple devices and Ctrl elsewhere                         | CommandPalette                                            |
+| Router links       | Splitting of `/path?query#fragment` into the parts that a router link takes                     | Breadcrumb, DropdownMenu                                  |
+
+## Requirements
+
+The package is an ES module for ES2022, with its TypeScript types. The overlay, scroll and keyboard helpers use the DOM; the others run in any JavaScript environment.
+
+## Contributing
+
+Code of a component that does not depend on a framework (calculations, parsing, formatting) belongs here, in `src/lib/<component>/`, exported from `src/index.ts`. Relative imports end with `.js`, because the package is compiled for the ES modules of Node.js. Read [CONTRIBUTING.md](https://github.com/ohmyopensource/ohmyui/blob/main/CONTRIBUTING.md) before opening a pull request.
+
+## License
+
+[Mozilla Public License 2.0](https://github.com/ohmyopensource/ohmyui/blob/main/LICENSE).

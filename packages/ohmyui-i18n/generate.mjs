@@ -12,8 +12,9 @@
  * @file generate.mjs
  * @description Generator of the translations: it checks that every language in
  * src/ has the same texts and placeholders as English (src/en.json) and writes
- * them as TypeScript for the Angular library. With --check it only reports
- * whether the generated file is up to date.
+ * them as TypeScript in the JavaScript core (packages/ohmyui-core-js), which
+ * the component packages read. With --check it only reports whether the
+ * generated file is up to date.
  */
 
 import {
@@ -31,9 +32,9 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE = join(ROOT, '../..');
 const SOURCE_DIR = join(ROOT, 'src');
 const REFERENCE_LOCALE = 'en';
-const ANGULAR_OUTPUT = join(
+const OUTPUT = join(
   WORKSPACE,
-  'packages/ohmyui-angular/src/lib/i18n/messages.ts',
+  'packages/ohmyui-core-js/src/lib/i18n/messages.ts',
 );
 
 const LICENSE = `/**
@@ -132,8 +133,8 @@ function validate(locales) {
   return errors;
 }
 
-/** TypeScript source of the Angular messages. */
-function angularSource(locales) {
+/** TypeScript source of the messages. */
+function messagesSource(locales) {
   const reference = locales[REFERENCE_LOCALE];
   const localeType = Object.keys(locales)
     .map((locale) => `'${locale}'`)
@@ -182,12 +183,10 @@ async function main() {
     console.error(errors.join('\n'));
     process.exit(1);
   }
-  const output = await format(angularSource(locales), ANGULAR_OUTPUT);
-  const name = relative(WORKSPACE, ANGULAR_OUTPUT);
+  const output = await format(messagesSource(locales), OUTPUT);
+  const name = relative(WORKSPACE, OUTPUT);
   if (check) {
-    const current = existsSync(ANGULAR_OUTPUT)
-      ? readFileSync(ANGULAR_OUTPUT, 'utf8')
-      : '';
+    const current = existsSync(OUTPUT) ? readFileSync(OUTPUT, 'utf8') : '';
     if (current !== output) {
       console.error(
         `${name} is not up to date: run pnpm nx run ohmyui-i18n:generate`,
@@ -197,8 +196,8 @@ async function main() {
     console.log(`${name} is up to date`);
     return;
   }
-  mkdirSync(dirname(ANGULAR_OUTPUT), { recursive: true });
-  writeFileSync(ANGULAR_OUTPUT, output);
+  mkdirSync(dirname(OUTPUT), { recursive: true });
+  writeFileSync(OUTPUT, output);
   console.log(`Wrote ${name}`);
 }
 

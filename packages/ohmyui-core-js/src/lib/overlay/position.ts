@@ -11,7 +11,7 @@
 /**
  * @file position.ts
  * @description Placement of an overlay next to its anchor in the viewport,
- * shared by the overlays of the library: the overlay moves to the opposite
+ * shared by the overlays of the components: the overlay moves to the opposite
  * side when its side has no room, aligns with the other end of the anchor
  * when only that end keeps it inside the viewport, and otherwise slides
  * along the anchor to stay inside.

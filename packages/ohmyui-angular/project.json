@@ -9,6 +9,7 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
+      "dependsOn": ["^build"],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
         "project": "packages/ohmyui-angular/ng-package.json"

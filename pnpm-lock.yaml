@@ -402,6 +402,9 @@ importers:
       '@lucide/angular':
         specifier: ^1.68.0
         version: 1.88.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
+      '@ohmyopensource/ohmyui-core-js':
+        specifier: 0.4.0
+        version: link:../ohmyui-core-js
       tslib:
         specifier: ^2.3.0
         version: 2.9.1
@@ -409,6 +412,8 @@ importers:
       '@ohmyopensource/ohmyui-tokens':
         specifier: workspace:*
         version: link:../ohmyui-tokens
+
+  packages/ohmyui-core-js: {}
 
   packages/ohmyui-tokens:
     devDependencies:

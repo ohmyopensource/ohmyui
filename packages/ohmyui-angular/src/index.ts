@@ -112,4 +112,7 @@ export {
   type OhmyuiI18nConfig,
   type OhmyuiMessagesOverride,
 } from './lib/i18n/i18n';
-export type { OhmyuiLocale, OhmyuiMessages } from './lib/i18n/messages';
+export type {
+  OhmyuiLocale,
+  OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';

@@ -10,10 +10,10 @@
 
 /**
  * @file qr-encode.ts
- * @description Encoder of QR codes (ISO/IEC 18004) used by QrCodeComponent:
- * the text as UTF-8 bytes in byte mode, versions 1 to 40, the four error
- * correction levels, Reed-Solomon codes and the mask with the lowest
- * penalty.
+ * @description Encoder of QR codes (ISO/IEC 18004) of the QRCode
+ * components: the text as UTF-8 bytes in byte mode, versions 1 to 40, the
+ * four error correction levels, Reed-Solomon codes and the mask with the
+ * lowest penalty.
  */
 
 /** Error correction level: about 7%, 15%, 25% or 30% of the code. */

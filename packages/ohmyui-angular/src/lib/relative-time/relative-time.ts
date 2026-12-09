@@ -34,10 +34,16 @@ import {
   formatInstant,
   parseTime,
   relativeAmount,
-} from './relative-format';
-import type { RelativeTimeFormat, RelativeTimeValue } from './relative-format';
+} from '@ohmyopensource/ohmyui-core-js';
+import type {
+  RelativeTimeFormat,
+  RelativeTimeValue,
+} from '@ohmyopensource/ohmyui-core-js';
 
-export type { RelativeTimeFormat, RelativeTimeValue } from './relative-format';
+export type {
+  RelativeTimeFormat,
+  RelativeTimeValue,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /**
  * A `time` element with the time passed since `datetime`, or left until it,

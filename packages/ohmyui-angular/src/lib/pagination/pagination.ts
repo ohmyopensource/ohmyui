@@ -37,7 +37,7 @@ import {
   LucideIconData,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import { OhmyuiMessages } from '../i18n/messages';
+import { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the current page in a pagination. */
 export type PaginationVariant =

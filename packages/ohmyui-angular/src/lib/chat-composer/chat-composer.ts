@@ -54,7 +54,7 @@ import {
   formatFileSize,
 } from '../file-upload/files';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { ProgressComponent } from '../progress/progress';
 
 /** Color of the send button, of the reply bar and of the focus. */

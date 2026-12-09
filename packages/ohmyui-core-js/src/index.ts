@@ -1,0 +1,31 @@
+/**
+ * Copyright 2026 The OhMyOpenSource! Authors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/**
+ * @file index.ts
+ * @description Public API of @ohmyopensource/ohmyui-core-js: the logic and
+ * the texts that the JavaScript packages of OhMyUI! share. Applications use
+ * them through the components; the component packages export the types that
+ * applications need.
+ */
+
+export * from './lib/calendar/calendar-date.js';
+export * from './lib/code-block/code-tokens.js';
+export * from './lib/color-picker/color-convert.js';
+export * from './lib/command-palette/hotkey.js';
+export * from './lib/i18n/messages.js';
+export * from './lib/listbox/listbox.js';
+export * from './lib/overlay/page-scroll.js';
+export * from './lib/overlay/position.js';
+export * from './lib/qr-code/qr-encode.js';
+export * from './lib/qr-code/qr-paths.js';
+export * from './lib/relative-time/relative-format.js';
+export * from './lib/router/split-href.js';
+export * from './lib/time-picker/clock-time.js';

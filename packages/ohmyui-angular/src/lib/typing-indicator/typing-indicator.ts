@@ -24,7 +24,7 @@ import {
 } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the dots. */
 export type TypingIndicatorVariant =

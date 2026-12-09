@@ -10,14 +10,14 @@
 
 /**
  * @file qr-paths.ts
- * @description SVG paths of a QR code drawn by QrCodeComponent: the data
+ * @description SVG paths of a QR code drawn by the QRCode components: the data
  * modules as squares, rounded shapes or dots, the three finder patterns
  * ("eyes") as squares, rounded squares or circles, and the area cleared
  * for a logo, in module units with the quiet zone around the code.
  */
 
-import { qrAlignmentPositions } from './qr-encode';
-import type { QrMatrix } from './qr-encode';
+import { qrAlignmentPositions } from './qr-encode.js';
+import type { QrMatrix } from './qr-encode.js';
 
 /** Shape of the data modules. */
 export type QrModuleShape = 'square' | 'rounded' | 'dots';

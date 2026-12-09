@@ -31,7 +31,7 @@ import {
 import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
 import { LucideDynamicIcon, LucideIconData } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the markers and of the lines. */
 export type TimelineVariant =

@@ -12,7 +12,8 @@
  * @file split-href.ts
  * @description Splitting of a router destination written as one text, such
  * as `/reports?month=11#summary`, into the path, the query params and the
- * fragment that `routerLink` takes. Shared by Breadcrumb and DropdownMenu.
+ * fragment that a router link takes, such as `routerLink` in Angular. Shared
+ * by Breadcrumb and DropdownMenu.
  */
 
 /** Router destination split into the inputs of `routerLink`. */

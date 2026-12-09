@@ -37,7 +37,7 @@ import {
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { LucideDynamicIcon, LucideIconData } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { DescriptionValueDirective } from './description-value';
 import type { DescriptionValueContext } from './description-value';
 

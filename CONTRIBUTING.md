@@ -61,7 +61,7 @@ pnpm install
 | `pnpm nx test ohmyui-angular`              | Runs the unit tests of the Angular library                                     |
 | `pnpm nx build ohmyui-angular`             | Builds the Angular library and checks every template in strict mode            |
 | `pnpm nx build ohmyui-tokens`              | Generates the CSS and Dart tokens in `packages/ohmyui-tokens/build`            |
-| `pnpm nx run ohmyui-i18n:generate`         | Writes the translations of `packages/ohmyui-i18n/src` into the Angular library |
+| `pnpm nx run ohmyui-i18n:generate`         | Writes the translations of `packages/ohmyui-i18n/src` into the JavaScript core |
 | `pnpm nx format:check --all`               | Checks the formatting of every file with Prettier, as the CI does              |
 | `pnpm nx run-many -t lint test build`      | Runs lint, tests and builds of every project, as the CI does                   |
 | `pnpm nx run ohmyui-angular:a11y`          | Builds Storybook and checks every story with axe, in the light and dark theme  |
@@ -89,6 +89,8 @@ Every pull request runs these jobs, and they must pass before it is merged:
    - `<component>.spec.ts`: unit tests.
 
    Every file starts with the license header and the `@file` and `@description` block, as the existing files do.
+
+   Code that does not depend on Angular, such as calculations, parsing and formatting, goes in `packages/ohmyui-core-js/src/lib/<component>/`, with its unit tests, and is exported from `packages/ohmyui-core-js/src/index.ts`: the React library will use it too. Its relative imports end with `.js`, and the component imports it from `@ohmyopensource/ohmyui-core-js`.
 
 2. Style it only with the design tokens. For the dark theme use `:host-context(.dark-theme)`, never `prefers-color-scheme`.
 3. Write no interface text in the component, not even an `aria-label`: add it to `packages/ohmyui-i18n/src/en.json` and `it.json`, under the name of the component, run `pnpm nx run ohmyui-i18n:generate` and read it from `OhmyuiI18n`.

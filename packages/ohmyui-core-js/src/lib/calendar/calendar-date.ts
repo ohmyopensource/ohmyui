@@ -10,14 +10,15 @@
 
 /**
  * @file calendar-date.ts
- * @description Dates without time and time zone for Calendar and DatePicker:
- * the `YYYY-MM-DD` type, the arithmetic of days, months and years, the grid
- * of a month, the week number, and the names, the labels and the typed
- * format of the dates in the current language. The helpers are not part of
- * the public API; the types are.
+ * @description Dates without time and time zone for the Calendar,
+ * DatePicker and DateTimePicker components: the `YYYY-MM-DD` type, the
+ * arithmetic of days, months and years, the grid of a month, the week
+ * number, and the names, the labels and the typed format of the dates in the
+ * current language. The component packages export the types, not the
+ * helpers.
  */
 
-import type { OhmyuiLocale } from '../i18n/messages';
+import type { OhmyuiLocale } from '../i18n/messages.js';
 
 /**
  * A day of the calendar as `YYYY-MM-DD`, without time and time zone, as a

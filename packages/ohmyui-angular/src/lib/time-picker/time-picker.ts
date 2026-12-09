@@ -47,8 +47,7 @@ import {
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { placeOverlay } from '../overlay/position';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
   clockSeconds,
   clockText,
@@ -58,14 +57,15 @@ import {
   nearestAllowed,
   nowSeconds,
   parseClock,
+  placeOverlay,
   type ClockHourCycle,
   type ClockOptions,
   type ClockTime,
-} from './clock-time';
+} from '@ohmyopensource/ohmyui-core-js';
 import { TimeColumnsComponent } from './time-columns';
 import type { TimeColumnsSize } from './time-columns';
 
-export type { ClockTime } from './clock-time';
+export type { ClockTime } from '@ohmyopensource/ohmyui-core-js';
 
 /** Value of a time picker: a time as `HH:mm` or `HH:mm:ss`, or null. */
 export type TimePickerValue = ClockTime | null;

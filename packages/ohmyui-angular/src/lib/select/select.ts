@@ -49,7 +49,7 @@ import {
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
-import type { OhmyuiMessages } from '../i18n/messages';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
   filterItems,
   firstEnabled,
@@ -57,7 +57,7 @@ import {
   normalizeText,
   orderItems,
   stepEnabled,
-} from '../listbox/listbox';
+} from '@ohmyopensource/ohmyui-core-js';
 import { ListboxPanelComponent } from '../listbox/listbox-panel';
 
 /** Value of an option. */

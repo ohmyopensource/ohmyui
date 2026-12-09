@@ -20,7 +20,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OhmyuiI18n } from '../i18n/i18n';
 import { CodeBlockComponent } from './code-block';
-import { languageLabel, tokenizeCode } from './code-tokens';
+import { languageLabel, tokenizeCode } from '@ohmyopensource/ohmyui-core-js';
 
 /** ResizeObserver whose calls the test makes. */
 class FakeResizeObserver {
