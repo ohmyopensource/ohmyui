@@ -20,7 +20,7 @@
       "@ohmyopensource/ohmyui-core-js": [
         "./packages/ohmyui-core-js/src/index.ts"
       ],
-      "ohmyui-react": ["./packages/ohmyui-react/src/index.ts"]
+      "@ohmyopensource/ohmyui-react": ["./packages/ohmyui-react/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

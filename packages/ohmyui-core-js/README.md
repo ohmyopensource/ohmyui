@@ -1,6 +1,6 @@
 # OhMyUI! - JavaScript core
 
-`@ohmyopensource/ohmyui-core-js` holds the logic and the texts that the JavaScript component libraries of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system, share. It does not depend on a framework: the Angular library uses it today, and the React library will use it too.
+`@ohmyopensource/ohmyui-core-js` holds the logic and the texts that the JavaScript component libraries of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system, share. It does not depend on a framework: the Angular library and the React library, still in development, use it.
 
 > **You do not need to install it.** `@ohmyopensource/ohmyui-angular` depends on it, so your package manager installs it with the library. Applications use it through the components, and the component libraries export the types that applications need. Its functions are internal to OhMyUI!: they can change in any release, so do not import them in your code.
 
@@ -10,7 +10,7 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 
 | Area               | Contents                                                                                        | Used by                                                   |
 | ------------------ | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Translations       | The texts of the components in English and Italian (`OhmyuiLocale`, `OhmyuiMessages`)           | Every component with a text                               |
+| Translations       | The texts in English and Italian (`OhmyuiMessages`), the replaced texts and the placeholders    | Every component with a text                               |
 | Dates              | Dates as `YYYY-MM-DD` without time zone: arithmetic, month grid, week numbers, names and format | Calendar, DatePicker, DateTimePicker                      |
 | Times              | Times of the day as `HH:mm` or `HH:mm:ss`: steps, limits, 12-hour and 24-hour text              | TimePicker, DateTimePicker                                |
 | Colors             | Typed CSS colors in hex, `rgb()` and `hsl()` form, and the conversions between RGB, HSV and HSL | ColorPicker                                               |

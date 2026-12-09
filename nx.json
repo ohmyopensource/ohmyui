@@ -63,7 +63,8 @@
       },
       "include": [
         "packages/ohmyui-angular/**/*",
-        "packages/ohmyui-core-js/**/*"
+        "packages/ohmyui-core-js/**/*",
+        "packages/ohmyui-react/**/*"
       ]
     }
   ],

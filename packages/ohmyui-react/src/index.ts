@@ -10,8 +10,23 @@
 
 /**
  * @file index.ts
- * @description Public API of the React library: Button and Badge.
+ * @description Public API of @ohmyopensource/ohmyui-react: the components,
+ * their types, the provider of the language of the texts and the provider of
+ * the router for internal links.
  */
 
-export * from './lib/button/button';
-export * from './lib/badge/badge';
+export * from './lib/badge/badge.js';
+export * from './lib/button/button.js';
+export {
+  OhmyuiI18nProvider,
+  type OhmyuiI18nProviderProps,
+} from './lib/i18n/i18n.js';
+export {
+  OhmyuiRouterProvider,
+  type OhmyuiRouterProviderProps,
+} from './lib/router/router.js';
+export type {
+  OhmyuiLocale,
+  OhmyuiMessages,
+  OhmyuiMessagesOverride,
+} from '@ohmyopensource/ohmyui-core-js';

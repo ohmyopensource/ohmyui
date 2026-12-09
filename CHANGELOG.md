@@ -19,6 +19,12 @@ released together and share one version number.
   overlays, scroll lock, relative times, keyboard shortcuts and the
   translations). The Angular library depends on it, so it is installed with
   the library; the public API of the Angular library does not change.
+- `@ohmyopensource/ohmyui-react`, not released yet: the React library starts
+  again from the Angular components. Button and Badge render the same HTML as
+  in Angular and use its styles, converted into one stylesheet;
+  `OhmyuiI18nProvider` sets the language of the texts and
+  `OhmyuiRouterProvider` opens internal links with the router of the
+  application.
 
 ### Fixed
 

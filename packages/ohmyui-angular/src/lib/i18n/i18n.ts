@@ -28,13 +28,15 @@ import {
 import {
   OHMYUI_TRANSLATIONS,
   OhmyuiLocale,
-  OhmyuiMessages,
+  OhmyuiMessagesOverride,
+  mergeMessages,
 } from '@ohmyopensource/ohmyui-core-js';
 
-/** Texts that replace part of the texts of a language. */
-export type OhmyuiMessagesOverride = {
-  [Group in keyof OhmyuiMessages]?: Partial<OhmyuiMessages[Group]>;
-};
+/**
+ * Fills the placeholders of a text. It lives in the JavaScript core: the
+ * components import it from here.
+ */
+export { interpolate } from '@ohmyopensource/ohmyui-core-js';
 
 /** Configuration of the texts of the components. */
 export interface OhmyuiI18nConfig {
@@ -93,33 +95,4 @@ export class OhmyuiI18n {
   setLocale(locale: OhmyuiLocale): void {
     this.currentLocale.set(locale);
   }
-}
-
-/** Texts of a language with the replaced texts applied, group by group. */
-function mergeMessages(
-  messages: OhmyuiMessages,
-  override: OhmyuiMessagesOverride | undefined,
-): OhmyuiMessages {
-  if (!override) return messages;
-  const merged: Record<string, object> = { ...messages };
-  for (const [group, texts] of Object.entries(override)) {
-    merged[group] = { ...merged[group], ...texts };
-  }
-  return merged as unknown as OhmyuiMessages;
-}
-
-/**
- * Text with each `{name}` placeholder replaced by the value of the same name.
- * Placeholders without a value stay as they are.
- *
- * @param text Text with placeholders.
- * @param values Values of the placeholders.
- */
-export function interpolate(
-  text: string,
-  values: Record<string, string | number>,
-): string {
-  return text.replace(/\{(\w+)\}/g, (placeholder, name: string) =>
-    name in values ? String(values[name]) : placeholder,
-  );
 }

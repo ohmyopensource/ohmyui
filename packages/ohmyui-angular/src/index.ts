@@ -110,9 +110,9 @@ export {
   OhmyuiI18n,
   provideOhmyuiI18n,
   type OhmyuiI18nConfig,
-  type OhmyuiMessagesOverride,
 } from './lib/i18n/i18n';
 export type {
   OhmyuiLocale,
   OhmyuiMessages,
+  OhmyuiMessagesOverride,
 } from '@ohmyopensource/ohmyui-core-js';

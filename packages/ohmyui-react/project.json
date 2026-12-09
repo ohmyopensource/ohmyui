@@ -5,6 +5,63 @@
   "projectType": "library",
   "tags": [],
   "implicitDependencies": ["ohmyui-tokens"],
-  "// targets": "to see all targets run: nx show project ohmyui-react --web",
-  "targets": {}
+  "targets": {
+    "styles": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/tools/react-styles.mjs",
+        "{workspaceRoot}/packages/ohmyui-angular/src/lib/**/*.css",
+        "{workspaceRoot}/packages/ohmyui-angular/src/lib/**/*.ts",
+        "{projectRoot}/src/lib/**/*"
+      ],
+      "outputs": ["{projectRoot}/build"],
+      "options": {
+        "command": "node tools/react-styles.mjs"
+      }
+    },
+    "build": {
+      "executor": "@nx/js:tsc",
+      "dependsOn": ["^build", "styles"],
+      "inputs": [
+        "default",
+        "^default",
+        { "dependentTasksOutputFiles": "**/*.css" }
+      ],
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/packages/ohmyui-react",
+        "main": "packages/ohmyui-react/src/index.ts",
+        "tsConfig": "packages/ohmyui-react/tsconfig.lib.json",
+        "rootDir": "packages/ohmyui-react/src",
+        "assets": [
+          "packages/ohmyui-react/README.md",
+          {
+            "input": "packages/ohmyui-react/build",
+            "glob": "styles.css",
+            "output": ".",
+            "includeIgnoredFiles": true
+          },
+          { "input": ".", "glob": "LICENSE", "output": "." }
+        ]
+      }
+    },
+    "storybook": {
+      "dependsOn": [
+        { "projects": ["ohmyui-tokens"], "target": "build" },
+        "styles"
+      ]
+    },
+    "build-storybook": {
+      "dependsOn": [
+        { "projects": ["ohmyui-tokens"], "target": "build" },
+        "styles"
+      ],
+      "inputs": [
+        "default",
+        "^default",
+        { "dependentTasksOutputFiles": "**/*.css" }
+      ]
+    }
+  }
 }

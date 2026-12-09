@@ -57,7 +57,9 @@ pnpm install
 | Command                                    | What it does                                                                   |
 | ------------------------------------------ | ------------------------------------------------------------------------------ |
 | `pnpm nx storybook ohmyui-angular`         | Starts Storybook for the Angular components (it builds the tokens first)       |
-| `pnpm nx storybook ohmyui-react`           | Starts Storybook for the React components                                      |
+| `pnpm nx storybook ohmyui-react`           | Starts Storybook for the React components (it builds tokens and styles first)  |
+| `pnpm nx test ohmyui-react`                | Runs the unit tests of the React library                                       |
+| `pnpm nx run ohmyui-react:styles`          | Converts the Angular styles into the stylesheet of the React library           |
 | `pnpm nx test ohmyui-angular`              | Runs the unit tests of the Angular library                                     |
 | `pnpm nx build ohmyui-angular`             | Builds the Angular library and checks every template in strict mode            |
 | `pnpm nx build ohmyui-tokens`              | Generates the CSS and Dart tokens in `packages/ohmyui-tokens/build`            |
@@ -90,7 +92,7 @@ Every pull request runs these jobs, and they must pass before it is merged:
 
    Every file starts with the license header and the `@file` and `@description` block, as the existing files do.
 
-   Code that does not depend on Angular, such as calculations, parsing and formatting, goes in `packages/ohmyui-core-js/src/lib/<component>/`, with its unit tests, and is exported from `packages/ohmyui-core-js/src/index.ts`: the React library will use it too. Its relative imports end with `.js`, and the component imports it from `@ohmyopensource/ohmyui-core-js`.
+   Code that does not depend on Angular, such as calculations, parsing and formatting, goes in `packages/ohmyui-core-js/src/lib/<component>/`, with its unit tests, and is exported from `packages/ohmyui-core-js/src/index.ts`: the React library uses it too. Its relative imports end with `.js`, and the component imports it from `@ohmyopensource/ohmyui-core-js`.
 
 2. Style it only with the design tokens. For the dark theme use `:host-context(.dark-theme)`, never `prefers-color-scheme`.
 3. Write no interface text in the component, not even an `aria-label`: add it to `packages/ohmyui-i18n/src/en.json` and `it.json`, under the name of the component, run `pnpm nx run ohmyui-i18n:generate` and read it from `OhmyuiI18n`.
@@ -98,6 +100,23 @@ Every pull request runs these jobs, and they must pass before it is merged:
 5. Run `pnpm nx format:check --all` and `pnpm nx run-many -t lint test build`. Storybook does not check templates strictly: only the library build catches template errors.
 6. Run `pnpm nx run ohmyui-angular:a11y`: every story must pass axe in the light and in the dark theme. The Accessibility panel of Storybook shows the issues of the open story.
 7. Describe the change for users of the library under `## [Unreleased]` in `CHANGELOG.md`.
+
+### Adding a React component
+
+The React library ports the components of the Angular library, one by one: a React component exists only after its Angular one.
+
+1. Create the folder `packages/ohmyui-react/src/lib/<component>/`, with the name of the Angular folder, with:
+   - `<component>.tsx`: a function component that starts with `'use client'` and renders the same HTML as the Angular template, inside the host element `ohmyui-<component>`, with the same classes and the same ARIA attributes;
+   - `<component>.stories.tsx`: the stories of the Angular component, with the same titles, names and arguments;
+   - `<component>.spec.tsx`: the unit tests of the Angular component, written with Testing Library.
+
+   Every file starts with the license header and the `@file` and `@description` block. Relative imports end with `.js`, as in the JavaScript core.
+
+2. Give the props the names of the Angular inputs and the callbacks the names of the Angular outputs with `on` in front: `clicked` becomes `onClicked`. Icons are `ReactNode` props, such as `<Plus />` from lucide-react. Fields have a controlled and an uncontrolled form (`value` and `defaultValue`), and every component takes `ref`.
+3. Write no CSS: `pnpm nx run ohmyui-react:styles` converts the stylesheet of the Angular component, where `:host` becomes the tag of the component. A style that the React component needs goes in the Angular stylesheet.
+4. Read the texts with `useOhmyuiI18n()`, and use the logic of the JavaScript core, from `@ohmyopensource/ohmyui-core-js`, instead of copying it. Logic that is still in the Angular component and does not depend on Angular moves to the core first.
+5. Export the component and its public types from `packages/ohmyui-react/src/index.ts`.
+6. Run `pnpm nx format:check --all` and `pnpm nx run-many -t lint test build`, and compare the stories with the Angular ones in Storybook, in the light and in the dark theme.
 
 ---
 
