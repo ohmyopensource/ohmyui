@@ -115,7 +115,7 @@ The React library ports the components of the Angular library, one by one: a Rea
    Every file starts with the license header and the `@file` and `@description` block. Relative imports end with `.js`, as in the JavaScript core.
 
 2. Give the props the names of the Angular inputs and the callbacks the names of the Angular outputs with `on` in front: `clicked` becomes `onClicked`. Icons are `ReactNode` props, such as `<Plus />` from lucide-react. Fields have a controlled and an uncontrolled form (`value` and `defaultValue`), and every component takes `ref`.
-3. Write no CSS: `pnpm nx run ohmyui-react:styles` converts the stylesheet of the Angular component, where `:host` becomes the tag of the component. A style that the React component needs goes in the Angular stylesheet.
+3. Write no CSS: `pnpm nx run ohmyui-react:styles` converts the stylesheet of the Angular component, where `:host` becomes the tag of the component; the stylesheet of a component without view encapsulation, such as Text, is copied as it is. A style that the React component needs goes in the Angular stylesheet.
 4. Read the texts with `useOhmyuiI18n()`, and use the logic of the JavaScript core, from `@ohmyopensource/ohmyui-core-js`, instead of copying it. Logic that is still in the Angular component and does not depend on Angular moves to the core first.
 5. Export the component and its public types from `packages/ohmyui-react/src/index.ts`.
 6. Run `pnpm nx format:check --all` and `pnpm nx run-many -t lint test build`, and compare the stories with the Angular ones in Storybook, in the light and in the dark theme.

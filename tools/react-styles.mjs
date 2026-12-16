@@ -17,7 +17,9 @@
  * host selectors with the tag of the component, which the React component
  * renders too: `:host` becomes the tag, `:host(x)` the tag with `x`, and
  * `:host-context(x)` the tag inside `x`. The other selectors stay as they
- * are. The result is packages/ohmyui-react/build/styles.css.
+ * are. The styles of a component without view encapsulation, such as Text,
+ * are global already and are copied as they are. The result is
+ * packages/ohmyui-react/build/styles.css.
  *
  * Usage: node tools/react-styles.mjs
  *
@@ -93,11 +95,13 @@ function repoPath(path) {
 
 /**
  * Stylesheets of the Angular components of a folder, with the tag of each
- * component, in the order of the file names. A folder that does not exist in
- * the Angular library, or that has no component with a stylesheet, has none.
+ * component, in the order of the file names. The tag is null for a component
+ * without view encapsulation, whose styles are global. A folder that does not
+ * exist in the Angular library, or that has no component with a stylesheet,
+ * has none.
  *
  * @param {string} folder Name of the folder, the same in both libraries.
- * @returns {{ tag: string, path: string }[]}
+ * @returns {{ tag: string | null, path: string }[]}
  */
 function angularStyles(folder) {
   const dir = join(ANGULAR_LIB, folder);
@@ -122,6 +126,10 @@ function angularStyles(folder) {
       }
       const styleUrl = /styleUrl\s*:\s*'([^']+)'/.exec(decorator)?.[1];
       if (!styleUrl) continue;
+      if (/encapsulation\s*:\s*ViewEncapsulation\.None\b/.test(decorator)) {
+        styles.push({ tag: null, path: join(dir, styleUrl) });
+        continue;
+      }
       const selector = /selector\s*:\s*'([^']+)'/.exec(decorator)?.[1];
       if (!selector || !TAG.test(selector)) {
         throw new Error(
@@ -153,16 +161,26 @@ function stripHeader(css) {
 }
 
 /**
- * CSS of an Angular component with its host selectors replaced by its tag.
+ * CSS of an Angular component with its host selectors replaced by its tag,
+ * or as it is for a component without view encapsulation.
  *
  * @param {string} css Text of the stylesheet, without the header.
- * @param {string} tag Tag of the component.
+ * @param {string | null} tag Tag of the component, or null without view
+ *   encapsulation.
  * @param {string} path Path of the stylesheet, for the errors.
  * @returns {string}
  */
 function convert(css, tag, path) {
   if (css.includes('::ng-deep')) {
     throw new Error(`${repoPath(path)}: ::ng-deep has no React equivalent`);
+  }
+  if (tag === null) {
+    if (css.includes(':host')) {
+      throw new Error(
+        `${repoPath(path)}: :host does not apply without view encapsulation`,
+      );
+    }
+    return css;
   }
   return css
     .replace(
@@ -187,9 +205,10 @@ const tags = [];
 const sections = [];
 for (const folder of folders) {
   for (const { tag, path } of angularStyles(folder)) {
-    tags.push(tag);
+    const name = tag ?? `${folder} (global)`;
+    tags.push(name);
     sections.push(
-      `/* ${tag}: ${repoPath(path)} */\n\n${convert(stripHeader(read(path)), tag, path)}`,
+      `/* ${name}: ${repoPath(path)} */\n\n${convert(stripHeader(read(path)), tag, path)}`,
     );
   }
 }

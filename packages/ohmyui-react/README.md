@@ -2,7 +2,7 @@
 
 `@ohmyopensource/ohmyui-react` holds the React components of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular library rewritten for React: each one renders the same HTML, with the same tag and the same classes, and uses the same styles, converted from the Angular stylesheets, so the two libraries look and behave the same.
 
-> **In development.** The package is not published yet. It contains Button and Badge; the other components follow, in the order of the Angular library.
+> **In development.** The package is not published yet. It contains Button, Badge and Text; the other components follow, in the order of the Angular library.
 
 ## Requirements
 
@@ -45,8 +45,9 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `provideOhmyuiI18n({ locale: 'it' })`        | `<OhmyuiI18nProvider locale="it">`            |
 | Internal links open with the Angular Router  | Internal links open with OhmyuiRouterProvider |
 | `<ohmyui-button>` with the classes of Button | The same element and the same classes         |
+| `<h2 ohmyuiText variant="h2">`               | `<Text as="h2" variant="h2">`                 |
 
-The components are client components (`'use client'`), so they work in the App Router of Next.js too.
+The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; Text uses none of them and renders on the server too.
 
 ## Languages
 
