@@ -2,7 +2,7 @@
 
 `@ohmyopensource/ohmyui-react` holds the React components of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular library rewritten for React: each one renders the same HTML, with the same tag and the same classes, and uses the same styles, converted from the Angular stylesheets, so the two libraries look and behave the same.
 
-> **In development.** The package is not published yet. It contains Button, Badge, Text and Email; the other components follow, in the order of the Angular library.
+> **In development.** The package is not published yet. It contains Button, Badge, Text, Email and Link; the other components follow, in the order of the Angular library.
 
 ## Requirements
 
@@ -68,7 +68,7 @@ Changing `locale` updates every component inside the provider.
 
 ## Internal links
 
-A Button with `mode="link-internal"` renders a link to a path of the application. To open it with the router of the application, without loading the page again, wrap the application in `OhmyuiRouterProvider` with the navigate function of the router:
+A Button with `mode="link-internal"` and a Link with `mode="internal"` render a link to a path of the application. To open these links with the router of the application, without loading the page again, wrap the application in `OhmyuiRouterProvider` with the navigate function of the router:
 
 ```tsx
 import { useNavigate } from 'react-router';

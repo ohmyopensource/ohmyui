@@ -18,6 +18,7 @@
 export * from './lib/badge/badge.js';
 export * from './lib/button/button.js';
 export * from './lib/email/email.js';
+export * from './lib/link/link.js';
 export * from './lib/text/text.js';
 export {
   OhmyuiI18nProvider,
