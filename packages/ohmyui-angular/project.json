@@ -72,7 +72,7 @@
         { "projects": ["ohmyui-tokens"], "target": "build" }
       ],
       "options": {
-        "command": "node tools/package-check.mjs"
+        "command": "node tools/package-check.mjs --apps angular"
       }
     },
     "test-storybook": {

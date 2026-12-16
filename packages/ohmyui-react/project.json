@@ -62,6 +62,23 @@
         "^default",
         { "dependentTasksOutputFiles": "**/*.css" }
       ]
+    },
+    "a11y": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build-storybook"],
+      "options": {
+        "command": "node tools/storybook-a11y.mjs packages/ohmyui-react/storybook-static"
+      }
+    },
+    "package-check": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "build",
+        { "projects": ["ohmyui-tokens"], "target": "build" }
+      ],
+      "options": {
+        "command": "node tools/package-check.mjs --apps react"
+      }
     }
   }
 }

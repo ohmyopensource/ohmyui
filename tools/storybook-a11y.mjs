@@ -10,15 +10,16 @@
 
 /**
  * @file storybook-a11y.mjs
- * @description Accessibility check of a static Storybook build: every story is
+ * @description Accessibility check of static Storybook builds: every story is
  * opened in the light and in the dark theme and checked with axe-core against
  * WCAG 2.2 AA and the axe best practices. The check fails if a story has a
  * violation or does not load.
  *
- * Usage: node tools/storybook-a11y.mjs <storybook-dir> [--filter <text>]
+ * Usage: node tools/storybook-a11y.mjs <storybook-dir>... [--filter <text>]
  * [--shard <index>/<count>]
  *
- * - `<storybook-dir>` is the output folder of `build-storybook`.
+ * - `<storybook-dir>` is the output folder of `build-storybook`; with more
+ *   than one folder, the stories of all of them are checked together.
  * - `--filter` checks only the stories whose id contains the text.
  * - `--shard` checks one part of the stories, such as `2/4` for the second
  *   of four, so that parallel jobs share the check.
@@ -98,7 +99,7 @@ const NO_MOTION_CSS =
 
 const {
   values: { filter, shard },
-  positionals: [rootArg],
+  positionals: rootArgs,
 } = parseArgs({
   allowPositionals: true,
   options: {
@@ -111,14 +112,13 @@ const [shardIndex, shardCount] = /^\d+\/\d+$/.test(shard)
   ? shard.split('/').map(Number)
   : [0, 0];
 
-if (!rootArg || shardIndex < 1 || shardIndex > shardCount) {
+if (!rootArgs.length || shardIndex < 1 || shardIndex > shardCount) {
   console.error(
-    'Usage: node tools/storybook-a11y.mjs <storybook-dir> [--filter <text>] [--shard <index>/<count>]',
+    'Usage: node tools/storybook-a11y.mjs <storybook-dir>... [--filter <text>] [--shard <index>/<count>]',
   );
   process.exit(2);
 }
 
-const root = resolve(rootArg);
 const require = createRequire(import.meta.url);
 const axeSource = await readFile(
   require.resolve('axe-core/axe.min.js'),
@@ -128,10 +128,11 @@ const axeSource = await readFile(
 /* Static server */
 
 /**
- * Serves the files of the static build on a free local port.
+ * Serves the files of a static build on a free local port.
+ * @param root The folder of the build.
  * @returns The server and its base URL.
  */
-async function serve() {
+async function serve(root) {
   const server = createServer(async (request, response) => {
     const path = decodeURIComponent(
       new URL(request.url ?? '/', 'http://localhost').pathname,
@@ -204,14 +205,14 @@ async function checkStory(page, base, id, theme) {
 }
 
 /**
- * Answers locally the requests to hosts other than the static server.
+ * Answers locally the requests to hosts other than the static servers.
  */
-async function isolate(context, base) {
+async function isolate(context, bases) {
   await context.route('**/*', (route) => {
     const request = route.request();
     const url = request.url();
     if (
-      url.startsWith(base) ||
+      bases.some((base) => url.startsWith(base)) ||
       url.startsWith('data:') ||
       url.startsWith('blob:')
     ) {
@@ -237,13 +238,26 @@ async function isolate(context, base) {
 
 /* Run */
 
-const { server, base } = await serve();
-const index = JSON.parse(await readFile(join(root, 'index.json'), 'utf8'));
+const servers = [];
+const bases = [];
+const stories = [];
+for (const rootArg of rootArgs) {
+  const root = resolve(rootArg);
+  const { server, base } = await serve(root);
+  servers.push(server);
+  bases.push(base);
+  const index = JSON.parse(await readFile(join(root, 'index.json'), 'utf8'));
+  for (const entry of Object.values(index.entries)) {
+    if (entry.type !== 'story' || !entry.id.includes(filter)) continue;
+    // Name a story by its folder too when more than one build is checked.
+    const name = rootArgs.length > 1 ? `${rootArg}: ${entry.id}` : entry.id;
+    stories.push({ base, id: entry.id, name });
+  }
+}
 // Deal the stories in turn, so that every part has some of each component.
-const ids = Object.values(index.entries)
-  .filter((entry) => entry.type === 'story' && entry.id.includes(filter))
-  .map((entry) => entry.id)
-  .filter((_, position) => position % shardCount === shardIndex - 1);
+const selected = stories.filter(
+  (_, position) => position % shardCount === shardIndex - 1,
+);
 
 const browser = await chromium.launch({
   ...(process.env.CHROME_PATH
@@ -252,7 +266,9 @@ const browser = await chromium.launch({
   args: ['--disable-dev-shm-usage'],
 });
 
-const jobs = ids.flatMap((id) => THEMES.map((theme) => ({ id, theme })));
+const jobs = selected.flatMap((story) =>
+  THEMES.map((theme) => ({ ...story, theme })),
+);
 const total = jobs.length;
 const failures = [];
 let done = 0;
@@ -266,20 +282,20 @@ async function worker() {
     viewport: { width: 1000, height: 800 },
     reducedMotion: 'reduce',
   });
-  await isolate(context, base);
+  await isolate(context, bases);
   let page = await context.newPage();
   while (jobs.length) {
-    const { id, theme } = jobs.shift();
+    const { base, id, name, theme } = jobs.shift();
     for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
       try {
         const violations = await checkStory(page, base, id, theme);
-        if (violations.length) failures.push({ id, theme, violations });
+        if (violations.length) failures.push({ name, theme, violations });
         break;
       } catch (error) {
         await page.close().catch(() => undefined);
         page = await context.newPage();
         if (attempt === ATTEMPTS) {
-          failures.push({ id, theme, error: String(error).split('\n')[0] });
+          failures.push({ name, theme, error: String(error).split('\n')[0] });
         }
       }
     }
@@ -294,15 +310,15 @@ async function worker() {
 const workers = Math.max(1, Math.min(4, availableParallelism()));
 await Promise.all(Array.from({ length: workers }, worker));
 await browser.close();
-server.close();
+for (const server of servers) server.close();
 
 /* Report */
 
 failures.sort(
-  (a, b) => a.id.localeCompare(b.id) || a.theme.localeCompare(b.theme),
+  (a, b) => a.name.localeCompare(b.name) || a.theme.localeCompare(b.theme),
 );
 for (const failure of failures) {
-  console.log(`\n${failure.id} (${failure.theme})`);
+  console.log(`\n${failure.name} (${failure.theme})`);
   if (failure.error) {
     console.log(`  Not loaded: ${failure.error}`);
     continue;
@@ -318,14 +334,14 @@ for (const failure of failures) {
   }
 }
 
-const stories = ids.length;
+const count = selected.length;
 const part = shardCount > 1 ? `, part ${shard}` : '';
 if (failures.length) {
   console.error(
-    `\nAccessibility check failed: ${failures.length} of ${total} checks (${stories} stories, ${THEMES.length} themes${part}).`,
+    `\nAccessibility check failed: ${failures.length} of ${total} checks (${count} stories, ${THEMES.length} themes${part}).`,
   );
   process.exit(1);
 }
 console.log(
-  `\nAccessibility check passed: ${total} checks (${stories} stories, ${THEMES.length} themes${part}).`,
+  `\nAccessibility check passed: ${total} checks (${count} stories, ${THEMES.length} themes${part}).`,
 );

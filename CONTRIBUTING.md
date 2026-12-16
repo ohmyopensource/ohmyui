@@ -67,7 +67,9 @@ pnpm install
 | `pnpm nx format:check --all`               | Checks the formatting of every file with Prettier, as the CI does              |
 | `pnpm nx run-many -t lint test build`      | Runs lint, tests and builds of every project, as the CI does                   |
 | `pnpm nx run ohmyui-angular:a11y`          | Builds Storybook and checks every story with axe, in the light and dark theme  |
+| `pnpm nx run ohmyui-react:a11y`            | Builds the React Storybook and checks every story with axe, in both themes     |
 | `pnpm nx run ohmyui-angular:package-check` | Packs the packages as npm would and builds a new Angular app with them         |
+| `pnpm nx run ohmyui-react:package-check`   | Packs the token, core and React packages and builds a new Vite app with them   |
 
 For the Flutter package, run `flutter analyze` and `flutter test` in `packages/ohmyui_flutter`.
 
@@ -78,8 +80,8 @@ The package check compares the files of each package with the lists in `tools/pa
 Every pull request runs these jobs, and they must pass before it is merged:
 
 - **Web (lint, test, build)**: formatting, lint, unit tests and builds of every project;
-- **Storybook (build)** and **Accessibility**: both Storybooks are built, and every Angular story is checked with axe in the light and in the dark theme;
-- **Package (pack, install, build)**: the packages are packed as npm would publish them, installed in a new Angular application and built with the lowest and the latest versions of Angular and Lucide that the library accepts;
+- **Storybook (build)** and **Accessibility**: both Storybooks are built, and every Angular and React story is checked with axe in the light and in the dark theme;
+- **Package (pack, install, build)**: the packages are packed as npm would publish them; the Angular library is installed in a new Angular application and the React library in a new Vite application, each built with the lowest and the latest versions of the framework and of Lucide that the library accepts;
 - **Flutter (analyze, test)**: analysis and tests of the Flutter package.
 
 ### Adding an Angular component
@@ -117,6 +119,7 @@ The React library ports the components of the Angular library, one by one: a Rea
 4. Read the texts with `useOhmyuiI18n()`, and use the logic of the JavaScript core, from `@ohmyopensource/ohmyui-core-js`, instead of copying it. Logic that is still in the Angular component and does not depend on Angular moves to the core first.
 5. Export the component and its public types from `packages/ohmyui-react/src/index.ts`.
 6. Run `pnpm nx format:check --all` and `pnpm nx run-many -t lint test build`, and compare the stories with the Angular ones in Storybook, in the light and in the dark theme.
+7. Run `pnpm nx run ohmyui-react:a11y`: every story must pass axe in the light and in the dark theme.
 
 ---
 

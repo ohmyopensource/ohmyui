@@ -11,27 +11,38 @@
 /**
  * @file package-check.mjs
  * @description Check of the packages as they would be published: the token,
- * JavaScript core and Angular packages are packed with npm, their files and
- * manifests are checked, then they are installed in a new Angular
- * application, which is built once with the lowest versions of Angular and
- * Lucide that the Angular package accepts and once with the latest ones. The
- * check fails if a package has a file too many or too few, if the application
- * does not install or build, or if its bundle holds code of components that
- * it does not use.
+ * JavaScript core, Angular and React packages are packed with npm and their
+ * files and manifests are checked. Then each library is installed in a new
+ * application, an Angular one for the Angular package and a Vite one for the
+ * React package, which is built once with the lowest versions of the
+ * framework and of Lucide that the library accepts and once with the latest
+ * ones. The check fails if a package has a file too many or too few, if an
+ * application does not install, type-check or build, or if its bundle holds
+ * code of components that it does not use.
  *
- * Usage: node tools/package-check.mjs [--versions minimum,latest] [--keep]
+ * Usage: node tools/package-check.mjs [--apps angular,react]
+ * [--versions minimum,latest] [--keep]
  *
+ * - `--apps` chooses the libraries to check: `angular`, `react` or both. The
+ *   token and core packages are always checked.
  * - `--versions` chooses the versions to install: `minimum`, `latest` or both.
  * - `--keep` leaves the packages and the applications in the temporary folder.
  *
- * Build the packages first (`pnpm nx run ohmyui-angular:package-check` does
- * it). The applications are installed with npm, from the npm registry.
+ * A private package, not published yet, is packed with its workspace
+ * dependencies replaced by their versions, as a release writes them, and
+ * skips the checks that only a published package must pass.
+ *
+ * Build the packages first (`pnpm nx run ohmyui-angular:package-check` and
+ * `pnpm nx run ohmyui-react:package-check` do it). The applications are
+ * installed with npm, from the npm registry.
  */
 
 import { spawnSync } from 'node:child_process';
 import {
   copyFileSync,
+  cpSync,
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
@@ -39,7 +50,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -49,8 +60,15 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ANGULAR_DIR = join(ROOT, 'dist/packages/ohmyui-angular');
 const CORE_DIR = join(ROOT, 'dist/packages/ohmyui-core-js');
 const CORE_SOURCE_DIR = join(ROOT, 'packages/ohmyui-core-js/src');
+const REACT_DIR = join(ROOT, 'dist/packages/ohmyui-react');
+const REACT_SOURCE_DIR = join(ROOT, 'packages/ohmyui-react/src');
 const TOKENS_DIR = join(ROOT, 'packages/ohmyui-tokens');
 const NG_BIN = join(ROOT, 'node_modules/@angular/cli/bin/ng.js');
+
+/** Manifest of the workspace, for the versions of Vite and TypeScript. */
+const WORKSPACE_MANIFEST = JSON.parse(
+  readFileSync(join(ROOT, 'package.json'), 'utf8'),
+);
 
 /** Every file that the token package must contain, and nothing else. */
 const TOKEN_FILES = [
@@ -77,21 +95,27 @@ const ANGULAR_FILES = [
   'types/ohmyopensource-ohmyui-angular.d.ts',
 ];
 
+/** Files that every package compiled with tsc contains besides the code. */
+const MANIFEST_FILES = ['LICENSE', 'README.md', 'package.json'];
+
 /**
- * Every file that the JavaScript core must contain, and nothing else: the
- * compiled code, its source map and its types for each source file.
+ * Every file that a package compiled with tsc must contain, and nothing else:
+ * the compiled code, its source map and its types for each source file other
+ * than tests and stories, and the files copied as they are.
  *
+ * @param {string} sourceDir The source folder.
+ * @param {string[]} copied The files copied as they are.
  * @returns {string[]} The files.
  */
-function coreFiles() {
-  const modules = readdirSync(CORE_SOURCE_DIR, { recursive: true })
+function compiledFiles(sourceDir, copied) {
+  const modules = readdirSync(sourceDir, { recursive: true })
     .map((path) => path.split('\\').join('/'))
-    .filter((path) => path.endsWith('.ts') && !path.endsWith('.spec.ts'))
-    .map((path) => path.slice(0, -'.ts'.length));
+    .filter(
+      (path) => /\.tsx?$/.test(path) && !/\.(spec|stories)\.tsx?$/.test(path),
+    )
+    .map((path) => path.replace(/\.tsx?$/, ''));
   return [
-    'LICENSE',
-    'README.md',
-    'package.json',
+    ...copied,
     ...modules.flatMap((path) => [
       `${path}.js`,
       `${path}.js.map`,
@@ -104,17 +128,27 @@ function coreFiles() {
 const MIN_README_SIZE = 1000;
 
 /**
- * Text that the bundle of the application must not contain: the selector of a
- * component that it does not use, and an icon used only by such components.
+ * Text that the bundle of the Angular application must not contain: the
+ * selector of a component that it does not use, and an icon used only by
+ * such components.
  */
-const UNUSED_CODE = ['ohmyui-data-table', 'lucideFileImage'];
+const UNUSED_ANGULAR_CODE = ['ohmyui-data-table', 'lucideFileImage'];
 
-/** Global styles of the application. */
-const APP_STYLES = `@import '@ohmyopensource/ohmyui-tokens/styles.css';
+/** Text that the bundle of the React application must not contain. */
+const UNUSED_REACT_CODE = ['ohmyui-badge'];
+
+/**
+ * `'use client'` at the top of a file, after the comments: a source file of
+ * the React library that starts with it must keep it when compiled.
+ */
+const USE_CLIENT = /^(?:\s*\/\*[\s\S]*?\*\/)*\s*['"]use client['"]/;
+
+/** Global styles of the Angular application. */
+const ANGULAR_APP_STYLES = `@import '@ohmyopensource/ohmyui-tokens/styles.css';
 `;
 
-/** Configuration of the application, with the Italian texts. */
-const APP_CONFIG = `import { ApplicationConfig } from '@angular/core';
+/** Configuration of the Angular application, with the Italian texts. */
+const ANGULAR_APP_CONFIG = `import { ApplicationConfig } from '@angular/core';
 import { provideOhmyuiI18n } from '@ohmyopensource/ohmyui-angular';
 
 export const appConfig: ApplicationConfig = {
@@ -122,8 +156,8 @@ export const appConfig: ApplicationConfig = {
 };
 `;
 
-/** Root component of the application: a form field and a button with an icon. */
-const APP_COMPONENT = `import { Component } from '@angular/core';
+/** Root component of the Angular application: a form field and a button with an icon. */
+const ANGULAR_APP_COMPONENT = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { LucideSend } from '@lucide/angular';
 import {
@@ -145,31 +179,96 @@ export class App {
 }
 `;
 
+/** Page of the React application. */
+const REACT_APP_HTML = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OhMyUI! package check</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+`;
+
+/** Vite configuration of the React application. */
+const REACT_APP_VITE_CONFIG = `import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({ plugins: [react()] });
+`;
+
+/** TypeScript configuration of the React application, as in the Vite template. */
+const REACT_APP_TSCONFIG = `{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src"]
+}
+`;
+
+/**
+ * Entry of the React application: the styles, the Italian texts and a button
+ * with an icon.
+ */
+const REACT_APP_MAIN = `import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Send } from 'lucide-react';
+import { Button, OhmyuiI18nProvider } from '@ohmyopensource/ohmyui-react';
+import '@ohmyopensource/ohmyui-tokens/styles.css';
+import '@ohmyopensource/ohmyui-react/styles.css';
+
+createRoot(document.getElementById('root') as HTMLElement).render(
+  <StrictMode>
+    <OhmyuiI18nProvider locale="it">
+      <Button label="Send" icon={<Send />} />
+    </OhmyuiI18nProvider>
+  </StrictMode>,
+);
+`;
+
 /* Arguments */
 
 const {
-  values: { versions, keep },
+  values: { apps: appsArg, versions, keep },
 } = parseArgs({
   options: {
+    apps: { type: 'string', default: 'angular,react' },
     versions: { type: 'string', default: 'minimum,latest' },
     keep: { type: 'boolean', default: false },
   },
 });
 
+const apps = appsArg.split(',').map((name) => name.trim());
 const scenarios = versions.split(',').map((name) => name.trim());
-if (!scenarios.every((name) => name === 'minimum' || name === 'latest')) {
+if (
+  !apps.every((name) => name === 'angular' || name === 'react') ||
+  !scenarios.every((name) => name === 'minimum' || name === 'latest')
+) {
   console.error(
-    'Usage: node tools/package-check.mjs [--versions minimum,latest] [--keep]',
+    'Usage: node tools/package-check.mjs [--apps angular,react] [--versions minimum,latest] [--keep]',
   );
   process.exit(2);
 }
 
-if (
-  !existsSync(join(ANGULAR_DIR, 'package.json')) ||
-  !existsSync(join(CORE_DIR, 'package.json'))
-) {
+const builtDirs = [
+  CORE_DIR,
+  ...(apps.includes('angular') ? [ANGULAR_DIR] : []),
+  ...(apps.includes('react') ? [REACT_DIR] : []),
+];
+if (!builtDirs.every((dir) => existsSync(join(dir, 'package.json')))) {
   console.error(
-    'Build the packages first: pnpm nx run-many -t build -p ohmyui-tokens,ohmyui-core-js,ohmyui-angular',
+    'Build the packages first: pnpm nx run-many -t build -p ohmyui-tokens,ohmyui-core-js,ohmyui-angular,ohmyui-react',
   );
   process.exit(2);
 }
@@ -214,7 +313,7 @@ function run(command, args, cwd) {
  * @param {string} destination The folder of the archive.
  * @returns {{ filename: string, files: string[] }} The archive and its files.
  */
-function pack(dir, destination) {
+function npmPack(dir, destination) {
   const output = run(
     'npm',
     ['pack', '--json', '--pack-destination', destination],
@@ -260,6 +359,25 @@ function lowest(range) {
 }
 
 /**
+ * Paths of the files of a package named in its `exports`, without the
+ * patterns.
+ *
+ * @param {unknown} exports The `exports` field, or one of its values.
+ * @returns {string[]} The paths, without the leading `./`.
+ */
+function exportedFiles(exports) {
+  if (typeof exports === 'string') {
+    return exports.startsWith('./') && !exports.includes('*')
+      ? [exports.slice(2)]
+      : [];
+  }
+  if (exports && typeof exports === 'object') {
+    return Object.values(exports).flatMap(exportedFiles);
+  }
+  return [];
+}
+
+/**
  * Text of the files of a folder whose name ends with a suffix.
  *
  * @param {string} dir The folder.
@@ -276,75 +394,229 @@ function readAll(dir, suffix) {
 /* Packages */
 
 const work = mkdtempSync(join(tmpdir(), 'ohmyui-package-'));
-const angularManifest = JSON.parse(
-  readFileSync(join(ANGULAR_DIR, 'package.json'), 'utf8'),
+
+/**
+ * Reads the manifest of a package.
+ *
+ * @param {string} dir The folder of the package.
+ * @returns {object} The manifest.
+ */
+function readManifest(dir) {
+  return JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+}
+
+const tokensManifest = readManifest(TOKENS_DIR);
+const coreManifest = readManifest(CORE_DIR);
+const angularManifest = apps.includes('angular')
+  ? readManifest(ANGULAR_DIR)
+  : null;
+const reactManifest = apps.includes('react') ? readManifest(REACT_DIR) : null;
+
+/** Packages to check, with the files that each one must contain. */
+const packages = [
+  { key: 'tokens', dir: TOKENS_DIR, expected: TOKEN_FILES },
+  {
+    key: 'core',
+    dir: CORE_DIR,
+    expected: compiledFiles(CORE_SOURCE_DIR, MANIFEST_FILES),
+  },
+  ...(angularManifest
+    ? [{ key: 'angular', dir: ANGULAR_DIR, expected: ANGULAR_FILES }]
+    : []),
+  ...(reactManifest
+    ? [
+        {
+          key: 'react',
+          dir: REACT_DIR,
+          expected: compiledFiles(REACT_SOURCE_DIR, [
+            ...MANIFEST_FILES,
+            'styles.css',
+          ]),
+        },
+      ]
+    : []),
+];
+
+/** Versions of the workspace packages, by name. */
+const workspaceVersions = Object.fromEntries(
+  [tokensManifest, coreManifest, angularManifest, reactManifest]
+    .filter(Boolean)
+    .map((manifest) => [manifest.name, manifest.version]),
 );
-const coreManifest = JSON.parse(
-  readFileSync(join(CORE_DIR, 'package.json'), 'utf8'),
-);
-const tokensManifest = JSON.parse(
-  readFileSync(join(TOKENS_DIR, 'package.json'), 'utf8'),
-);
+
+/**
+ * Packs a package. A private one is copied first, with its workspace
+ * dependencies replaced by their versions, as a release writes them.
+ *
+ * @param {{ key: string, dir: string }} item The package.
+ * @returns {{ filename: string, files: string[], manifest: object }} The
+ *   archive, its files and the manifest that it contains.
+ */
+function pack(item) {
+  const manifest = readManifest(item.dir);
+  if (!manifest.private) {
+    return { ...npmPack(item.dir, work), manifest };
+  }
+  const copy = join(work, 'private', basename(item.dir));
+  cpSync(item.dir, copy, { recursive: true });
+  for (const field of [
+    'dependencies',
+    'peerDependencies',
+    'optionalDependencies',
+    'devDependencies',
+  ]) {
+    for (const [name, range] of Object.entries(manifest[field] ?? {})) {
+      if (range.startsWith('workspace:')) {
+        manifest[field][name] = workspaceVersions[name] ?? range;
+      }
+    }
+  }
+  writeFileSync(join(copy, 'package.json'), JSON.stringify(manifest, null, 2));
+  return { ...npmPack(copy, work), manifest };
+}
 
 console.log('Packing the packages');
-const angular = pack(ANGULAR_DIR, work);
-const core = pack(CORE_DIR, work);
-const tokens = pack(TOKENS_DIR, work);
-checkFiles(angularManifest.name, angular.files, ANGULAR_FILES);
-checkFiles(coreManifest.name, core.files, coreFiles());
-checkFiles(tokensManifest.name, tokens.files, TOKEN_FILES);
-
-for (const [dir, manifest] of [
-  [ANGULAR_DIR, angularManifest],
-  [CORE_DIR, coreManifest],
-  [TOKENS_DIR, tokensManifest],
-]) {
-  if (JSON.stringify(manifest).includes('workspace:')) {
-    errors.push(`${manifest.name} refers to a workspace package`);
+const packed = {};
+for (const item of packages) {
+  const result = pack(item);
+  packed[item.key] = result;
+  const { manifest, files } = result;
+  checkFiles(manifest.name, files, item.expected);
+  if (!manifest.private) {
+    if (JSON.stringify(readManifest(item.dir)).includes('workspace:')) {
+      errors.push(`${manifest.name} refers to a workspace package`);
+    }
+    if (manifest.publishConfig?.access !== 'public') {
+      errors.push(`${manifest.name} has no public access in publishConfig`);
+    }
   }
-  if (manifest.publishConfig?.access !== 'public') {
-    errors.push(`${manifest.name} has no public access in publishConfig`);
-  }
-  if (readFileSync(join(dir, 'README.md')).length < MIN_README_SIZE) {
+  if (readFileSync(join(item.dir, 'README.md')).length < MIN_README_SIZE) {
     errors.push(`${manifest.name} has a placeholder README`);
   }
+  for (const file of exportedFiles(manifest.exports)) {
+    if (!files.includes(file)) {
+      errors.push(`${manifest.name} exports a missing file: ./${file}`);
+    }
+  }
 }
-const packageVersions = [angularManifest, coreManifest, tokensManifest].map(
-  (manifest) => manifest.version,
+
+const packageVersions = packages.map(
+  (item) => packed[item.key].manifest.version,
 );
 if (new Set(packageVersions).size > 1) {
   errors.push(`The versions differ: ${packageVersions.join(', ')}`);
 }
-if (angularManifest.dependencies[coreManifest.name] !== coreManifest.version) {
-  errors.push(`${angularManifest.name} does not require the same core`);
+for (const key of ['angular', 'react']) {
+  const manifest = packed[key]?.manifest;
+  if (!manifest) continue;
+  if (manifest.dependencies[coreManifest.name] !== coreManifest.version) {
+    errors.push(`${manifest.name} does not require the same core`);
+  }
+  if (
+    manifest.peerDependencies[tokensManifest.name] !== tokensManifest.version
+  ) {
+    errors.push(`${manifest.name} does not require the same tokens`);
+  }
 }
-if (
-  angularManifest.peerDependencies[tokensManifest.name] !==
-  tokensManifest.version
-) {
-  errors.push(`${angularManifest.name} does not require the same tokens`);
-}
-for (const target of Object.values(tokensManifest.exports)) {
-  if (!tokens.files.includes(target.slice(2))) {
-    errors.push(`${tokensManifest.name} exports a missing file: ${target}`);
+if (reactManifest) {
+  // Keep 'use client' at the top of the compiled components, for React
+  // Server Components.
+  const sources = readdirSync(REACT_SOURCE_DIR, { recursive: true })
+    .map((path) => path.split('\\').join('/'))
+    .filter(
+      (path) => path.endsWith('.tsx') && !/\.(spec|stories)\.tsx$/.test(path),
+    );
+  for (const path of sources) {
+    const source = readFileSync(join(REACT_SOURCE_DIR, path), 'utf8');
+    if (!USE_CLIENT.test(source)) continue;
+    const compiled = path.replace(/\.tsx$/, '.js');
+    const code = readFileSync(join(REACT_DIR, compiled), 'utf8');
+    if (!USE_CLIENT.test(code)) {
+      errors.push(`${reactManifest.name}: ${compiled} loses 'use client'`);
+    }
   }
 }
 
 /* Applications */
 
-const angularRange = angularManifest.peerDependencies['@angular/core'];
-const lucideRange = angularManifest.peerDependencies['@lucide/angular'];
+/**
+ * Checks the styles of a built application: the tokens, the dark theme and
+ * the two woff2 fonts, and nothing else among the fonts.
+ *
+ * @param {string} label The application and the versions, for the messages.
+ * @param {string} cssDir The folder of the built styles.
+ * @param {string[]} fonts The font files of the build.
+ * @returns {string} The styles.
+ */
+function checkStyles(label, cssDir, fonts) {
+  if (fonts.length !== 2 || !fonts.every((font) => font.endsWith('.woff2'))) {
+    errors.push(`${label}: the build copies the fonts ${fonts.join(', ')}`);
+  }
+  const styles = readAll(cssDir, '.css');
+  if (!styles.includes('--ohmyui-color-primary-500:')) {
+    errors.push(`${label}: the styles miss the tokens`);
+  }
+  if (!styles.includes('.dark-theme')) {
+    errors.push(`${label}: the styles miss the dark theme`);
+  }
+  return styles;
+}
 
-for (const scenario of scenarios) {
-  const name = `app-${scenario}`;
+/**
+ * Checks the scripts of a built application: Button is there, the code of
+ * the components that it does not use is not.
+ *
+ * @param {string} label The application and the versions, for the messages.
+ * @param {string} scriptDir The folder of the built scripts.
+ * @param {string[]} unused Text of the code that must not be there.
+ */
+function checkScripts(label, scriptDir, unused) {
+  const scripts = readAll(scriptDir, '.js');
+  if (!scripts.includes('ohmyui-button')) {
+    errors.push(`${label}: the bundle misses Button`);
+  }
+  for (const text of unused.filter((text) => scripts.includes(text))) {
+    errors.push(`${label}: the bundle holds unused code (${text})`);
+  }
+}
+
+/**
+ * Copies the packed token and core packages and a packed library into an
+ * application, and returns its dependencies on them. The packed core
+ * satisfies the dependency of the library without the registry.
+ *
+ * @param {string} app The folder of the application.
+ * @param {string} key The library: `angular` or `react`.
+ * @returns {Record<string, string>} The dependencies.
+ */
+function addPackages(app, key) {
+  const dependencies = {};
+  for (const item of [packed[key], packed.core, packed.tokens]) {
+    const file = basename(item.filename);
+    copyFileSync(item.filename, join(app, file));
+    dependencies[item.manifest.name] = `file:${file}`;
+  }
+  return dependencies;
+}
+
+/**
+ * Creates an Angular application with the packages, installs it and builds
+ * it.
+ *
+ * @param {string} scenario The versions: `minimum` or `latest`.
+ */
+function checkAngularApp(scenario) {
+  const name = `angular-${scenario}`;
   const app = join(work, name);
+  const angularRange = angularManifest.peerDependencies['@angular/core'];
+  const lucideRange = angularManifest.peerDependencies['@lucide/angular'];
   const angularVersion =
     scenario === 'minimum' ? `~${lowest(angularRange)}` : angularRange;
   const lucideVersion =
     scenario === 'minimum' ? `~${lowest(lucideRange)}` : lucideRange;
 
   console.log(
-    `${scenario}: new application with Angular ${angularVersion} and Lucide ${lucideVersion}`,
+    `${name}: new application with Angular ${angularVersion} and Lucide ${lucideVersion}`,
   );
   run(
     process.execPath,
@@ -375,27 +647,20 @@ for (const scenario of scenarios) {
       }
     }
   }
-  copyFileSync(angular.filename, join(app, 'ohmyui-angular.tgz'));
-  copyFileSync(core.filename, join(app, 'ohmyui-core-js.tgz'));
-  copyFileSync(tokens.filename, join(app, 'ohmyui-tokens.tgz'));
-  // Install the packed core too: it satisfies the dependency of the Angular
-  // package without the registry.
   Object.assign(manifest.dependencies, {
     '@lucide/angular': lucideVersion,
-    [angularManifest.name]: 'file:ohmyui-angular.tgz',
-    [coreManifest.name]: 'file:ohmyui-core-js.tgz',
-    [tokensManifest.name]: 'file:ohmyui-tokens.tgz',
+    ...addPackages(app, 'angular'),
   });
   delete manifest.scripts.test;
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
-  writeFileSync(join(app, 'src/styles.css'), APP_STYLES);
-  writeFileSync(join(app, 'src/app/app.config.ts'), APP_CONFIG);
-  writeFileSync(join(app, 'src/app/app.ts'), APP_COMPONENT);
+  writeFileSync(join(app, 'src/styles.css'), ANGULAR_APP_STYLES);
+  writeFileSync(join(app, 'src/app/app.config.ts'), ANGULAR_APP_CONFIG);
+  writeFileSync(join(app, 'src/app/app.ts'), ANGULAR_APP_COMPONENT);
 
-  console.log(`${scenario}: installing`);
+  console.log(`${name}: installing`);
   run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], app);
 
-  console.log(`${scenario}: building`);
+  console.log(`${name}: building`);
   run(
     process.execPath,
     [join(app, 'node_modules/@angular/cli/bin/ng.js'), 'build'],
@@ -403,24 +668,86 @@ for (const scenario of scenarios) {
   );
 
   const browser = join(app, 'dist', name, 'browser');
-  const fonts = readdirSync(join(browser, 'media'));
-  if (fonts.length !== 2 || !fonts.every((font) => font.endsWith('.woff2'))) {
-    errors.push(`${scenario}: the build copies the fonts ${fonts.join(', ')}`);
+  checkStyles(name, browser, readdirSync(join(browser, 'media')));
+  checkScripts(name, browser, UNUSED_ANGULAR_CODE);
+}
+
+/**
+ * Creates a React application with Vite and the packages, installs it,
+ * type-checks it and builds it.
+ *
+ * @param {string} scenario The versions: `minimum` or `latest`.
+ */
+function checkReactApp(scenario) {
+  const name = `react-${scenario}`;
+  const app = join(work, name);
+  const reactRange = reactManifest.peerDependencies.react;
+  const lucideRange = reactManifest.peerDependencies['lucide-react'];
+  const reactVersion =
+    scenario === 'minimum' ? `~${lowest(reactRange)}` : reactRange;
+  const lucideVersion =
+    scenario === 'minimum' ? `~${lowest(lucideRange)}` : lucideRange;
+  const tools = WORKSPACE_MANIFEST.devDependencies;
+
+  console.log(
+    `${name}: new Vite application with React ${reactVersion} and lucide-react ${lucideVersion}`,
+  );
+  mkdirSync(join(app, 'src'), { recursive: true });
+  const manifest = {
+    name,
+    private: true,
+    type: 'module',
+    dependencies: {
+      'lucide-react': lucideVersion,
+      react: reactVersion,
+      'react-dom': reactVersion,
+      ...addPackages(app, 'react'),
+    },
+    devDependencies: {
+      '@types/react': reactVersion,
+      '@types/react-dom': reactVersion,
+      '@vitejs/plugin-react': tools['@vitejs/plugin-react'],
+      typescript: tools.typescript,
+      vite: tools.vite,
+    },
+  };
+  writeFileSync(join(app, 'package.json'), JSON.stringify(manifest, null, 2));
+  writeFileSync(join(app, 'index.html'), REACT_APP_HTML);
+  writeFileSync(join(app, 'vite.config.js'), REACT_APP_VITE_CONFIG);
+  writeFileSync(join(app, 'tsconfig.json'), REACT_APP_TSCONFIG);
+  writeFileSync(join(app, 'src/main.tsx'), REACT_APP_MAIN);
+
+  console.log(`${name}: installing`);
+  run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], app);
+
+  console.log(`${name}: type-checking`);
+  run(
+    process.execPath,
+    [join(app, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.json'],
+    app,
+  );
+
+  console.log(`${name}: building`);
+  run(
+    process.execPath,
+    [join(app, 'node_modules/vite/bin/vite.js'), 'build', '--logLevel=warn'],
+    app,
+  );
+
+  const assets = join(app, 'dist', 'assets');
+  const fonts = readdirSync(assets).filter((file) =>
+    /\.(woff2?|ttf|otf)$/.test(file),
+  );
+  const styles = checkStyles(name, assets, fonts);
+  if (!styles.includes('.ohmyui-btn')) {
+    errors.push(`${name}: the styles miss the stylesheet of the library`);
   }
-  const styles = readAll(browser, '.css');
-  if (!styles.includes('--ohmyui-color-primary-500:')) {
-    errors.push(`${scenario}: the styles miss the tokens`);
-  }
-  if (!styles.includes('.dark-theme')) {
-    errors.push(`${scenario}: the styles miss the dark theme`);
-  }
-  const scripts = readAll(browser, '.js');
-  if (!scripts.includes('ohmyui-button')) {
-    errors.push(`${scenario}: the bundle misses Button`);
-  }
-  for (const text of UNUSED_CODE.filter((text) => scripts.includes(text))) {
-    errors.push(`${scenario}: the bundle holds unused code (${text})`);
-  }
+  checkScripts(name, assets, UNUSED_REACT_CODE);
+}
+
+for (const scenario of scenarios) {
+  if (apps.includes('angular')) checkAngularApp(scenario);
+  if (apps.includes('react')) checkReactApp(scenario);
 }
 
 /* Report */
@@ -433,6 +760,12 @@ if (errors.length) {
   process.exit(1);
 }
 if (!keep) rmSync(work, { recursive: true, force: true });
+const summary = packages
+  .map((item) => {
+    const { manifest, files } = packed[item.key];
+    return `${manifest.name} (${files.length} files)`;
+  })
+  .join(', ');
 console.log(
-  `\nPackage check passed: ${angularManifest.name} (${angular.files.length} files), ${coreManifest.name} (${core.files.length} files) and ${tokensManifest.name} (${tokens.files.length} files), applications built with the ${scenarios.join(' and the ')} versions.${keep ? ` Files in ${work}.` : ''}`,
+  `\nPackage check passed: ${summary}; ${apps.join(' and ')} applications built with the ${scenarios.join(' and the ')} versions.${keep ? ` Files in ${work}.` : ''}`,
 );
