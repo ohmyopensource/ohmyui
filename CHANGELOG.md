@@ -44,6 +44,9 @@ released together and share one version number.
   path.
 - `TextVariant` includes `blockquote`, which Text already styled: a template
   with `variant="blockquote"` no longer fails the strict type check.
+- Checkbox and CheckboxGroup with both a description and an error message
+  link both to the field through `aria-describedby`: before, screen readers
+  read only the description and skipped the error.
 
 ## [0.4.0] - 2026-12-08
 

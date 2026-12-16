@@ -127,6 +127,27 @@ describe('CheckboxComponent', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('should describe the input with the description and the error message', () => {
+    component.description = 'Riceverai un riepilogo settimanale.';
+    component.error = true;
+    component.errorMessage = 'Accetta le condizioni per continuare.';
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector(
+      'input[type="checkbox"]',
+    );
+    const ids = (input.getAttribute('aria-describedby') ?? '').split(' ');
+    expect(
+      ids.map((id) =>
+        fixture.nativeElement
+          .querySelector(`[id="${id}"]`)
+          ?.textContent?.trim(),
+      ),
+    ).toEqual([
+      'Riceverai un riepilogo settimanale.',
+      'Accetta le condizioni per continuare.',
+    ]);
+  });
+
   it('should keep the error state apart from the error variant', () => {
     component.variant = 'error';
     expect(component.classes['ohmyui-checkbox--error']).toBe(true);

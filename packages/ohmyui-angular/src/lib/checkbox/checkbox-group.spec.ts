@@ -27,6 +27,7 @@ import { CheckboxComponent } from './checkbox';
   template: `
     <ohmyui-checkbox-group
       [label]="label"
+      [description]="description"
       [disabled]="disabled"
       [error]="error"
       [errorMessage]="errorMessage"
@@ -38,6 +39,7 @@ import { CheckboxComponent } from './checkbox';
 })
 class HostComponent {
   label = 'Notifiche';
+  description = '';
   disabled = false;
   error = false;
   errorMessage = '';
@@ -93,5 +95,25 @@ describe('CheckboxGroupComponent', () => {
     const errorEl: HTMLElement =
       fixture.nativeElement.querySelector('[role="alert"]');
     expect(errorEl.textContent).toContain('Seleziona almeno una opzione.');
+  });
+
+  it('should describe the group with the description and the error message', () => {
+    fixture.componentInstance.description = 'Scegli come ricevere gli avvisi.';
+    fixture.componentInstance.error = true;
+    fixture.componentInstance.errorMessage = 'Seleziona almeno una opzione.';
+    fixture.detectChanges();
+    const fieldset: HTMLFieldSetElement =
+      fixture.nativeElement.querySelector('fieldset');
+    const ids = (fieldset.getAttribute('aria-describedby') ?? '').split(' ');
+    expect(
+      ids.map((id) =>
+        fixture.nativeElement
+          .querySelector(`[id="${id}"]`)
+          ?.textContent?.trim(),
+      ),
+    ).toEqual([
+      'Scegli come ricevere gli avvisi.',
+      'Seleziona almeno una opzione.',
+    ]);
   });
 });

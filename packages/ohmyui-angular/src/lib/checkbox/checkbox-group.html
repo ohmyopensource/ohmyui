@@ -17,7 +17,7 @@
 <fieldset
   [ngClass]="classes"
   [disabled]="disabled"
-  [attr.aria-describedby]="description ? groupId + '-description' : (error && errorMessage ? groupId + '-error' : null)"
+  [attr.aria-describedby]="describedBy"
 >
   @if (label) {
   <legend class="ohmyui-checkbox-group__legend">

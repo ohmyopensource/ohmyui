@@ -54,6 +54,18 @@ export class CheckboxGroupComponent {
   /** Message shown below the group when `error` is true. */
   @Input() errorMessage = '';
 
+  /**
+   * Ids of the description and the error message, for `aria-describedby`, or
+   * null without them.
+   */
+  get describedBy(): string | null {
+    const ids = [
+      this.description ? `${this.groupId}-description` : '',
+      this.error && this.errorMessage ? `${this.groupId}-error` : '',
+    ].filter(Boolean);
+    return ids.length > 0 ? ids.join(' ') : null;
+  }
+
   /** CSS classes of the group element. */
   get classes(): Record<string, boolean> {
     return {
