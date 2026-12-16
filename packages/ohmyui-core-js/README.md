@@ -20,7 +20,7 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Overlays           | Placement next to an anchor inside the viewport, and the scroll lock of the page                | Popover, Tooltip, the menus, the pickers, Modal, Lightbox |
 | Relative time      | Reading of an instant and the time passed in the largest unit that fits                         | RelativeTime, the chat components                         |
 | Keyboard shortcuts | Shortcuts such as `mod+k`, with Cmd on Apple devices and Ctrl elsewhere                         | CommandPalette                                            |
-| Router links       | Splitting of `/path?query#fragment` into the parts that a router link takes                     | Breadcrumb, DropdownMenu                                  |
+| Router links       | Splitting of `/path?query#fragment` into the parts that a router link takes                     | Breadcrumb, DropdownMenu, Link                            |
 | Email links        | `mailto:` URLs with the subject and the body, encoded as mail clients read them                 | Email                                                     |
 
 ## Requirements

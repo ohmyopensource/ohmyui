@@ -38,6 +38,9 @@ released together and share one version number.
 - Email writes the spaces of the subject and the body as `%20` and their line
   breaks as `%0D%0A`, as RFC 6068 asks: some mail clients showed the `+` used
   before instead of the spaces.
+- Link with `mode` `internal` keeps the query string and the fragment of
+  `href`, as Button and Breadcrumb do: before, `?` and `#` became part of the
+  path.
 
 ## [0.4.0] - 2026-12-08
 

@@ -24,6 +24,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LucideDynamicIcon, LucideIconData, LucideLink } from '@lucide/angular';
+import { splitHref, type RouterTarget } from '@ohmyopensource/ohmyui-core-js';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 
 /**
@@ -57,8 +58,9 @@ export class LinkComponent {
   readonly externalIcon: LucideIconData = LucideLink.icon;
 
   /**
-   * Destination of the link: the router path when `mode` is `internal`, or
-   * the URL when `mode` is `external`.
+   * Destination of the link: the router path, with an optional query string
+   * and fragment, when `mode` is `internal`, or the URL when `mode` is
+   * `external`.
    */
   @Input({ required: true }) href = '';
   /** Text of the link. */
@@ -76,6 +78,23 @@ export class LinkComponent {
    * show it.
    */
   @Input() showExternalIcon = true;
+
+  /** `href` that `routerTargetCache` comes from. */
+  private routerTargetFor: string | null = null;
+  /** Router destination of `routerTargetFor`. */
+  private routerTargetCache: RouterTarget = splitHref('');
+
+  /**
+   * Router destination of an internal link: the path, the query params and
+   * the fragment of `href`.
+   */
+  get routerTarget(): RouterTarget {
+    if (this.href !== this.routerTargetFor) {
+      this.routerTargetFor = this.href;
+      this.routerTargetCache = splitHref(this.href ?? '');
+    }
+    return this.routerTargetCache;
+  }
 
   /** Whether the trailing icon is shown. */
   get displayExternalIcon(): boolean {
