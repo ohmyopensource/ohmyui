@@ -35,6 +35,9 @@ released together and share one version number.
   `clicked` once when Enter activates it, instead of twice, and Space opens
   the link, as it activates a button, without scrolling the page; a held Space
   opens it once. Before, Space only emitted `clicked`.
+- Email writes the spaces of the subject and the body as `%20` and their line
+  breaks as `%0D%0A`, as RFC 6068 asks: some mail clients showed the `+` used
+  before instead of the spaces.
 
 ## [0.4.0] - 2026-12-08
 

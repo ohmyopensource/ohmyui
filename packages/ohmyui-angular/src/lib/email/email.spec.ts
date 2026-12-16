@@ -51,7 +51,7 @@ describe('EmailComponent', () => {
   it('should include subject in the mailto href when provided', () => {
     component.subject = 'Richiesta di supporto';
     expect(component.mailtoHref).toBe(
-      'mailto:ciao@ohmyopensource.dev?subject=Richiesta+di+supporto',
+      'mailto:ciao@ohmyopensource.dev?subject=Richiesta%20di%20supporto',
     );
   });
 
@@ -59,7 +59,7 @@ describe('EmailComponent', () => {
     component.subject = 'Ciao';
     component.body = 'Ho una domanda';
     expect(component.mailtoHref).toBe(
-      'mailto:ciao@ohmyopensource.dev?subject=Ciao&body=Ho+una+domanda',
+      'mailto:ciao@ohmyopensource.dev?subject=Ciao&body=Ho%20una%20domanda',
     );
   });
 

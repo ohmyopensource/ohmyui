@@ -20,6 +20,7 @@ export * from './lib/calendar/calendar-date.js';
 export * from './lib/code-block/code-tokens.js';
 export * from './lib/color-picker/color-convert.js';
 export * from './lib/command-palette/hotkey.js';
+export * from './lib/email/mailto.js';
 export * from './lib/i18n/messages.js';
 export * from './lib/i18n/texts.js';
 export * from './lib/listbox/listbox.js';
