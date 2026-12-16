@@ -194,6 +194,17 @@ describe('Button', () => {
       expect(navigate).toHaveBeenCalledWith('/products');
     });
 
+    it('should ignore the repeated keydowns of a held Space', () => {
+      const navigate = vi.fn();
+      const { container } = render(
+        <OhmyuiRouterProvider navigate={navigate}>
+          <Button label="Products" mode="link-internal" href="/products" />
+        </OhmyuiRouterProvider>,
+      );
+      fireEvent.keyDown(button(container), { key: ' ', repeat: true });
+      expect(navigate).not.toHaveBeenCalled();
+    });
+
     it('should drop the href and leave the tab order when inert', () => {
       const { container } = render(
         <Button

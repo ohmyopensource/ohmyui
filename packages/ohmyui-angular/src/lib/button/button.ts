@@ -212,6 +212,17 @@ export class ButtonComponent {
   }
 
   /**
+   * Activates a link with Space, as a button: the click opens the link and
+   * emits `clicked`. Enter already activates a link. Space does not scroll
+   * the page, and a held key activates the link once.
+   */
+  onLinkSpace(event: Event): void {
+    event.preventDefault();
+    if (this.isInert || (event as KeyboardEvent).repeat) return;
+    (event.currentTarget as HTMLElement).click();
+  }
+
+  /**
    * Starts the ripple animation from the click position, unless the button
    * ignores clicks or the user asks the system to reduce motion.
    */

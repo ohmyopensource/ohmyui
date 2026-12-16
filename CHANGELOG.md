@@ -31,6 +31,10 @@ released together and share one version number.
 - NumberInput checks a typed number in linear time: a long run of digits
   followed by a character that is not part of a number no longer slows the
   page down.
+- Button as a link (`mode` `link-internal` or `link-external`) emits
+  `clicked` once when Enter activates it, instead of twice, and Space opens
+  the link, as it activates a button, without scrolling the page; a held Space
+  opens it once. Before, Space only emitted `clicked`.
 
 ## [0.4.0] - 2026-12-08
 

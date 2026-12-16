@@ -235,12 +235,13 @@ export function Button({
 
   /**
    * Activates a link with Space, as a button: Enter already activates a
-   * link.
+   * link. Space does not scroll the page, and a held key activates the link
+   * once.
    */
   function handleKeyDown(event: KeyboardEvent<HTMLAnchorElement>): void {
     if (event.key !== ' ') return;
     event.preventDefault();
-    if (!isInert) event.currentTarget.click();
+    if (!isInert && !event.repeat) event.currentTarget.click();
   }
 
   const content = (

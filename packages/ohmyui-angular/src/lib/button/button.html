@@ -12,7 +12,8 @@
   @file button.html
   @description Template of ButtonComponent: a native button, an internal router
   link or an external link, which share the same content: spinner, check icon,
-  icons and label.
+  icons and label. Enter activates a link natively; Space activates it as a
+  button.
 -->
 
 <!-- Native button -->
@@ -44,8 +45,7 @@
   [attr.aria-pressed]="succeeded ? 'true' : null"
   [attr.tabindex]="isInert ? -1 : 0"
   (click)="onButtonClick($event); onRipple($event)"
-  (keydown.enter)="onButtonClick($any($event)); onRipple($any($event))"
-  (keydown.space)="onButtonClick($any($event)); onRipple($any($event))"
+  (keydown.space)="onLinkSpace($event)"
 >
   <ng-container *ngTemplateOutlet="btnContent" />
 </a>
@@ -65,8 +65,7 @@
   [attr.aria-pressed]="succeeded ? 'true' : null"
   [attr.tabindex]="isInert ? -1 : 0"
   (click)="onButtonClick($event); onRipple($event)"
-  (keydown.enter)="onButtonClick($any($event)); onRipple($any($event))"
-  (keydown.space)="onButtonClick($any($event)); onRipple($any($event))"
+  (keydown.space)="onLinkSpace($event)"
 >
   <ng-container *ngTemplateOutlet="btnContent" />
 </a>
