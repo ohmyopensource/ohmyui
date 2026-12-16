@@ -2,12 +2,12 @@
 
 `@ohmyopensource/ohmyui-react` holds the React components of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular library rewritten for React: each one renders the same HTML, with the same tag and the same classes, and uses the same styles, converted from the Angular stylesheets, so the two libraries look and behave the same.
 
-> **In development.** The package is not published yet. It contains Button, Badge, Text, Email, Link, Checkbox and CheckboxGroup; the other components follow, in the order of the Angular library.
+> **In development.** The package is not published yet. It contains Button, Badge, Text, Email, Link, Checkbox, CheckboxGroup and Input; the other components follow, in the order of the Angular library.
 
 ## Requirements
 
 - React 19
-- `lucide-react` 1, for the icons
+- `lucide-react` 1.68 or later, for the icons
 - `@ohmyopensource/ohmyui-tokens` of the same version
 
 ## Setup
@@ -47,6 +47,7 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `<ohmyui-button>` with the classes of Button | The same element and the same classes         |
 | `<h2 ohmyuiText variant="h2">`               | `<Text as="h2" variant="h2">`                 |
 | `[(checked)]` or `formControlName`           | `checked` and `onCheckedChange`, or `name`    |
+| `formControlName` on an Input                | `value` and `onInputChange`, or `name`        |
 
 The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; Text and CheckboxGroup use none of them and render on the server too.
 
@@ -56,12 +57,13 @@ A field is controlled by the application or keeps its own value. To control it, 
 
 ```tsx
 import { useState } from 'react';
-import { Checkbox } from '@ohmyopensource/ohmyui-react';
+import { Checkbox, Input } from '@ohmyopensource/ohmyui-react';
 
 export function Signup({ save }: { save: (data: FormData) => void }) {
   const [terms, setTerms] = useState(false);
   return (
     <form action={save}>
+      <Input label="Email" type="email" name="email" required />
       <Checkbox
         label="I accept the terms"
         checked={terms}
