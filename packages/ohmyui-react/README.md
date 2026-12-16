@@ -2,7 +2,7 @@
 
 `@ohmyopensource/ohmyui-react` holds the React components of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular library rewritten for React: each one renders the same HTML, with the same tag and the same classes, and uses the same styles, converted from the Angular stylesheets, so the two libraries look and behave the same.
 
-> **In development.** The package is not published yet. It contains Button, Badge, Text, Email and Link; the other components follow, in the order of the Angular library.
+> **In development.** The package is not published yet. It contains Button, Badge, Text, Email, Link, Checkbox and CheckboxGroup; the other components follow, in the order of the Angular library.
 
 ## Requirements
 
@@ -46,8 +46,39 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | Internal links open with the Angular Router  | Internal links open with OhmyuiRouterProvider |
 | `<ohmyui-button>` with the classes of Button | The same element and the same classes         |
 | `<h2 ohmyuiText variant="h2">`               | `<Text as="h2" variant="h2">`                 |
+| `[(checked)]` or `formControlName`           | `checked` and `onCheckedChange`, or `name`    |
 
-The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; Text uses none of them and renders on the server too.
+The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; Text and CheckboxGroup use none of them and render on the server too.
+
+## Forms
+
+A field is controlled by the application or keeps its own value. To control it, pass the value and update it from the callback; to let the field keep its value, pass the starting value, or nothing. With `name` the value goes into the data of the form, so the field works in a `<form>` with an action as a native field does, and `ref` gives the native element.
+
+```tsx
+import { useState } from 'react';
+import { Checkbox } from '@ohmyopensource/ohmyui-react';
+
+export function Signup({ save }: { save: (data: FormData) => void }) {
+  const [terms, setTerms] = useState(false);
+  return (
+    <form action={save}>
+      <Checkbox
+        label="I accept the terms"
+        checked={terms}
+        onCheckedChange={setTerms}
+      />
+      <Checkbox
+        label="Weekly newsletter"
+        name="newsletter"
+        value="yes"
+        defaultChecked
+      />
+    </form>
+  );
+}
+```
+
+The reset of the form brings a field that keeps its own value back to its starting value.
 
 ## Languages
 

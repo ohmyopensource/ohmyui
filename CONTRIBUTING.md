@@ -108,13 +108,13 @@ Every pull request runs these jobs, and they must pass before it is merged:
 The React library ports the components of the Angular library, one by one: a React component exists only after its Angular one.
 
 1. Create the folder `packages/ohmyui-react/src/lib/<component>/`, with the name of the Angular folder, with:
-   - `<component>.tsx`: a function component that starts with `'use client'` and renders the same HTML as the Angular template, inside the host element `ohmyui-<component>`, with the same classes and the same ARIA attributes;
+   - `<component>.tsx`: a function component that renders the same HTML as the Angular template, inside the host element `ohmyui-<component>`, with the same classes and the same ARIA attributes, and starts with `'use client'` when it uses state, events or context;
    - `<component>.stories.tsx`: the stories of the Angular component, with the same titles, names and arguments;
    - `<component>.spec.tsx`: the unit tests of the Angular component, written with Testing Library.
 
    Every file starts with the license header and the `@file` and `@description` block. Relative imports end with `.js`, as in the JavaScript core.
 
-2. Give the props the names of the Angular inputs and the callbacks the names of the Angular outputs with `on` in front: `clicked` becomes `onClicked`. Icons are `ReactNode` props, such as `<Plus />` from lucide-react. Fields have a controlled and an uncontrolled form (`value` and `defaultValue`), and every component takes `ref`.
+2. Give the props the names of the Angular inputs and the callbacks the names of the Angular outputs with `on` in front: `clicked` becomes `onClicked`. Icons are `ReactNode` props, such as `<Plus />` from lucide-react. Fields have a controlled and an uncontrolled form (`value` and `defaultValue`), with `name` for the form data, and every component takes `ref`. In `src/lib/field/field.ts`, `useFieldValue` gives the value of a field in both forms and `useFormReset` brings an uncontrolled field back to its starting value when its form is reset; `mergeRefs` of `src/lib/utils/merge-refs.ts` passes the native element both to the component and to `ref`.
 3. Write no CSS: `pnpm nx run ohmyui-react:styles` converts the stylesheet of the Angular component, where `:host` becomes the tag of the component; the stylesheet of a component without view encapsulation, such as Text, is copied as it is. A style that the React component needs goes in the Angular stylesheet.
 4. Read the texts with `useOhmyuiI18n()`, and use the logic of the JavaScript core, from `@ohmyopensource/ohmyui-core-js`, instead of copying it. Logic that is still in the Angular component and does not depend on Angular moves to the core first.
 5. Export the component and its public types from `packages/ohmyui-react/src/index.ts`.
