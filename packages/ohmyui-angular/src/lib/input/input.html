@@ -45,6 +45,7 @@
     <!-- Native input -->
     @if (type !== 'textarea' && type !== 'select') {
     <input
+      #field
       class="ohmyui-input-wrapper__input"
       [id]="inputId"
       [type]="effectiveType"
@@ -71,6 +72,7 @@
     <!-- Textarea -->
     @if (type === 'textarea') {
     <textarea
+      #field
       class="ohmyui-input-wrapper__input ohmyui-input-wrapper__input--textarea"
       [id]="inputId"
       [placeholder]="placeholder"
@@ -92,6 +94,7 @@
     <!-- Select -->
     @if (type === 'select') {
     <select
+      #field
       class="ohmyui-input-wrapper__input ohmyui-input-wrapper__input--select"
       [id]="inputId"
       [disabled]="disabled"

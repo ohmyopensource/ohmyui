@@ -47,6 +47,9 @@ released together and share one version number.
 - Checkbox and CheckboxGroup with both a description and an error message
   link both to the field through `aria-describedby`: before, screen readers
   read only the description and skipped the error.
+- The clear button of Input emits `inputChange` with an empty value and moves
+  the focus back to the field, as in Select and Combobox: before, a listener
+  of `inputChange` missed the change and the focus went to the page.
 
 ## [0.4.0] - 2026-12-08
 

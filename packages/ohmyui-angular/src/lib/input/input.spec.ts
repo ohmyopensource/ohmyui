@@ -230,6 +230,22 @@ describe('InputComponent', () => {
       expect(component.value).toBe('');
       expect(emitSpy).toHaveBeenCalled();
     });
+    it('should emit the empty value and focus the field on clear', () => {
+      component.clearable = true;
+      component.writeValue('testo');
+      fixture.detectChanges();
+      const changeSpy = vi.spyOn(component.inputChange, 'emit');
+      const button: HTMLButtonElement =
+        fixture.nativeElement.querySelector('button');
+      button.click();
+      fixture.detectChanges();
+      const input: HTMLInputElement =
+        fixture.nativeElement.querySelector('input');
+      expect(changeSpy).toHaveBeenCalledWith('');
+      expect(input.value).toBe('');
+      expect(document.activeElement).toBe(input);
+      expect(fixture.nativeElement.querySelector('button')).toBeNull();
+    });
   });
 
   it('should toggle password visibility', () => {

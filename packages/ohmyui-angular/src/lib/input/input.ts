@@ -23,6 +23,8 @@ import {
   EventEmitter,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
+  ElementRef,
+  ViewChild,
   forwardRef,
   inject,
   signal,
@@ -108,6 +110,10 @@ export interface InputSelectOption {
 export class InputComponent implements ControlValueAccessor {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly i18n = inject(OhmyuiI18n);
+  @ViewChild('field')
+  private field?: ElementRef<
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+  >;
   /** Icon of the button that shows the password. */
   readonly iconEye: LucideIconData = LucideEye.icon;
   /** Icon of the button that hides the password. */
@@ -185,7 +191,10 @@ export class InputComponent implements ControlValueAccessor {
   /** `pattern` of the native input. When empty, the attribute is left out. */
   @Input() pattern = '';
 
-  /** Emitted with the new value when the user changes it. */
+  /**
+   * Emitted with the new value when the user changes it, also with an empty
+   * value when the clear button is clicked.
+   */
   @Output() inputChange = new EventEmitter<string | number>();
   /** Emitted when the field receives focus. */
   @Output() inputFocus = new EventEmitter<FocusEvent>();
@@ -261,13 +270,19 @@ export class InputComponent implements ControlValueAccessor {
     if (event.key === 'Enter') this.inputEnter.emit(event);
   }
 
-  /** Clears the value and emits `cleared`. */
+  /**
+   * Clears the value, emits `inputChange` and `cleared`, and moves the focus
+   * back to the field.
+   */
   onClear(): void {
     this.value = '';
     this.onChange('');
     this.onTouched();
+    this.inputChange.emit('');
     this.cleared.emit();
     this.cdr.markForCheck();
+    // The clear button disappears with the value: keep the focus in the field.
+    this.field?.nativeElement.focus();
   }
 
   /** Shows or hides the password. */
