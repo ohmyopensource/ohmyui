@@ -38,6 +38,7 @@ const meta: Meta<TextComponent> = {
         'label',
         'overline',
         'code',
+        'blockquote',
       ],
     },
     color: {

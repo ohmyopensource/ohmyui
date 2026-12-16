@@ -41,6 +41,8 @@ released together and share one version number.
 - Link with `mode` `internal` keeps the query string and the fragment of
   `href`, as Button and Breadcrumb do: before, `?` and `#` became part of the
   path.
+- `TextVariant` includes `blockquote`, which Text already styled: a template
+  with `variant="blockquote"` no longer fails the strict type check.
 
 ## [0.4.0] - 2026-12-08
 
