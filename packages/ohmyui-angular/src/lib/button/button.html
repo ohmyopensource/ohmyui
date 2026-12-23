@@ -36,8 +36,9 @@
 @if (mode === 'link-internal') {
 <a
   role="button"
-  [routerLink]="isInert ? null : routerPath"
-  [queryParams]="routerQueryParams"
+  [routerLink]="isInert ? null : routerTarget.path"
+  [queryParams]="routerTarget.queryParams"
+  [fragment]="routerTarget.fragment"
   [ngClass]="classes"
   [attr.aria-label]="ariaLabel || displayLabel || null"
   [attr.aria-busy]="loading ? 'true' : null"

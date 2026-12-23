@@ -98,18 +98,13 @@ describe('ButtonComponent', () => {
     expect(component.displayLabel).toBe('Save');
   });
 
-  it('should parse query params from href for router mode', () => {
-    component.href = '/products?category=shoes&sort=price';
-    expect(component.routerPath).toBe('/products');
-    expect(component.routerQueryParams).toEqual({
-      category: 'shoes',
-      sort: 'price',
-    });
-  });
-
-  it('should return null query params when href has no query string', () => {
-    component.href = '/products';
-    expect(component.routerQueryParams).toBeNull();
+  it('should keep the query string and the fragment of an internal href', () => {
+    fixture.componentRef.setInput('mode', 'link-internal');
+    fixture.componentRef.setInput('href', '/products?category=shoes#sizes');
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('.ohmyui-btn').getAttribute('href'),
+    ).toBe('/products?category=shoes#sizes');
   });
 
   it('should use noopener noreferrer rel only when target is _blank', () => {

@@ -59,6 +59,8 @@ released together and share one version number.
   not support it: when `disabled`, every control inside is disabled.
 - The range summary and the page indicator of a disabled Pagination keep their
   contrast: only the controls fade, not the whole bar as before.
+- Button and Card with `mode` `link-internal` keep the fragment of `href`:
+  before, `#` became part of the path.
 
 ## [0.4.0] - 2026-12-08
 

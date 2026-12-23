@@ -26,6 +26,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { splitHref, type RouterTarget } from '@ohmyopensource/ohmyui-core-js';
 import { OhmyuiI18n } from '../i18n/i18n';
 
 /** Color variant of a card. */
@@ -121,21 +122,21 @@ export class CardComponent {
     return this.target === '_blank' ? 'noopener noreferrer' : '';
   }
 
-  /** Path of `href` without the query string, for `routerLink`. */
-  get routerPath(): string {
-    return (this.href ?? '').split('?')[0];
-  }
+  /** `href` that `routerTargetCache` comes from. */
+  private routerTargetFor: string | null = null;
+  /** Router destination of `routerTargetFor`. */
+  private routerTargetCache: RouterTarget = splitHref('');
 
-  /** Query string of `href` as an object for `queryParams`, or null. */
-  get routerQueryParams(): Record<string, string> | null {
-    const queryIndex = (this.href ?? '').indexOf('?');
-    if (queryIndex === -1) return null;
-    const queryString = this.href.slice(queryIndex + 1);
-    const params: Record<string, string> = {};
-    new URLSearchParams(queryString).forEach((value, key) => {
-      params[key] = value;
-    });
-    return params;
+  /**
+   * Router destination of an internal link: the path, the query params and
+   * the fragment of `href`.
+   */
+  get routerTarget(): RouterTarget {
+    if (this.href !== this.routerTargetFor) {
+      this.routerTargetFor = this.href;
+      this.routerTargetCache = splitHref(this.href ?? '');
+    }
+    return this.routerTargetCache;
   }
 
   /** CSS classes of the card element. */
