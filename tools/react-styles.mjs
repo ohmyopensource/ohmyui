@@ -17,8 +17,10 @@
  * host selectors with the tag of the component, which the React component
  * renders too: `:host` becomes the tag, `:host(x)` the tag with `x`, and
  * `:host-context(x)` the tag inside `x`. The other selectors stay as they
- * are. The styles of a component without view encapsulation, such as Text,
- * are global already and are copied as they are. The result is
+ * are, so a rule that starts with the tag of another component, which would
+ * apply to the whole page, is an error: it goes under `:host`. The styles of
+ * a component without view encapsulation, such as Text, are global already
+ * and are copied as they are. The result is
  * packages/ohmyui-react/build/styles.css.
  *
  * Usage: node tools/react-styles.mjs
@@ -181,6 +183,12 @@ function convert(css, tag, path) {
       );
     }
     return css;
+  }
+  const bareTag = /^[ \t]*(ohmyui-[a-z0-9-]+)[^;{}]*\{/m.exec(css)?.[1];
+  if (bareTag) {
+    throw new Error(
+      `${repoPath(path)}: ${bareTag} would apply to the whole page, write :host > ${bareTag}`,
+    );
   }
   return css
     .replace(

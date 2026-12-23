@@ -28,7 +28,7 @@
 }
 
 /* Card */
-ohmyui-card {
+:host > ohmyui-card {
   height: 100%;
 }
 
