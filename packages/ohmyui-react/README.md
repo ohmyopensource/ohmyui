@@ -52,6 +52,7 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `[(visible)]` and `[footer]` of a Modal      | `visible` and `onVisibleChange`, and `footer` |
 | `contentTemplate` of an Accordion            | `content` of each item, a text or elements    |
 | `*ohmyuiSkeleton="loading"`                  | `loading ? <Skeleton count={3} /> : content`  |
+| `<span ohmyuiAlertActions>` in an Alert      | `actions` of the Alert                        |
 | `inject(ToastService).success('Saved')`      | `toast.success('Saved')`                      |
 | `provideOhmyuiToast({ duration: 5000 })`     | `<ToastContainer duration={5000} />`          |
 
@@ -59,11 +60,11 @@ The components that use state, events or context are client components (`'use cl
 
 ## Components
 
-- **Base**: Button, Badge, Text, Email, Link, Avatar, AvatarProfilePanel
+- **Base**: Button, Badge, Text, Email, Link, Divider, Kbd, Avatar, AvatarGroup, AvatarProfilePanel
 - **Cards**: Card, CardSimple, CardMinimal, CardStat, CardStatus, CardNav, CardReview, CardTeam
-- **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, Input, Filter
+- **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, Input, Select, Filter
 - **Navigation**: Tabs, Pagination
-- **Overlays and feedback**: Modal, Toast, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
+- **Overlays and feedback**: Modal, Toast, Alert, Progress, Spinner, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
 - **Data**: Accordion, Image, Embed
 
 ## Forms
@@ -95,7 +96,7 @@ export function Signup({ save }: { save: (data: FormData) => void }) {
 }
 ```
 
-The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`.
+The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select with `multiple` takes and passes an array, and sends one entry for each value. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`.
 
 ## Toasts
 

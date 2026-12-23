@@ -46,11 +46,14 @@ export function useFieldValue<T>(
  * native field back its default value; a field that also keeps the value in
  * a state sets it back to the default in `onReset`.
  *
- * @param field Native element of the field, or the fieldset of a group.
+ * @param field Native element of the field, the fieldset of a group or the
+ * button of a select.
  * @param onReset Function called on the reset of the form.
  */
 export function useFormReset(
-  field: RefObject<FieldElement | HTMLFieldSetElement | null>,
+  field: RefObject<
+    FieldElement | HTMLFieldSetElement | HTMLButtonElement | null
+  >,
   onReset: () => void,
 ): void {
   const handler = useRef(onReset);
