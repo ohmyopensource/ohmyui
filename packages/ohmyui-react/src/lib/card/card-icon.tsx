@@ -24,14 +24,16 @@ interface CardIconProps {
   icon: ReactNode;
   /** Variant of the card: `default` uses the primary colors. */
   variant: CardVariant;
+  /** CSS class of the host element, for the layout of the card. */
+  className?: string;
 }
 
 /** Tile with a decorative icon in the colors of a card variant. */
-export function CardIcon({ icon, variant }: CardIconProps) {
+export function CardIcon({ icon, variant, className }: CardIconProps) {
   const tone = variant === 'default' ? 'primary' : variant;
   return createElement(
     'ohmyui-card-icon',
-    null,
+    className ? { className } : null,
     <span
       className={`ohmyui-card-icon ohmyui-card-icon--${tone}`}
       aria-hidden="true"
