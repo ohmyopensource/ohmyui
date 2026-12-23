@@ -207,6 +207,17 @@ describe('PaginationComponent', () => {
     expect(nav.getAttribute('aria-label')).toBe('Pages of the exams');
   });
 
+  it('should disable every control when disabled', () => {
+    component.totalItems = 200;
+    component.disabled = true;
+    fixture.detectChanges();
+    const nav: HTMLElement = fixture.nativeElement.querySelector('nav');
+    expect(nav.hasAttribute('aria-disabled')).toBe(false);
+    expect(
+      nav.querySelectorAll('button:not([disabled]), select:not([disabled])'),
+    ).toHaveLength(0);
+  });
+
   it('should navigate first/prev/next/last correctly', () => {
     component.totalItems = 200;
     component.pageSize = 10;

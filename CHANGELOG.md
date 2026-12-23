@@ -55,6 +55,8 @@ released together and share one version number.
 - Pagination goes to whole pages only: a page with decimals typed in the
   jump-to-page field goes to the whole page below it, instead of being
   emitted with `pageChange` as it was.
+- Pagination no longer sets `aria-disabled` on its `<nav>`, a role that does
+  not support it: when `disabled`, every control inside is disabled.
 
 ## [0.4.0] - 2026-12-08
 
