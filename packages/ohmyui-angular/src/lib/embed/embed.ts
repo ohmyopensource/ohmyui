@@ -42,7 +42,15 @@ import {
   LucideLoaderCircle,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  EMBED_SANDBOX,
+  embedAllow,
+  embedUrl,
+  type EmbedSandbox,
+  type OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
+
+export type { EmbedSandbox } from '@ohmyopensource/ohmyui-core-js';
 
 /** Shape of the frame. */
 export type EmbedShape = 'square' | 'rounded';
@@ -55,31 +63,6 @@ export type EmbedShadow = 'none' | 'sm' | 'md' | 'lg';
 
 /** Loading state of the page. */
 export type EmbedState = 'loading' | 'loaded' | 'error';
-
-/**
- * What the embedded page may do: `strict` nothing, `safe` run scripts with
- * its own origin, `forms` and `popups` also send forms or open windows,
- * `full` everything a page may need, `none` no sandbox at all.
- */
-export type EmbedSandbox =
-  'strict' | 'safe' | 'forms' | 'popups' | 'full' | 'none';
-
-const SAFE = ['allow-same-origin', 'allow-scripts'];
-
-const SANDBOX: Record<EmbedSandbox, string | null> = {
-  strict: '',
-  safe: SAFE.join(' '),
-  forms: [...SAFE, 'allow-forms'].join(' '),
-  popups: [...SAFE, 'allow-popups'].join(' '),
-  full: [
-    ...SAFE,
-    'allow-forms',
-    'allow-popups',
-    'allow-pointer-lock',
-    'allow-top-navigation',
-  ].join(' '),
-  none: null,
-};
 
 /** Inputs that need a new iframe: the browser reads them only on loading. */
 const FRAME_INPUTS = [
@@ -189,19 +172,17 @@ export class EmbedComponent implements OnChanges {
 
   /** Value of the `sandbox` attribute, or null without a sandbox. */
   get sandboxAttr(): string | null {
-    return SANDBOX[this.sandbox];
+    return EMBED_SANDBOX[this.sandbox];
   }
 
   /** Value of the `allow` attribute. */
   get allowAttr(): string {
-    return [
-      this.allowCamera ? 'camera' : '',
-      this.allowMicrophone ? 'microphone' : '',
-      this.allowFullscreen ? 'fullscreen' : '',
-      this.allowAutoplay ? 'autoplay' : '',
-    ]
-      .filter(Boolean)
-      .join('; ');
+    return embedAllow({
+      camera: this.allowCamera,
+      microphone: this.allowMicrophone,
+      fullscreen: this.allowFullscreen,
+      autoplay: this.allowAutoplay,
+    });
   }
 
   /** Classes of the frame. */
@@ -218,7 +199,9 @@ export class EmbedComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['src']) this.url = this.checkUrl(this.src);
+    if (changes['src']) {
+      this.url = embedUrl(this.src, this.document.baseURI);
+    }
     if (FRAME_INPUTS.some((name) => changes[name])) {
       this.mount();
     } else if (changes['title'] && this.frame) {
@@ -278,19 +261,6 @@ export class EmbedComponent implements OnChanges {
     if (this.frame) {
       this.renderer.removeChild(this.frame.parentNode, this.frame);
       this.frame = null;
-    }
-  }
-
-  /** The absolute address when it uses `http` or `https`, otherwise null. */
-  private checkUrl(src: string): string | null {
-    if (!src) return null;
-    try {
-      const url = new URL(src, this.document.baseURI);
-      return url.protocol === 'https:' || url.protocol === 'http:'
-        ? url.href
-        : null;
-    } catch {
-      return null;
     }
   }
 }

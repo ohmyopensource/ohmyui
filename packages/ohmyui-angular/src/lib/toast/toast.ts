@@ -10,16 +10,14 @@
 
 /**
  * @file toast.ts
- * @description ToastService: shows success, error, warning, info and neutral
- * toasts in one of six screen positions, closes them when their time runs
- * out, pauses that time while the user reads or handles a toast, and keeps
- * a toast on the page during its exit animation. provideOhmyuiToast sets the
- * default duration, position and number of toasts for each position.
+ * @description ToastService: the toasts of the application, shown in one of
+ * six screen positions and closed when their time runs out, on the store of
+ * the JavaScript core. provideOhmyuiToast sets the default duration, position
+ * and number of toasts for each position.
  */
 
 import {
   DestroyRef,
-  DOCUMENT,
   EnvironmentProviders,
   Injectable,
   InjectionToken,
@@ -27,112 +25,27 @@ import {
   makeEnvironmentProviders,
   signal,
 } from '@angular/core';
+import {
+  ToastStore,
+  type OhmyuiToastConfig,
+  type ToastOptions,
+  type ToastPosition,
+  type ToastVariant,
+} from '@ohmyopensource/ohmyui-core-js';
 
-/** Meaning and color of a toast. */
-export type ToastVariant = 'success' | 'error' | 'warning' | 'info' | 'neutral';
-
-/** Corner or edge of the screen where a toast appears. */
-export type ToastPosition =
-  | 'top-right'
-  | 'top-left'
-  | 'top-center'
-  | 'bottom-right'
-  | 'bottom-left'
-  | 'bottom-center';
-
-/** The six screen positions, in the order of their stacks in the page. */
-export const TOAST_POSITIONS: readonly ToastPosition[] = [
-  'top-right',
-  'top-left',
-  'top-center',
-  'bottom-right',
-  'bottom-left',
-  'bottom-center',
-];
-
-/** Button inside a toast. A click runs `onClick` and closes the toast. */
-export interface ToastAction {
-  /** Text of the button. */
-  label: string;
-  /** Runs on click, before the toast closes. */
-  onClick: () => void;
-}
-
-/** A toast on the page, as ToastService holds it. */
-export interface Toast {
-  /** Identifier returned by `show()`. */
-  readonly id: string;
-  /** Meaning and color. */
-  readonly variant: ToastVariant;
-  /** Bold text above the message. */
-  readonly title?: string;
-  /** Text of the toast. */
-  readonly message: string;
-  /** Milliseconds before the toast closes; 0 keeps it until it is closed. */
-  readonly duration: number;
-  /** Screen position. */
-  readonly position: ToastPosition;
-  /** Whether the user can close it with the close button, Escape or a swipe. */
-  readonly dismissible: boolean;
-  /** Optional button. */
-  readonly action?: ToastAction;
-  /** Whether its time is stopped. */
-  readonly paused: boolean;
-  /** Whether it plays its exit animation before leaving the page. */
-  readonly leaving: boolean;
-}
-
-/** Options of a single toast. Unset options take the configured defaults. */
-export interface ToastOptions {
-  /** Bold text above the message. */
-  title?: string;
-  /** Milliseconds before the toast closes; 0 keeps it until it is closed. */
-  duration?: number;
-  /** Screen position. */
-  position?: ToastPosition;
-  /** Whether the user can close the toast. True by default. */
-  dismissible?: boolean;
-  /** Optional button. */
-  action?: ToastAction;
-}
-
-/** Defaults of every toast. */
-export interface OhmyuiToastConfig {
-  /** Milliseconds before a toast closes. 4000 when not set. */
-  duration?: number;
-  /** Milliseconds before an error toast closes. 6000 when not set. */
-  errorDuration?: number;
-  /** Screen position. `top-right` when not set. */
-  position?: ToastPosition;
-  /**
-   * Toasts that fit in one position. A new toast closes the oldest one beyond
-   * this number. 5 when not set.
-   */
-  maxPerPosition?: number;
-}
+export { TOAST_POSITIONS } from '@ohmyopensource/ohmyui-core-js';
+export type {
+  OhmyuiToastConfig,
+  Toast,
+  ToastAction,
+  ToastOptions,
+  ToastPosition,
+  ToastVariant,
+} from '@ohmyopensource/ohmyui-core-js';
 
 const OHMYUI_TOAST_CONFIG = new InjectionToken<OhmyuiToastConfig>(
   'OHMYUI_TOAST_CONFIG',
 );
-
-const DEFAULT_CONFIG: Required<OhmyuiToastConfig> = {
-  duration: 4000,
-  errorDuration: 6000,
-  position: 'top-right',
-  maxPerPosition: 5,
-};
-
-/** Time between the start of the exit animation and the removal. */
-const TOAST_EXIT_MS = 350;
-
-/** Time left to a toast and the timeout that closes it. */
-interface ToastTimer {
-  remaining: number;
-  startedAt: number;
-  handle?: ReturnType<typeof setTimeout>;
-}
-
-let nextToastId = 0;
 
 /**
  * Sets the default duration, position and number of toasts for each position.
@@ -156,26 +69,22 @@ export function provideOhmyuiToast(
  */
 @Injectable({ providedIn: 'root' })
 export class ToastService {
-  private readonly document = inject(DOCUMENT);
-  private readonly config: Required<OhmyuiToastConfig> = {
-    ...DEFAULT_CONFIG,
-    ...inject(OHMYUI_TOAST_CONFIG, { optional: true }),
-  };
-  private readonly list = signal<readonly Toast[]>([]);
-  private readonly timers = new Map<string, ToastTimer>();
-  private readonly removals = new Map<string, ReturnType<typeof setTimeout>>();
+  private readonly store = new ToastStore(
+    inject(OHMYUI_TOAST_CONFIG, { optional: true }) ?? {},
+  );
+  private readonly list = signal(this.store.toasts);
 
   /** Toasts on the page, from the oldest to the newest. */
   readonly toasts = this.list.asReadonly();
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.clearTimers());
-  }
-
-  /** Whether the user asks the system to reduce motion. */
-  private get reducesMotion(): boolean {
-    const query = '(prefers-reduced-motion: reduce)';
-    return this.document.defaultView?.matchMedia?.(query).matches ?? false;
+    const unsubscribe = this.store.subscribe(() =>
+      this.list.set(this.store.toasts),
+    );
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe();
+      this.store.clear();
+    });
   }
 
   /**
@@ -189,34 +98,10 @@ export class ToastService {
    */
   show(
     message: string,
-    variant: ToastVariant = 'neutral',
-    options: ToastOptions = {},
+    variant?: ToastVariant,
+    options?: ToastOptions,
   ): string {
-    const id = `ohmyui-toast-${++nextToastId}`;
-    const defaultDuration =
-      variant === 'error' ? this.config.errorDuration : this.config.duration;
-    const toast: Toast = {
-      id,
-      variant,
-      title: options.title,
-      message,
-      duration: Math.max(0, options.duration ?? defaultDuration),
-      position: options.position ?? this.config.position,
-      dismissible: options.dismissible ?? true,
-      action: options.action,
-      paused: false,
-      leaving: false,
-    };
-    const present = this.list().filter(
-      (item) => item.position === toast.position && !item.leaving,
-    );
-    const excess = present.length - Math.max(1, this.config.maxPerPosition) + 1;
-    present
-      .slice(0, Math.max(0, excess))
-      .forEach((item) => this.dismiss(item.id));
-    this.list.update((items) => [...items, toast]);
-    if (toast.duration > 0) this.startTimer(id, toast.duration);
-    return id;
+    return this.store.show(message, variant, options);
   }
 
   /**
@@ -227,7 +112,7 @@ export class ToastService {
    * @returns The identifier of the toast.
    */
   success(message: string, options?: ToastOptions): string {
-    return this.show(message, 'success', options);
+    return this.store.success(message, options);
   }
 
   /**
@@ -238,7 +123,7 @@ export class ToastService {
    * @returns The identifier of the toast.
    */
   error(message: string, options?: ToastOptions): string {
-    return this.show(message, 'error', options);
+    return this.store.error(message, options);
   }
 
   /**
@@ -249,7 +134,7 @@ export class ToastService {
    * @returns The identifier of the toast.
    */
   warning(message: string, options?: ToastOptions): string {
-    return this.show(message, 'warning', options);
+    return this.store.warning(message, options);
   }
 
   /**
@@ -260,7 +145,7 @@ export class ToastService {
    * @returns The identifier of the toast.
    */
   info(message: string, options?: ToastOptions): string {
-    return this.show(message, 'info', options);
+    return this.store.info(message, options);
   }
 
   /**
@@ -271,7 +156,7 @@ export class ToastService {
    * @returns The identifier of the toast.
    */
   neutral(message: string, options?: ToastOptions): string {
-    return this.show(message, 'neutral', options);
+    return this.store.neutral(message, options);
   }
 
   /**
@@ -281,24 +166,12 @@ export class ToastService {
    * @param id Identifier of the toast.
    */
   dismiss(id: string): void {
-    const toast = this.find(id);
-    if (!toast || toast.leaving) return;
-    this.stopTimer(id);
-    this.timers.delete(id);
-    if (this.reducesMotion) {
-      this.remove(id);
-      return;
-    }
-    this.patch(id, { leaving: true });
-    this.removals.set(
-      id,
-      setTimeout(() => this.remove(id), TOAST_EXIT_MS),
-    );
+    this.store.dismiss(id);
   }
 
   /** Closes every toast. */
   dismissAll(): void {
-    this.list().forEach((toast) => this.dismiss(toast.id));
+    this.store.dismissAll();
   }
 
   /**
@@ -307,9 +180,7 @@ export class ToastService {
    * @param position Screen position.
    */
   dismissPosition(position: ToastPosition): void {
-    this.list()
-      .filter((toast) => toast.position === position)
-      .forEach((toast) => this.dismiss(toast.id));
+    this.store.dismissPosition(position);
   }
 
   /**
@@ -318,17 +189,7 @@ export class ToastService {
    * @param id Identifier of the toast.
    */
   pause(id: string): void {
-    const toast = this.find(id);
-    if (!toast || toast.leaving || toast.paused) return;
-    const timer = this.timers.get(id);
-    if (timer?.handle !== undefined) {
-      this.stopTimer(id);
-      timer.remaining = Math.max(
-        0,
-        timer.remaining - (Date.now() - timer.startedAt),
-      );
-    }
-    this.patch(id, { paused: true });
+    this.store.pause(id);
   }
 
   /**
@@ -337,49 +198,6 @@ export class ToastService {
    * @param id Identifier of the toast.
    */
   resume(id: string): void {
-    const toast = this.find(id);
-    if (!toast || toast.leaving || !toast.paused) return;
-    this.patch(id, { paused: false });
-    const timer = this.timers.get(id);
-    if (timer) this.startTimer(id, timer.remaining);
-  }
-
-  private find(id: string): Toast | undefined {
-    return this.list().find((toast) => toast.id === id);
-  }
-
-  private patch(id: string, changes: Partial<Toast>): void {
-    this.list.update((items) =>
-      items.map((toast) =>
-        toast.id === id ? { ...toast, ...changes } : toast,
-      ),
-    );
-  }
-
-  private remove(id: string): void {
-    this.removals.delete(id);
-    this.list.update((items) => items.filter((toast) => toast.id !== id));
-  }
-
-  private startTimer(id: string, ms: number): void {
-    this.timers.set(id, {
-      remaining: ms,
-      startedAt: Date.now(),
-      handle: setTimeout(() => this.dismiss(id), ms),
-    });
-  }
-
-  private stopTimer(id: string): void {
-    const timer = this.timers.get(id);
-    if (timer?.handle === undefined) return;
-    clearTimeout(timer.handle);
-    timer.handle = undefined;
-  }
-
-  private clearTimers(): void {
-    this.timers.forEach((timer) => clearTimeout(timer.handle));
-    this.removals.forEach((handle) => clearTimeout(handle));
-    this.timers.clear();
-    this.removals.clear();
+    this.store.resume(id);
   }
 }

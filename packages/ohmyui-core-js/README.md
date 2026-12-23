@@ -25,6 +25,8 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Pages              | Number of pages, a page kept within them, and the page list with ellipses                       | Pagination                                                |
 | Names              | Initials of a name, for an avatar without an image                                              | Avatar                                                    |
 | Reviews            | Rating of a review kept between 0 and 5, and the fill of its five stars                         | CardReview                                                |
+| Toasts             | The toasts on the page, with their time, pauses and limit, and what screen readers hear         | Toast                                                     |
+| Embedded pages     | Check of the address, sandbox levels and permissions of an iframe                               | Embed                                                     |
 
 ## Requirements
 
