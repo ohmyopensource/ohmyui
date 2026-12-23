@@ -26,6 +26,7 @@ export * from './lib/email/mailto.js';
 export * from './lib/i18n/messages.js';
 export * from './lib/i18n/texts.js';
 export * from './lib/listbox/listbox.js';
+export * from './lib/overlay/focus.js';
 export * from './lib/overlay/page-scroll.js';
 export * from './lib/overlay/position.js';
 export * from './lib/pagination/pages.js';

@@ -40,6 +40,8 @@ import { ButtonComponent } from '../button/button';
 import type { ButtonVariant } from '../button/button';
 import { OhmyuiI18n } from '../i18n/i18n';
 import {
+  focusFirstElement,
+  keepTabInside,
   lockPageScroll,
   unlockPageScroll,
 } from '@ohmyopensource/ohmyui-core-js';
@@ -57,19 +59,6 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** What closed a modal. */
 export type ModalCloseReason =
   'backdrop' | 'esc' | 'button' | 'cancel' | 'confirm' | 'programmatic';
-
-/** Elements that take the focus with the Tab key. */
-const FOCUSABLE = [
-  'a[href]',
-  'area[href]',
-  'button:not([disabled])',
-  'input:not([disabled]):not([type="hidden"])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  'iframe',
-  '[contenteditable="true"]',
-  '[tabindex]:not([tabindex="-1"])',
-].join(', ');
 
 /** Time between the start of the exit animation and the removal. */
 const CLOSE_DELAY_MS = 300;
@@ -328,7 +317,8 @@ export class ModalComponent implements OnChanges, OnDestroy {
       else this.shake();
     } else if (event.key === 'Tab') {
       event.stopPropagation();
-      this.trapTab(event);
+      const container = this.container?.nativeElement;
+      if (container) keepTabInside(event, container);
     }
   }
 
@@ -340,7 +330,7 @@ export class ModalComponent implements OnChanges, OnDestroy {
     this.shown = true;
     this.cdr.markForCheck();
     if (!container.contains(this.document.activeElement)) {
-      this.focusInitial(container);
+      focusFirstElement(container);
     }
     this.observeBody();
     this.opened.emit();
@@ -401,40 +391,6 @@ export class ModalComponent implements OnChanges, OnDestroy {
     } else {
       body.removeAttribute('tabindex');
     }
-  }
-
-  /** Focuses the `autofocus` element, the first focusable one or the dialog. */
-  private focusInitial(container: HTMLElement): void {
-    const target =
-      container.querySelector<HTMLElement>('[autofocus]') ??
-      this.focusables(container)[0] ??
-      container;
-    target.focus();
-  }
-
-  private trapTab(event: KeyboardEvent): void {
-    const container = this.container?.nativeElement;
-    if (!container) return;
-    const items = this.focusables(container);
-    const current = this.document.activeElement;
-    if (items.length === 0) {
-      event.preventDefault();
-      container.focus();
-      return;
-    }
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (event.shiftKey && (current === first || current === container)) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && current === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-
-  private focusables(container: HTMLElement): HTMLElement[] {
-    return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE));
   }
 
   private restoreFocus(): void {
