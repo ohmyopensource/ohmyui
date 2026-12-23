@@ -21,6 +21,7 @@
 
 import {
   createElement,
+  useRef,
   useState,
   type CSSProperties,
   type MouseEvent,
@@ -32,6 +33,7 @@ import { initialsOf, interpolate } from '@ohmyopensource/ohmyui-core-js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { buttonKeyDown, buttonKeyUp } from '../utils/button-keys.js';
 import { classNames } from '../utils/class-names.js';
+import { useMissedImageEvents } from '../utils/image-events.js';
 
 /** Size of an avatar. */
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
@@ -114,6 +116,8 @@ export function Avatar({
   ref,
 }: AvatarProps) {
   const texts = useOhmyuiI18n().messages.avatar;
+  const image = useRef<HTMLImageElement>(null);
+  useMissedImageEvents(image);
   const [imageError, setImageError] = useState(false);
 
   // Try a new image again after an error.
@@ -128,6 +132,7 @@ export function Avatar({
   if (src && !imageError) {
     content = (
       <img
+        ref={image}
         className="ohmyui-avatar__img"
         src={src}
         alt=""
