@@ -57,6 +57,8 @@ released together and share one version number.
   emitted with `pageChange` as it was.
 - Pagination no longer sets `aria-disabled` on its `<nav>`, a role that does
   not support it: when `disabled`, every control inside is disabled.
+- The range summary and the page indicator of a disabled Pagination keep their
+  contrast: only the controls fade, not the whole bar as before.
 
 ## [0.4.0] - 2026-12-08
 

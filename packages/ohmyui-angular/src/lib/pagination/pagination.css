@@ -35,6 +35,8 @@
   --ohmyui-pagination-border-width: 1.5px;
   --ohmyui-pagination-shadow-geometry: 0 2px 8px;
   --ohmyui-pagination-focus-ring-width: 3px;
+  --ohmyui-pagination-disabled-opacity: 0.5;
+  --ohmyui-pagination-button-disabled-opacity: 0.35;
   --ohmyui-pagination-first-last-mobile-display: inline-flex;
   --ohmyui-pagination-hover-transform: translateY(
     calc(-1 * var(--ohmyui-spacing-px))
@@ -376,12 +378,19 @@
   font-weight: var(--ohmyui-font-weight-extrabold);
 }
 .ohmyui-pagination__btn:disabled {
-  opacity: 0.35;
+  opacity: var(--ohmyui-pagination-button-disabled-opacity);
   cursor: not-allowed;
 }
+/* Fade the controls only: the range summary and the page indicator are
+   information, and stay readable. */
 .ohmyui-pagination--disabled {
-  opacity: 0.5;
+  --ohmyui-pagination-button-disabled-opacity: 0.175;
   pointer-events: none;
+}
+.ohmyui-pagination--disabled .ohmyui-pagination__size-label,
+.ohmyui-pagination--disabled .ohmyui-pagination__ellipsis,
+.ohmyui-pagination--disabled .ohmyui-pagination__jump {
+  opacity: var(--ohmyui-pagination-disabled-opacity);
 }
 
 /* Responsive */
