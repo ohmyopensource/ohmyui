@@ -52,6 +52,9 @@ released together and share one version number.
 - The clear button of Input emits `inputChange` with an empty value and moves
   the focus back to the field, as in Select and Combobox: before, a listener
   of `inputChange` missed the change and the focus went to the page.
+- Pagination goes to whole pages only: a page with decimals typed in the
+  jump-to-page field goes to the whole page below it, instead of being
+  emitted with `pageChange` as it was.
 
 ## [0.4.0] - 2026-12-08
 

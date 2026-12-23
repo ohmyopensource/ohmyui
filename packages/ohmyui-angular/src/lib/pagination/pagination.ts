@@ -37,7 +37,15 @@ import {
   LucideIconData,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  clampPage,
+  pageCount,
+  pageList,
+  type OhmyuiMessages,
+  type PageItem,
+} from '@ohmyopensource/ohmyui-core-js';
+
+export type { PageItem } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the current page in a pagination. */
 export type PaginationVariant =
@@ -55,9 +63,6 @@ export type PaginationSize = 'xs' | 'sm' | 'md' | 'lg';
  * tinted button (`soft`) or colored text only (`minimal`).
  */
 export type PaginationEmphasis = 'filled' | 'soft' | 'minimal';
-/** Entry of the page list: a page or an ellipsis for skipped pages. */
-export type PageItem =
-  { type: 'page'; value: number } | { type: 'ellipsis'; id: string };
 
 /**
  * Page navigation for a list split into pages.
@@ -134,7 +139,7 @@ export class PaginationComponent implements OnChanges {
 
   /** Number of pages, at least 1. */
   get totalPages(): number {
-    return Math.max(1, Math.ceil(this.totalItems / this.pageSize));
+    return pageCount(this.totalItems, this.pageSize);
   }
 
   /** Whether the current page is the first one. */
@@ -164,32 +169,7 @@ export class PaginationComponent implements OnChanges {
    * current one, and an ellipsis for each range of skipped pages.
    */
   get pageItems(): PageItem[] {
-    const total = this.totalPages;
-    const current = this.currentPage;
-    const max = this.maxVisiblePages;
-    if (total <= max) {
-      return this.range(1, total).map((v) => ({
-        type: 'page' as const,
-        value: v,
-      }));
-    }
-    const inner = max - 2;
-    const half = Math.floor(inner / 2);
-    let start = Math.max(2, current - half);
-    let end = start + inner - 1;
-    if (end >= total) {
-      end = total - 1;
-      start = Math.max(2, end - inner + 1);
-    }
-    const items: PageItem[] = [];
-    items.push({ type: 'page', value: 1 });
-    if (start > 2) items.push({ type: 'ellipsis', id: 'left' });
-    for (const v of this.range(start, end)) {
-      items.push({ type: 'page', value: v });
-    }
-    if (end < total - 1) items.push({ type: 'ellipsis', id: 'right' });
-    items.push({ type: 'page', value: total });
-    return items;
+    return pageList(this.totalPages, this.currentPage, this.maxVisiblePages);
   }
 
   /** Texts of the pagination in the current language. */
@@ -233,14 +213,15 @@ export class PaginationComponent implements OnChanges {
   }
 
   /**
-   * Emits `pageChange` with the page, kept within the existing pages, unless
-   * it is the current page or the pagination is disabled.
+   * Emits `pageChange` with the page, kept within the existing pages and
+   * without decimals, unless it is the current page or the pagination is
+   * disabled.
    *
    * @param page Page to go to.
    */
   goTo(page: number): void {
     if (this.disabled) return;
-    const clamped = Math.max(1, Math.min(page, this.totalPages));
+    const clamped = clampPage(page, this.totalPages);
     if (clamped === this.currentPage) return;
     this.pageChange.emit(clamped);
   }
@@ -293,11 +274,6 @@ export class PaginationComponent implements OnChanges {
   /** Whether the entry is a page. */
   isPageItem(item: PageItem): item is { type: 'page'; value: number } {
     return item.type === 'page';
-  }
-
-  /** Integers from `from` to `to`, both included. */
-  private range(from: number, to: number): number[] {
-    return Array.from({ length: to - from + 1 }, (_, i) => from + i);
   }
 
   /** Tracking key of an entry of the page list. */

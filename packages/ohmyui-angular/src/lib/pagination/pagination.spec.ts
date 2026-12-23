@@ -160,6 +160,12 @@ describe('PaginationComponent', () => {
       expect(emitSpy).toHaveBeenCalledWith(1);
     });
 
+    it('should go to the whole page of a page with decimals', () => {
+      const emitSpy = vi.spyOn(component.pageChange, 'emit');
+      component.goTo(7.5);
+      expect(emitSpy).toHaveBeenCalledWith(7);
+    });
+
     it('should not emit when the target equals the current page', () => {
       const emitSpy = vi.spyOn(component.pageChange, 'emit');
       component.goTo(5);

@@ -22,6 +22,7 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Keyboard shortcuts | Shortcuts such as `mod+k`, with Cmd on Apple devices and Ctrl elsewhere                         | CommandPalette                                            |
 | Router links       | Splitting of `/path?query#fragment` into the parts that a router link takes                     | Breadcrumb, DropdownMenu, Link                            |
 | Email links        | `mailto:` URLs with the subject and the body, encoded as mail clients read them                 | Email                                                     |
+| Pages              | Number of pages, a page kept within them, and the page list with ellipses                       | Pagination                                                |
 
 ## Requirements
 

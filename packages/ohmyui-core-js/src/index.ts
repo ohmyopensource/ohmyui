@@ -26,6 +26,7 @@ export * from './lib/i18n/texts.js';
 export * from './lib/listbox/listbox.js';
 export * from './lib/overlay/page-scroll.js';
 export * from './lib/overlay/position.js';
+export * from './lib/pagination/pages.js';
 export * from './lib/qr-code/qr-encode.js';
 export * from './lib/qr-code/qr-paths.js';
 export * from './lib/relative-time/relative-format.js';
