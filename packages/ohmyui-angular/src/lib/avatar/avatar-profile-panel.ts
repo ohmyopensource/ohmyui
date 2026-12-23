@@ -47,7 +47,10 @@ import type { AvatarDotStatus, AvatarVariant } from './avatar';
 import { BadgeComponent } from '../badge/badge';
 import type { BadgeVariant } from '../badge/badge';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  fitOverlay,
+  type OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Side of the avatar where the panel opens. */
 export type ProfilePanelSide = 'bottom' | 'top' | 'right' | 'left';
@@ -110,13 +113,6 @@ interface ActionRow {
   disabled: boolean;
   run: () => void;
 }
-
-const OPPOSITE: Record<ProfilePanelSide, ProfilePanelSide> = {
-  bottom: 'top',
-  top: 'bottom',
-  right: 'left',
-  left: 'right',
-};
 
 /** Distance between the avatar and the panel, as in the stylesheet. */
 const PANEL_OFFSET = 8;
@@ -488,36 +484,16 @@ export class AvatarProfilePanelComponent implements OnChanges {
     const view = this.document.defaultView;
     const panel = this.panel?.nativeElement;
     if (!this.flip || !view || !panel) return;
-    const anchor = this.host.nativeElement.getBoundingClientRect();
-    const width = panel.offsetWidth;
-    const height = panel.offsetHeight;
-    const room: Record<ProfilePanelSide, number> = {
-      bottom: view.innerHeight - anchor.bottom - PANEL_OFFSET,
-      top: anchor.top - PANEL_OFFSET,
-      right: view.innerWidth - anchor.right - PANEL_OFFSET,
-      left: anchor.left - PANEL_OFFSET,
-    };
-    const vertical = this.side === 'top' || this.side === 'bottom';
-    const need = vertical ? height : width;
-    const opposite = OPPOSITE[this.side];
-    if (room[this.side] < need && room[opposite] > room[this.side]) {
-      this.placedSide = opposite;
-    }
-    const start = vertical ? anchor.left : anchor.top;
-    const end = vertical ? anchor.right : anchor.bottom;
-    const size = vertical ? width : height;
-    const limit = vertical ? view.innerWidth : view.innerHeight;
-    const fits: Record<ProfilePanelAlign, boolean> = {
-      start: start + size <= limit,
-      end: end - size >= 0,
-      center:
-        (start + end) / 2 - size / 2 >= 0 &&
-        (start + end) / 2 + size / 2 <= limit,
-    };
-    if (!fits[this.align]) {
-      const other = (['start', 'end', 'center'] as const).find((a) => fits[a]);
-      if (other) this.placedAlign = other;
-    }
+    const fit = fitOverlay(
+      this.host.nativeElement.getBoundingClientRect(),
+      { width: panel.offsetWidth, height: panel.offsetHeight },
+      { width: view.innerWidth, height: view.innerHeight },
+      this.side,
+      this.align,
+      PANEL_OFFSET,
+    );
+    this.placedSide = fit.side;
+    this.placedAlign = fit.align;
   }
 
   private setVisible(value: boolean): void {

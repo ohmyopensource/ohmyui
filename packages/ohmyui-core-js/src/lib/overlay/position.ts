@@ -52,6 +52,12 @@ export interface OverlayPlacement {
   side: OverlaySide;
 }
 
+/** Side and alignment of an overlay that the stylesheet positions. */
+export interface OverlayFit {
+  side: OverlaySide;
+  align: OverlayAlign;
+}
+
 const OPPOSITE: Record<OverlaySide, OverlaySide> = {
   top: 'bottom',
   bottom: 'top',
@@ -130,6 +136,55 @@ export function placeOverlay(
     );
   }
   return { top: Math.round(top), left: Math.round(left), side: placed };
+}
+
+/**
+ * Side and alignment that keep an overlay inside the viewport, for an overlay
+ * that the stylesheet positions next to its anchor. It moves to the opposite
+ * side when its side has no room and the other one has more, and takes another
+ * alignment when only that one fits.
+ *
+ * @param anchor Box of the anchor.
+ * @param overlay Size of the overlay.
+ * @param viewport Size of the viewport.
+ * @param side Preferred side.
+ * @param align Preferred alignment along the side.
+ * @param offset Distance between the anchor and the overlay.
+ */
+export function fitOverlay(
+  anchor: OverlayAnchorBox,
+  overlay: OverlaySize,
+  viewport: OverlaySize,
+  side: OverlaySide,
+  align: OverlayAlign,
+  offset: number,
+): OverlayFit {
+  const room: Record<OverlaySide, number> = {
+    top: anchor.top - offset,
+    bottom: viewport.height - anchor.bottom - offset,
+    left: anchor.left - offset,
+    right: viewport.width - anchor.right - offset,
+  };
+  const vertical = side === 'top' || side === 'bottom';
+  const needed = vertical ? overlay.height : overlay.width;
+  const opposite = OPPOSITE[side];
+  const moves = room[side] < needed && room[opposite] > room[side];
+
+  const start = vertical ? anchor.left : anchor.top;
+  const end = vertical ? anchor.right : anchor.bottom;
+  const size = vertical ? overlay.width : overlay.height;
+  const limit = vertical ? viewport.width : viewport.height;
+  const middle = (start + end) / 2;
+  const fits: Record<OverlayAlign, boolean> = {
+    start: start + size <= limit,
+    end: end - size >= 0,
+    center: middle - size / 2 >= 0 && middle + size / 2 <= limit,
+  };
+  const candidates: OverlayAlign[] = [align, 'start', 'end', 'center'];
+  return {
+    side: moves ? opposite : side,
+    align: candidates.find((candidate) => fits[candidate]) ?? align,
+  };
 }
 
 /** Start of the overlay along the anchor for an alignment. */

@@ -13,11 +13,12 @@
  * @description Unit tests of placeOverlay: the four sides, the three
  * alignments, the reading direction, the move to the opposite side without
  * room, the other end of the anchor near the edges, the slide that keeps the
- * overlay inside the viewport, and an anchor that is a point.
+ * overlay inside the viewport, and an anchor that is a point; and of
+ * fitOverlay: the side and the alignment kept or changed.
  */
 
 import { describe, it, expect } from 'vitest';
-import { placeOverlay, type OverlayAnchorBox } from './position.js';
+import { fitOverlay, placeOverlay, type OverlayAnchorBox } from './position.js';
 
 /** Anchor of 100 × 40 pixels at the given point. */
 function anchorAt(left: number, top: number): OverlayAnchorBox {
@@ -143,5 +144,45 @@ describe('placeOverlay', () => {
         true,
       ).left,
     ).toBe(150);
+  });
+});
+
+describe('fitOverlay', () => {
+  const fit = (
+    anchor: OverlayAnchorBox,
+    side: 'top' | 'bottom' | 'left' | 'right',
+    align: 'start' | 'center' | 'end',
+  ) => fitOverlay(anchor, OVERLAY, VIEWPORT, side, align, 8);
+
+  it('should keep the side and the alignment that fit', () => {
+    const anchor = anchorAt(400, 300);
+    expect(fit(anchor, 'bottom', 'end')).toEqual({
+      side: 'bottom',
+      align: 'end',
+    });
+    expect(fit(anchor, 'left', 'center')).toEqual({
+      side: 'left',
+      align: 'center',
+    });
+  });
+
+  it('should move to the opposite side when it has more room', () => {
+    expect(fit(anchorAt(400, 720), 'bottom', 'start').side).toBe('top');
+    expect(fit(anchorAt(850, 300), 'right', 'start').side).toBe('left');
+    const small = { width: 1000, height: 100 };
+    expect(
+      fitOverlay(anchorAt(400, 10), OVERLAY, small, 'bottom', 'start', 8).side,
+    ).toBe('bottom');
+  });
+
+  it('should take the first alignment that fits', () => {
+    expect(fit(anchorAt(880, 300), 'bottom', 'start').align).toBe('end');
+    expect(fit(anchorAt(20, 300), 'bottom', 'end').align).toBe('start');
+    expect(fit(anchorAt(20, 300), 'bottom', 'center').align).toBe('start');
+    const narrow = { width: 150, height: 800 };
+    expect(
+      fitOverlay(anchorAt(20, 300), OVERLAY, narrow, 'bottom', 'center', 8)
+        .align,
+    ).toBe('center');
   });
 });
