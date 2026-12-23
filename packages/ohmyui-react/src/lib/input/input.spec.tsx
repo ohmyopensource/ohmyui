@@ -186,6 +186,29 @@ describe('Input', () => {
       expect(container.querySelector('button')).not.toBeNull();
     });
 
+    it('should keep the value of the application when its form is reset', () => {
+      const fields = (value: string) => (
+        <form>
+          <Input name="city" value={value} />
+          <Input
+            name="country"
+            type="select"
+            value={value}
+            options={[
+              { label: 'Italia', value: 'it' },
+              { label: 'Francia', value: 'fr' },
+            ]}
+          />
+        </form>
+      );
+      const { container, rerender } = render(fields('it'));
+      rerender(fields('fr'));
+      const form = container.querySelector('form') as HTMLFormElement;
+      act(() => form.reset());
+      expect(new FormData(form).get('city')).toBe('fr');
+      expect(new FormData(form).get('country')).toBe('fr');
+    });
+
     it('should send its name and value with the form', () => {
       const { container } = render(
         <form>

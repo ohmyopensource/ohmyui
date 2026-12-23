@@ -107,6 +107,20 @@ describe('Checkbox', () => {
     ).toBe(false);
   });
 
+  it('should keep the state of the application when its form is reset', () => {
+    const checkbox = (checked: boolean) => (
+      <form>
+        <Checkbox name="terms" value="yes" checked={checked} />
+      </form>
+    );
+    const { container, rerender } = render(checkbox(false));
+    rerender(checkbox(true));
+    const form = container.querySelector('form') as HTMLFormElement;
+    act(() => form.reset());
+    expect(container.querySelector('input')?.checked).toBe(true);
+    expect(new FormData(form).get('terms')).toBe('yes');
+  });
+
   it('should send its name and value with the form when checked', () => {
     const { container } = render(
       <form>

@@ -22,6 +22,7 @@
 import {
   createElement,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -39,6 +40,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  keepSelected,
   useFieldValue,
   useFormReset,
   type FieldElement,
@@ -224,6 +226,11 @@ export function Input({
   const fieldRef = useMemo(() => mergeRefs(field, ref), [ref]);
   const [current, setOwnValue] = useFieldValue(value, defaultValue);
   useFormReset(field, () => setOwnValue(defaultValue));
+  useLayoutEffect(() => {
+    if (value !== undefined && field.current instanceof HTMLSelectElement) {
+      keepSelected(field.current, String(value));
+    }
+  });
   const [focused, setFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 

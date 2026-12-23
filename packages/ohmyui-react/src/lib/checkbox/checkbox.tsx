@@ -22,6 +22,7 @@ import {
   createElement,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -30,7 +31,7 @@ import {
   type Ref,
 } from 'react';
 import { Check, Minus } from 'lucide-react';
-import { useFieldValue, useFormReset } from '../field/field.js';
+import { keepChecked, useFieldValue, useFormReset } from '../field/field.js';
 import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
@@ -124,6 +125,11 @@ export function Checkbox({
   const inputRef = useMemo(() => mergeRefs(input, ref), [ref]);
   const [isChecked, setOwnChecked] = useFieldValue(checked, defaultChecked);
   useFormReset(input, () => setOwnChecked(defaultChecked));
+  useLayoutEffect(() => {
+    if (checked !== undefined && input.current) {
+      keepChecked(input.current, checked);
+    }
+  });
 
   // Show the indeterminate state again when the application sets it again.
   const [shownIndeterminate, setShownIndeterminate] = useState(indeterminate);

@@ -11,8 +11,9 @@
 /**
  * @file field.ts
  * @description Value of the form fields: useFieldValue, the value of a field
- * that the application controls or leaves to the field, and useFormReset,
- * which follows the reset of the form around the field.
+ * that the application controls or leaves to the field; useFormReset, which
+ * follows the reset of the form around the field; and keepChecked and
+ * keepSelected, which leave a controlled field as it is on that reset.
  */
 
 import { useEffect, useRef, useState, type RefObject } from 'react';
@@ -45,11 +46,11 @@ export function useFieldValue<T>(
  * native field back its default value; a field that also keeps the value in
  * a state sets it back to the default in `onReset`.
  *
- * @param field Native element of the field.
+ * @param field Native element of the field, or the fieldset of a group.
  * @param onReset Function called on the reset of the form.
  */
 export function useFormReset(
-  field: RefObject<FieldElement | null>,
+  field: RefObject<FieldElement | HTMLFieldSetElement | null>,
   onReset: () => void,
 ): void {
   const handler = useRef(onReset);
@@ -63,4 +64,34 @@ export function useFormReset(
     form.addEventListener('reset', reset);
     return () => form.removeEventListener('reset', reset);
   }, [field]);
+}
+
+/**
+ * Sets the state of a checkbox or of a radio button, also as the one that the
+ * reset of its form gives back. React resets a form after its action, and the
+ * browser would then bring a controlled input back to its first state, while
+ * the application still shows the current one. Call it in a layout effect
+ * after each render when the application controls the state; for the text of
+ * the fields, React does the same.
+ *
+ * @param input Native input.
+ * @param checked State set by the application.
+ */
+export function keepChecked(input: HTMLInputElement, checked: boolean): void {
+  input.defaultChecked = checked;
+  input.checked = checked;
+}
+
+/**
+ * Sets the chosen option of a select, also as the one that the reset of its
+ * form gives back, for the same reason as `keepChecked`.
+ *
+ * @param select Native select.
+ * @param value Value set by the application.
+ */
+export function keepSelected(select: HTMLSelectElement, value: string): void {
+  const options = Array.from(select.options);
+  const chosen = options.find((option) => option.value === value);
+  for (const option of options) option.defaultSelected = option === chosen;
+  if (chosen) chosen.selected = true;
 }
