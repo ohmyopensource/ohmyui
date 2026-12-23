@@ -27,7 +27,7 @@ import {
   moduleMetadata,
   type Decorator,
   type Preview,
-} from '@storybook/angular';
+} from '@storybook/angular-vite';
 import { OhmyuiI18n, type OhmyuiLocale } from '../src';
 
 /** Wrapper of every story that sets the language of the texts. */

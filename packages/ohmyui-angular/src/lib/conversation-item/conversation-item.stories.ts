@@ -17,8 +17,8 @@
  */
 
 import { Component, computed, signal } from '@angular/core';
-import type { Meta, StoryObj } from '@storybook/angular';
-import { applicationConfig, moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { applicationConfig, moduleMetadata } from '@storybook/angular-vite';
 import {
   provideRouter,
   withDisabledInitialNavigation,

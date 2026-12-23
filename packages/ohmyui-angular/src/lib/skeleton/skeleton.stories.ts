@@ -16,7 +16,11 @@
  * skeleton for the content, and the accessibility notes.
  */
 
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import {
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
 import { SkeletonComponent } from './skeleton';
 import { SkeletonIfDirective } from './skeleton-if';
 import { ButtonComponent } from '../button/button';

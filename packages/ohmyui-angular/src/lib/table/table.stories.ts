@@ -16,8 +16,8 @@
  * and accessibility.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { BadgeComponent } from '../badge/badge';
 import { ButtonComponent } from '../button/button';
 import { TableComponent } from './table';

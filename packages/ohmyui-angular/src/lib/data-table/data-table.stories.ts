@@ -15,8 +15,8 @@
  * cells, loading, empty data and accessibility.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { BadgeComponent } from '../badge/badge';
 import { ButtonComponent } from '../button/button';
 import type { FilterChipConfig, FilterSelectConfig } from '../filter/filter';

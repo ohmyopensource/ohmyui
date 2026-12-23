@@ -15,7 +15,7 @@
  * notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { LucideSearch, LucideMail, LucideEuro } from '@lucide/angular';
 import { InputComponent } from './input';
 

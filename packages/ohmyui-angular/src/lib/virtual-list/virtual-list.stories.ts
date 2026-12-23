@@ -16,8 +16,8 @@
  * colors, a right-to-left page and accessibility.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { Component, signal } from '@angular/core';
 import { fn } from 'storybook/test';
 import { AvatarComponent } from '../avatar/avatar';

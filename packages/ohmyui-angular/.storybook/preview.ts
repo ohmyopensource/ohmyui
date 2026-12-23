@@ -16,7 +16,7 @@
  * toolbar.
  */
 
-import type { Preview } from '@storybook/angular';
+import type { Preview } from '@storybook/angular-vite';
 import { localeDecorators, localeGlobalTypes } from './locale';
 import { themeDecorators, themeGlobalTypes } from './theme';
 

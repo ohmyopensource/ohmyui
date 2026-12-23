@@ -16,7 +16,7 @@
  * and the accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { LucideCreditCard, LucideKeyRound } from '@lucide/angular';
 import { AvatarProfilePanelComponent } from './avatar-profile-panel';

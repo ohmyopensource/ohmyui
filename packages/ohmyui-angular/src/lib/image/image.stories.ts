@@ -15,8 +15,8 @@
  * placeholder and the accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { componentWrapperDecorator } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { componentWrapperDecorator } from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { ImageComponent } from './image';
 

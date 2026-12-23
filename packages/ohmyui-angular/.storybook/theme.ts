@@ -14,7 +14,7 @@
  * the decorator that applies the light or the dark theme to the preview.
  */
 
-import type { Decorator, Preview } from '@storybook/angular';
+import type { Decorator, Preview } from '@storybook/angular-vite';
 
 /** Class that turns on the dark theme of the tokens and of the components. */
 const DARK_THEME_CLASS = 'dark-theme';

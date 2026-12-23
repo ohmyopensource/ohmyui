@@ -15,7 +15,7 @@
  * accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { LucidePlus, LucideTrash, LucideDownload } from '@lucide/angular';
 import { ButtonComponent } from './button';
 

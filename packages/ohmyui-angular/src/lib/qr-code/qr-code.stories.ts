@@ -15,7 +15,7 @@
  * caption and the buttons, a text too long and accessibility.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { QrCodeComponent } from './qr-code';
 import type { QrCodeVariant } from './qr-code';
 

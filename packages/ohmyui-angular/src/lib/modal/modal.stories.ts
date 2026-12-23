@@ -16,7 +16,11 @@
  * accessibility notes.
  */
 
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import {
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { ModalComponent } from './modal';
 import { ButtonComponent } from '../button/button';

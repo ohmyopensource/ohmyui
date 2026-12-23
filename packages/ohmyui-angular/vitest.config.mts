@@ -9,9 +9,9 @@
  */
 
 /**
- * @file vite.config.mts
- * @description Vite configuration of the Angular library, used by Vitest to run
- * the unit tests in jsdom with the Analog Angular plugin.
+ * @file vitest.config.mts
+ * @description Vitest configuration of the Angular library: the unit tests run
+ * in jsdom with the Analog Angular plugin.
  */
 
 import { defineConfig } from 'vitest/config';

@@ -16,8 +16,8 @@
  * accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { fn } from 'storybook/test';
 import { ColorPickerComponent } from './color-picker';

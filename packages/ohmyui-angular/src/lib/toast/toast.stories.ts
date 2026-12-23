@@ -16,7 +16,11 @@
  */
 
 import { Component, Input, OnInit, inject } from '@angular/core';
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import {
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
 import { ButtonComponent } from '../button/button';
 import { ToastContainerComponent } from './toast-container';
 import { ToastItemComponent } from './toast-item';

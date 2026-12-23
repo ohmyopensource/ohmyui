@@ -15,7 +15,7 @@
  * state, and the accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { ProgressComponent } from './progress';
 
 const meta: Meta<ProgressComponent> = {

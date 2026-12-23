@@ -15,7 +15,7 @@
  * notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { LucideEuro, LucideHeart, LucideUser } from '@lucide/angular';
 import { CardStatComponent } from './card-stat';
 

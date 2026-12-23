@@ -15,7 +15,7 @@
  * disabled button and accessibility.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { CopyButtonComponent } from './copy-button';
 import type {
