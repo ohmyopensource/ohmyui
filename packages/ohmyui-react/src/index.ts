@@ -22,6 +22,7 @@ export * from './lib/checkbox/checkbox-group.js';
 export * from './lib/email/email.js';
 export * from './lib/input/input.js';
 export * from './lib/link/link.js';
+export * from './lib/pagination/pagination.js';
 export * from './lib/tabs/tabs.js';
 export * from './lib/text/text.js';
 export {
