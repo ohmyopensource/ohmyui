@@ -139,6 +139,15 @@ describe('Avatar', () => {
     ).toBe('Ada Lovelace, occupato');
   });
 
+  it('should hide the host with ariaHidden, unless it is clickable', () => {
+    const { query, update } = renderAvatar({ ariaHidden: true });
+    expect(query('ohmyui-avatar')?.getAttribute('aria-hidden')).toBe('true');
+    update({ ariaHidden: true, clickable: true });
+    expect(query('ohmyui-avatar')?.hasAttribute('aria-hidden')).toBe(false);
+    update({});
+    expect(query('ohmyui-avatar')?.hasAttribute('aria-hidden')).toBe(false);
+  });
+
   it('should act as a button when clickable', () => {
     const onClicked = vi.fn();
     const { avatar } = renderAvatar({ clickable: true, onClicked });

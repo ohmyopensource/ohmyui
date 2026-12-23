@@ -49,12 +49,12 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `[(checked)]` or `formControlName`           | `checked` and `onCheckedChange`, or `name`    |
 | `formControlName` on an Input                | `value` and `onInputChange`, or `name`        |
 
-The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; Text, CheckboxGroup and the card variants use none of them and render on the server too.
+The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; the others, such as Text and CardSimple, render on the server too.
 
 ## Components
 
 - **Base**: Button, Badge, Text, Email, Link, Avatar
-- **Cards**: Card, CardSimple, CardMinimal
+- **Cards**: Card, CardSimple, CardMinimal, CardStat, CardStatus, CardNav, CardReview, CardTeam
 - **Forms**: Checkbox, CheckboxGroup, Input
 - **Navigation**: Tabs, Pagination
 

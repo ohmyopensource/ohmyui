@@ -24,6 +24,7 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Email links        | `mailto:` URLs with the subject and the body, encoded as mail clients read them                 | Email                                                     |
 | Pages              | Number of pages, a page kept within them, and the page list with ellipses                       | Pagination                                                |
 | Names              | Initials of a name, for an avatar without an image                                              | Avatar                                                    |
+| Reviews            | Rating of a review kept between 0 and 5, and the fill of its five stars                         | CardReview                                                |
 
 ## Requirements
 

@@ -58,6 +58,7 @@ const meta: Meta<typeof Avatar> = {
     name: { control: 'text' },
     ringColor: { control: 'color' },
     ariaLabel: { control: 'text' },
+    ariaHidden: { control: 'boolean' },
     showRing: { control: 'boolean' },
     ringGap: { control: 'boolean' },
     clickable: { control: 'boolean' },

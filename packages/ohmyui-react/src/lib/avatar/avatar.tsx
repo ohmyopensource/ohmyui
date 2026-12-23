@@ -80,6 +80,11 @@ export interface AvatarProps {
   clickable?: boolean;
   /** Accessible label, in place of `alt` and `name`. */
   ariaLabel?: string;
+  /**
+   * Whether screen readers skip the avatar, because the text next to it says
+   * the same. A clickable avatar is never hidden.
+   */
+  ariaHidden?: boolean;
   /** Called on click and on Enter or Space when the avatar is clickable. */
   onClicked?: (event: MouseEvent<HTMLElement>) => void;
   /** Avatar element inside the host element. */
@@ -104,6 +109,7 @@ export function Avatar({
   dotStatus = 'none',
   clickable = false,
   ariaLabel = '',
+  ariaHidden = false,
   onClicked,
   ref,
 }: AvatarProps) {
@@ -176,7 +182,7 @@ export function Avatar({
 
   return createElement(
     'ohmyui-avatar',
-    null,
+    ariaHidden && !clickable ? { 'aria-hidden': 'true' } : null,
     clickable ? (
       <span
         ref={ref}
