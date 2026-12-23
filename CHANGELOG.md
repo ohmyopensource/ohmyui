@@ -20,11 +20,10 @@ released together and share one version number.
   translations). The Angular library depends on it, so it is installed with
   the library; the public API of the Angular library does not change.
 - `@ohmyopensource/ohmyui-react`, not released yet: the React library starts
-  again from the Angular components. Button, Badge, Text, Email, Link,
-  Checkbox, CheckboxGroup, Input, Tabs and Pagination render the same HTML as
-  in Angular and use its styles, converted into one stylesheet; the fields are
-  controlled by the application or keep their own value, and send it with
-  their form through `name`;
+  again from the Angular components. Its components, listed in its README,
+  render the same HTML as in Angular and use its styles, converted into one
+  stylesheet; the fields are controlled by the application or keep their own
+  value, and send it with their form through `name`;
   `OhmyuiI18nProvider` sets the language of the texts and
   `OhmyuiRouterProvider` opens internal links with the router of the
   application.
@@ -61,6 +60,8 @@ released together and share one version number.
   contrast: only the controls fade, not the whole bar as before.
 - Button and Card with `mode` `link-internal` keep the fragment of `href`:
   before, `#` became part of the path.
+- Avatar no longer breaks the initials of a name that starts with an emoji or
+  another character of two code units.
 
 ## [0.4.0] - 2026-12-08
 

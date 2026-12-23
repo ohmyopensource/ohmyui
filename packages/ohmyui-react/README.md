@@ -2,7 +2,7 @@
 
 `@ohmyopensource/ohmyui-react` holds the React components of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular library rewritten for React: each one renders the same HTML, with the same tag and the same classes, and uses the same styles, converted from the Angular stylesheets, so the two libraries look and behave the same.
 
-> **In development.** The package is not published yet. It contains Button, Badge, Text, Email, Link, Checkbox, CheckboxGroup, Input, Tabs and Pagination; the other components follow, in the order of the Angular library.
+> **In development.** The package is not published yet. It contains the components listed below; the others follow, in the order of the Angular library.
 
 ## Requirements
 
@@ -49,7 +49,14 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `[(checked)]` or `formControlName`           | `checked` and `onCheckedChange`, or `name`    |
 | `formControlName` on an Input                | `value` and `onInputChange`, or `name`        |
 
-The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; Text and CheckboxGroup use none of them and render on the server too.
+The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; Text, CheckboxGroup and the card variants use none of them and render on the server too.
+
+## Components
+
+- **Base**: Button, Badge, Text, Email, Link, Avatar
+- **Cards**: Card, CardSimple, CardMinimal
+- **Forms**: Checkbox, CheckboxGroup, Input
+- **Navigation**: Tabs, Pagination
 
 ## Forms
 
@@ -101,7 +108,7 @@ Changing `locale` updates every component inside the provider.
 
 ## Internal links
 
-A Button with `mode="link-internal"` and a Link with `mode="internal"` render a link to a path of the application. To open these links with the router of the application, without loading the page again, wrap the application in `OhmyuiRouterProvider` with the navigate function of the router:
+A Button or a Card with `mode="link-internal"` and a Link with `mode="internal"` render a link to a path of the application. To open these links with the router of the application, without loading the page again, wrap the application in `OhmyuiRouterProvider` with the navigate function of the router:
 
 ```tsx
 import { useNavigate } from 'react-router';
