@@ -21,10 +21,10 @@ released together and share one version number.
   the library; the public API of the Angular library does not change.
 - `@ohmyopensource/ohmyui-react`, not released yet: the React library starts
   again from the Angular components. Button, Badge, Text, Email, Link,
-  Checkbox, CheckboxGroup and Input render the same HTML as in Angular and use
-  its styles, converted into one stylesheet; the fields are controlled by the
-  application or keep their own value, and send it with their form through
-  `name`;
+  Checkbox, CheckboxGroup, Input and Tabs render the same HTML as in Angular
+  and use its styles, converted into one stylesheet; the fields are controlled
+  by the application or keep their own value, and send it with their form
+  through `name`;
   `OhmyuiI18nProvider` sets the language of the texts and
   `OhmyuiRouterProvider` opens internal links with the router of the
   application.
