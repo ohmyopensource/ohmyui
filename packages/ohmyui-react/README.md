@@ -52,6 +52,8 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `[(visible)]` and `[footer]` of a Modal      | `visible` and `onVisibleChange`, and `footer` |
 | `contentTemplate` of an Accordion            | `content` of each item, a text or elements    |
 | `*ohmyuiSkeleton="loading"`                  | `loading ? <Skeleton count={3} /> : content`  |
+| `inject(ToastService).success('Saved')`      | `toast.success('Saved')`                      |
+| `provideOhmyuiToast({ duration: 5000 })`     | `<ToastContainer duration={5000} />`          |
 
 The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; the others, such as Text and CardSimple, render on the server too.
 
@@ -61,8 +63,8 @@ The components that use state, events or context are client components (`'use cl
 - **Cards**: Card, CardSimple, CardMinimal, CardStat, CardStatus, CardNav, CardReview, CardTeam
 - **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, Input, Filter
 - **Navigation**: Tabs, Pagination
-- **Overlays and feedback**: Modal, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
-- **Data**: Accordion
+- **Overlays and feedback**: Modal, Toast, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
+- **Data**: Accordion, Image, Embed
 
 ## Forms
 
@@ -94,6 +96,30 @@ export function Signup({ save }: { save: (data: FormData) => void }) {
 ```
 
 The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`.
+
+## Toasts
+
+Place the container once, at the root of the application, and show the toasts with `toast`, from a component or from any other code that runs in the browser:
+
+```tsx
+import { ToastContainer, toast } from '@ohmyopensource/ohmyui-react';
+
+export function Root() {
+  return (
+    <>
+      <App />
+      <ToastContainer position="bottom-right" />
+    </>
+  );
+}
+
+async function save(profile: Profile) {
+  await saveProfile(profile);
+  toast.success('Profile saved');
+}
+```
+
+The props of the container set the default duration, the position and how many toasts each position shows.
 
 ## Languages
 

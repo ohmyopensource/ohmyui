@@ -31,7 +31,9 @@ export * from './lib/card/card-team.js';
 export * from './lib/checkbox/checkbox.js';
 export * from './lib/checkbox/checkbox-group.js';
 export * from './lib/email/email.js';
+export * from './lib/embed/embed.js';
 export * from './lib/filter/filter.js';
+export * from './lib/image/image.js';
 export * from './lib/input/input.js';
 export * from './lib/link/link.js';
 export * from './lib/modal/modal.js';
@@ -44,6 +46,9 @@ export * from './lib/skeleton/skeleton-stat.js';
 export * from './lib/switch/switch.js';
 export * from './lib/tabs/tabs.js';
 export * from './lib/text/text.js';
+export * from './lib/toast/toast.js';
+export * from './lib/toast/toast-container.js';
+export * from './lib/toast/toast-item.js';
 export {
   OhmyuiI18nProvider,
   type OhmyuiI18nProviderProps,
