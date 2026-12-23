@@ -16,6 +16,7 @@
  * applications need.
  */
 
+export * from './lib/avatar/initials.js';
 export * from './lib/calendar/calendar-date.js';
 export * from './lib/code-block/code-tokens.js';
 export * from './lib/color-picker/color-convert.js';

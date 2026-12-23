@@ -15,6 +15,7 @@
  * the router for internal links.
  */
 
+export * from './lib/avatar/avatar.js';
 export * from './lib/badge/badge.js';
 export * from './lib/button/button.js';
 export * from './lib/checkbox/checkbox.js';
