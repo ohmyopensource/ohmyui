@@ -48,6 +48,7 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `<h2 ohmyuiText variant="h2">`               | `<Text as="h2" variant="h2">`                 |
 | `[(checked)]` or `formControlName`           | `checked` and `onCheckedChange`, or `name`    |
 | `formControlName` on an Input                | `value` and `onInputChange`, or `name`        |
+| `[(value)]` of a RadioGroup                  | `value` and `onValueChange`, or `name`        |
 | `[(visible)]` and `[footer]` of a Modal      | `visible` and `onVisibleChange`, and `footer` |
 | `contentTemplate` of an Accordion            | `content` of each item, a text or elements    |
 | `*ohmyuiSkeleton="loading"`                  | `loading ? <Skeleton count={3} /> : content`  |
@@ -56,9 +57,9 @@ The components that use state, events or context are client components (`'use cl
 
 ## Components
 
-- **Base**: Button, Badge, Text, Email, Link, Avatar
+- **Base**: Button, Badge, Text, Email, Link, Avatar, AvatarProfilePanel
 - **Cards**: Card, CardSimple, CardMinimal, CardStat, CardStatus, CardNav, CardReview, CardTeam
-- **Forms**: Checkbox, CheckboxGroup, Input
+- **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, Input, Filter
 - **Navigation**: Tabs, Pagination
 - **Overlays and feedback**: Modal, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
 - **Data**: Accordion
@@ -92,7 +93,7 @@ export function Signup({ save }: { save: (data: FormData) => void }) {
 }
 ```
 
-The reset of the form brings a field that keeps its own value back to its starting value. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`.
+The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`.
 
 ## Languages
 

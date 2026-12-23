@@ -17,6 +17,7 @@
 
 export * from './lib/accordion/accordion.js';
 export * from './lib/avatar/avatar.js';
+export * from './lib/avatar/avatar-profile-panel.js';
 export * from './lib/badge/badge.js';
 export * from './lib/button/button.js';
 export * from './lib/card/card.js';
@@ -30,14 +31,17 @@ export * from './lib/card/card-team.js';
 export * from './lib/checkbox/checkbox.js';
 export * from './lib/checkbox/checkbox-group.js';
 export * from './lib/email/email.js';
+export * from './lib/filter/filter.js';
 export * from './lib/input/input.js';
 export * from './lib/link/link.js';
 export * from './lib/modal/modal.js';
 export * from './lib/pagination/pagination.js';
+export * from './lib/radio/radio-group.js';
 export * from './lib/skeleton/skeleton.js';
 export * from './lib/skeleton/skeleton-card.js';
 export * from './lib/skeleton/skeleton-list-item.js';
 export * from './lib/skeleton/skeleton-stat.js';
+export * from './lib/switch/switch.js';
 export * from './lib/tabs/tabs.js';
 export * from './lib/text/text.js';
 export {
