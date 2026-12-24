@@ -66,7 +66,7 @@ pnpm install
 | `pnpm nx run ohmyui-i18n:generate`         | Writes the translations of `packages/ohmyui-i18n/src` into the JavaScript core |
 | `pnpm nx format:check --all`               | Checks the formatting of every file with Prettier, as the CI does              |
 | `pnpm nx run-many -t lint test build`      | Runs lint, tests and builds of every project, as the CI does                   |
-| `pnpm nx typecheck ohmyui-react`           | Checks the types of the React stories, which no other command reads            |
+| `pnpm nx typecheck ohmyui-react`           | Checks the types of the React stories and tests, which no other command reads  |
 | `pnpm nx run ohmyui-angular:a11y`          | Builds Storybook and checks every story with axe, in the light and dark theme  |
 | `pnpm nx run ohmyui-react:a11y`            | Builds the React Storybook and checks every story with axe, in both themes     |
 | `pnpm nx run ohmyui-angular:package-check` | Packs the packages as npm would and builds a new Angular app with them         |
@@ -80,7 +80,7 @@ The package check compares the files of each package with the lists in `tools/pa
 
 Every pull request runs these jobs, and they must pass before it is merged:
 
-- **Web (lint, test, build)**: formatting, lint, the types of the React stories, unit tests and builds of every project;
+- **Web (lint, test, build)**: formatting, lint, the types of the React stories and tests, unit tests and builds of every project;
 - **Storybook (build)** and **Accessibility**: both Storybooks are built, and every Angular and React story is checked with axe in the light and in the dark theme;
 - **Package (pack, install, build)**: the packages are packed as npm would publish them; the Angular library is installed in a new Angular application and the React library in a new Vite application, each built with the lowest and the latest versions of the framework and of Lucide that the library accepts;
 - **Flutter (analyze, test)**: analysis and tests of the Flutter package.
