@@ -17,6 +17,7 @@
  */
 
 export * from './lib/avatar/initials.js';
+export * from './lib/breadcrumb/collapsed-pages.js';
 export * from './lib/calendar/calendar-date.js';
 export * from './lib/calendar/calendar-grid.js';
 export * from './lib/calendar/date-text.js';
@@ -32,6 +33,8 @@ export * from './lib/file-upload/file-check.js';
 export * from './lib/i18n/messages.js';
 export * from './lib/i18n/texts.js';
 export * from './lib/listbox/listbox.js';
+export * from './lib/menu/menu-items.js';
+export * from './lib/menu/menu-position.js';
 export * from './lib/number-input/number-text.js';
 export * from './lib/otp/otp-code.js';
 export * from './lib/overlay/focus.js';
@@ -44,6 +47,7 @@ export * from './lib/rating/rating-values.js';
 export * from './lib/relative-time/relative-format.js';
 export * from './lib/router/split-href.js';
 export * from './lib/slider/slider-values.js';
+export * from './lib/stepper/step-progress.js';
 export * from './lib/tag-input/tag-rules.js';
 export * from './lib/time-picker/clock-choice.js';
 export * from './lib/time-picker/clock-time.js';

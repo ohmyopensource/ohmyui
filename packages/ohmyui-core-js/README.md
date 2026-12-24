@@ -19,12 +19,15 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | QR codes           | Encoder (ISO/IEC 18004, versions 1 to 40) and the SVG paths of the modules and eyes             | QRCode                                                    |
 | Code               | Tokenizer of eleven languages for the syntax colors                                             | CodeBlock                                                 |
 | Lists of options   | Comparison without case and accents, filters, groups and moves between enabled options          | Select, Combobox, TagInput, the menus, CommandPalette     |
+| Menus              | Groups of items, the state of the checkbox and radio items, typed letters and the placement     | DropdownMenu, the context menus                           |
 | Overlays           | Placement next to an anchor, scroll lock of the page, focus kept inside an overlay              | Popover, Tooltip, the menus, the pickers, Modal, Lightbox |
 | Relative time      | Reading of an instant and the time passed in the largest unit that fits                         | RelativeTime, the chat components                         |
 | Keyboard shortcuts | Shortcuts such as `mod+k`, with Cmd on Apple devices and Ctrl elsewhere                         | CommandPalette                                            |
 | Router links       | Splitting of `/path?query#fragment` into the parts that a router link takes                     | Every component with an internal link                     |
 | Email links        | `mailto:` URLs with the subject and the body, encoded as mail clients read them                 | Email                                                     |
 | Pages              | Number of pages, a page kept within them, and the page list with ellipses                       | Pagination                                                |
+| Paths              | Pages hidden in the middle of a long path                                                       | Breadcrumb                                                |
+| Steps              | Active step, completed steps and the step that stops a linear process                           | Stepper                                                   |
 | Names              | Initials of a name, for an avatar without an image                                              | Avatar                                                    |
 | Reviews            | Rating of a review kept between 0 and 5, and the fill of its five stars                         | CardReview                                                |
 | Numbers            | Typed numbers with a point or a comma, their text in each language, limits and steps            | NumberInput                                               |

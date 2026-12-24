@@ -31,20 +31,20 @@
   (pointermove)="onPointerMove($event)"
   (pointerenter)="entered.emit()"
 >
-  @for (section of sections; track section.labelId; let first = $first) {
-  <!-- Separator before a group, except the first -->
-  @if (section.separated && !first) {
+  @for (section of sections; track $index) {
+  <!-- Separator before a group -->
+  @if (section.separated) {
   <div class="ohmyui-menu__separator" role="separator"></div>
   }
   <div
     class="ohmyui-menu__group"
     role="group"
-    [attr.aria-labelledby]="section.label ? section.labelId : null"
+    [attr.aria-labelledby]="section.label ? labelId($index) : null"
   >
     <div
       class="ohmyui-menu__label"
       role="presentation"
-      [id]="section.labelId"
+      [id]="labelId($index)"
       [hidden]="!section.label"
     >
       {{ section.label }}

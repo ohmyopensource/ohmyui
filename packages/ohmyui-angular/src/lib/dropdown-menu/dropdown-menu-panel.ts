@@ -45,13 +45,17 @@ import {
   LucideIconData,
 } from '@lucide/angular';
 import {
-  normalizeText,
-  placeOverlay,
-  splitHref,
+  menuContent,
+  menuMaxHeight,
+  placeMenu,
+  pointBox,
+  typedItemIndex,
+  type MenuEntry as CoreMenuEntry,
+  type MenuPoint,
+  type MenuSection as CoreMenuSection,
+  type MenuState,
   type OverlayAlign,
-  type OverlayAnchorBox,
   type OverlaySide,
-  type RouterTarget,
 } from '@ohmyopensource/ohmyui-core-js';
 import type {
   DropdownMenuItem,
@@ -62,46 +66,14 @@ import type {
 /** Item that takes the focus when a menu opens, or the menu itself. */
 export type MenuFocus = 'first' | 'last' | 'menu';
 
-/** Point of the viewport, in pixels. */
-export interface MenuPoint {
-  /** Distance from the left edge of the viewport. */
-  x: number;
-  /** Distance from the top edge of the viewport. */
-  y: number;
-}
-
 /** Why a menu asks to close: Escape, going back from a submenu, or Tab. */
 export type MenuDismissReason = 'escape' | 'back' | 'tab';
 
-/** Way an item acts when it is chosen. */
-type MenuEntryKind =
-  'action' | 'link' | 'external' | 'checkbox' | 'radio' | 'submenu';
-
 /** An item of a menu, with its router destination. */
-export interface MenuEntry extends RouterTarget {
-  /** The item. */
-  item: DropdownMenuItem;
-  /** Position among the items of the menu, separators and labels excluded. */
-  index: number;
-  /** Way the item acts. */
-  kind: MenuEntryKind;
-  /** Key of the state of a checkbox or radio item. */
-  key: string;
-  /** Keys of the radio items of the same set, this one included. */
-  set: string[];
-}
+export type MenuEntry = CoreMenuEntry<DropdownMenuItem>;
 
-/** Items between two separators, with the label of the group. */
-interface MenuSection {
-  /** Label of the group, or an empty text. */
-  label: string;
-  /** Id of the label. */
-  labelId: string;
-  /** Whether a separator comes before the group. */
-  separated: boolean;
-  /** Items of the group. */
-  entries: MenuEntry[];
-}
+/** Items between two separators or labels. */
+type MenuSection = CoreMenuSection<DropdownMenuItem>;
 
 /** Item chosen in a menu or in one of its submenus. */
 export interface MenuChoice {
@@ -110,38 +82,6 @@ export interface MenuChoice {
   /** Whether the menu closes after the choice. */
   close: boolean;
 }
-
-/**
- * Key of the state of a checkbox or radio item: its id, or else its label.
- *
- * @param item The item.
- */
-export function menuItemKey(item: DropdownMenuItem): string {
-  return item.id ?? item.label ?? '';
-}
-
-/** Box of a point of the viewport: an anchor without a size. */
-function pointBox({ x, y }: MenuPoint): OverlayAnchorBox {
-  return { top: y, bottom: y, left: x, right: x, width: 0, height: 0 };
-}
-
-/** Distance in pixels between the trigger and the menu. */
-const OFFSET = 4;
-
-/**
- * Distance in pixels between an item and its submenu, and between the
- * pointer and a menu opened at it.
- */
-const SUBMENU_OFFSET = 2;
-
-/**
- * Space in pixels above the first item of a menu, so that the first item of
- * a submenu lines up with the item that opens it.
- */
-const SUBMENU_SHIFT = 5;
-
-/** Minimum distance in pixels between a menu and the viewport edges. */
-const MARGIN = 8;
 
 /** Pause in milliseconds before the pointer opens or closes a submenu. */
 const SUBMENU_DELAY = 150;
@@ -196,7 +136,7 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
   /** Accessible name of the menu, in place of `labelledBy`. */
   @Input() ariaLabel: string | null = null;
   /** State of the checkbox and radio items, by key. */
-  @Input() checked: ReadonlyMap<string, boolean> = new Map();
+  @Input() checked: MenuState = new Map();
   /** Color of the highlighted item, the check marks and the focus ring. */
   @Input() variant: DropdownMenuVariant = 'primary';
   /** Size of the text of the items. */
@@ -249,7 +189,10 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['items']) {
-      this.build();
+      const { sections, entries, lead } = menuContent(this.items ?? []);
+      this.sections = sections;
+      this.entries = entries;
+      this.hasLead = lead;
       this.openSubmenu.set(-1);
     }
     // A new point while the menu is open opens it again, as a second right
@@ -304,6 +247,11 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
     return entry.kind === 'checkbox' || entry.kind === 'radio'
       ? this.isChecked(entry)
       : null;
+  }
+
+  /** Id of the label of a group. */
+  labelId(section: number): string {
+    return `${this.menuId}-group-${section}`;
   }
 
   /** Id of an item. */
@@ -463,98 +411,25 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
       height: view.innerHeight,
     };
     const vertical = this.side === 'top' || this.side === 'bottom';
-    const room = vertical
-      ? Math.max(viewport.height - anchor.bottom, anchor.top) - OFFSET - MARGIN
-      : viewport.height - 2 * MARGIN;
-    panel.style.maxHeight = `${Math.max(room, 0)}px`;
+    panel.style.maxHeight = `${menuMaxHeight(anchor, viewport, this.side)}px`;
     if (vertical && !this.submenu) {
       panel.style.minWidth = `max(var(--ohmyui-dropdown-menu-min-width), ${anchor.width}px)`;
     }
-    const placement = placeOverlay(
+    const placement = placeMenu(
       anchor,
       // The layout size: the enter animation scales the menu.
       { width: panel.offsetWidth, height: panel.offsetHeight },
       viewport,
-      this.side,
-      this.align,
-      this.submenu || this.point ? SUBMENU_OFFSET : OFFSET,
-      MARGIN,
-      this.isRtl(),
+      {
+        from: this.submenu ? 'item' : this.point ? 'point' : 'button',
+        side: this.side,
+        align: this.align,
+        rtl: this.isRtl(),
+      },
     );
-    const top = this.submenu
-      ? Math.max(MARGIN, placement.top - SUBMENU_SHIFT)
-      : placement.top;
-    panel.style.top = `${top}px`;
+    panel.style.top = `${placement.top}px`;
     panel.style.left = `${placement.left}px`;
     panel.dataset['side'] = placement.side;
-  }
-
-  /** Splits the entries into groups and items. */
-  private build(): void {
-    const sections: MenuSection[] = [];
-    const entries: MenuEntry[] = [];
-    let section: MenuSection | null = null;
-    let separated = false;
-    const start = (label: string): MenuSection => {
-      const next: MenuSection = {
-        label,
-        labelId: `${this.menuId}-group-${sections.length}`,
-        separated: separated && sections.length > 0,
-        entries: [],
-      };
-      separated = false;
-      sections.push(next);
-      return next;
-    };
-    for (const item of this.items ?? []) {
-      const type = item.type ?? 'item';
-      if (type === 'separator') {
-        section = null;
-        separated = true;
-      } else if (type === 'label') {
-        section = start(item.label ?? '');
-      } else {
-        section ??= start('');
-        const entry: MenuEntry = {
-          item,
-          index: entries.length,
-          kind: this.kindOf(item),
-          key: menuItemKey(item),
-          set: [],
-          ...splitHref(item.href && !item.external ? item.href : ''),
-        };
-        section.entries.push(entry);
-        entries.push(entry);
-      }
-    }
-    for (const group of sections) {
-      for (const entry of group.entries) {
-        if (entry.kind !== 'radio') continue;
-        const name = entry.item.group;
-        const set = name
-          ? entries.filter((other) => other.item.group === name)
-          : group.entries.filter((other) => !other.item.group);
-        entry.set = set
-          .filter((other) => other.kind === 'radio')
-          .map((other) => other.key);
-      }
-    }
-    this.sections = sections.filter((group) => group.entries.length > 0);
-    this.entries = entries;
-    this.hasLead = entries.some(
-      (entry) =>
-        !!entry.item.icon ||
-        entry.kind === 'checkbox' ||
-        entry.kind === 'radio',
-    );
-  }
-
-  private kindOf(item: DropdownMenuItem): MenuEntryKind {
-    if (item.children?.length) return 'submenu';
-    if (item.type === 'checkbox') return 'checkbox';
-    if (item.type === 'radio') return 'radio';
-    if (item.href) return item.external ? 'external' : 'link';
-    return 'action';
   }
 
   /** Chooses an item, or opens its submenu. */
@@ -631,19 +506,12 @@ export class DropdownMenuPanelComponent implements OnChanges, OnDestroy {
   /** Focuses the next item whose label starts with the typed letters. */
   private typeahead(key: string, items: HTMLElement[], current: number): void {
     clearTimeout(this.typeTimer);
-    this.typed += normalizeText(key);
+    this.typed += key;
     this.typeTimer = setTimeout(() => (this.typed = ''), TYPEAHEAD_RESET);
-    const repeated = [...this.typed].every((char) => char === this.typed[0]);
-    const term = repeated ? this.typed[0] : this.typed;
-    const start = repeated || current < 0 ? current + 1 : current;
-    for (let step = 0; step < items.length; step++) {
-      const element = items[(start + step + items.length) % items.length];
-      const label = normalizeText(this.entryOf(element)?.item.label ?? '');
-      if (label.startsWith(term)) {
-        element.focus();
-        return;
-      }
-    }
+    const labels = items.map(
+      (element) => this.entryOf(element)?.item.label ?? '',
+    );
+    items[typedItemIndex(labels, this.typed, current)]?.focus();
   }
 
   /** Enabled items of a menu, without the items of its submenus. */

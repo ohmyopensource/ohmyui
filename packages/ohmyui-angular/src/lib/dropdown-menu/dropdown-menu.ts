@@ -31,19 +31,24 @@ import {
   signal,
 } from '@angular/core';
 import { LucideIconData } from '@lucide/angular';
-import type { OverlayAlign, OverlaySide } from '@ohmyopensource/ohmyui-core-js';
+import {
+  chooseMenuItem,
+  menuState,
+  type MenuItemType,
+  type MenuPoint,
+  type MenuState,
+  type OverlayAlign,
+  type OverlaySide,
+} from '@ohmyopensource/ohmyui-core-js';
 import {
   DropdownMenuPanelComponent,
-  menuItemKey,
   type MenuChoice,
   type MenuDismissReason,
   type MenuFocus,
-  type MenuPoint,
 } from './dropdown-menu-panel';
 
 /** Kind of entry in a menu. */
-export type DropdownMenuItemType =
-  'item' | 'checkbox' | 'radio' | 'separator' | 'label';
+export type DropdownMenuItemType = MenuItemType;
 
 /** Color of the highlighted item, the check marks and the focus ring. */
 export type DropdownMenuVariant =
@@ -159,7 +164,7 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
   /** Whether the menu is open. */
   readonly isOpen = signal(false);
   /** State of the checkbox and radio items, by key. */
-  readonly checked = signal<ReadonlyMap<string, boolean>>(new Map());
+  readonly checked = signal<MenuState>(new Map());
 
   /** Entries of the menu. */
   @Input() items: DropdownMenuItem[] = [];
@@ -206,7 +211,7 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
   };
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['items']) this.checked.set(this.initialState(this.items));
+    if (changes['items']) this.checked.set(menuState(this.items ?? []));
   }
 
   /**
@@ -295,16 +300,8 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
   /** Updates the state of a checkbox or radio item and emits `selected`. */
   onChose(choice: MenuChoice): void {
     const { entry } = choice;
-    let checked: boolean | null = null;
-    if (entry.kind === 'checkbox' || entry.kind === 'radio') {
-      const state = new Map(this.checked());
-      checked = entry.kind === 'radio' || !state.get(entry.key);
-      if (entry.kind === 'radio') {
-        for (const key of entry.set) state.set(key, false);
-      }
-      state.set(entry.key, checked);
-      this.checked.set(state);
-    }
+    const { state, checked } = chooseMenuItem(this.checked(), entry);
+    this.checked.set(state);
     this.selected.emit({ item: entry.item, checked, context: this.context });
     if (choice.close) this.close(true);
   }
@@ -343,19 +340,5 @@ export class DropdownMenuComponent implements OnChanges, OnDestroy {
     this.isOpen.set(true);
     this.document.addEventListener('pointerdown', this.onPointerDown, true);
     this.opened.emit();
-  }
-
-  /** State of the checkbox and radio items of the entries and submenus. */
-  private initialState(
-    items: DropdownMenuItem[],
-    state = new Map<string, boolean>(),
-  ): Map<string, boolean> {
-    for (const item of items ?? []) {
-      if (item.type === 'checkbox' || item.type === 'radio') {
-        state.set(menuItemKey(item), !!item.checked);
-      }
-      if (item.children) this.initialState(item.children, state);
-    }
-    return state;
   }
 }

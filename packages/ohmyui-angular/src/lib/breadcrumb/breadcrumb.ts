@@ -41,7 +41,12 @@ import {
   LucideSlash,
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
-import { splitHref, type RouterTarget } from '@ohmyopensource/ohmyui-core-js';
+import {
+  collapsedPages,
+  splitHref,
+  type CollapsedPages,
+  type RouterTarget,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /**
  * Color of the links on hover, the focus ring, the soft bar and the current
@@ -217,7 +222,7 @@ export class BreadcrumbComponent implements OnChanges {
 
   /** Shows the collapsed pages and moves the focus to the first of them. */
   expand(): void {
-    const first = this.collapseStart();
+    const first = this.hiddenPages()?.start ?? 0;
     this.expanded = true;
     this.entries = this.buildEntries();
     afterNextRender(
@@ -238,17 +243,15 @@ export class BreadcrumbComponent implements OnChanges {
     }
   }
 
-  /** Index of the first collapsed page, or -1 when the path is whole. */
-  private collapseStart(): number {
-    const count = (this.items ?? []).length;
-    const before = Math.max(0, Math.floor(this.itemsBeforeCollapse));
-    const after = Math.max(0, Math.floor(this.itemsAfterCollapse));
-    const collapses =
-      !this.expanded &&
-      this.maxItems > 0 &&
-      count > this.maxItems &&
-      before + after < count;
-    return collapses ? before : -1;
+  /** Collapsed pages, or null when the path is whole. */
+  private hiddenPages(): CollapsedPages | null {
+    if (this.expanded) return null;
+    return collapsedPages(
+      (this.items ?? []).length,
+      this.maxItems,
+      this.itemsBeforeCollapse,
+      this.itemsAfterCollapse,
+    );
   }
 
   private buildEntries(): BreadcrumbEntry[] {
@@ -260,9 +263,8 @@ export class BreadcrumbComponent implements OnChanges {
       current: index === last,
       ...splitHref(item.href ?? ''),
     }));
-    const start = this.collapseStart();
-    if (start === -1) return entries;
-    const end = items.length - Math.max(0, Math.floor(this.itemsAfterCollapse));
+    const hidden = this.hiddenPages();
+    if (!hidden) return entries;
     const more: BreadcrumbEntry = {
       item: null,
       index: -1,
@@ -271,6 +273,10 @@ export class BreadcrumbComponent implements OnChanges {
       queryParams: null,
       fragment: undefined,
     };
-    return [...entries.slice(0, start), more, ...entries.slice(end)];
+    return [
+      ...entries.slice(0, hidden.start),
+      more,
+      ...entries.slice(hidden.end),
+    ];
   }
 }

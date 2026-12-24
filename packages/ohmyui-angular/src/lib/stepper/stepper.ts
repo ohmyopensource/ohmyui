@@ -44,7 +44,13 @@ import {
 } from '@lucide/angular';
 import { ButtonComponent, type ButtonVariant } from '../button/button';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  clampStep,
+  isStepCompleted,
+  stepBlocker,
+  type OhmyuiMessages,
+  type StepProgress,
+} from '@ohmyopensource/ohmyui-core-js';
 import { StepComponent } from './step';
 import { STEPPER_HOST, type StepperHost } from './stepper-host';
 
@@ -202,8 +208,7 @@ export class StepperComponent
 
   /** Index of the active step, within the steps. */
   get current(): number {
-    const index = Math.floor(this.activeIndex) || 0;
-    return Math.min(Math.max(index, 0), Math.max(this.steps.length - 1, 0));
+    return clampStep(this.activeIndex, this.steps.length);
   }
 
   /** Texts in the current language. */
@@ -223,13 +228,14 @@ export class StepperComponent
 
   /** Steps with their state. */
   get entries(): StepperEntry[] {
+    const progress = this.progress;
     return this.steps.map((step, index) => ({
       step,
       index,
-      current: index === this.current,
-      completed: this.isCompleted(index),
+      current: index === progress.current,
+      completed: isStepCompleted(progress, index),
       error: !!step.errorMessage,
-      reachable: this.blocker(index) === -1,
+      reachable: stepBlocker(progress, index) === -1,
     }));
   }
 
@@ -353,7 +359,7 @@ export class StepperComponent
     if (index < 0 || index >= this.steps.length || index === this.current) {
       return false;
     }
-    const blocker = this.blocker(index);
+    const blocker = stepBlocker(this.progress, index);
     if (blocker !== -1) {
       this.blocked.emit(blocker);
       return false;
@@ -368,7 +374,7 @@ export class StepperComponent
    * the stepper finished.
    */
   finish(): boolean {
-    const blocker = this.blocker(this.steps.length, 0);
+    const blocker = stepBlocker(this.progress, this.steps.length, 0);
     if (blocker !== -1) {
       this.blocked.emit(blocker);
       return false;
@@ -392,24 +398,14 @@ export class StepperComponent
     else this.next();
   }
 
-  private isCompleted(index: number): boolean {
-    return this.steps[index]?.completed ?? index < this.furthest;
-  }
-
-  /**
-   * Index of the first step that keeps a linear stepper from reaching
-   * `target` (the number of steps to finish), checked from `from`, or -1.
-   */
-  private blocker(target: number, from = this.current): number {
-    if (!this.linear || target <= this.current) return -1;
-    for (let index = from; index < target; index++) {
-      const done =
-        index === this.current
-          ? this.steps[index]?.completed !== false
-          : this.isCompleted(index);
-      if (!done) return index;
-    }
-    return -1;
+  /** Progress that decides the completed and the reachable steps. */
+  private get progress(): StepProgress {
+    return {
+      completed: this.steps.map((step) => step.completed),
+      current: this.current,
+      furthest: this.furthest,
+      linear: this.linear,
+    };
   }
 
   private open(index: number): void {
