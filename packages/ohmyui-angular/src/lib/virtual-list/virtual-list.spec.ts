@@ -189,7 +189,8 @@ describe('VirtualListComponent', () => {
   it('should draw the rows of the new view after a scroll', async () => {
     await scroll(1000);
     expect(drawn()).toEqual([16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]);
-    expect(fixture.componentInstance.visible()).toEqual({ start: 20, end: 24 });
+    const { visible } = fixture.componentInstance.view();
+    expect(visible).toEqual({ start: 20, end: 24 });
   });
 
   it('should place the rows by their measured height', async () => {
@@ -211,14 +212,14 @@ describe('VirtualListComponent', () => {
 
     await set({ items: [...rows(-10, 10), ...rows(0, 1000)] });
     expect(query('.ohmyui-virtual-list__viewport').scrollTop).toBe(1880);
-    expect(fixture.componentInstance.visible().start).toBe(30);
+    expect(fixture.componentInstance.view().visible.start).toBe(30);
   });
 
   it('should keep the end in view when the last rows change height', async () => {
     await scroll(49800);
     await measure((index) => (index >= 990 ? 80 : 50));
     const viewport = query('.ohmyui-virtual-list__viewport');
-    const { total } = fixture.componentInstance.layout();
+    const { total } = fixture.componentInstance.view();
     expect(total).toBeGreaterThan(50000);
     expect(viewport.scrollTop).toBe(total - 200);
   });

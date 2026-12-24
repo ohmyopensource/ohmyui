@@ -76,6 +76,11 @@ released together and share one version number.
 - The text and the time of a chosen or current row of List, and the labels of a
   selected row of Table shown as a card, keep their contrast on the tint of the
   row: before, many colors were below 4.5:1, above all in the dark theme.
+- TreeView goes on to the next node that starts with a letter when the same
+  letter is typed again, as List does.
+- VirtualList keeps drawn the row with the focus also when the row holds rows
+  of its own, such as the ones of a TreeView: before, the row left the page
+  with the focus when it went out of view.
 
 ## [0.4.0] - 2026-12-08
 

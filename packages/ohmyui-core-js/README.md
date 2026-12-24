@@ -29,9 +29,11 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Paths              | Pages hidden in the middle of a long path                                                       | Breadcrumb                                                |
 | Steps              | Active step, completed steps and the step that stops a linear process                           | Stepper                                                   |
 | Speed dials        | Keys that move between the button and its actions in four directions                            | SpeedDial                                                 |
-| Tables             | Text of the cells, the next sort of a header and the rows in the order of a sort                | Table, DataTable                                          |
+| Tables             | Text of the cells, the rows that pass the filters and the search, and the order of a sort       | Table, DataTable                                          |
 | Lists              | Choice of one or more rows, and the moves with the arrows, Home, End and typed letters          | List                                                      |
 | Chosen rows        | Keys of the chosen rows after one row, or all of them, change                                   | Table, List                                               |
+| Long lists         | Rows in view and drawn, their measured heights, the rows kept in place and the scroll to a row  | VirtualList                                               |
+| Trees              | Rows of the open nodes, checkboxes that follow their children and the moves with the keys       | TreeView                                                  |
 | Pairs              | Values of the pairs, and the columns of a grid that fit its width                               | DescriptionList                                           |
 | Events             | Dates of the events, written in each language                                                   | Timeline                                                  |
 | Headings           | Level of a heading kept from 1 to 6                                                             | EmptyState, DescriptionList                               |

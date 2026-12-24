@@ -39,12 +39,27 @@ import {
   LucideMinus,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
-import { normalizeText } from '@ohmyopensource/ohmyui-core-js';
+import type {
+  OhmyuiMessages,
+  TreeCheck,
+  TreeNodeData,
+  TreeRow,
+} from '@ohmyopensource/ohmyui-core-js';
+import {
+  awaitsChildren,
+  closedSiblings,
+  toggleKey,
+  toggleTreeCheck,
+  treeCheck,
+  treeKeyMove,
+  treeParentKeys,
+  treeRows,
+  typedItemIndex,
+} from '@ohmyopensource/ohmyui-core-js';
 import { SpinnerComponent } from '../spinner/spinner';
 
 /** A node of the tree. */
-export interface TreeNode {
+export interface TreeNode extends TreeNodeData<TreeNode> {
   /** Key of the node, unique in the tree. */
   id: string;
   /** Text of the node. */
@@ -84,27 +99,10 @@ export type TreeViewVariant =
 export type TreeViewSize = 'sm' | 'md' | 'lg';
 
 /** State of the checkbox of a node. */
-export type TreeViewCheck = 'checked' | 'unchecked' | 'mixed';
+export type TreeViewCheck = TreeCheck;
 
 /** A shown row of the tree. */
-export interface TreeViewRow {
-  /** Node of the row. */
-  node: TreeNode;
-  /** Depth of the node, 1 for the top nodes. */
-  level: number;
-  /** Number of nodes with the same parent. */
-  setSize: number;
-  /** Position among the nodes with the same parent, from 1. */
-  position: number;
-  /** Key of the parent, `null` for the top nodes. */
-  parent: string | null;
-  /** Whether the node can open. */
-  expandable: boolean;
-  /** Whether the node is open. */
-  expanded: boolean;
-  /** Whether the children of the node are loading. */
-  loading: boolean;
-}
+export type TreeViewRow = TreeRow<TreeNode>;
 
 /** Time after which typed letters start a new search, in milliseconds. */
 const TYPEAHEAD_MS = 500;
@@ -136,7 +134,6 @@ export class TreeViewComponent implements OnChanges {
   private typedTimer: ReturnType<typeof setTimeout> | null = null;
   private open = new Set<string>();
   private chosen = new Set<string>();
-  private parents = new Map<string, TreeNode | null>();
 
   /** Nodes at the top of the tree. */
   @Input() nodes: readonly TreeNode[] = [];
@@ -215,11 +212,7 @@ export class TreeViewComponent implements OnChanges {
 
   /** State of the checkbox of a node, with `selection="multiple"`. */
   checkOf(node: TreeNode): TreeViewCheck {
-    if (this.chosen.has(node.id)) return 'checked';
-    const below = this.descendants(node);
-    return below.some((child) => this.chosen.has(child.id))
-      ? 'mixed'
-      : 'unchecked';
+    return treeCheck(node, this.chosen);
   }
 
   /** Value of `aria-checked` of a node. */
@@ -237,17 +230,7 @@ export class TreeViewComponent implements OnChanges {
 
   /** Opens all the nodes with children given. */
   expandAll(): void {
-    const all: string[] = [];
-    const walk = (nodes: readonly TreeNode[]): void => {
-      for (const node of nodes) {
-        if (node.children?.length) {
-          all.push(node.id);
-          walk(node.children);
-        }
-      }
-    };
-    walk(this.nodes ?? []);
-    this.updateExpanded(new Set(all));
+    this.updateExpanded(new Set(treeParentKeys(this.nodes ?? [])));
   }
 
   /** Closes all the nodes. */
@@ -258,11 +241,9 @@ export class TreeViewComponent implements OnChanges {
   /** Opens or closes a node. */
   toggle(row: TreeViewRow): void {
     if (!row.expandable) return;
-    const open = new Set(this.open);
-    if (open.has(row.node.id)) open.delete(row.node.id);
-    else open.add(row.node.id);
+    const open = new Set(toggleKey([...this.open], row.node.id));
     this.updateExpanded(open);
-    if (open.has(row.node.id) && this.needsChildren(row.node)) {
+    if (open.has(row.node.id) && awaitsChildren(row.node)) {
       this.announcement = interpolate(this.messages.loading, {
         name: row.node.label,
       });
@@ -295,45 +276,14 @@ export class TreeViewComponent implements OnChanges {
   onKeydown(event: KeyboardEvent, index: number): void {
     const row = this.rows[index];
     if (!row) return;
-    let handled = true;
-    switch (event.key) {
-      case 'ArrowDown':
-        this.focusRow(Math.min(index + 1, this.rows.length - 1));
-        break;
-      case 'ArrowUp':
-        this.focusRow(Math.max(index - 1, 0));
-        break;
-      case 'Home':
-        this.focusRow(0);
-        break;
-      case 'End':
-        this.focusRow(this.rows.length - 1);
-        break;
-      case 'ArrowRight':
-        if (row.expandable && !row.expanded) this.toggle(row);
-        else if (this.rows[index + 1]?.parent === row.node.id) {
-          this.focusRow(index + 1);
-        }
-        break;
-      case 'ArrowLeft':
-        if (row.expanded) this.toggle(row);
-        else if (row.parent !== null) {
-          this.focusRow(this.rows.findIndex((r) => r.node.id === row.parent));
-        }
-        break;
-      case 'Enter':
-        this.act(row, true);
-        break;
-      case ' ':
-        this.act(row, false);
-        break;
-      case '*':
-        this.expandSiblings(row);
-        break;
-      default:
-        handled = this.typeahead(event, index);
-    }
-    if (handled) event.preventDefault();
+    const { key } = event;
+    const move = treeKeyMove(key, this.rows, index);
+    if (move?.toggle) this.toggle(row);
+    else if (move) this.focusRow(move.index);
+    else if (key === 'Enter' || key === ' ') this.act(row, key === 'Enter');
+    else if (key === '*') this.expandSiblings(row);
+    else if (!this.typeahead(event, index)) return;
+    event.preventDefault();
   }
 
   /**
@@ -362,38 +312,17 @@ export class TreeViewComponent implements OnChanges {
    * whose children are all checked and unchecks the others.
    */
   private check(node: TreeNode): void {
-    const chosen = new Set(this.chosen);
-    const on = this.checkOf(node) !== 'checked';
-    for (const item of [node, ...this.descendants(node)]) {
-      if (item.disabled) continue;
-      if (on) chosen.add(item.id);
-      else chosen.delete(item.id);
-    }
-    for (let parent = this.parents.get(node.id) ?? null; parent;) {
-      const children = (parent.children ?? []).filter((c) => !c.disabled);
-      if (children.length && children.every((c) => chosen.has(c.id))) {
-        chosen.add(parent.id);
-      } else {
-        chosen.delete(parent.id);
-      }
-      parent = this.parents.get(parent.id) ?? null;
-    }
-    this.updateSelected(chosen);
+    this.updateSelected(toggleTreeCheck(this.nodes ?? [], node, this.chosen));
   }
 
   /** Opens the nodes with the same parent as a row. */
   private expandSiblings(row: TreeViewRow): void {
-    const parent = row.parent === null ? null : this.parents.get(row.node.id);
-    const siblings = parent ? (parent.children ?? []) : (this.nodes ?? []);
-    const open = new Set(this.open);
-    const loading: TreeNode[] = [];
-    for (const node of siblings) {
-      if (!this.isExpandable(node) || open.has(node.id)) continue;
-      open.add(node.id);
-      if (this.needsChildren(node)) loading.push(node);
+    const closed = closedSiblings(this.nodes ?? [], row.node, this.open);
+    if (closed.length === 0) return;
+    this.updateExpanded(new Set([...this.open, ...closed.map((n) => n.id)]));
+    for (const node of closed.filter(awaitsChildren)) {
+      this.loadChildren.emit(node);
     }
-    this.updateExpanded(open);
-    for (const node of loading) this.loadChildren.emit(node);
   }
 
   /** Moves to the next row whose text starts with the typed letters. */
@@ -401,17 +330,10 @@ export class TreeViewComponent implements OnChanges {
     if (event.key.length !== 1 || event.ctrlKey || event.metaKey) return false;
     if (event.altKey) return false;
     this.clearTyped();
-    this.typed += normalizeText(event.key);
+    this.typed += event.key;
     this.typedTimer = setTimeout(() => (this.typed = ''), TYPEAHEAD_MS);
-    const count = this.rows.length;
-    const start = this.typed.length > 1 ? index : index + 1;
-    for (let n = 0; n < count; n++) {
-      const i = (start + n) % count;
-      if (normalizeText(this.rows[i].node.label).startsWith(this.typed)) {
-        this.focusRow(i);
-        break;
-      }
-    }
+    const labels = this.rows.map((row) => row.node.label);
+    this.focusRow(typedItemIndex(labels, this.typed, index));
     return true;
   }
 
@@ -447,61 +369,10 @@ export class TreeViewComponent implements OnChanges {
     this.cdr.markForCheck();
   }
 
-  /** Whether a node can open. */
-  private isExpandable(node: TreeNode): boolean {
-    return !!node.children?.length || this.needsChildren(node);
-  }
-
-  /** Whether a node has children not given yet. */
-  private needsChildren(node: TreeNode): boolean {
-    return !!node.hasChildren && node.children === undefined;
-  }
-
-  /** Nodes below a node, at any depth. */
-  private descendants(node: TreeNode): TreeNode[] {
-    const all: TreeNode[] = [];
-    const walk = (nodes: readonly TreeNode[]): void => {
-      for (const child of nodes) {
-        all.push(child);
-        walk(child.children ?? []);
-      }
-    };
-    walk(node.children ?? []);
-    return all;
-  }
-
-  /** Builds the shown rows and the parents of the nodes. */
+  /** Builds the shown rows. */
   private arrange(): void {
-    const rows: TreeViewRow[] = [];
-    const parents = new Map<string, TreeNode | null>();
-    const walk = (
-      nodes: readonly TreeNode[],
-      level: number,
-      parent: TreeNode | null,
-      shown: boolean,
-    ): void => {
-      nodes.forEach((node, i) => {
-        parents.set(node.id, parent);
-        const expandable = this.isExpandable(node);
-        const expanded = expandable && this.open.has(node.id);
-        if (shown) {
-          rows.push({
-            node,
-            level,
-            setSize: nodes.length,
-            position: i + 1,
-            parent: parent?.id ?? null,
-            expandable,
-            expanded,
-            loading: expanded && this.needsChildren(node),
-          });
-        }
-        walk(node.children ?? [], level + 1, node, shown && expanded);
-      });
-    };
-    walk(this.nodes ?? [], 1, null, true);
+    const rows = treeRows(this.nodes ?? [], this.open);
     this.rows = rows;
-    this.parents = parents;
     if (!rows.some((row) => row.node.id === this.activeId)) {
       const first =
         rows.find((row) => this.isSelected(row.node)) ??
