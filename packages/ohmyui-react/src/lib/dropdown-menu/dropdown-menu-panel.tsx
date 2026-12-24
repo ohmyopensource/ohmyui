@@ -11,10 +11,11 @@
 /**
  * @file dropdown-menu-panel.tsx
  * @description DropdownMenuPanel (`ohmyui-dropdown-menu-panel`): the internal
- * menu of DropdownMenu and of each of its submenus: the items in groups with
- * labels and separators, with icons, check marks, shortcuts and submenus, in
- * the top layer of the page next to its anchor, with the keyboard and the
- * pointer of the WAI-ARIA menu pattern. It is not part of the public API.
+ * menu of DropdownMenu, of ContextMenu and of each of their submenus: the
+ * items in groups with labels and separators, with icons, check marks,
+ * shortcuts and submenus, in the top layer of the page next to its anchor or
+ * at a point, with the keyboard and the pointer of the WAI-ARIA menu pattern.
+ * It is not part of the public API.
  */
 
 'use client';
@@ -38,15 +39,20 @@ import {
   menuContent,
   menuMaxHeight,
   placeMenu,
+  pointBox,
   typedItemIndex,
+  type MenuAnchorKind,
   type MenuEntry as CoreMenuEntry,
+  type MenuPoint,
   type MenuState,
   type OverlayAlign,
+  type OverlayAnchorBox,
   type OverlaySide,
 } from '@ohmyopensource/ohmyui-core-js';
 import { isRouterClick, useOhmyuiRouter } from '../router/router.js';
 import { anchorBox } from '../utils/anchor.js';
 import { classNames } from '../utils/class-names.js';
+import { isRtl } from '../utils/direction.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 import { moveOverlay, useTopLayer, viewportSize } from '../utils/top-layer.js';
 import type {
@@ -103,9 +109,11 @@ export interface DropdownMenuPanelProps {
   align: OverlayAlign;
   /**
    * Whether the menu is a submenu, next to the item before it. Otherwise it
-   * is next to the first element of its parent, the trigger.
+   * is at `point`, or next to the first element of its parent, the trigger.
    */
   submenu?: boolean;
+  /** Point of the viewport where a context menu opens. */
+  point?: MenuPoint;
   /**
    * Called when an item of the menu or of a submenu is chosen, with whether
    * the menu closes after the choice.
@@ -141,11 +149,6 @@ function enabledItems(menu: HTMLElement): HTMLElement[] {
 /** Focuses the item at a position, wrapping around the ends. */
 function focusAt(items: readonly HTMLElement[], index: number): void {
   if (items.length) items[(index + items.length) % items.length].focus();
-}
-
-/** Whether an element reads from right to left. */
-function isRtl(element: Element | null): boolean {
-  return !!element && getComputedStyle(element).direction === 'rtl';
 }
 
 /** Icon, label, shortcut and arrow of an item. */
@@ -185,10 +188,10 @@ function MenuItemContent({
 }
 
 /**
- * Menu panel: the root menu of a DropdownMenu or one of its submenus, which
- * are nested panels. The items take the focus, as the menu pattern asks; each
- * panel handles the keys and the pointer on its own items and reports the
- * choices and the requests to close to its parent.
+ * Menu panel: the root menu of a DropdownMenu or a ContextMenu, or one of its
+ * submenus, which are nested panels. The items take the focus, as the menu
+ * pattern asks; each panel handles the keys and the pointer on its own items
+ * and reports the choices and the requests to close to its parent.
  */
 export function DropdownMenuPanel({
   items,
@@ -203,6 +206,7 @@ export function DropdownMenuPanel({
   side,
   align,
   submenu = false,
+  point,
   onChose,
   onDismissed,
   onEntered,
@@ -233,16 +237,27 @@ export function DropdownMenuPanel({
     };
   }, [open]);
 
+  /** Box that the menu opens next to, and what it is. */
+  function anchorOf(
+    menu: HTMLElement,
+  ): [OverlayAnchorBox | null, MenuAnchorKind] {
+    const host = menu.parentElement;
+    if (submenu) {
+      const item = host?.previousElementSibling;
+      return [item?.getBoundingClientRect() ?? null, 'item'];
+    }
+    if (point) return [pointBox(point), 'point'];
+    return [anchorBox(host?.parentElement ?? null), 'button'];
+  }
+
   useTopLayer(panel, open, () => {
     const menu = panel.current;
-    const host = menu?.parentElement;
-    const anchor = submenu
-      ? host?.previousElementSibling?.getBoundingClientRect()
-      : anchorBox(host?.parentElement ?? null);
-    if (!menu || !anchor) return;
+    if (!menu) return;
+    const [anchor, from] = anchorOf(menu);
+    if (!anchor) return;
     const viewport = viewportSize();
     menu.style.maxHeight = `${menuMaxHeight(anchor, viewport, side)}px`;
-    if (!submenu && (side === 'top' || side === 'bottom')) {
+    if (from === 'button' && (side === 'top' || side === 'bottom')) {
       menu.style.minWidth = `max(var(--ohmyui-dropdown-menu-min-width), ${anchor.width}px)`;
     }
     moveOverlay(
@@ -252,7 +267,7 @@ export function DropdownMenuPanel({
         // The layout size: the enter animation scales the menu.
         { width: menu.offsetWidth, height: menu.offsetHeight },
         viewport,
-        { from: submenu ? 'item' : 'button', side, align, rtl: isRtl(menu) },
+        { from, side, align, rtl: isRtl(menu) },
       ),
     );
   });

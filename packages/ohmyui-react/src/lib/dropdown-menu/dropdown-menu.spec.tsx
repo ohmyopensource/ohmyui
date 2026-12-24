@@ -281,8 +281,8 @@ describe('DropdownMenu', () => {
     expect(isOpen()).toBe(true);
   });
 
-  it('should close on Escape, Tab and a click outside', () => {
-    const { query, trigger, isOpen, open } = renderMenu();
+  it('should close on Escape, Tab and a press outside', () => {
+    const { query, trigger, item, isOpen, open } = renderMenu();
     open();
     expect(press('Escape').defaultPrevented).toBe(true);
     expect(isOpen()).toBe(false);
@@ -292,7 +292,9 @@ describe('DropdownMenu', () => {
     expect(isOpen()).toBe(false);
     expect(document.activeElement).toBe(trigger);
     open();
-    fireEvent.click(query('.outside'));
+    fireEvent.pointerDown(item('Edit'));
+    expect(isOpen()).toBe(true);
+    fireEvent.pointerDown(query('.outside'));
     expect(isOpen()).toBe(false);
   });
 

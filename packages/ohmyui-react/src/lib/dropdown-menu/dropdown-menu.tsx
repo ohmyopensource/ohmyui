@@ -33,13 +33,10 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import {
-  chooseMenuItem,
-  menuState,
-  type MenuItemType,
-  type MenuState,
-  type OverlayAlign,
-  type OverlaySide,
+import type {
+  MenuItemType,
+  OverlayAlign,
+  OverlaySide,
 } from '@ohmyopensource/ohmyui-core-js';
 import { useFieldValue } from '../field/field.js';
 import { anchorControl } from '../utils/anchor.js';
@@ -51,6 +48,7 @@ import {
   type MenuEntry,
   type MenuFocusRequest,
 } from './dropdown-menu-panel.js';
+import { useMenuChoices } from './menu-choices.js';
 
 /** Kind of entry in a menu. */
 export type DropdownMenuItemType = MenuItemType;
@@ -170,14 +168,6 @@ export interface DropdownMenuProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-/** State of the checkbox and radio items after a choice of the user. */
-interface ChangedState {
-  /** Starting state of the items when the user changed it, as a text. */
-  start: string;
-  /** State of the items. */
-  state: MenuState;
-}
-
 /**
  * Menu of actions that opens from a button, following the WAI-ARIA menu button
  * pattern. It opens in the top layer of the page, on the chosen side of the
@@ -209,15 +199,7 @@ export function DropdownMenu({
   const menuRef = useMemo(() => mergeRefs(menu, ref), [ref]);
   const [open, setOwnVisible] = useFieldValue(visible, defaultVisible);
   const [focus, setFocus] = useState<MenuFocusRequest>({ target: 'first' });
-
-  // The state starts from the items, known by their state and not by the
-  // array, which the application can create again at every render. When the
-  // application changes `checked`, the state starts again from there.
-  const startState = menuState(items);
-  const start = JSON.stringify([...startState]);
-  const [changed, setChanged] = useState<ChangedState | null>(null);
-  if (changed && changed.start !== start) setChanged(null);
-  const checked = changed?.start === start ? changed.state : startState;
+  const [checked, choose] = useMenuChoices(items, onSelected);
 
   // The trigger is not part of this component: describe it after each render,
   // and name the menu with it.
@@ -265,7 +247,7 @@ export function DropdownMenu({
     setOpen(true);
   }
 
-  useOutsideClick(root, open, () => setOpen(false));
+  useOutsideClick(root, open, () => setOpen(false), 'pointerdown');
 
   /** Whether an event happened on the trigger. */
   function isOnTrigger(target: EventTarget): boolean {
@@ -312,11 +294,9 @@ export function DropdownMenu({
     setOpen(false);
   }
 
-  /** Updates the state of a checkbox or radio item and calls `onSelected`. */
-  function choose(entry: MenuEntry, close: boolean): void {
-    const next = chooseMenuItem(checked, entry);
-    if (next.checked !== null) setChanged({ start, state: next.state });
-    onSelected?.({ item: entry.item, checked: next.checked });
+  /** Chooses an item, and closes the menu unless it stays open. */
+  function handleChose(entry: MenuEntry, close: boolean): void {
+    choose(entry);
     if (close) dismiss();
   }
 
@@ -341,7 +321,7 @@ export function DropdownMenu({
       size={size}
       side={side}
       align={align}
-      onChose={choose}
+      onChose={handleChose}
       onDismissed={dismiss}
     />,
   );
