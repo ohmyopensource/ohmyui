@@ -41,7 +41,9 @@ export * from './lib/input/input.js';
 export * from './lib/kbd/kbd.js';
 export * from './lib/link/link.js';
 export * from './lib/modal/modal.js';
+export * from './lib/number-input/number-input.js';
 export * from './lib/pagination/pagination.js';
+export * from './lib/popover/popover.js';
 export * from './lib/progress/progress.js';
 export * from './lib/radio/radio-group.js';
 export * from './lib/select/select.js';
@@ -49,6 +51,7 @@ export * from './lib/skeleton/skeleton.js';
 export * from './lib/skeleton/skeleton-card.js';
 export * from './lib/skeleton/skeleton-list-item.js';
 export * from './lib/skeleton/skeleton-stat.js';
+export * from './lib/slider/slider.js';
 export * from './lib/spinner/spinner.js';
 export * from './lib/switch/switch.js';
 export * from './lib/tabs/tabs.js';
@@ -56,6 +59,7 @@ export * from './lib/text/text.js';
 export * from './lib/toast/toast.js';
 export * from './lib/toast/toast-container.js';
 export * from './lib/toast/toast-item.js';
+export * from './lib/tooltip/tooltip.js';
 export {
   OhmyuiI18nProvider,
   type OhmyuiI18nProviderProps,

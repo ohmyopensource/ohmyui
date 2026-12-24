@@ -38,7 +38,7 @@ import {
   type ListboxValue,
 } from '@ohmyopensource/ohmyui-core-js';
 import { classNames } from '../utils/class-names.js';
-import { useLatest } from '../utils/latest.js';
+import { moveOverlay, useTopLayer, viewportSize } from '../utils/top-layer.js';
 
 /** Props of ListboxPanel. */
 interface ListboxPanelProps {
@@ -125,61 +125,30 @@ export function ListboxPanel({
   const header = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
 
-  /**
-   * Moves the list below the field, or above it when there is more room
-   * there, with the width of the field and a height that fits the viewport.
-   */
-  const place = useLatest(() => {
+  // Below the field, or above it when there is more room there, with the width
+  // of the field and a height that fits the viewport.
+  useTopLayer(panel, open, () => {
     const element = panel.current;
     const field = anchor.current?.getBoundingClientRect();
     if (!element || !field) return;
-    const viewport = {
-      width: document.documentElement.clientWidth || window.innerWidth,
-      height: window.innerHeight,
-    };
+    const viewport = viewportSize();
     const room =
       Math.max(viewport.height - field.bottom, field.top) - OFFSET - MARGIN;
     const height = maxHeight + (header.current?.offsetHeight ?? 0);
     element.style.width = `${field.width}px`;
     element.style.maxHeight = `${Math.max(Math.min(height, room), 0)}px`;
-    const box = element.getBoundingClientRect();
-    const placement = placeOverlay(
-      field,
-      { width: box.width, height: box.height },
-      viewport,
-      'bottom',
-      'start',
-      OFFSET,
-      MARGIN,
+    moveOverlay(
+      element,
+      placeOverlay(
+        field,
+        element.getBoundingClientRect(),
+        viewport,
+        'bottom',
+        'start',
+        OFFSET,
+        MARGIN,
+      ),
     );
-    element.style.top = `${placement.top}px`;
-    element.style.left = `${placement.left}px`;
-    element.setAttribute('data-side', placement.side);
-  });
-
-  // Open the list in the top layer and follow the field while it is open.
-  useLayoutEffect(() => {
-    const element = panel.current;
-    if (!open || !element) return undefined;
-    let frame = 0;
-    const follow = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => place.current());
-    };
-    element.showPopover?.();
-    window.addEventListener('scroll', follow, true);
-    window.addEventListener('resize', follow);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', follow, true);
-      window.removeEventListener('resize', follow);
-      element.hidePopover?.();
-    };
-  }, [open, place]);
-
-  // Every render can change the height of the list.
-  useLayoutEffect(() => {
-    if (open) place.current();
   });
 
   // Scroll the list to the highlighted option.
