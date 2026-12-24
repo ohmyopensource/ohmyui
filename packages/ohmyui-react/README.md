@@ -64,7 +64,7 @@ The components that use state, events or context are client components (`'use cl
 
 - **Base**: Button, Badge, Text, Email, Link, Divider, Kbd, Avatar, AvatarGroup, AvatarProfilePanel
 - **Cards**: Card, CardSimple, CardMinimal, CardStat, CardStatus, CardNav, CardReview, CardTeam
-- **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, ToggleGroup, Rating, Input, NumberInput, Otp, Slider, Select, Combobox, TagInput, Filter
+- **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, ToggleGroup, Rating, Input, NumberInput, Otp, Slider, Select, Combobox, TagInput, Calendar, DatePicker, FileUpload, Filter
 - **Navigation**: Tabs, Pagination
 - **Overlays and feedback**: Modal, Popover, Tooltip, Toast, Alert, Progress, Spinner, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
 - **Data**: Accordion, Image, Embed
@@ -98,7 +98,7 @@ export function Signup({ save }: { save: (data: FormData) => void }) {
 }
 ```
 
-The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select or a ToggleGroup with `multiple` and a TagInput take and pass an array, and send one entry for each value; a Slider with `range` takes and passes `[start, end]`, and sends `<name>-start` and `<name>-end`. A NumberInput sends its number with a point as the decimal separator in every language. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`.
+The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select or a ToggleGroup with `multiple` and a TagInput take and pass an array, and send one entry for each value; a Slider with `range` takes and passes `[start, end]`, a Calendar or a DatePicker with `range` takes and passes `{ start, end }`, and they send `<name>-start` and `<name>-end`. A NumberInput sends its number with a point as the decimal separator, and Calendar and DatePicker send their days as `YYYY-MM-DD`, in every language. A FileUpload with `name` sends the chosen files. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`.
 
 ## Toasts
 
