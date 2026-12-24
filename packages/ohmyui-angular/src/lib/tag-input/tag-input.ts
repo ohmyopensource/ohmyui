@@ -579,13 +579,17 @@ export class TagInputComponent implements ControlValueAccessor, OnChanges {
         if (next >= 0) this.activeIndex.set(next);
         return;
       }
-      case 'Escape':
-        if (this.listVisible) this.close();
-        else if (this.text()) this.setText('');
-        else return;
+      case 'Escape': {
+        const visible = this.listVisible;
+        if (!visible && !this.text()) return;
+        // Also a list with nothing to show closes, or it would come back with
+        // all the suggestions once the text is gone.
+        this.close();
+        if (!visible) this.setText('');
         event.preventDefault();
         event.stopPropagation();
         return;
+      }
     }
   }
 

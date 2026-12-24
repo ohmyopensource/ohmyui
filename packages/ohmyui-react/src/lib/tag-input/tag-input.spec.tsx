@@ -260,6 +260,7 @@ describe('TagInput', () => {
     expect(field.getAttribute('aria-expanded')).toBe('false');
     expect(key('Escape')).toBe(false);
     expect(field.value).toBe('');
+    expect(field.getAttribute('aria-expanded')).toBe('false');
     expect(key('Escape')).toBe(true);
   });
 

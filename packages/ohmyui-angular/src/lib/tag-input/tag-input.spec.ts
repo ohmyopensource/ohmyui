@@ -295,6 +295,8 @@ describe('TagInputComponent', () => {
     expect(input().getAttribute('aria-expanded')).toBe('false');
     expect(key('Escape').defaultPrevented).toBe(true);
     expect(input().value).toBe('');
+    expect(input().getAttribute('aria-expanded')).toBe('false');
+    expect(key('Escape').defaultPrevented).toBe(false);
   });
 
   it('should accept only the suggestions without allowCustom', () => {

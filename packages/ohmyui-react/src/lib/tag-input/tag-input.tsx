@@ -452,9 +452,11 @@ export function TagInput({
         return;
       }
       case 'Escape':
-        if (listVisible) setOpen(false);
-        else if (text) setText('');
-        else return;
+        if (!listVisible && !text) return;
+        // Also a list with nothing to show closes, or it would come back with
+        // all the suggestions once the text is gone.
+        setOpen(false);
+        if (!listVisible) setText('');
         event.preventDefault();
         event.stopPropagation();
         return;
