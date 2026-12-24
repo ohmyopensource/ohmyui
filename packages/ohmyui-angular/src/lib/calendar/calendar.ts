@@ -39,40 +39,46 @@ import {
   LucideDynamicIcon,
   LucideIconData,
 } from '@lucide/angular';
-import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import { OhmyuiI18n } from '../i18n/i18n';
 import {
-  addDays,
-  addMonths,
+  calendarKeyDate,
+  calendarLabels,
+  calendarPages,
+  calendarPicks,
+  calendarSelection,
+  calendarStart,
+  calendarTitle,
+  calendarWeeks,
   clampDate,
-  dateLabel,
-  daysInMonth,
+  extendRange,
   firstDayOfWeek,
+  isDateAllowed,
   isValidDate,
-  isoWeek,
-  monthName,
-  monthTitle,
-  monthWeeks,
+  pickCalendarDate,
   startOfMonth,
-  startOfWeek,
-  toDate,
   todayDate,
-  weekday,
-  weekdayName,
-  yearMonth,
+  turnCalendarPage,
+  validDate,
+  weekNames,
   type CalendarDate,
-  type CalendarRange,
+  type CalendarLimits,
+  type CalendarPageState,
+  type CalendarPickCell,
+  type CalendarValue,
+  type CalendarView,
   type CalendarWeekday,
+  type OhmyuiMessages,
 } from '@ohmyopensource/ohmyui-core-js';
 
 export type {
   CalendarDate,
+  CalendarDayCell,
+  CalendarPickCell,
   CalendarRange,
+  CalendarValue,
+  CalendarView,
   CalendarWeekday,
 } from '@ohmyopensource/ohmyui-core-js';
-
-/** Value of a calendar: a day, a range with `range`, or null. */
-export type CalendarValue = CalendarDate | CalendarRange | null;
 
 /** Color of the chosen days and of the focus ring. */
 export type CalendarVariant =
@@ -86,39 +92,6 @@ export type CalendarVariant =
 
 /** Size of the days: 32, 40 or 48 pixels. */
 export type CalendarSize = 'sm' | 'md' | 'lg';
-
-/** What the calendar shows: the days of a month, the months or the years. */
-export type CalendarView = 'days' | 'months' | 'years';
-
-/** A day of the grid and its state. */
-export interface CalendarDayCell {
-  date: CalendarDate;
-  day: number;
-  label: string;
-  outside: boolean;
-  today: boolean;
-  disabled: boolean;
-  selected: boolean;
-  rangeStart: boolean;
-  rangeEnd: boolean;
-  inRange: boolean;
-}
-
-/** A month or a year of the views of months and years, and its state. */
-export interface CalendarPickCell {
-  /** Date that the cell stands for: its first day. */
-  date: CalendarDate;
-  label: string;
-  selected: boolean;
-  current: boolean;
-  disabled: boolean;
-}
-
-/** Number of years in the view of the years. */
-const YEARS_PER_PAGE = 12;
-
-/** Cells in a row of the views of months and years. */
-const PICKS_PER_ROW = 3;
 
 let nextCalendarId = 0;
 
@@ -190,7 +163,7 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
   /** Earliest day that can be chosen. */
   @Input()
   set min(min: CalendarDate | null | undefined) {
-    this.minDate.set(isValidDate(min) ? (min as CalendarDate) : null);
+    this.minDate.set(validDate(min));
   }
   get min(): CalendarDate | null {
     return this.minDate();
@@ -199,7 +172,7 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
   /** Latest day that can be chosen. */
   @Input()
   set max(max: CalendarDate | null | undefined) {
-    this.maxDate.set(isValidDate(max) ? (max as CalendarDate) : null);
+    this.maxDate.set(validDate(max));
   }
   get max(): CalendarDate | null {
     return this.maxDate();
@@ -279,108 +252,45 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
   );
 
   /** Chosen day, or first and last day of the chosen range. */
-  readonly selection = computed(() => {
-    const value = this.current();
-    if (this.isRange()) {
-      const range =
-        value && typeof value === 'object' ? value : { start: null, end: null };
-      const start = isValidDate(range.start) ? range.start : null;
-      const end = start && isValidDate(range.end) ? range.end : null;
-      return { start, end };
-    }
-    const day = typeof value === 'string' && isValidDate(value) ? value : null;
-    return { start: day, end: day };
-  });
+  readonly selection = computed(() =>
+    calendarSelection(this.current(), this.isRange()),
+  );
 
   /** Names of the days of the week, in the order of the columns. */
-  readonly weekdays = computed(() => {
-    const locale = this.i18n.locale();
-    // 2026-11-29 is a Sunday: count the days of the week from there.
-    const sunday = '2026-11-29';
-    return Array.from({ length: 7 }, (_, index) => {
-      const date = addDays(sunday, (this.weekStart() + index) % 7);
-      return {
-        short: weekdayName(date, locale, 'short'),
-        long: weekdayName(date, locale, 'long'),
-      };
-    });
-  });
+  readonly weekdays = computed(() =>
+    weekNames(this.weekStart(), this.i18n.locale()),
+  );
 
   /** Weeks of the month shown, with the state of each day. */
-  readonly weeks = computed(() => {
-    const locale = this.i18n.locale();
-    const today = todayDate();
-    const { year, month } = yearMonth(this.shownMonth());
-    const { start, end } = this.selection();
-    const [rangeFrom, rangeTo] = this.rangeBounds();
-    return monthWeeks(this.shownMonth(), this.weekStart()).map((week) => {
-      const thursday =
-        week.find((date) => weekday(date) === 4) ?? (week[3] as CalendarDate);
-      return {
-        number: isoWeek(thursday),
-        days: week.map<CalendarDayCell>((date) => {
-          const parts = yearMonth(date);
-          const inRange =
-            !!rangeFrom && !!rangeTo && date > rangeFrom && date < rangeTo;
-          return {
-            date,
-            day: Number(date.slice(8)),
-            label: dateLabel(date, locale),
-            outside: parts.year !== year || parts.month !== month,
-            today: date === today,
-            disabled: this.isDisabled(date),
-            selected: date === start || date === end,
-            rangeStart:
-              !!rangeTo && rangeFrom !== rangeTo && date === rangeFrom,
-            rangeEnd: !!rangeFrom && rangeFrom !== rangeTo && date === rangeTo,
-            inRange,
-          };
-        }),
-      };
-    });
-  });
-
-  /** Months of the year shown, in rows. */
-  readonly monthRows = computed(() => {
-    const locale = this.i18n.locale();
-    const { year } = yearMonth(this.shownMonth());
-    const today = startOfMonth(todayDate());
-    const chosen = this.selection().start;
-    const picks = Array.from({ length: 12 }, (_, index) => {
-      const date = toDate(year, index + 1, 1);
-      return {
-        date,
-        label: monthName(date, locale, 'short'),
-        selected: !!chosen && startOfMonth(chosen) === date,
-        current: date === today,
-        disabled: this.isMonthDisabled(date),
-      } satisfies CalendarPickCell;
-    });
-    return this.toRows(picks);
-  });
-
-  /** Years of the page shown, in rows. */
-  readonly yearRows = computed(() => {
-    const first = this.firstYearOfPage();
-    const today = yearMonth(todayDate()).year;
-    const chosen = this.selection().start;
-    const picks = Array.from({ length: YEARS_PER_PAGE }, (_, index) => {
-      const year = first + index;
-      return {
-        date: toDate(year, 1, 1),
-        label: String(year),
-        selected: !!chosen && yearMonth(chosen).year === year,
-        current: year === today,
-        disabled: this.isYearDisabled(year),
-      } satisfies CalendarPickCell;
-    });
-    return this.toRows(picks);
-  });
+  readonly weeks = computed(() =>
+    calendarWeeks(
+      this.pageState(),
+      this.weekStart(),
+      this.hoverDate() ?? this.focusedDate(),
+    ),
+  );
 
   /** Rows of the view of the months or of the years. */
-  readonly pickRows = computed(() =>
-    this.view() === 'months' ? this.monthRows() : this.yearRows(),
-  );
+  readonly pickRows = computed(() => {
+    const view = this.view();
+    return view === 'days' ? [] : calendarPicks(view, this.pageState());
+  });
+
+  /** Limits of the days that can be chosen. */
+  private readonly limits = computed<CalendarLimits>(() => ({
+    min: this.minDate(),
+    max: this.maxDate(),
+    isDateDisabled: this.disabledFn(),
+  }));
+
+  /** What the cells of the page depend on. */
+  private readonly pageState = computed<CalendarPageState>(() => ({
+    focused: this.focusedDate(),
+    selection: this.selection(),
+    today: todayDate(),
+    limits: this.limits(),
+    locale: this.i18n.locale(),
+  }));
 
   /** Texts in the current language. */
   get texts(): OhmyuiMessages['calendar'] {
@@ -389,54 +299,22 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
 
   /** Title of the page: the month, the year or the years shown. */
   get title(): string {
-    const shown = this.shownMonth();
-    switch (this.view()) {
-      case 'days':
-        return monthTitle(shown, this.i18n.locale());
-      case 'months':
-        return String(yearMonth(shown).year);
-      default: {
-        const first = this.firstYearOfPage();
-        return `${first} – ${first + YEARS_PER_PAGE - 1}`;
-      }
-    }
+    return calendarTitle(this.view(), this.shownMonth(), this.i18n.locale());
   }
 
-  /** Label of the title button, which opens the next view. */
-  get titleLabel(): string {
-    const pattern =
-      this.view() === 'days' ? this.texts.chooseMonth : this.texts.chooseYear;
-    return interpolate(pattern, { title: this.title });
-  }
-
-  /** Label of the button to the previous page. */
-  get previousLabel(): string {
-    if (this.view() === 'days') return this.texts.previousMonth;
-    if (this.view() === 'months') return this.texts.previousYear;
-    return this.texts.previousYears;
-  }
-
-  /** Label of the button to the next page. */
-  get nextLabel(): string {
-    if (this.view() === 'days') return this.texts.nextMonth;
-    if (this.view() === 'months') return this.texts.nextYear;
-    return this.texts.nextYears;
+  /** Labels of the title button and of the buttons to the other pages. */
+  get labels(): ReturnType<typeof calendarLabels> {
+    return calendarLabels(this.view(), this.title, this.texts);
   }
 
   /** Whether the previous page has no day that can be chosen. */
   get previousDisabled(): boolean {
-    const min = this.minDate();
-    if (this.disabled) return true;
-    if (!min) return false;
-    return this.pageStart() <= min;
+    return this.disabled || !this.pages.previous;
   }
 
   /** Whether the next page has no day that can be chosen. */
   get nextDisabled(): boolean {
-    const max = this.maxDate();
-    if (this.disabled) return true;
-    if (!max) return false;
-    return this.pageEnd() >= max;
+    return this.disabled || !this.pages.next;
   }
 
   /** Classes of the root element. */
@@ -476,15 +354,16 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
    * calendar opens in a dialog.
    */
   showValue(): void {
-    const chosen = this.selection().start;
-    const shown =
-      chosen ??
-      (isValidDate(this.defaultMonth) ? this.defaultMonth : null) ??
-      clampDate(todayDate(), this.minDate(), this.maxDate());
+    const shown = calendarStart(
+      this.selection(),
+      this.defaultMonth,
+      todayDate(),
+      this.limits(),
+    );
     this.view.set('days');
-    this.shownMonth.set(startOfMonth(shown as CalendarDate));
+    this.shownMonth.set(startOfMonth(shown));
     this.announcedMonth = this.shownMonth();
-    this.focusedDate.set(shown as CalendarDate);
+    this.focusedDate.set(shown);
   }
 
   /**
@@ -524,18 +403,7 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
     this.setFocused(date);
     // A day of the month before or after moves the grid: keep the focus.
     this.focus();
-    if (!this.isRange()) {
-      this.commit(date);
-      return;
-    }
-    const { start, end } = this.selection();
-    if (!start || end) {
-      this.commit({ start: date, end: null });
-    } else {
-      this.commit(
-        date < start ? { start: date, end: start } : { start, end: date },
-      );
-    }
+    this.commit(this.isRange() ? extendRange(this.selection(), date) : date);
     this.hoverDate.set(null);
   }
 
@@ -547,16 +415,9 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
    */
   pick(pick: CalendarPickCell): void {
     if (this.disabled || pick.disabled) return;
-    const day = Number(this.focusedDate().slice(8));
-    const { year, month } = yearMonth(pick.date);
-    if (this.view() === 'months') {
-      this.view.set('days');
-      this.setFocused(this.dayIn(year, month, day));
-    } else {
-      this.view.set('months');
-      const focusedMonth = yearMonth(this.focusedDate()).month;
-      this.setFocused(this.dayIn(year, focusedMonth, day));
-    }
+    const view = this.view();
+    this.view.set(view === 'months' ? 'days' : 'months');
+    this.setFocused(pickCalendarDate(view, pick.date, this.focusedDate()));
     this.focus();
   }
 
@@ -564,7 +425,13 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
   onKeydown(event: KeyboardEvent): void {
     const target = event.target as HTMLElement | null;
     if (!target?.closest('.ohmyui-calendar__cell') || this.disabled) return;
-    const step = this.keyStep(event);
+    const step = calendarKeyDate(
+      this.view(),
+      this.focusedDate(),
+      event.key,
+      event.shiftKey,
+      this.weekStart(),
+    );
     if (step === null) return;
     event.preventDefault();
     this.setFocused(step);
@@ -591,19 +458,6 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
     const next = event.relatedTarget;
     if (next instanceof Node && this.host.nativeElement.contains(next)) return;
     this.onTouched();
-  }
-
-  /**
-   * Whether a month or a year has the focus place in its view.
-   *
-   * @param pick The month or the year.
-   */
-  isFocusedPick(pick: CalendarPickCell): boolean {
-    const focused = yearMonth(this.focusedDate());
-    const { year, month } = yearMonth(pick.date);
-    return this.view() === 'months'
-      ? year === focused.year && month === focused.month
-      : year === focused.year;
   }
 
   /** Implemented as part of ControlValueAccessor. */
@@ -637,10 +491,7 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
    * @param date The day.
    */
   isDisabled(date: CalendarDate): boolean {
-    const min = this.minDate();
-    const max = this.maxDate();
-    if ((min && date < min) || (max && date > max)) return true;
-    return this.disabledFn()?.(date) ?? false;
+    return !isDateAllowed(date, this.limits());
   }
 
   /** Sets the value and emits it. */
@@ -651,17 +502,9 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
     this.valueChange.emit(value);
   }
 
-  /**
-   * First and last day of the range drawn on the grid: the chosen range,
-   * or while the end is missing, the range up to the day under the pointer
-   * or with the focus.
-   */
-  private rangeBounds(): [CalendarDate | null, CalendarDate | null] {
-    if (!this.isRange()) return [null, null];
-    const { start, end } = this.selection();
-    if (!start) return [null, null];
-    const other = end ?? this.hoverDate() ?? this.focusedDate();
-    return other < start ? [other, start] : [start, other];
+  /** Whether the pages before and after have days that can be chosen. */
+  private get pages(): ReturnType<typeof calendarPages> {
+    return calendarPages(this.view(), this.shownMonth(), this.limits());
   }
 
   /**
@@ -682,126 +525,8 @@ export class CalendarComponent implements ControlValueAccessor, OnChanges {
 
   /** Moves by one page of the current view. */
   private page(direction: 1 | -1): void {
-    const view = this.view();
-    const months =
-      view === 'days' ? 1 : view === 'months' ? 12 : 12 * YEARS_PER_PAGE;
-    this.setFocused(addMonths(this.focusedDate(), direction * months));
-  }
-
-  /**
-   * Day where a key moves the focus, or null for a key that does not move
-   * it.
-   */
-  private keyStep(event: KeyboardEvent): CalendarDate | null {
-    const date = this.focusedDate();
-    const view = this.view();
-    if (view === 'days') {
-      switch (event.key) {
-        case 'ArrowLeft':
-          return addDays(date, -1);
-        case 'ArrowRight':
-          return addDays(date, 1);
-        case 'ArrowUp':
-          return addDays(date, -7);
-        case 'ArrowDown':
-          return addDays(date, 7);
-        case 'Home':
-          return startOfWeek(date, this.weekStart());
-        case 'End':
-          return addDays(startOfWeek(date, this.weekStart()), 6);
-        case 'PageUp':
-          return addMonths(date, event.shiftKey ? -12 : -1);
-        case 'PageDown':
-          return addMonths(date, event.shiftKey ? 12 : 1);
-      }
-      return null;
-    }
-    const unit = view === 'months' ? 1 : 12;
-    const pageSize = view === 'months' ? 12 : 12 * YEARS_PER_PAGE;
-    const firstOfPage =
-      view === 'months'
-        ? toDate(yearMonth(date).year, 1, 1)
-        : toDate(this.firstYearOfPage(), 1, 1);
-    switch (event.key) {
-      case 'ArrowLeft':
-        return addMonths(date, -unit);
-      case 'ArrowRight':
-        return addMonths(date, unit);
-      case 'ArrowUp':
-        return addMonths(date, -unit * PICKS_PER_ROW);
-      case 'ArrowDown':
-        return addMonths(date, unit * PICKS_PER_ROW);
-      case 'Home':
-        return this.sameDay(firstOfPage, date);
-      case 'End':
-        return this.sameDay(addMonths(firstOfPage, pageSize - unit), date);
-      case 'PageUp':
-        return addMonths(date, -pageSize);
-      case 'PageDown':
-        return addMonths(date, pageSize);
-    }
-    return null;
-  }
-
-  /** The day of `date` in the month of `month`, or its last day. */
-  private sameDay(month: CalendarDate, date: CalendarDate): CalendarDate {
-    const { year, month: monthNumber } = yearMonth(month);
-    return this.dayIn(year, monthNumber, Number(date.slice(8)));
-  }
-
-  /** A day of a month, or its last day when the month is shorter. */
-  private dayIn(year: number, month: number, day: number): CalendarDate {
-    return toDate(year, month, Math.min(day, daysInMonth(year, month)));
-  }
-
-  /** First year of the page of the view of the years. */
-  private firstYearOfPage(): number {
-    const { year } = yearMonth(this.shownMonth());
-    return year - (((year % YEARS_PER_PAGE) + YEARS_PER_PAGE) % YEARS_PER_PAGE);
-  }
-
-  /** First day of the page shown. */
-  private pageStart(): CalendarDate {
-    const view = this.view();
-    const { year } = yearMonth(this.shownMonth());
-    if (view === 'days') return this.shownMonth();
-    if (view === 'months') return toDate(year, 1, 1);
-    return toDate(this.firstYearOfPage(), 1, 1);
-  }
-
-  /** Last day of the page shown. */
-  private pageEnd(): CalendarDate {
-    const view = this.view();
-    const { year } = yearMonth(this.shownMonth());
-    if (view === 'days') return addDays(addMonths(this.shownMonth(), 1), -1);
-    if (view === 'months') return toDate(year, 12, 31);
-    return toDate(this.firstYearOfPage() + YEARS_PER_PAGE - 1, 12, 31);
-  }
-
-  /** Whether no day of a month can be chosen because of the limits. */
-  private isMonthDisabled(month: CalendarDate): boolean {
-    const min = this.minDate();
-    const max = this.maxDate();
-    const last = addDays(addMonths(month, 1), -1);
-    return (!!min && last < min) || (!!max && month > max);
-  }
-
-  /** Whether no day of a year can be chosen because of the limits. */
-  private isYearDisabled(year: number): boolean {
-    const min = this.minDate();
-    const max = this.maxDate();
-    return (
-      (!!min && toDate(year, 12, 31) < min) ||
-      (!!max && toDate(year, 1, 1) > max)
+    this.setFocused(
+      turnCalendarPage(this.view(), this.focusedDate(), direction),
     );
-  }
-
-  /** Cells in rows of the views of months and years. */
-  private toRows(picks: CalendarPickCell[]): CalendarPickCell[][] {
-    const rows: CalendarPickCell[][] = [];
-    for (let index = 0; index < picks.length; index += PICKS_PER_ROW) {
-      rows.push(picks.slice(index, index + PICKS_PER_ROW));
-    }
-    return rows;
   }
 }

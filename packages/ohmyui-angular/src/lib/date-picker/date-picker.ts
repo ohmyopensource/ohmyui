@@ -44,24 +44,22 @@ import {
   LucideIconData,
   LucideX,
 } from '@lucide/angular';
-import { OhmyuiI18n, interpolate } from '../i18n/i18n';
+import { OhmyuiI18n } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
-  dateLabel,
-  formatTyped,
-  isValidDate,
-  parseTyped,
+  calendarSelection,
+  dateButtonName,
+  dateFormatText,
+  firstTypedDate,
+  formatDates,
+  parseDates,
   placeOverlay,
   type CalendarDate,
   type CalendarWeekday,
 } from '@ohmyopensource/ohmyui-core-js';
 import { CalendarComponent } from '../calendar/calendar';
-import type {
-  CalendarRange,
-  CalendarSize,
-  CalendarValue,
-} from '../calendar/calendar';
+import type { CalendarSize, CalendarValue } from '../calendar/calendar';
 
 /**
  * Value of a date picker: a day as `YYYY-MM-DD`, `{ start, end }` with
@@ -87,9 +85,6 @@ export type DatePickerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 /** Validation state of a date picker, set by its messages. */
 export type DatePickerStatus = 'default' | 'success' | 'error';
-
-/** Text between the two days of a range. */
-const RANGE_SEPARATOR = ' – ';
 
 /** Space in pixels between the field and the dialog. */
 const OFFSET = 4;
@@ -277,21 +272,9 @@ export class DatePickerComponent
   private onTouched: () => void = () => {};
 
   /** The value as text in the format of the current language. */
-  readonly formatted = computed(() => {
-    const locale = this.i18n.locale();
-    const value = this.current();
-    if (!this.isRange()) {
-      return typeof value === 'string' && isValidDate(value)
-        ? formatTyped(value, locale)
-        : '';
-    }
-    const { start, end } = this.rangeOf(value);
-    if (!start) return '';
-    const first = formatTyped(start, locale);
-    return end
-      ? `${first}${RANGE_SEPARATOR}${formatTyped(end, locale)}`
-      : first;
-  });
+  readonly formatted = computed(() =>
+    formatDates(this.current(), this.isRange(), this.i18n.locale()),
+  );
 
   /** Text of the field: the typed text, or the chosen date. */
   readonly text = computed(() =>
@@ -328,26 +311,17 @@ export class DatePickerComponent
    * that screen readers hear it when the focus comes back to the button.
    */
   get toggleLabel(): string {
-    const locale = this.i18n.locale();
-    const value = this.current();
-    if (this.isRange()) {
-      const { start, end } = this.rangeOf(value);
-      return start && end
-        ? interpolate(this.texts.changeRange, {
-            start: dateLabel(start, locale),
-            end: dateLabel(end, locale),
-          })
-        : this.texts.chooseRange;
-    }
-    return typeof value === 'string' && isValidDate(value)
-      ? interpolate(this.texts.change, { date: dateLabel(value, locale) })
-      : this.texts.choose;
+    return dateButtonName(
+      this.current(),
+      this.isRange(),
+      this.texts,
+      this.i18n.locale(),
+    );
   }
 
   /** Date format of the current language, for one day or a range. */
   get formatText(): string {
-    const format = this.texts.format;
-    return this.isRange() ? `${format}${RANGE_SEPARATOR}${format}` : format;
+    return dateFormatText(this.texts.format, this.isRange());
   }
 
   /** Text of the empty field. */
@@ -532,7 +506,7 @@ export class DatePickerComponent
    */
   onCalendarChange(value: CalendarValue): void {
     this.calendarValue.set(value);
-    if (this.isRange() && !this.rangeOf(value).end) return;
+    if (!calendarSelection(value, this.isRange()).end) return;
     this.typed.set(false);
     this.setValue(value);
     this.writeText();
@@ -667,63 +641,18 @@ export class DatePickerComponent
 
   /** Value of a typed text, or null when it is not a valid choice. */
   private parseText(text: string): DatePickerValue {
-    const locale = this.i18n.locale();
-    if (!this.isRange()) {
-      const date = parseTyped(text, locale);
-      return date && this.isAllowed(date) ? date : null;
-    }
-    const parts = this.splitRange(text);
-    if (parts.length !== 2) return null;
-    const [first, second] = parts.map((part) => parseTyped(part, locale));
-    if (!first || !second || !this.isAllowed(first) || !this.isAllowed(second))
-      return null;
-    return first <= second
-      ? { start: first, end: second }
-      : { start: second, end: first };
-  }
-
-  /**
-   * Parts of a typed range: around a dash, or around a hyphen with spaces,
-   * since a date can use hyphens between its numbers.
-   */
-  private splitRange(text: string): string[] {
-    const dash = RANGE_SEPARATOR.trim();
-    const parts = text.includes(dash)
-      ? text.split(dash)
-      : text.split(/\s+-\s+/);
-    return parts.map((part) => part.trim());
+    return parseDates(text, this.isRange(), this.i18n.locale(), {
+      min: this.min,
+      max: this.max,
+      isDateDisabled: this.isDateDisabled,
+    });
   }
 
   /** First typed date, to show its month in the calendar. */
   private typedDate(): CalendarDate | null {
-    if (!this.typed()) return null;
-    const text = this.isRange()
-      ? this.splitRange(this.draft())[0]
-      : this.draft();
-    return parseTyped(text, this.i18n.locale());
-  }
-
-  /** Whether a day is within the limits and not disabled. */
-  private isAllowed(date: CalendarDate): boolean {
-    if (isValidDate(this.min) && date < (this.min as CalendarDate)) {
-      return false;
-    }
-    if (isValidDate(this.max) && date > (this.max as CalendarDate)) {
-      return false;
-    }
-    return !this.isDateDisabled?.(date);
-  }
-
-  /** First and last day of a range value, each null when missing. */
-  private rangeOf(value: DatePickerValue): {
-    start: CalendarDate | null;
-    end: CalendarDate | null;
-  } {
-    const range: CalendarRange | null =
-      value && typeof value === 'object' ? value : null;
-    const start = range && isValidDate(range.start) ? range.start : null;
-    const end = start && isValidDate(range?.end) ? (range?.end ?? null) : null;
-    return { start, end };
+    return this.typed()
+      ? firstTypedDate(this.draft(), this.isRange(), this.i18n.locale())
+      : null;
   }
 
   /** Sets the value and emits it when it changes. */

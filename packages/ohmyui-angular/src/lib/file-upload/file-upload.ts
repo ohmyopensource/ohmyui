@@ -40,39 +40,29 @@ import {
   LucideUpload,
   LucideX,
 } from '@lucide/angular';
+import {
+  checkFiles,
+  fileRejectionText,
+  fileStatusText,
+  formatFileSize,
+  type FileUploadItem,
+  type FileUploadRejection,
+  type FileUploadRules,
+  type FileUploadStatus,
+  type OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { ButtonComponent } from '../button/button';
 import type { ButtonSize } from '../button/button';
 import { ProgressComponent } from '../progress/progress';
-import { acceptsFile, fileTypeIcon, formatFileSize } from './files';
+import { fileTypeIcon } from './files';
 
-/** State of a file: chosen, uploading, uploaded or failed. */
-export type FileUploadStatus = 'ready' | 'uploading' | 'done' | 'error';
-
-/** A chosen file and the state of its upload. */
-export interface FileUploadItem {
-  /** The file. */
-  file: File;
-  /** State of the upload; `ready` when missing. */
-  status?: FileUploadStatus;
-  /**
-   * Share of the upload done, from 0 to 100, while `status` is
-   * `uploading`; null when unknown.
-   */
-  progress?: number | null;
-  /** Message shown when `status` is `error`, in place of the default one. */
-  error?: string;
-}
-
-/** Why a file was not added. */
-export type FileUploadRejectReason = 'type' | 'size' | 'count';
-
-/** A file that was not added, and why. */
-export interface FileUploadRejection {
-  file: File;
-  reason: FileUploadRejectReason;
-}
+export type {
+  FileUploadItem,
+  FileUploadRejectReason,
+  FileUploadRejection,
+  FileUploadStatus,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the drop area while a file is dragged over it. */
 export type FileUploadVariant =
@@ -288,25 +278,21 @@ export class FileUploadComponent implements ControlValueAccessor {
    */
   addFiles(files: File[]): void {
     if (this.disabled || !files.length) return;
-    const accepted: File[] = [];
-    const rejected: FileUploadRejection[] = [];
-    const room = this.multiple
-      ? this.maxFiles === null
-        ? Infinity
-        : Math.max(0, this.maxFiles - this.items().length)
-      : 1;
-    for (const file of files) {
-      if (!acceptsFile(file, this.accept)) {
-        rejected.push({ file, reason: 'type' });
-      } else if (this.maxSize !== null && file.size > this.maxSize) {
-        rejected.push({ file, reason: 'size' });
-      } else if (accepted.length >= room) {
-        rejected.push({ file, reason: 'count' });
-      } else {
-        accepted.push(file);
-      }
-    }
-    this.rejections.set(rejected.map((rejection) => this.reason(rejection)));
+    const { accepted, rejected } = checkFiles(
+      files,
+      this.items().length,
+      this.rules,
+    );
+    this.rejections.set(
+      rejected.map((rejection) =>
+        fileRejectionText(
+          rejection,
+          this.rules,
+          this.texts,
+          this.i18n.locale(),
+        ),
+      ),
+    );
     if (rejected.length) this.rejected.emit(rejected);
     if (!accepted.length) return;
     const added = accepted.map<FileUploadItem>((file) => ({
@@ -374,18 +360,7 @@ export class FileUploadComponent implements ControlValueAccessor {
 
   /** Text of the state of an item, after its size. */
   statusText(item: FileUploadItem): string {
-    switch (this.statusOf(item)) {
-      case 'uploading':
-        return typeof item.progress === 'number'
-          ? `${Math.round(Math.min(100, Math.max(0, item.progress)))}%`
-          : '';
-      case 'done':
-        return this.texts.done;
-      case 'error':
-        return item.error || this.texts.failed;
-      default:
-        return '';
-    }
+    return fileStatusText(item, this.texts);
   }
 
   /** Icon of a file: its type, or the end of its upload. */
@@ -476,25 +451,14 @@ export class FileUploadComponent implements ControlValueAccessor {
     this.valueChange.emit(items);
   }
 
-  /** Message that tells why a file was not added. */
-  private reason(rejection: FileUploadRejection): string {
-    const name = rejection.file.name;
-    switch (rejection.reason) {
-      case 'type':
-        return interpolate(this.texts.rejectedType, { name });
-      case 'size':
-        return interpolate(this.texts.rejectedSize, {
-          name,
-          size: formatFileSize(this.maxSize ?? 0, this.i18n.locale()),
-        });
-      default:
-        return this.multiple
-          ? interpolate(this.texts.rejectedCount, {
-              name,
-              count: this.maxFiles ?? 0,
-            })
-          : interpolate(this.texts.rejectedSingle, { name });
-    }
+  /** Rules that the files follow. */
+  private get rules(): FileUploadRules {
+    return {
+      accept: this.accept,
+      multiple: this.multiple,
+      maxSize: this.maxSize,
+      maxFiles: this.maxFiles,
+    };
   }
 
   /** Whether a drag carries files, and not text or a link. */

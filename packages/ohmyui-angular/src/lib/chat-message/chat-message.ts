@@ -37,14 +37,18 @@ import {
 } from '@lucide/angular';
 import { AvatarComponent } from '../avatar/avatar';
 import type { AvatarSize } from '../avatar/avatar';
-import { fileTypeIcon, formatFileSize } from '../file-upload/files';
+import { fileTypeIcon } from '../file-upload/files';
 import { OhmyuiI18n } from '../i18n/i18n';
 import type {
   OhmyuiMessages,
   RelativeTimeValue,
 } from '@ohmyopensource/ohmyui-core-js';
 import type { LucideIconClass } from '../icon/lucide-icon-class';
-import { formatInstant, parseTime } from '@ohmyopensource/ohmyui-core-js';
+import {
+  formatFileSize,
+  formatInstant,
+  parseTime,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Who wrote the message: someone else, or the current user. */
 export type ChatMessageDirection = 'incoming' | 'outgoing';

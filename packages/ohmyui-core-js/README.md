@@ -12,6 +12,7 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | ------------------ | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | Translations       | The texts in English and Italian (`OhmyuiMessages`), the replaced texts and the placeholders    | Every component with a text                               |
 | Dates              | Dates as `YYYY-MM-DD` without time zone: arithmetic, month grid, week numbers, names and format | Calendar, DatePicker, DateTimePicker                      |
+| Calendars          | Pages of the days, the months and the years, ranges, limits and keys, and the typed dates       | Calendar, DatePicker                                      |
 | Times              | Times of the day as `HH:mm` or `HH:mm:ss`: steps, limits, 12-hour and 24-hour text              | TimePicker, DateTimePicker                                |
 | Colors             | Typed CSS colors in hex, `rgb()` and `hsl()` form, and the conversions between RGB, HSV and HSL | ColorPicker                                               |
 | QR codes           | Encoder (ISO/IEC 18004, versions 1 to 40) and the SVG paths of the modules and eyes             | QRCode                                                    |
@@ -30,6 +31,7 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Ratings            | Icons of a rating with their fill and values, and the names that screen readers read            | Rating                                                    |
 | One-time codes     | Accepted characters, boxes and groups, and the code after Backspace, Delete or a paste          | Otp                                                       |
 | Tags               | Check of a new tag, split of a pasted list and the suggestions that are not tags yet            | TagInput                                                  |
+| Files              | Check of the type, the size and the number of files, their kind, size and state as text         | FileUpload, the chat components                           |
 | Toasts             | The toasts on the page, with their time, pauses and limit, and what screen readers hear         | Toast                                                     |
 | Embedded pages     | Check of the address, sandbox levels and permissions of an iframe                               | Embed                                                     |
 

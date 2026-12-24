@@ -28,7 +28,7 @@
       class="ohmyui-calendar__nav"
       type="button"
       [disabled]="previousDisabled"
-      [attr.aria-label]="previousLabel"
+      [attr.aria-label]="labels.previous"
       (click)="previous()"
     >
       <svg [lucideIcon]="previousIcon"></svg>
@@ -40,7 +40,7 @@
       class="ohmyui-calendar__title ohmyui-calendar__title--button"
       type="button"
       [disabled]="disabled"
-      [attr.aria-label]="titleLabel"
+      [attr.aria-label]="labels.title"
       (click)="zoomOut()"
     >
       {{ title }}
@@ -50,7 +50,7 @@
       class="ohmyui-calendar__nav"
       type="button"
       [disabled]="nextDisabled"
-      [attr.aria-label]="nextLabel"
+      [attr.aria-label]="labels.next"
       (click)="next()"
     >
       <svg [lucideIcon]="nextIcon"></svg>
@@ -149,7 +149,7 @@
           type="button"
           [class.ohmyui-calendar__pick--today]="cell.current"
           [class.ohmyui-calendar__pick--selected]="cell.selected"
-          [attr.tabindex]="isFocusedPick(cell) ? 0 : -1"
+          [attr.tabindex]="cell.focused ? 0 : -1"
           [attr.aria-current]="cell.current ? 'date' : null"
           [attr.aria-disabled]="cell.disabled || disabled || null"
           (click)="pick(cell)"

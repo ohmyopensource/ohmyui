@@ -18,12 +18,15 @@
 
 export * from './lib/avatar/initials.js';
 export * from './lib/calendar/calendar-date.js';
+export * from './lib/calendar/calendar-grid.js';
+export * from './lib/calendar/date-text.js';
 export * from './lib/card/review-stars.js';
 export * from './lib/code-block/code-tokens.js';
 export * from './lib/color-picker/color-convert.js';
 export * from './lib/command-palette/hotkey.js';
 export * from './lib/email/mailto.js';
 export * from './lib/embed/embed-frame.js';
+export * from './lib/file-upload/file-check.js';
 export * from './lib/i18n/messages.js';
 export * from './lib/i18n/texts.js';
 export * from './lib/listbox/listbox.js';

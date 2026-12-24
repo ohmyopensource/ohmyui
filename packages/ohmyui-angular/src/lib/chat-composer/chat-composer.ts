@@ -48,13 +48,13 @@ import {
 } from '@lucide/angular';
 import type { ChatMessageReply } from '../chat-message/chat-message';
 import { FieldValueDirective } from '../field/field-value';
+import { fileTypeIcon } from '../file-upload/files';
+import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import {
   acceptsFile,
-  fileTypeIcon,
   formatFileSize,
-} from '../file-upload/files';
-import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+  type OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
 import { ProgressComponent } from '../progress/progress';
 
 /** Color of the send button, of the reply bar and of the focus. */
