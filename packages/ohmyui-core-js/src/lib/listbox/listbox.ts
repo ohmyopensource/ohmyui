@@ -194,6 +194,23 @@ export function lastEnabled(items: readonly ListboxItem[]): number {
 }
 
 /**
+ * Index of the enabled option whose label is a text, compared without case
+ * and accents, or -1.
+ *
+ * @param items The options.
+ * @param text Typed text.
+ */
+export function labelIndex(
+  items: readonly ListboxItem[],
+  text: string,
+): number {
+  const term = normalizeText(text.trim());
+  return items.findIndex(
+    (item) => !item.disabled && normalizeText(item.label) === term,
+  );
+}
+
+/**
  * Index of the next or the previous enabled option, without wrapping. From
  * no option (-1), the next option is the first and the previous is the
  * last. The index stays the same at the ends of the list.

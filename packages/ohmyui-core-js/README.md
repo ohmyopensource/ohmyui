@@ -27,6 +27,9 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Reviews            | Rating of a review kept between 0 and 5, and the fill of its five stars                         | CardReview                                                |
 | Numbers            | Typed numbers with a point or a comma, their text in each language, limits and steps            | NumberInput                                               |
 | Sliders            | Values on a step and inside the limits, and the two thumbs of a range                           | Slider                                                    |
+| Ratings            | Icons of a rating with their fill and values, and the names that screen readers read            | Rating                                                    |
+| One-time codes     | Accepted characters, boxes and groups, and the code after Backspace, Delete or a paste          | Otp                                                       |
+| Tags               | Check of a new tag, split of a pasted list and the suggestions that are not tags yet            | TagInput                                                  |
 | Toasts             | The toasts on the page, with their time, pauses and limit, and what screen readers hear         | Toast                                                     |
 | Embedded pages     | Check of the address, sandbox levels and permissions of an iframe                               | Embed                                                     |
 

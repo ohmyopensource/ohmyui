@@ -36,11 +36,20 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  cleanOtp,
+  deleteOtpBackward,
+  deleteOtpForward,
+  otpBoxes,
+  pasteOtp,
+  type OhmyuiMessages,
+  type OtpBox,
+  type OtpEdit,
+  type OtpMode,
+} from '@ohmyopensource/ohmyui-core-js';
 import { FieldValueDirective } from '../field/field-value';
 
-/** Characters that the code accepts: digits only, or letters and digits. */
-export type OtpMode = 'numeric' | 'alphanumeric';
+export type { OtpBox, OtpMode } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the box with the focus. */
 export type OtpVariant =
@@ -60,19 +69,6 @@ export type OtpSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 /** Validation state of the code, set by its messages. */
 export type OtpStatus = 'default' | 'success' | 'error';
-
-/** A box of the code and its state. */
-export interface OtpBox {
-  index: number;
-  char: string;
-  separator: boolean;
-}
-
-/** Characters that are not part of a code, for each mode. */
-const REJECTED: Record<OtpMode, RegExp> = {
-  numeric: /[^0-9]/g,
-  alphanumeric: /[^0-9A-Za-z]/g,
-};
 
 let nextOtpId = 0;
 
@@ -189,16 +185,9 @@ export class OtpComponent implements ControlValueAccessor, OnChanges {
   private onTouched: () => void = () => {};
 
   /** The boxes, with their characters and the dashes between the groups. */
-  readonly boxes = computed<OtpBox[]>(() => {
-    const code = this.current();
-    const length = this.codeLength();
-    const groups = this.groups();
-    return Array.from({ length }, (_, index) => ({
-      index,
-      char: code.charAt(index),
-      separator: groups > 0 && (index + 1) % groups === 0 && index < length - 1,
-    }));
-  });
+  readonly boxes = computed<OtpBox[]>(() =>
+    otpBoxes(this.current(), this.codeLength(), this.groups()),
+  );
 
   /** Index of the box that takes the next character. */
   readonly activeIndex = computed(() =>
@@ -350,23 +339,14 @@ export class OtpComponent implements ControlValueAccessor, OnChanges {
    * focus.
    */
   onBeforeInput(event: InputEvent): void {
-    const code = this.current();
-    const caret = this.caret();
     if (event.inputType === 'insertText') {
       if (!this.clean(event.data ?? '')) event.preventDefault();
     } else if (event.inputType === 'deleteContentBackward') {
       event.preventDefault();
-      const index = caret < code.length ? caret : caret - 1;
-      if (index < 0) return;
-      this.setValue(code.slice(0, index) + code.slice(index + 1));
-      this.writeText();
-      this.setCaret(caret < code.length ? Math.max(0, caret - 1) : index);
+      this.apply(deleteOtpBackward(this.current(), this.caret()));
     } else if (event.inputType === 'deleteContentForward') {
       event.preventDefault();
-      if (caret >= code.length) return;
-      this.setValue(code.slice(0, caret) + code.slice(caret + 1));
-      this.writeText();
-      this.setCaret(caret);
+      this.apply(deleteOtpForward(this.current(), this.caret()));
     }
   }
 
@@ -376,9 +356,7 @@ export class OtpComponent implements ControlValueAccessor, OnChanges {
     if (!field) return;
     const position = field.selectionStart ?? field.value.length;
     const before = this.clean(field.value.slice(0, position));
-    this.setValue(this.clean(field.value));
-    this.writeText();
-    this.setCaret(Math.min(before.length, this.current().length));
+    this.apply({ code: this.clean(field.value), caret: before.length });
   }
 
   /**
@@ -390,17 +368,9 @@ export class OtpComponent implements ControlValueAccessor, OnChanges {
     event.preventDefault();
     const pasted = this.clean(event.clipboardData?.getData('text') ?? '');
     if (!pasted) return;
-    const length = this.codeLength();
-    const code = this.current();
-    const caret = pasted.length >= length ? 0 : this.caret();
-    const next = (
-      code.slice(0, caret) +
-      pasted +
-      code.slice(caret + pasted.length)
-    ).slice(0, length);
-    this.setValue(next);
-    this.writeText();
-    this.setCaret(Math.min(caret + pasted.length, next.length));
+    this.apply(
+      pasteOtp(this.current(), this.caret(), pasted, this.codeLength()),
+    );
   }
 
   /** Implemented as part of ControlValueAccessor. */
@@ -429,9 +399,15 @@ export class OtpComponent implements ControlValueAccessor, OnChanges {
 
   /** The characters of a text that the code accepts, up to its length. */
   private clean(text: string): string {
-    return text
-      .replace(REJECTED[this.mode] ?? REJECTED.numeric, '')
-      .slice(0, this.codeLength());
+    return cleanOtp(text, this.mode, this.codeLength());
+  }
+
+  /** Sets the code and the caret after an edit; null changes nothing. */
+  private apply(edit: OtpEdit | null): void {
+    if (!edit) return;
+    this.setValue(edit.code);
+    this.writeText();
+    this.setCaret(edit.caret);
   }
 
   /** Sets the code, emits it and emits `completed` when it is full. */

@@ -50,8 +50,8 @@ import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
   filterItems,
   firstEnabled,
+  labelIndex,
   lastEnabled,
-  normalizeText,
   orderItems,
   stepEnabled,
 } from '@ohmyopensource/ohmyui-core-js';
@@ -618,11 +618,9 @@ export class ComboboxComponent implements ControlValueAccessor, OnChanges {
     if (!text) {
       this.setValue(null);
     } else {
-      const term = normalizeText(text);
-      const match = this.allOptions().find(
-        (option) => !option.disabled && normalizeText(option.label) === term,
-      );
-      if (match) this.setValue(match.value);
+      const options = this.allOptions();
+      const index = labelIndex(options, text);
+      if (index >= 0) this.setValue(options[index].value);
       else if (this.allowCustom) this.setValue(text);
     }
     this.syncText();
@@ -671,11 +669,9 @@ export class ComboboxComponent implements ControlValueAccessor, OnChanges {
    */
   private defaultActive(): number {
     const options = this.shownOptions();
-    if (!this.allowCustom) return firstEnabled(options);
-    const term = normalizeText(this.text().trim());
-    return options.findIndex(
-      (option) => !option.disabled && normalizeText(option.label) === term,
-    );
+    return this.allowCustom
+      ? labelIndex(options, this.text())
+      : firstEnabled(options);
   }
 
   private setActive(index: number): void {

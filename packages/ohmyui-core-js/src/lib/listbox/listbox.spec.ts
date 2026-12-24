@@ -20,6 +20,7 @@ import {
   filterItems,
   firstEnabled,
   groupItems,
+  labelIndex,
   lastEnabled,
   matchRange,
   normalizeText,
@@ -106,6 +107,13 @@ describe('listbox helpers', () => {
         group.items.map((entry) => `${entry.index}:${entry.item.label}`),
       ),
     ).toEqual(['0:Angular', '1:React', '2:Spring', '3:Other']);
+  });
+
+  it('should find the enabled option with a label', () => {
+    expect(labelIndex(items, ' cantu ')).toBe(1);
+    expect(labelIndex(items, 'ROMA')).toBe(3);
+    expect(labelIndex(items, 'Rom')).toBe(-1);
+    expect(labelIndex(items, 'Ancona')).toBe(-1);
   });
 
   it('should move between the enabled options without wrapping', () => {

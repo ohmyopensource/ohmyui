@@ -46,11 +46,12 @@ import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
-  filterItems,
+  checkTag,
   firstEnabled,
   lastEnabled,
-  normalizeText,
+  splitTags,
   stepEnabled,
+  suggestTags,
   type ListboxItem,
 } from '@ohmyopensource/ohmyui-core-js';
 import { ListboxPanelComponent } from '../listbox/listbox-panel';
@@ -78,18 +79,6 @@ let nextTagInputId = 0;
 
 /** No-break space that makes a repeated announcement differ from the last. */
 const REPEAT_MARK = String.fromCharCode(0xa0);
-
-/** Characters that always separate the tags of a pasted text. */
-const PASTE_BREAKS = /[\n\r\t]/;
-
-/**
- * Escapes a text for a regular expression.
- *
- * @param text The text.
- */
-function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
 
 /**
  * Field that turns the typed text into tags. Enter or a separator adds the
@@ -233,13 +222,9 @@ export class TagInputComponent implements ControlValueAccessor, OnChanges {
   private readonly allSuggestions = signal<string[] | null>(null);
 
   /** Suggestions that match the typed text and are not tags yet. */
-  readonly shownSuggestions = computed<ListboxItem[]>(() => {
-    const taken = new Set(this.tags().map(normalizeText));
-    const items = (this.allSuggestions() ?? [])
-      .filter((item) => !taken.has(normalizeText(item)))
-      .map((item) => ({ label: item, value: item }));
-    return filterItems(items, this.text(), 'contains');
-  });
+  readonly shownSuggestions = computed<ListboxItem[]>(() =>
+    suggestTags(this.allSuggestions(), this.tags(), this.text()),
+  );
 
   private searchTimer?: ReturnType<typeof setTimeout>;
 
@@ -420,26 +405,20 @@ export class TagInputComponent implements ControlValueAccessor, OnChanges {
    * @returns Whether the tag was added.
    */
   add(text: string): boolean {
-    let tag = text.trim();
-    if (!tag || this.disabled) return false;
-    const term = normalizeText(tag);
-    const suggestion = this.allSuggestions()?.find(
-      (item) => normalizeText(item) === term,
-    );
-    if (suggestion) tag = suggestion;
-    else if (!this.allowCustom) return false;
-    if (this.isFull) {
-      this.announce(interpolate(this.texts.limit, { max: this.maxTags }));
-      return false;
-    }
+    if (this.disabled) return false;
     const tags = this.tags();
-    if (
-      !this.allowDuplicates &&
-      tags.some((item) => normalizeText(item) === term)
-    ) {
+    const { tag, refusal } = checkTag(text, tags, {
+      suggestions: this.allSuggestions(),
+      allowCustom: this.allowCustom,
+      allowDuplicates: this.allowDuplicates,
+      maxTags: this.maxTags,
+    });
+    if (refusal === 'limit') {
+      this.announce(interpolate(this.texts.limit, { max: this.maxTags }));
+    } else if (refusal === 'duplicate') {
       this.announce(interpolate(this.texts.duplicate, { tag }));
-      return false;
     }
+    if (refusal) return false;
     this.commit([...tags, tag]);
     this.added.emit(tag);
     this.announce(interpolate(this.texts.added, { tag }));
@@ -519,15 +498,11 @@ export class TagInputComponent implements ControlValueAccessor, OnChanges {
   /** Splits a pasted list into tags. */
   onPaste(event: ClipboardEvent): void {
     const pasted = event.clipboardData?.getData('text') ?? '';
-    const breaks = this.separatorPattern();
-    if (!PASTE_BREAKS.test(pasted) && !(breaks && breaks.test(pasted))) {
-      return;
-    }
+    const parts = splitTags(pasted, this.separators);
+    if (!parts) return;
     event.preventDefault();
-    const pattern = new RegExp(
-      [PASTE_BREAKS.source, breaks?.source].filter(Boolean).join('|'),
-    );
-    const parts = (this.text() + pasted).split(pattern);
+    // The first part continues the text already typed.
+    parts[0] = this.text() + parts[0];
     for (const part of parts) this.add(part);
     this.setText('');
     this.close();
@@ -780,14 +755,6 @@ export class TagInputComponent implements ControlValueAccessor, OnChanges {
   private announce(text: string): void {
     const previous = this.announcement();
     this.announcement.set(text === previous ? text + REPEAT_MARK : text);
-  }
-
-  /** Regular expression of the separators, or null without separators. */
-  private separatorPattern(): RegExp | null {
-    const separators = this.separators.filter((item) => item.length > 0);
-    return separators.length
-      ? new RegExp(separators.map(escapeRegExp).join('|'))
-      : null;
   }
 
   /** Emits the typed text after the pause of `debounce`. */

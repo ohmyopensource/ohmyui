@@ -32,8 +32,15 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LucideDynamicIcon, LucideIconData, LucideStar } from '@lucide/angular';
-import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  ratingIcons,
+  ratingImageName,
+  ratingLabel,
+  ratingNumber,
+  ratingValueName,
+  type OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
+import { OhmyuiI18n } from '../i18n/i18n';
 
 /** Color of the filled icons. */
 export type RatingVariant =
@@ -194,17 +201,17 @@ export class RatingComponent implements ControlValueAccessor {
   readonly shown = computed(() => this.hovered() ?? this.current());
 
   /** The icons, with their fill and their values. */
-  readonly items = computed<RatingItem[]>(() => {
-    const shown = this.shown() ?? 0;
-    const half = this.half();
-    return Array.from({ length: this.count() }, (_, index) => ({
-      index,
-      fill: Math.round(Math.min(1, Math.max(0, shown - index)) * 1000) / 10,
-      options: half
-        ? [this.option(index + 0.5, true), this.option(index + 1, false)]
-        : [this.option(index + 1, false)],
-    }));
-  });
+  readonly items = computed<RatingItem[]>(() =>
+    ratingIcons(this.shown(), this.count(), this.half()).map((icon) => ({
+      index: icon.index,
+      fill: icon.fill,
+      options: icon.values.map((value) => ({
+        value,
+        half: !Number.isInteger(value),
+        id: `${this.ratingId}-${value * 2}`,
+      })),
+    })),
+  );
 
   /** Texts in the current language. */
   get texts(): OhmyuiMessages['rating'] {
@@ -255,14 +262,12 @@ export class RatingComponent implements ControlValueAccessor {
 
   /** Text of the read-only rating for screen readers ("Rated 4.5 out of 5"). */
   get readonlyLabel(): string {
-    const value = this.current();
-    const text =
-      value === null
-        ? this.texts.notRated
-        : interpolate(this.texts.rated, {
-            value: this.formatNumber(Math.min(value, this.count())),
-            max: this.formatNumber(this.count()),
-          });
+    const text = ratingImageName(
+      this.current(),
+      this.count(),
+      this.texts,
+      this.i18n.locale(),
+    );
     const name = this.label ? '' : this.ariaLabel;
     return name ? `${name}, ${text}` : text;
   }
@@ -270,13 +275,14 @@ export class RatingComponent implements ControlValueAccessor {
   /** Number shown next to the icons, or an empty text. */
   get numberText(): string {
     const shown = this.shown();
-    return this.showValue && shown !== null ? this.formatNumber(shown) : '';
+    return this.showValue && shown !== null
+      ? ratingNumber(shown, this.i18n.locale())
+      : '';
   }
 
   /** Text of the value shown next to the icons, or an empty text. */
   get labelText(): string {
-    const shown = this.shown();
-    return shown === null ? '' : this.labelOf(shown);
+    return ratingLabel(this.shown(), this.labels);
   }
 
   /** Classes of the root element. */
@@ -298,16 +304,14 @@ export class RatingComponent implements ControlValueAccessor {
    * @param value The value.
    */
   optionLabel(value: number): string {
-    const number = this.formatNumber(value);
-    const name = this.icon
-      ? interpolate(this.texts.outOf, {
-          value: number,
-          max: this.formatNumber(this.count()),
-        })
-      : interpolate(value === 1 ? this.texts.star : this.texts.stars, {
-          value: number,
-        });
-    const label = this.labelOf(value);
+    const name = ratingValueName(
+      value,
+      this.count(),
+      !this.icon,
+      this.texts,
+      this.i18n.locale(),
+    );
+    const label = ratingLabel(value, this.labels);
     return label ? `${name}, ${label}` : name;
   }
 
@@ -430,22 +434,5 @@ export class RatingComponent implements ControlValueAccessor {
     this.current.set(value);
     this.onChange(value);
     this.valueChange.emit(value);
-  }
-
-  /** A value of an icon and the id of its radio button. */
-  private option(value: number, half: boolean): RatingOption {
-    return { value, half, id: `${this.ratingId}-${value * 2}` };
-  }
-
-  /** Text of a value from `labels`: a half value takes its icon's text. */
-  private labelOf(value: number): string {
-    return value > 0 ? (this.labels[Math.ceil(value) - 1] ?? '') : '';
-  }
-
-  /** A number in the current language, with at most one decimal. */
-  private formatNumber(value: number): string {
-    return new Intl.NumberFormat(this.i18n.locale(), {
-      maximumFractionDigits: 1,
-    }).format(value);
   }
 }
