@@ -36,6 +36,7 @@ import { CommonModule } from '@angular/common';
 import { LucideDynamicIcon, LucideIconData, LucideX } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
 import {
+  focusableElements,
   placeOverlay,
   type OverlayAlign,
   type OverlaySide,
@@ -49,10 +50,6 @@ export type PopoverAlign = OverlayAlign;
 
 /** Width of the popover: 240, 320 or 400 pixels. */
 export type PopoverSize = 'sm' | 'md' | 'lg';
-
-/** Elements that can take the focus when the popover opens. */
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Distance in pixels between the trigger and the popover. */
 const OFFSET = 8;
@@ -183,11 +180,14 @@ export class PopoverComponent implements OnDestroy {
           return;
         }
         this.reposition();
-        const body = panel.querySelector('.ohmyui-popover__body');
+        const controls = focusableElements(panel);
         const first =
-          body?.querySelector<HTMLElement>(FOCUSABLE) ??
-          panel.querySelector<HTMLElement>(FOCUSABLE);
-        (first ?? panel).focus({ preventScroll: true });
+          controls.find((control) =>
+            control.closest('.ohmyui-popover__body'),
+          ) ??
+          controls[0] ??
+          panel;
+        first.focus({ preventScroll: true });
       },
       { injector: this.injector },
     );

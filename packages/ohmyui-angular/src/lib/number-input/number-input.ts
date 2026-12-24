@@ -36,6 +36,13 @@ import {
   LucideMinus,
   LucidePlus,
 } from '@lucide/angular';
+import {
+  addNumberSteps,
+  formatNumberText,
+  limitNumber,
+  numberInputMode,
+  parseNumberText,
+} from '@ohmyopensource/ohmyui-core-js';
 import { OhmyuiI18n } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
 
@@ -207,12 +214,7 @@ export class NumberInputComponent implements ControlValueAccessor, OnDestroy {
 
   /** Keyboard shown on touch devices. */
   get inputMode(): 'numeric' | 'decimal' {
-    const integer =
-      this.precision === 0 ||
-      (this.precision === null && this.decimalsOf(this.step) === 0);
-    return integer && this.min !== null && this.min >= 0
-      ? 'numeric'
-      : 'decimal';
+    return numberInputMode(this.min, this.step, this.precision);
   }
 
   /** Label of the button that decreases the value. */
@@ -365,7 +367,7 @@ export class NumberInputComponent implements ControlValueAccessor, OnDestroy {
   /** Reads the typed text; text that is not a number restores the value. */
   private commit(): void {
     if (this.draft === null) return;
-    const parsed = this.parse(this.draft);
+    const parsed = parseNumberText(this.draft);
     this.draft = null;
     if (parsed !== undefined) this.setValue(parsed);
     this.showValue();
@@ -377,15 +379,7 @@ export class NumberInputComponent implements ControlValueAccessor, OnDestroy {
    */
   private stepBy(steps: number): void {
     this.commit();
-    if (this.value === null) {
-      this.setValue(0);
-      return;
-    }
-    const decimals = Math.max(
-      this.decimalsOf(this.value),
-      this.decimalsOf(this.step),
-    );
-    this.setValue(Number((this.value + steps * this.step).toFixed(decimals)));
+    this.setValue(addNumberSteps(this.value, steps, this.step));
   }
 
   /**
@@ -393,14 +387,7 @@ export class NumberInputComponent implements ControlValueAccessor, OnDestroy {
    * it when it changes.
    */
   private setValue(value: number | null): void {
-    let next = value;
-    if (next !== null) {
-      if (this.precision !== null) {
-        next = Number(next.toFixed(this.precision));
-      }
-      if (this.min !== null) next = Math.max(next, this.min);
-      if (this.max !== null) next = Math.min(next, this.max);
-    }
+    const next = value === null ? null : limitNumber(value, this);
     this.draft = null;
     if (next !== this.value) {
       this.value = next;
@@ -421,37 +408,13 @@ export class NumberInputComponent implements ControlValueAccessor, OnDestroy {
     if (field && field.value !== text) field.value = text;
   }
 
-  /**
-   * Number in a typed text, null for an empty text, or undefined for text
-   * that is not a number. The last `.` or `,` is the decimal separator.
-   */
-  private parse(text: string): number | null | undefined {
-    const compact = text.trim().replace(/\s+/g, '');
-    if (!compact) return null;
-    const last = Math.max(compact.lastIndexOf('.'), compact.lastIndexOf(','));
-    const normalized =
-      last < 0
-        ? compact
-        : `${compact.slice(0, last).replace(/[.,]/g, '')}.${compact.slice(
-            last + 1,
-          )}`;
-    if (!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) return undefined;
-    const number = Number(normalized);
-    return Number.isFinite(number) ? number : undefined;
-  }
-
   /** Text of a value in the current language. */
   private format(value: number | null): string {
-    if (value === null) return '';
-    const decimals =
-      this.precision ??
-      Math.max(this.decimalsOf(value), this.decimalsOf(this.step));
-    const text = value.toFixed(decimals);
-    return this.i18n.locale() === 'it' ? text.replace('.', ',') : text;
-  }
-
-  /** Number of decimals of a number. */
-  private decimalsOf(value: number): number {
-    return (String(value).split('.')[1] ?? '').length;
+    return formatNumberText(
+      value,
+      this.step,
+      this.precision,
+      this.i18n.locale(),
+    );
   }
 }
