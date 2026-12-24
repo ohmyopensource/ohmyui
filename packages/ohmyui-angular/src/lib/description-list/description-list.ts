@@ -37,9 +37,20 @@ import {
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { LucideDynamicIcon, LucideIconData } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  clampDescriptionColumns,
+  clampHeadingLevel,
+  descriptionSpan,
+  descriptionValues,
+  firstDescriptionRow,
+  fittingDescriptionColumns,
+  type DescriptionValue,
+  type OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
 import { DescriptionValueDirective } from './description-value';
 import type { DescriptionValueContext } from './description-value';
+
+export type { DescriptionValue } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the icon tiles. */
 export type DescriptionListVariant =
@@ -68,10 +79,6 @@ export type DescriptionListLayout = 'inline' | 'stacked' | 'grid';
  */
 export type DescriptionListAppearance = 'plain' | 'divided' | 'striped';
 
-/** Value of a pair: a text, a number, several of them, or nothing. */
-export type DescriptionValue =
-  string | number | readonly (string | number)[] | null | undefined;
-
 /** A pair of a term and its value. */
 export interface DescriptionItem {
   /** Term, as "Email". */
@@ -88,9 +95,6 @@ export interface DescriptionItem {
   /** Columns taken by the pair in a grid. */
   span?: number;
 }
-
-/** Width of a column of a grid, in em, below which it loses a column. */
-const COLUMN_MIN_EM = 12;
 
 /**
  * Pairs of a term and its value: a native `dl` with each pair in a `div`,
@@ -204,21 +208,17 @@ export class DescriptionListComponent implements OnChanges, AfterContentInit {
 
   /** Level of the heading, within 1 and 6. */
   get level(): number {
-    return Math.min(Math.max(Math.round(this.headingLevel) || 3, 1), 6);
+    return clampHeadingLevel(this.headingLevel);
   }
 
   /** Columns of a grid, within 1 and 6. */
   get maxColumns(): number {
-    return Math.min(Math.max(Math.round(this.columns) || 1, 1), 6);
+    return clampDescriptionColumns(this.columns);
   }
 
   /** Values of a pair, none when it has no value. */
   valuesOf(item: DescriptionItem): (string | number)[] {
-    const value = item.value;
-    const values = Array.isArray(value) ? value : [value];
-    return values.filter(
-      (v): v is string | number => v !== null && v !== undefined && v !== '',
-    );
+    return descriptionValues(item.value);
   }
 
   /** Template of the value of a pair, if any. */
@@ -235,20 +235,14 @@ export class DescriptionListComponent implements OnChanges, AfterContentInit {
 
   /** Columns taken by a pair in a grid. */
   spanOf(item: DescriptionItem): number {
-    return Math.max(Math.round(item.span ?? 1) || 1, 1);
+    return descriptionSpan(item.span);
   }
 
   /** Whether a pair is in the first row, which has no line above it. */
   isFirstRow(index: number): boolean {
     if (this.layout !== 'grid') return index === 0;
-    const columns = this.shownColumns();
-    let used = 0;
-    for (let i = 0; i <= index; i++) {
-      const span = Math.min(this.spanOf(this.items[i]), columns);
-      if (used + span > columns) return false;
-      used += span;
-    }
-    return true;
+    const spans = this.items.map((item) => this.spanOf(item));
+    return index < firstDescriptionRow(spans, this.shownColumns());
   }
 
   /** Templates of the values, by key. */
@@ -279,8 +273,7 @@ export class DescriptionListComponent implements OnChanges, AfterContentInit {
       const style = view.getComputedStyle(list);
       const em = parseFloat(style.fontSize) || 16;
       const gap = parseFloat(style.columnGap) || 0;
-      const fit = Math.floor((width + gap) / (COLUMN_MIN_EM * em + gap));
-      columns = Math.min(Math.max(fit, 1), this.maxColumns);
+      columns = Math.min(fittingDescriptionColumns(width, gap, em), columns);
     }
     root.style.setProperty('--ohmyui-description-list-columns', `${columns}`);
     this.narrow.set(narrow);

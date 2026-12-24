@@ -224,6 +224,16 @@ describe('ListComponent', () => {
     expect(document.activeElement).toBe(options[3]);
   });
 
+  it('should go on with the same letter typed again', () => {
+    set({ selectable: true });
+    const options = queryAll('[role="option"]');
+    options[0].focus();
+    press(options[0], 'a');
+    expect(document.activeElement).toBe(options[1]);
+    press(options[1], 'a');
+    expect(document.activeElement).toBe(options[0]);
+  });
+
   it('should shimmer while loading', () => {
     set({ loading: true, loadingItems: 2 });
     const root = query('.ohmyui-list');

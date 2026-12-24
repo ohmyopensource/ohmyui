@@ -70,6 +70,9 @@ released together and share one version number.
 - TimePicker, DateTimePicker and ColorPicker drop the typed text when Escape
   closes their dialog from the field, and leave the focus there: before, the
   text became the value when the focus went back to the button.
+- List goes on to the next row that starts with a letter when the same letter
+  is typed again, as the menus and Select do: before, only the first press
+  moved the focus.
 
 ## [0.4.0] - 2026-12-08
 

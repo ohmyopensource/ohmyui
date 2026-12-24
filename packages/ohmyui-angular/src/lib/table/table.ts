@@ -48,10 +48,23 @@ import {
 import { CheckboxComponent } from '../checkbox/checkbox';
 import { EmptyStateComponent } from '../empty-state/empty-state';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  cellText,
+  cellValue,
+  nextTableSort,
+  sortRows,
+  toggleAllKeys,
+  toggleKey,
+  type OhmyuiMessages,
+  type TableSort,
+} from '@ohmyopensource/ohmyui-core-js';
 import { TableCellDirective } from './table-cell';
 import type { TableCellContext } from './table-cell';
-import { cellValue, sortRows } from './table-sort';
+
+export type {
+  TableSort,
+  TableSortDirection,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the selected rows, of the sort icons and of the focus. */
 export type TableVariant =
@@ -69,17 +82,6 @@ export type TableSize = 'sm' | 'md' | 'lg';
 
 /** Alignment of the cells of a column. */
 export type TableAlign = 'start' | 'center' | 'end';
-
-/** Direction of a sort. */
-export type TableSortDirection = 'asc' | 'desc';
-
-/** Column and direction of the sort of the rows. */
-export interface TableSort {
-  /** Key of the sorted column. */
-  key: string;
-  /** Direction of the sort. */
-  direction: TableSortDirection;
-}
 
 /** Column of a table. */
 export interface TableColumn<T = Record<string, unknown>> {
@@ -297,9 +299,7 @@ export class TableComponent<T extends object = Record<string, unknown>>
 
   /** Text of a cell. */
   text(row: T, column: TableColumn<T>): string {
-    const value = this.valueOf(row, column);
-    if (column.format) return column.format(value, row);
-    return value === null || value === undefined ? '' : String(value);
+    return cellText(row, column);
   }
 
   /** Template of the cells of a column, if any. */
@@ -332,16 +332,13 @@ export class TableComponent<T extends object = Record<string, unknown>>
 
   /** Selects or deselects a row. */
   toggleRow(row: T, checked: boolean): void {
-    const key = this.keyOf(row);
-    const rest = this.selection.filter((k) => k !== key);
-    this.updateSelection(checked ? [...rest, key] : rest);
+    this.updateSelection(toggleKey(this.selection, this.keyOf(row), checked));
   }
 
   /** Selects every row shown, or deselects them when all are selected. */
   toggleAll(): void {
     const keys = this.viewRows.map((r) => this.keyOf(r));
-    const rest = this.selection.filter((k) => !keys.includes(k));
-    this.updateSelection(this.allSelected ? rest : [...rest, ...keys]);
+    this.updateSelection(toggleAllKeys(this.selection, keys));
   }
 
   /** Value of `aria-sort` of a header. */
@@ -360,14 +357,7 @@ export class TableComponent<T extends object = Record<string, unknown>>
 
   /** Sorts by a column: ascending, then descending, then not sorted. */
   toggleSort(column: TableColumn<T>): void {
-    const current = this.currentSort;
-    let next: TableSort | null = { key: column.key, direction: 'asc' };
-    if (current?.key === column.key) {
-      next =
-        current.direction === 'asc'
-          ? { key: column.key, direction: 'desc' }
-          : null;
-    }
+    const next = nextTableSort(this.currentSort, column.key);
     this.currentSort = next;
     this.arrange();
     this.status = next

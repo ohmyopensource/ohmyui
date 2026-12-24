@@ -31,7 +31,10 @@ import {
 import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
 import { LucideDynamicIcon, LucideIconData } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  eventDateText,
+  type OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the markers and of the lines. */
 export type TimelineVariant =
@@ -89,30 +92,8 @@ export interface TimelineItemContext {
   index: number;
 }
 
-/** A date, `YYYY-MM-DD`, with an optional time and offset. */
-const ISO_DATE =
-  /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/;
-
 /** Width below which an alternate timeline keeps one side, in em. */
 const NARROW_EM = 30;
-
-/** Formatters of dates, by language and kind. */
-const formatters = new Map<string, Intl.DateTimeFormat>();
-
-function formatter(locale: string, withTime: boolean): Intl.DateTimeFormat {
-  const key = `${locale}|${withTime}`;
-  let format = formatters.get(key);
-  if (!format) {
-    format = new Intl.DateTimeFormat(
-      locale,
-      withTime
-        ? { dateStyle: 'medium', timeStyle: 'short' }
-        : { dateStyle: 'medium', timeZone: 'UTC' },
-    );
-    formatters.set(key, format);
-  }
-  return format;
-}
 
 /**
  * Events in order along a line: an ordered list in which each event has a
@@ -212,13 +193,7 @@ export class TimelineComponent implements OnChanges {
 
   /** Written date of an event, in the language of the page. */
   dateText(item: TimelineItem): string {
-    if (item.dateLabel) return item.dateLabel;
-    const date = item.date ?? '';
-    if (!ISO_DATE.test(date)) return date;
-    const dateOnly = date.length === 10;
-    const time = Date.parse(dateOnly ? `${date}T00:00:00Z` : date);
-    if (Number.isNaN(time)) return date;
-    return formatter(this.i18n.locale(), !dateOnly).format(time);
+    return item.dateLabel || eventDateText(item.date ?? '', this.i18n.locale());
   }
 
   /**

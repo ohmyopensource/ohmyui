@@ -41,7 +41,12 @@ import type {
 } from '../filter/filter';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
-import { normalizeText } from '@ohmyopensource/ohmyui-core-js';
+import {
+  cellText,
+  cellValue,
+  normalizeText,
+  sortRows,
+} from '@ohmyopensource/ohmyui-core-js';
 import { PaginationComponent } from '../pagination/pagination';
 import type { PaginationSize } from '../pagination/pagination';
 import { TableComponent } from '../table/table';
@@ -52,7 +57,6 @@ import type {
   TableVariant,
 } from '../table/table';
 import { TableCellDirective } from '../table/table-cell';
-import { cellValue, sortRows } from '../table/table-sort';
 
 /** Color of the table, of the filters and of the pages. */
 export type DataTableVariant = TableVariant;
@@ -327,14 +331,8 @@ export class DataTableComponent<T extends object = Record<string, unknown>>
       ? this.searchKeys
       : this.columns.map((c) => c.key);
     return keys.some((key) => {
-      const column = this.columns.find((c) => c.key === key);
-      const value = cellValue(row, key);
-      const text = column?.format
-        ? column.format(value, row)
-        : value === null || value === undefined
-          ? ''
-          : String(value);
-      return normalizeText(text).includes(term);
+      const column = this.columns.find((c) => c.key === key) ?? { key };
+      return normalizeText(cellText(row, column)).includes(term);
     });
   }
 }

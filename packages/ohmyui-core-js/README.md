@@ -29,6 +29,12 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Paths              | Pages hidden in the middle of a long path                                                       | Breadcrumb                                                |
 | Steps              | Active step, completed steps and the step that stops a linear process                           | Stepper                                                   |
 | Speed dials        | Keys that move between the button and its actions in four directions                            | SpeedDial                                                 |
+| Tables             | Text of the cells, the next sort of a header and the rows in the order of a sort                | Table, DataTable                                          |
+| Lists              | Choice of one or more rows, and the moves with the arrows, Home, End and typed letters          | List                                                      |
+| Chosen rows        | Keys of the chosen rows after one row, or all of them, change                                   | Table, List                                               |
+| Pairs              | Values of the pairs, and the columns of a grid that fit its width                               | DescriptionList                                           |
+| Events             | Dates of the events, written in each language                                                   | Timeline                                                  |
+| Headings           | Level of a heading kept from 1 to 6                                                             | EmptyState, DescriptionList                               |
 | Names              | Initials of a name, for an avatar without an image                                              | Avatar                                                    |
 | Reviews            | Rating of a review kept between 0 and 5, and the fill of its five stars                         | CardReview                                                |
 | Numbers            | Typed numbers with a point or a comma, their text in each language, limits and steps            | NumberInput                                               |

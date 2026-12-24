@@ -44,13 +44,22 @@ import { BadgeComponent } from '../badge/badge';
 import type { BadgeVariant } from '../badge/badge';
 import { EmptyStateComponent } from '../empty-state/empty-state';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
-  normalizeText,
+  chooseListRow,
+  enabledListKeys,
+  firstEnabled,
+  listKeyMove,
+  listRowKey,
   splitHref,
+  toggleAllKeys,
+  typedListRow,
+  type ListKey,
+  type OhmyuiMessages,
   type RouterTarget,
 } from '@ohmyopensource/ohmyui-core-js';
 import { SkeletonListItemComponent } from '../skeleton/skeleton-list-item';
+
+export type { ListKey } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the chosen and current rows, of the icons and of the focus. */
 export type ListVariant =
@@ -71,9 +80,6 @@ export type ListSize = 'sm' | 'md' | 'lg';
  * (`divided`), or each a card (`cards`).
  */
 export type ListAppearance = 'plain' | 'divided' | 'cards';
-
-/** Key of a row. */
-export type ListKey = string | number;
 
 /** Avatar at the start of a row. */
 export interface ListItemAvatar {
@@ -250,7 +256,7 @@ export class ListComponent<T extends ListItem = ListItem> implements OnChanges {
       (item, i) => !item.disabled && this.isSelected(item, i),
     );
     if (chosen >= 0) this.activeIndex = chosen;
-    else if (!valid) this.activeIndex = this.step(-1, 1);
+    else if (!valid) this.activeIndex = firstEnabled(this.items);
   }
 
   /** Texts of the component in the current language. */
@@ -285,7 +291,7 @@ export class ListComponent<T extends ListItem = ListItem> implements OnChanges {
 
   /** Key of a row. */
   keyOf(item: T, index: number): ListKey {
-    return item.id ?? index;
+    return listRowKey(item, index);
   }
 
   /** Whether a row is chosen. */
@@ -364,61 +370,32 @@ export class ListComponent<T extends ListItem = ListItem> implements OnChanges {
 
   /** Keys of an option of the listbox. */
   onOptionKeydown(event: KeyboardEvent, index: number): void {
-    const last = this.items.length - 1;
-    let next: number;
-    switch (event.key) {
-      case 'ArrowDown':
-        next = this.step(index, 1);
-        break;
-      case 'ArrowUp':
-        next = this.step(index, -1);
-        break;
-      case 'Home':
-        next = this.step(-1, 1);
-        break;
-      case 'End':
-        next = this.step(last + 1, -1);
-        break;
-      case ' ':
-      case 'Enter':
-        event.preventDefault();
-        if (!this.items[index]?.disabled) this.choose(index);
-        return;
-      default:
-        if (this.chooseAll(event) || this.typeahead(event, index)) {
-          event.preventDefault();
-        }
-        return;
+    const next = listKeyMove(event.key, this.items, index);
+    if (next !== null) {
+      event.preventDefault();
+      if (next >= 0) this.focusOption(next);
+    } else if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      if (!this.items[index]?.disabled) this.choose(index);
+    } else if (this.chooseAll(event) || this.typeahead(event, index)) {
+      event.preventDefault();
     }
-    event.preventDefault();
-    if (next >= 0) this.focusOption(next);
   }
 
   /** Chooses or, with `multiple`, adds or removes the row at an index. */
   private choose(index: number): void {
-    const item = this.items[index];
-    const key = this.keyOf(item, index);
-    if (!this.multiple) {
-      if (this.selection.length === 1 && this.selection[0] === key) return;
-      this.updateSelection([key]);
-      return;
-    }
-    const rest = this.selection.filter((k) => k !== key);
-    this.updateSelection(
-      rest.length === this.selection.length ? [...rest, key] : rest,
-    );
+    const key = this.keyOf(this.items[index], index);
+    const next = chooseListRow(this.selection, key, this.multiple);
+    if (next) this.updateSelection(next);
   }
 
   /** Ctrl+A, or Cmd+A: chooses every row, or none when all are chosen. */
   private chooseAll(event: KeyboardEvent): boolean {
     if (!this.multiple || event.key.toLowerCase() !== 'a') return false;
     if (!(event.ctrlKey || event.metaKey) || event.altKey) return false;
-    const keys = this.items
-      .map((item, i) => (item.disabled ? null : this.keyOf(item, i)))
-      .filter((key): key is ListKey => key !== null);
-    const all = keys.every((key) => this.selection.includes(key));
-    const rest = this.selection.filter((k) => !keys.includes(k));
-    this.updateSelection(all ? rest : [...rest, ...keys]);
+    this.updateSelection(
+      toggleAllKeys(this.selection, enabledListKeys(this.items)),
+    );
     return true;
   }
 
@@ -427,19 +404,10 @@ export class ListComponent<T extends ListItem = ListItem> implements OnChanges {
     if (event.key.length !== 1 || event.ctrlKey || event.metaKey) return false;
     if (event.altKey) return false;
     this.clearTyped();
-    this.typed += normalizeText(event.key);
+    this.typed += event.key;
     this.typedTimer = setTimeout(() => (this.typed = ''), TYPEAHEAD_MS);
-    const count = this.items.length;
-    const start = this.typed.length > 1 ? index : index + 1;
-    for (let n = 0; n < count; n++) {
-      const i = (start + n) % count;
-      const item = this.items[i];
-      if (item.disabled) continue;
-      if (normalizeText(item.title).startsWith(this.typed)) {
-        this.focusOption(i);
-        break;
-      }
-    }
+    const next = typedListRow(this.items, this.typed, index);
+    if (next >= 0) this.focusOption(next);
     return true;
   }
 
@@ -447,17 +415,6 @@ export class ListComponent<T extends ListItem = ListItem> implements OnChanges {
   private clearTyped(): void {
     if (this.typedTimer !== null) clearTimeout(this.typedTimer);
     this.typedTimer = null;
-  }
-
-  /**
-   * Index of the next or the previous enabled row, without wrapping; from
-   * -1 or the end, the first or the last one.
-   */
-  private step(index: number, delta: 1 | -1): number {
-    for (let i = index + delta; i >= 0 && i < this.items.length; i += delta) {
-      if (!this.items[i].disabled) return i;
-    }
-    return index >= 0 && index < this.items.length ? index : -1;
   }
 
   /** Moves the focus to the option at an index. */

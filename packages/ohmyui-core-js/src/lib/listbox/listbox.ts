@@ -20,16 +20,20 @@
 /** Value of an option in a list. */
 export type ListboxValue = string | number;
 
+/** Entry of a list that can be out of use. */
+export interface ListboxEntry {
+  /** Whether the entry cannot be chosen. */
+  disabled?: boolean;
+}
+
 /** Option in a list that opens below a text field. */
-export interface ListboxItem {
+export interface ListboxItem extends ListboxEntry {
   /** Text of the option. */
   label: string;
   /** Value of the option. */
   value: ListboxValue;
   /** Second line of the option, in a smaller and lighter text. */
   description?: string;
-  /** Whether the option cannot be chosen. */
-  disabled?: boolean;
   /** Name of the group of the option. */
   group?: string;
 }
@@ -177,7 +181,7 @@ export function orderItems<T extends ListboxItem>(items: readonly T[]): T[] {
  *
  * @param items The options.
  */
-export function firstEnabled(items: readonly ListboxItem[]): number {
+export function firstEnabled(items: readonly ListboxEntry[]): number {
   return items.findIndex((item) => !item.disabled);
 }
 
@@ -186,7 +190,7 @@ export function firstEnabled(items: readonly ListboxItem[]): number {
  *
  * @param items The options.
  */
-export function lastEnabled(items: readonly ListboxItem[]): number {
+export function lastEnabled(items: readonly ListboxEntry[]): number {
   for (let i = items.length - 1; i >= 0; i--) {
     if (!items[i].disabled) return i;
   }
@@ -220,7 +224,7 @@ export function labelIndex(
  * @param step 1 for the next option, -1 for the previous one.
  */
 export function stepEnabled(
-  items: readonly ListboxItem[],
+  items: readonly ListboxEntry[],
   index: number,
   step: 1 | -1,
 ): number {
