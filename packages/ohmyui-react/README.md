@@ -61,6 +61,8 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `ohmyuiTableCell="status"` in a Table        | `render` of the column, from value and row    |
 | `ohmyuiTableEmptyActions` in a Table         | `emptyActions` of the Table, or of the List   |
 | `[itemTemplate]` of a List or a Timeline     | `renderItem`, from the item and its index     |
+| `ohmyuiVirtualItem` in a VirtualList         | `renderItem`, from the item and its index     |
+| `list.scrollToIndex(100)` of a VirtualList   | `handle.current.scrollToIndex(100)`           |
 | `ohmyuiDescriptionValue` in DescriptionList  | `content` of the item, a text or elements     |
 | `inject(ToastService).success('Saved')`      | `toast.success('Saved')`                      |
 | `provideOhmyuiToast({ duration: 5000 })`     | `<ToastContainer duration={5000} />`          |
@@ -74,7 +76,7 @@ The components that use state, events or context are client components (`'use cl
 - **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, ToggleGroup, Rating, Input, NumberInput, Otp, Slider, Select, Combobox, TagInput, Calendar, DatePicker, TimePicker, DateTimePicker, ColorPicker, FileUpload, Filter
 - **Navigation**: Tabs, Pagination, Breadcrumb, Stepper, DropdownMenu, ContextMenu
 - **Overlays and feedback**: Modal, Popover, Tooltip, Toast, Alert, Progress, Spinner, EmptyState, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
-- **Data**: Table, List, DescriptionList, Timeline, Accordion, Image, Embed
+- **Data**: Table, DataTable, List, VirtualList, DescriptionList, TreeView, Timeline, Accordion, Image, Embed
 
 ## Forms
 
@@ -105,7 +107,39 @@ export function Signup({ save }: { save: (data: FormData) => void }) {
 }
 ```
 
-The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select or a ToggleGroup with `multiple` and a TagInput take and pass an array, and send one entry for each value; a Slider with `range` takes and passes `[start, end]`, a Calendar or a DatePicker with `range` takes and passes `{ start, end }`, and they send `<name>-start` and `<name>-end`. A NumberInput sends its number with a point as the decimal separator, Calendar and DatePicker their days as `YYYY-MM-DD`, a TimePicker its time as `HH:mm` and a DateTimePicker both as `YYYY-MM-DDTHH:mm`, in every language; a ColorPicker sends its color in `format`. A FileUpload with `name` sends the chosen files. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`. So do `sort` with `onSortChange` in a Table and `selection` with `onSelectionChange` in a Table or a List, or `defaultSort` and `defaultSelection`.
+The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select or a ToggleGroup with `multiple` and a TagInput take and pass an array, and send one entry for each value; a Slider with `range` takes and passes `[start, end]`, a Calendar or a DatePicker with `range` takes and passes `{ start, end }`, and they send `<name>-start` and `<name>-end`. A NumberInput sends its number with a point as the decimal separator, Calendar and DatePicker their days as `YYYY-MM-DD`, a TimePicker its time as `HH:mm` and a DateTimePicker both as `YYYY-MM-DDTHH:mm`, in every language; a ColorPicker sends its color in `format`. A FileUpload with `name` sends the chosen files. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`. So do `sort` with `onSortChange` in a Table and `selection` with `onSelectionChange` in a Table or a List, or `defaultSort` and `defaultSelection`; `expanded` with `onExpandedChange` and `selected` with `onSelectedChange` in a TreeView, or `defaultExpanded` and `defaultSelected`.
+
+## Long lists
+
+A VirtualList draws only the rows in view. `handleRef` receives the functions that scroll it, `scrollToIndex` and `scrollToEnd`, while `ref` gives the element that scrolls:
+
+```tsx
+import { useRef } from 'react';
+import {
+  Button,
+  VirtualList,
+  type VirtualListHandle,
+} from '@ohmyopensource/ohmyui-react';
+
+export function Messages({ messages }: { messages: Message[] }) {
+  const handle = useRef<VirtualListHandle>(null);
+  return (
+    <>
+      <VirtualList
+        handleRef={handle}
+        ariaLabel="Messages"
+        items={messages}
+        stickToEnd
+        renderItem={(message) => <p>{message.text}</p>}
+      />
+      <Button
+        label="Back to the end"
+        onClicked={() => handle.current?.scrollToEnd('smooth')}
+      />
+    </>
+  );
+}
+```
 
 ## Toasts
 

@@ -36,6 +36,7 @@ export * from './lib/checkbox/checkbox.js';
 export * from './lib/checkbox/checkbox-group.js';
 export * from './lib/color-picker/color-picker.js';
 export * from './lib/combobox/combobox.js';
+export * from './lib/data-table/data-table.js';
 export * from './lib/date-picker/date-picker.js';
 export * from './lib/date-time-picker/date-time-picker.js';
 export * from './lib/description-list/description-list.js';
@@ -82,6 +83,8 @@ export * from './lib/toast/toast-container.js';
 export * from './lib/toast/toast-item.js';
 export * from './lib/toggle-group/toggle-group.js';
 export * from './lib/tooltip/tooltip.js';
+export * from './lib/tree-view/tree-view.js';
+export * from './lib/virtual-list/virtual-list.js';
 export {
   OhmyuiI18nProvider,
   type OhmyuiI18nProviderProps,
