@@ -45,30 +45,33 @@ import {
   LucideIconData,
   LucideX,
 } from '@lucide/angular';
-import { OhmyuiI18n, interpolate } from '../i18n/i18n';
+import { OhmyuiI18n } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
-  DAY_SECONDS,
-  clampDate,
+  clockFormatText,
   clockSeconds,
   clockText,
-  dateLabel,
+  currentDateTime,
+  dateTimeButtonName,
+  dateTimeDay,
+  dateTimeFormatText,
+  dateTimeOn,
+  dateTimeOptions,
   formatClock,
-  formatTyped,
+  formatDateTime,
   hourCycleOf,
   isValidDate,
-  lastAligned,
-  nearestAllowed,
-  nowSeconds,
-  parseClock,
-  parseTyped,
+  joinDateTime,
+  parseDateTime,
   placeOverlay,
-  todayDate,
+  splitDateTime,
+  startClock,
+  typedDateTimeDay,
   type CalendarDate,
   type CalendarWeekday,
-  type ClockOptions,
   type ClockTime,
+  type DateTimeRules,
 } from '@ohmyopensource/ohmyui-core-js';
 import { CalendarComponent } from '../calendar/calendar';
 import type { CalendarSize, CalendarValue } from '../calendar/calendar';
@@ -102,15 +105,6 @@ export type DateTimePickerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** Validation state of a date time picker, set by its messages. */
 export type DateTimePickerStatus = 'default' | 'success' | 'error';
 
-/** A day and the seconds of a time. */
-interface DateTimeParts {
-  date: CalendarDate;
-  seconds: number;
-}
-
-/** Text between the day and the time in the field. */
-const SEPARATOR = ', ';
-
 /** Space in pixels between the field and the dialog. */
 const OFFSET = 4;
 
@@ -127,21 +121,7 @@ const PANEL_SIZES: Record<DateTimePickerSize, CalendarSize & TimeColumnsSize> =
     xl: 'lg',
   };
 
-const VALUE_PATTERN = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}(?::\d{2})?)$/;
-
 let nextDateTimePickerId = 0;
-
-/**
- * Day and time of a value, or null when the text is not a day and a time.
- *
- * @param value The value as `YYYY-MM-DDTHH:mm` or `YYYY-MM-DDTHH:mm:ss`.
- */
-function splitValue(value: string | null | undefined): DateTimeParts | null {
-  const match = typeof value === 'string' ? VALUE_PATTERN.exec(value) : null;
-  if (!match || !isValidDate(match[1])) return null;
-  const seconds = clockSeconds(match[2]);
-  return seconds === null ? null : { date: match[1], seconds };
-}
 
 /**
  * Text field for a day and a time with a button that opens a dialog with a
@@ -302,10 +282,7 @@ export class DateTimePickerComponent
   private readonly current = signal<DateTimePickerValue>(null);
   private readonly withSeconds = signal(false);
   private readonly cycleInput = signal<TimePickerHourCycle | null>(null);
-  private readonly limits = signal<{
-    min: DateTimeParts | null;
-    max: DateTimeParts | null;
-  }>({ min: null, max: null });
+  private readonly rules = signal<DateTimeRules>(this.dateTimeRules());
   private openedWith: DateTimePickerValue = null;
   private opener: HTMLElement | null = null;
   private frame = 0;
@@ -328,7 +305,7 @@ export class DateTimePickerComponent
   private onTouched: () => void = () => {};
 
   /** Day and time of the value, or null. */
-  readonly parts = computed(() => splitValue(this.current()));
+  readonly parts = computed(() => splitDateTime(this.current()));
 
   /** Hours of the clock that the field and the columns use. */
   readonly cycle = computed(
@@ -339,8 +316,8 @@ export class DateTimePickerComponent
   readonly formatted = computed(() => {
     const parts = this.parts();
     if (!parts) return '';
-    const date = formatTyped(parts.date, this.i18n.locale());
-    return `${date}${SEPARATOR}${this.timeText(parts.seconds)}`;
+    const time = this.timeText(parts.seconds);
+    return formatDateTime(parts.date, time, this.i18n.locale());
   });
 
   /** Text of the field: the typed text, or the chosen value. */
@@ -360,19 +337,19 @@ export class DateTimePickerComponent
   });
 
   /** Day whose times the columns show: the chosen day, or else today. */
-  readonly activeDate = computed<CalendarDate>(() => {
-    const { min, max } = this.limits();
-    return (
-      this.parts()?.date ??
-      clampDate(todayDate(), min?.date ?? null, max?.date ?? null)
-    );
-  });
+  readonly activeDate = computed<CalendarDate>(() =>
+    dateTimeDay(this.parts(), this.rules()),
+  );
 
   /** Earliest time of the day of the columns, in seconds of the day. */
-  readonly timeMin = computed(() => this.dayLimits(this.activeDate()).min);
+  readonly timeMin = computed(
+    () => dateTimeOptions(this.activeDate(), this.rules()).min,
+  );
 
   /** Latest time of the day of the columns, in seconds of the day. */
-  readonly timeMax = computed(() => this.dayLimits(this.activeDate()).max);
+  readonly timeMax = computed(
+    () => dateTimeOptions(this.activeDate(), this.rules()).max,
+  );
 
   /** Texts in the current language. */
   get texts(): OhmyuiMessages['dateTimePicker'] {
@@ -406,20 +383,19 @@ export class DateTimePickerComponent
    */
   get toggleLabel(): string {
     const parts = this.parts();
-    if (!parts) return this.texts.choose;
-    return interpolate(this.texts.change, {
-      date: dateLabel(parts.date, this.i18n.locale()),
-      time: this.timeText(parts.seconds),
-    });
+    return dateTimeButtonName(
+      parts && { date: parts.date, time: this.timeText(parts.seconds) },
+      this.texts,
+      this.i18n.locale(),
+    );
   }
 
   /** Format of the day and the time in the current language. */
   get formatText(): string {
-    const time = this.timeTexts;
-    const format = this.showSeconds ? time.formatSeconds : time.format;
-    const clock =
-      this.cycle() === 12 ? `${format} ${time.am}/${time.pm}` : format;
-    return `${this.i18n.messages().datePicker.format}${SEPARATOR}${clock}`;
+    return dateTimeFormatText(
+      this.i18n.messages().datePicker.format,
+      clockFormatText(this.timeTexts, this.cycle(), this.showSeconds),
+    );
   }
 
   /** Text of the empty field. */
@@ -451,17 +427,17 @@ export class DateTimePickerComponent
 
   /** Earliest day that can be chosen. */
   get minDate(): CalendarDate | null {
-    return this.limits().min?.date ?? null;
+    return this.rules().min?.date ?? null;
   }
 
   /** Latest day that can be chosen. */
   get maxDate(): CalendarDate | null {
-    return this.limits().max?.date ?? null;
+    return this.rules().max?.date ?? null;
   }
 
   /** Whether the current day and time can be chosen with the Now button. */
   get nowAllowed(): boolean {
-    return this.nowValue() !== null;
+    return currentDateTime(this.rules()) !== null;
   }
 
   /** Id of the label. */
@@ -510,9 +486,7 @@ export class DateTimePickerComponent
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['showSeconds']) this.withSeconds.set(this.showSeconds);
     if (changes['hourCycle']) this.cycleInput.set(this.hourCycle);
-    if (changes['min'] || changes['max']) {
-      this.limits.set({ min: splitValue(this.min), max: splitValue(this.max) });
-    }
+    this.rules.set(this.dateTimeRules());
     if (changes['value'] || changes['showSeconds'] || changes['hourCycle']) {
       this.typed.set(false);
       this.writeText();
@@ -538,7 +512,12 @@ export class DateTimePickerComponent
         ? active
         : (this.toggleButton?.nativeElement ?? null);
     this.openedWith = this.current();
-    this.reference.set(this.startTime(this.activeDate()));
+    this.reference.set(
+      startClock(
+        this.defaultTime,
+        dateTimeOptions(this.activeDate(), this.rules()),
+      ),
+    );
     this.isOpen.set(true);
     // Give the calendar and the columns their value before they show it.
     this.cdr.detectChanges();
@@ -610,7 +589,7 @@ export class DateTimePickerComponent
 
   /** Chooses the current day and time, on the steps. */
   chooseNow(): void {
-    const value = this.nowValue();
+    const value = currentDateTime(this.rules());
     if (value === null) return;
     this.typed.set(false);
     this.setValue(value);
@@ -650,10 +629,10 @@ export class DateTimePickerComponent
   onCalendarChange(value: CalendarValue): void {
     if (typeof value !== 'string' || !isValidDate(value)) return;
     const seconds = this.parts()?.seconds ?? this.reference();
-    const time = nearestAllowed(seconds, this.clockOptions(value));
-    if (time === null) return;
+    const next = dateTimeOn(value, seconds, this.rules());
+    if (next === null) return;
     this.typed.set(false);
-    this.setValue(this.join(value, time));
+    this.setValue(next);
     this.writeText();
   }
 
@@ -662,7 +641,7 @@ export class DateTimePickerComponent
     const seconds = clockSeconds(time);
     if (seconds === null) return;
     this.typed.set(false);
-    this.setValue(this.join(this.activeDate(), seconds));
+    this.setValue(joinDateTime(this.activeDate(), seconds, this.showSeconds));
     this.writeText();
   }
 
@@ -671,10 +650,7 @@ export class DateTimePickerComponent
     this.draft.set((event.target as HTMLInputElement).value);
     this.typed.set(true);
     if (!this.isOpen()) return;
-    const date = parseTyped(
-      this.splitText(this.draft())[0],
-      this.i18n.locale(),
-    );
+    const date = typedDateTimeDay(this.draft(), this.i18n.locale());
     if (date) this.calendar?.goTo(date);
   }
 
@@ -786,61 +762,16 @@ export class DateTimePickerComponent
     );
   }
 
-  /** A day and a time as a value. */
-  private join(date: CalendarDate, seconds: number): string {
-    return `${date}T${clockText(seconds, this.showSeconds)}`;
-  }
-
-  /**
-   * Earliest and latest time of a day, in seconds of the day: the limits on
-   * their own days, and no time on a day outside them.
-   */
-  private dayLimits(date: CalendarDate): {
-    min: number | null;
-    max: number | null;
-  } {
-    const { min, max } = this.limits();
-    if ((min && date < min.date) || (max && date > max.date)) {
-      return { min: DAY_SECONDS, max: 0 };
-    }
+  /** Days and times that can be chosen, from the inputs. */
+  private dateTimeRules(): DateTimeRules {
     return {
-      min: min && date === min.date ? min.seconds : null,
-      max: max && date === max.date ? max.seconds : null,
-    };
-  }
-
-  /** Steps and limits of the times of a day. */
-  private clockOptions(date: CalendarDate): ClockOptions {
-    return {
+      min: splitDateTime(this.min),
+      max: splitDateTime(this.max),
+      isDateDisabled: this.isDateDisabled,
       minuteStep: this.minuteStep,
       secondStep: this.secondStep,
       seconds: this.showSeconds,
-      ...this.dayLimits(date),
     };
-  }
-
-  /** Whether a day can be chosen. */
-  private isDateAllowed(date: CalendarDate): boolean {
-    if (this.minDate && date < this.minDate) return false;
-    if (this.maxDate && date > this.maxDate) return false;
-    return !this.isDateDisabled?.(date);
-  }
-
-  /** Time that the columns start from on a day, when no time is chosen. */
-  private startTime(date: CalendarDate): number {
-    const options = this.clockOptions(date);
-    const time = clockSeconds(this.defaultTime);
-    const start = time ?? lastAligned(nowSeconds(), options);
-    return nearestAllowed(start, options) ?? start;
-  }
-
-  /** Current day and time on the steps, or null when they cannot be chosen. */
-  private nowValue(): DateTimePickerValue {
-    const today = todayDate();
-    if (!this.isDateAllowed(today)) return null;
-    const options = this.clockOptions(today);
-    const time = nearestAllowed(lastAligned(nowSeconds(), options), options);
-    return time === null ? null : this.join(today, time);
   }
 
   /**
@@ -854,37 +785,17 @@ export class DateTimePickerComponent
     const text = this.draft().trim();
     if (!text) this.setValue(null);
     else {
-      const value = this.parseText(text);
+      const value = parseDateTime(
+        text,
+        this.parts(),
+        this.defaultTime,
+        this.rules(),
+        this.timeTexts,
+        this.i18n.locale(),
+      );
       if (value) this.setValue(value);
     }
     this.writeText();
-  }
-
-  /**
-   * Day and time of a typed text: the day in the format of the language,
-   * then a comma or a space and the time. A day alone keeps the chosen time.
-   */
-  private parseText(text: string): DateTimePickerValue {
-    const [dateText, timeText] = this.splitText(text);
-    const date = parseTyped(dateText, this.i18n.locale());
-    if (!date || !this.isDateAllowed(date)) return null;
-    const seconds = timeText
-      ? parseClock(timeText, this.i18n.messages().timePicker)
-      : (this.parts()?.seconds ?? this.startTime(date));
-    if (seconds === null) return null;
-    const options = this.clockOptions(date);
-    if (options.min !== null && seconds < options.min) return null;
-    if (options.max !== null && seconds > options.max) return null;
-    const time = nearestAllowed(seconds, options);
-    return time === null ? null : this.join(date, time);
-  }
-
-  /** Day and time of a typed text, split at a comma or else a space. */
-  private splitText(text: string): [string, string] {
-    const value = text.trim();
-    const at = value.includes(',') ? value.indexOf(',') : value.search(/\s/);
-    if (at < 0) return [value, ''];
-    return [value.slice(0, at).trim(), value.slice(at + 1).trim()];
   }
 
   /** Sets the value and emits it when it changes. */

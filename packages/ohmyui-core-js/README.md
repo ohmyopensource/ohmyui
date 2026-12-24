@@ -13,8 +13,9 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Translations       | The texts in English and Italian (`OhmyuiMessages`), the replaced texts and the placeholders    | Every component with a text                               |
 | Dates              | Dates as `YYYY-MM-DD` without time zone: arithmetic, month grid, week numbers, names and format | Calendar, DatePicker, DateTimePicker                      |
 | Calendars          | Pages of the days, the months and the years, ranges, limits and keys, and the typed dates       | Calendar, DatePicker                                      |
-| Times              | Times of the day as `HH:mm` or `HH:mm:ss`: steps, limits, 12-hour and 24-hour text              | TimePicker, DateTimePicker                                |
-| Colors             | Typed CSS colors in hex, `rgb()` and `hsl()` form, and the conversions between RGB, HSV and HSL | ColorPicker                                               |
+| Times              | Times of the day as `HH:mm` or `HH:mm:ss`: steps, limits, 12-hour and 24-hour text, the columns | TimePicker, DateTimePicker                                |
+| Dates with a time  | A day and a time as `YYYY-MM-DDTHH:mm`: limits of the days and of their times, typed text       | DateTimePicker                                            |
+| Colors             | Typed CSS colors, conversions between RGB, HSV and HSL, moves in the color area, eye dropper    | ColorPicker                                               |
 | QR codes           | Encoder (ISO/IEC 18004, versions 1 to 40) and the SVG paths of the modules and eyes             | QRCode                                                    |
 | Code               | Tokenizer of eleven languages for the syntax colors                                             | CodeBlock                                                 |
 | Lists of options   | Comparison without case and accents, filters, groups and moves between enabled options          | Select, Combobox, TagInput, the menus, CommandPalette     |

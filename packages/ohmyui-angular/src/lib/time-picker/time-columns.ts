@@ -34,20 +34,19 @@ import {
 import { OhmyuiI18n } from '../i18n/i18n';
 import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
-  DAY_SECONDS,
   clockSeconds,
   clockText,
-  isAllowed,
-  lastAllowed,
-  firstAllowed,
-  spanAllowed,
+  findTimeOption,
+  pickTimePart,
+  timeColumns,
+  timeOptionKey,
   type ClockHourCycle,
-  type ClockOptions,
   type ClockTime,
+  type TimeColumn,
+  type TimeColumnKind,
+  type TimeColumnOption,
+  type TimeColumnsState,
 } from '@ohmyopensource/ohmyui-core-js';
-
-/** Kind of a column. */
-export type TimeColumnKind = 'hours' | 'minutes' | 'seconds' | 'period';
 
 /** Color of the chosen options and of the focus. */
 export type TimeColumnsVariant =
@@ -61,31 +60,6 @@ export type TimeColumnsVariant =
 
 /** Size of the columns. */
 export type TimeColumnsSize = 'sm' | 'md' | 'lg';
-
-/** An option of a column. */
-export interface TimeColumnOption {
-  /** Number of the option: the hour, the minute, the second or the half. */
-  value: number;
-  /** Text of the option. */
-  text: string;
-  /** Whether the option is part of the chosen time. */
-  selected: boolean;
-  /** Whether no time with the option can be chosen. */
-  disabled: boolean;
-}
-
-/** A column of options. */
-export interface TimeColumn {
-  kind: TimeColumnKind;
-  /** Name of the column for screen readers. */
-  label: string;
-  options: TimeColumnOption[];
-  /** Number of the option in the Tab sequence. */
-  tabStop: number;
-}
-
-/** Options that Page Up and Page Down move by. */
-const PAGE = 5;
 
 /** Time in milliseconds after which typed characters start a new search. */
 const TYPEAHEAD_MS = 1000;
@@ -148,22 +122,12 @@ export class TimeColumnsComponent implements OnChanges {
   /** Emits when the user presses Enter on an option. */
   @Output() done = new EventEmitter<void>();
 
-  private readonly state = signal({
-    value: null as number | null,
-    reference: 0,
-    options: this.options(),
-    cycle: 24 as ClockHourCycle,
-  });
+  private readonly state = signal<TimeColumnsState>(this.columnsState());
   private typeahead = '';
   private typeaheadTime = 0;
 
   ngOnChanges(): void {
-    this.state.set({
-      value: clockSeconds(this.value),
-      reference: this.reference,
-      options: this.options(),
-      cycle: this.hourCycle,
-    });
+    this.state.set(this.columnsState());
   }
 
   /** Texts in the current language. */
@@ -181,67 +145,9 @@ export class TimeColumnsComponent implements OnChanges {
   }
 
   /** Columns with their options. */
-  readonly columns = computed<TimeColumn[]>(() => {
-    const { value, reference, options, cycle } = this.state();
-    const texts = this.i18n.messages().timePicker;
-    const base = value ?? reference;
-    const hour = Math.floor(base / 3600);
-    const minute = Math.floor((base % 3600) / 60);
-    const second = base % 60;
-    const half = hour < 12 ? 0 : 1;
-    const columns: TimeColumn[] = [];
-
-    const hours: TimeColumnOption[] = [];
-    const hourList =
-      cycle === 12
-        ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((h) => h + half * 12)
-        : Array.from({ length: 24 }, (_, h) => h);
-    for (const h of hourList) {
-      hours.push({
-        value: h,
-        text: cycle === 12 ? String(h % 12 || 12) : pad(h),
-        selected: value !== null && h === hour,
-        disabled: !spanAllowed(h * 3600, h * 3600 + 3599, options),
-      });
-    }
-    columns.push(column('hours', texts.hours, hours, hour));
-
-    const minutes: TimeColumnOption[] = [];
-    for (let m = 0; m < 60; m += step(this.minuteStep)) {
-      const start = hour * 3600 + m * 60;
-      minutes.push({
-        value: m,
-        text: pad(m),
-        selected: value !== null && m === minute,
-        disabled: !spanAllowed(start, start + 59, options),
-      });
-    }
-    columns.push(column('minutes', texts.minutes, minutes, minute));
-
-    if (this.seconds) {
-      const list: TimeColumnOption[] = [];
-      for (let s = 0; s < 60; s += step(this.secondStep)) {
-        list.push({
-          value: s,
-          text: pad(s),
-          selected: value !== null && s === second,
-          disabled: !isAllowed(hour * 3600 + minute * 60 + s, options),
-        });
-      }
-      columns.push(column('seconds', texts.seconds, list, second));
-    }
-
-    if (cycle === 12) {
-      const halves = [texts.am, texts.pm].map((text, index) => ({
-        value: index,
-        text,
-        selected: value !== null && index === half,
-        disabled: !spanAllowed(index * 43200, index * 43200 + 43199, options),
-      }));
-      columns.push(column('period', texts.period, halves, half));
-    }
-    return columns;
-  });
+  readonly columns = computed<TimeColumn[]>(() =>
+    timeColumns(this.state(), this.i18n.messages().timePicker),
+  );
 
   /** Id of an option. */
   optionId(kind: TimeColumnKind, value: number): string {
@@ -270,30 +176,8 @@ export class TimeColumnsComponent implements OnChanges {
   /** Keys of an option. */
   onKeydown(event: KeyboardEvent, column: TimeColumn, index: number): void {
     const options = column.options;
-    let target: number | null;
+    let target = timeOptionKey(options, index, event.key);
     switch (event.key) {
-      case 'ArrowDown':
-        target = this.enabledFrom(options, index + 1, 1);
-        break;
-      case 'ArrowUp':
-        target = this.enabledFrom(options, index - 1, -1);
-        break;
-      case 'PageDown':
-        target =
-          this.enabledFrom(options, index + PAGE, -1, index) ??
-          this.enabledFrom(options, index + 1, 1);
-        break;
-      case 'PageUp':
-        target =
-          this.enabledFrom(options, index - PAGE, 1, index) ??
-          this.enabledFrom(options, index - 1, -1);
-        break;
-      case 'Home':
-        target = this.enabledFrom(options, 0, 1);
-        break;
-      case 'End':
-        target = this.enabledFrom(options, options.length - 1, -1);
-        break;
       case 'ArrowRight':
       case 'ArrowLeft': {
         event.preventDefault();
@@ -312,13 +196,11 @@ export class TimeColumnsComponent implements OnChanges {
         event.preventDefault();
         this.onClick(column, options[index]);
         return;
-      default:
-        if (event.key.length === 1 && !event.ctrlKey && !event.metaKey) {
-          target = this.typeaheadMatch(options, event.key);
-          if (target === null) return;
-        } else {
-          return;
-        }
+    }
+    if (target === undefined) {
+      if (event.key.length !== 1 || event.ctrlKey || event.metaKey) return;
+      target = this.typeaheadMatch(options, event.key);
+      if (target === null) return;
     }
     event.preventDefault();
     if (target === null || target === index || this.disabled) return;
@@ -330,34 +212,7 @@ export class TimeColumnsComponent implements OnChanges {
    * same part, then emits it and moves the focus to its option.
    */
   private choose(kind: TimeColumnKind, part: number): void {
-    const { value, reference, options } = this.state();
-    const base = value ?? reference;
-    const hour = Math.floor(base / 3600);
-    const minute = Math.floor((base % 3600) / 60);
-    const second = base % 60;
-    let time: number;
-    let from: number;
-    let to: number;
-    switch (kind) {
-      case 'hours':
-        time = part * 3600 + minute * 60 + second;
-        from = part * 3600;
-        to = from + 3599;
-        break;
-      case 'minutes':
-        time = hour * 3600 + part * 60 + second;
-        from = hour * 3600 + part * 60;
-        to = from + 59;
-        break;
-      case 'seconds':
-        time = from = to = hour * 3600 + minute * 60 + part;
-        break;
-      default:
-        time = (base % 43200) + part * 43200;
-        from = part * 43200;
-        to = from + 43199;
-    }
-    const chosen = nearestWithin(time, from, to, options);
+    const chosen = pickTimePart(this.state(), kind, part);
     if (chosen === null) return;
     this.state.update((state) => ({ ...state, value: chosen }));
     this.valueChange.emit(clockText(chosen, this.seconds));
@@ -370,45 +225,17 @@ export class TimeColumnsComponent implements OnChanges {
     this.focusOption(kind, column.tabStop);
   }
 
-  /** First enabled option from an index in a direction, or null. */
-  private enabledFrom(
-    options: TimeColumnOption[],
-    from: number,
-    direction: 1 | -1,
-    stop?: number,
-  ): number | null {
-    let index = Math.min(Math.max(from, 0), options.length - 1);
-    while (index >= 0 && index < options.length && index !== stop) {
-      if (!options[index].disabled) return index;
-      index += direction;
-    }
-    return null;
-  }
-
-  /** Enabled option whose text starts with the typed characters. */
+  /** Enabled option that the typed characters find, or null. */
   private typeaheadMatch(
     options: TimeColumnOption[],
     key: string,
   ): number | null {
     const now = Date.now();
-    this.typeahead =
-      now - this.typeaheadTime > TYPEAHEAD_MS
-        ? key.toLowerCase()
-        : this.typeahead + key.toLowerCase();
+    const typed = now - this.typeaheadTime > TYPEAHEAD_MS ? '' : this.typeahead;
+    const match = findTimeOption(options, typed, key);
+    this.typeahead = match.typed;
     this.typeaheadTime = now;
-    const find = (text: string) =>
-      options.findIndex(
-        (option) =>
-          !option.disabled &&
-          (option.text.toLowerCase().startsWith(text) ||
-            String(Number(option.text)).startsWith(text)),
-      );
-    let index = find(this.typeahead);
-    if (index === -1) {
-      this.typeahead = key.toLowerCase();
-      index = find(this.typeahead);
-    }
-    return index === -1 ? null : index;
+    return match.index;
   }
 
   /** Element of an option. */
@@ -448,62 +275,19 @@ export class TimeColumnsComponent implements OnChanges {
     }
   }
 
-  /** Steps and limits of the times. */
-  private options(): ClockOptions {
+  /** Time that the columns show, with the inputs. */
+  private columnsState(): TimeColumnsState {
     return {
-      minuteStep: step(this.minuteStep),
-      secondStep: step(this.secondStep),
-      seconds: this.seconds,
-      min: this.min,
-      max: this.max,
+      value: clockSeconds(this.value),
+      reference: this.reference,
+      options: {
+        minuteStep: this.minuteStep,
+        secondStep: this.secondStep,
+        seconds: this.seconds,
+        min: this.min,
+        max: this.max,
+      },
+      cycle: this.hourCycle,
     };
   }
-}
-
-/** A column whose option in the Tab sequence is the given or an enabled one. */
-function column(
-  kind: TimeColumnKind,
-  label: string,
-  options: TimeColumnOption[],
-  current: number,
-): TimeColumn {
-  const own = options.find((o) => o.value === current && !o.disabled);
-  const selected = options.find((o) => o.selected);
-  const enabled = options.find((o) => !o.disabled);
-  const stop = selected ?? own ?? enabled ?? options[0];
-  return { kind, label, options, tabStop: stop.value };
-}
-
-/**
- * Time that can be chosen nearest to some seconds within a span, or null.
- *
- * @param time Seconds of the day.
- * @param from First second of the span.
- * @param to Last second of the span.
- * @param options Steps and limits of the times.
- */
-export function nearestWithin(
-  time: number,
-  from: number,
-  to: number,
-  options: ClockOptions,
-): number | null {
-  const clamped = Math.min(Math.max(time, from), Math.min(to, DAY_SECONDS - 1));
-  let after = firstAllowed(clamped, options);
-  if (after !== null && after > to) after = null;
-  let before = lastAllowed(clamped, options);
-  if (before !== null && before < from) before = null;
-  if (after === null) return before;
-  if (before === null) return after;
-  return clamped - before < after - clamped ? before : after;
-}
-
-/** A number with two digits. */
-function pad(value: number): string {
-  return String(value).padStart(2, '0');
-}
-
-/** A step of at least 1 and at most 60. */
-function step(value: number): number {
-  return Math.min(Math.max(Math.floor(value) || 1, 1), 60);
 }

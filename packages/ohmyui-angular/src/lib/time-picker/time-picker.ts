@@ -49,15 +49,15 @@ import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
+  clockFormatText,
   clockSeconds,
   clockText,
+  currentClock,
   formatClock,
   hourCycleOf,
-  lastAligned,
-  nearestAllowed,
-  nowSeconds,
-  parseClock,
   placeOverlay,
+  startClock,
+  typedClock,
   type ClockHourCycle,
   type ClockOptions,
   type ClockTime,
@@ -321,12 +321,7 @@ export class TimePickerComponent
 
   /** Time format of the current language and hour cycle. */
   get formatText(): string {
-    const format = this.showSeconds
-      ? this.texts.formatSeconds
-      : this.texts.format;
-    return this.cycle() === 12
-      ? `${format} ${this.texts.am}/${this.texts.pm}`
-      : format;
+    return clockFormatText(this.texts, this.cycle(), this.showSeconds);
   }
 
   /** Text of the empty field. */
@@ -368,7 +363,7 @@ export class TimePickerComponent
 
   /** Whether the current time can be chosen with the Now button. */
   get nowAllowed(): boolean {
-    return this.nowTime() !== null;
+    return currentClock(this.clockOptions()) !== null;
   }
 
   /** Id of the label. */
@@ -441,7 +436,7 @@ export class TimePickerComponent
         ? active
         : (this.toggleButton?.nativeElement ?? null);
     this.openedWith = this.current();
-    this.reference.set(this.startTime());
+    this.reference.set(startClock(this.defaultTime, this.clockOptions()));
     this.isOpen.set(true);
     // Give the columns their value before they scroll to it.
     this.cdr.detectChanges();
@@ -512,7 +507,7 @@ export class TimePickerComponent
 
   /** Chooses the current time, or the nearest one that can be chosen. */
   chooseNow(): void {
-    const time = this.nowTime();
+    const time = currentClock(this.clockOptions());
     if (time === null) return;
     this.typed.set(false);
     this.setValue(clockText(time, this.showSeconds));
@@ -667,20 +662,6 @@ export class TimePickerComponent
     };
   }
 
-  /** Current time on the steps, or the nearest one that can be chosen. */
-  private nowTime(): number | null {
-    const options = this.clockOptions();
-    return nearestAllowed(lastAligned(nowSeconds(), options), options);
-  }
-
-  /** Time that the columns start from when no time is chosen. */
-  private startTime(): number {
-    const options = this.clockOptions();
-    const time = clockSeconds(this.defaultTime);
-    const start = time ?? lastAligned(nowSeconds(), options);
-    return nearestAllowed(start, options) ?? 0;
-  }
-
   /**
    * Turns the typed text into the value: an empty text clears it, a time
    * within the limits becomes the value, rounded to the steps, and any other
@@ -692,21 +673,10 @@ export class TimePickerComponent
     const text = this.draft().trim();
     if (!text) this.setValue(null);
     else {
-      const value = this.parseText(text);
-      if (value) this.setValue(value);
+      const time = typedClock(text, this.texts, this.clockOptions());
+      if (time !== null) this.setValue(clockText(time, this.showSeconds));
     }
     this.writeText();
-  }
-
-  /** Value of a typed text, or null when it is not a valid choice. */
-  private parseText(text: string): TimePickerValue {
-    const seconds = parseClock(text, this.texts);
-    if (seconds === null) return null;
-    const options = this.clockOptions();
-    if (options.min !== null && seconds < options.min) return null;
-    if (options.max !== null && seconds > options.max) return null;
-    const time = nearestAllowed(seconds, options);
-    return time === null ? null : clockText(time, this.showSeconds);
   }
 
   /** Sets the value and emits it when it changes. */

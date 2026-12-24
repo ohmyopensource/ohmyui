@@ -52,13 +52,24 @@ import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import { FieldValueDirective } from '../field/field-value';
 import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import {
+  COLOR_EXAMPLES,
+  EMPTY_COLOR,
+  chosenColor,
+  colorAfterKey,
+  colorAtPointer,
+  colorSwatches,
+  dialogColor,
+  eyeDropperOf,
   formatColor,
   hsvToRgb,
-  luminance,
   parseColor,
   placeOverlay,
   rgbToHsv,
+  swatchAfterKey,
+  typedColor,
   type ColorFormat,
+  type ColorSwatch,
+  type ColorSwatchView,
   type HsvaColor,
   type RgbaColor,
 } from '@ohmyopensource/ohmyui-core-js';
@@ -70,7 +81,7 @@ export type ColorPickerFormat = ColorFormat;
 export type ColorPickerValue = string | null;
 
 /** A suggested color: a CSS color, or a color with a name. */
-export type ColorPickerSwatch = string | { color: string; label: string };
+export type ColorPickerSwatch = ColorSwatch;
 
 /** Color of the focused field and of the focus rings. */
 export type ColorPickerVariant =
@@ -91,43 +102,11 @@ export type ColorPickerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** Validation state of a color picker, set by its messages. */
 export type ColorPickerStatus = 'default' | 'success' | 'error';
 
-/** A suggested color ready to show. */
-interface SwatchView {
-  /** The color written in the chosen form. */
-  value: string;
-  /** CSS color of the swatch. */
-  css: string;
-  /** Name of the swatch. */
-  label: string;
-  /** Whether the swatch is the chosen color. */
-  selected: boolean;
-  /** Whether a light check shows better than a dark one on the swatch. */
-  dark: boolean;
-}
-
-/** The eye dropper of the browser, where there is one. */
-interface EyeDropperApi {
-  open(): Promise<{ sRGBHex: string }>;
-}
-
 /** Space in pixels between the field and the dialog. */
 const OFFSET = 4;
 
 /** Minimum distance in pixels between the dialog and the viewport edges. */
 const MARGIN = 8;
-
-/** Percent that an arrow moves; with Shift or Page Up and Down, ten times. */
-const STEP = 1;
-
-/** Color of the dialog when no color is chosen. */
-const EMPTY: HsvaColor = { h: 0, s: 0, v: 0, a: 1 };
-
-/** Example of each form, for the empty field. */
-const EXAMPLES: Record<ColorPickerFormat, string> = {
-  hex: '#rrggbb',
-  rgb: 'rgb(r, g, b)',
-  hsl: 'hsl(h, s%, l%)',
-};
 
 let nextColorPickerId = 0;
 
@@ -259,7 +238,7 @@ export class ColorPickerComponent
   /** Typed text, while `typed` is true. */
   readonly draft = signal('');
   /** Color that the area and the sliders show. */
-  readonly hsva = signal<HsvaColor>(EMPTY);
+  readonly hsva = signal<HsvaColor>(EMPTY_COLOR);
   /** Whether the pointer drags in the area. */
   readonly dragging = signal(false);
 
@@ -292,11 +271,9 @@ export class ColorPickerComponent
   private onTouched: () => void = () => {};
 
   /** The chosen color, or null. */
-  readonly color = computed<RgbaColor | null>(() => {
-    const color = parseColor(this.current());
-    if (!color) return null;
-    return this.settings().alpha ? color : { ...color, a: 1 };
-  });
+  readonly color = computed<RgbaColor | null>(() =>
+    chosenColor(this.current(), this.settings().alpha),
+  );
 
   /** The value written in the chosen form, or an empty text. */
   readonly formatted = computed(() => {
@@ -332,26 +309,9 @@ export class ColorPickerComponent
   );
 
   /** Suggested colors ready to show. */
-  readonly swatchViews = computed<SwatchView[]>(() => {
+  readonly swatchViews = computed<ColorSwatchView[]>(() => {
     const { format, alpha } = this.settings();
-    const chosen = this.color();
-    const key = chosen ? formatColor(chosen, 'hex', alpha) : null;
-    const views: SwatchView[] = [];
-    for (const swatch of this.swatchList()) {
-      const text = typeof swatch === 'string' ? swatch : swatch.color;
-      const parsed = parseColor(text);
-      if (!parsed) continue;
-      const color = alpha ? parsed : { ...parsed, a: 1 };
-      const value = formatColor(color, format, alpha);
-      views.push({
-        value,
-        css: formatColor(color, 'rgb', true),
-        label: typeof swatch === 'string' ? value : swatch.label,
-        selected: key === formatColor(color, 'hex', alpha),
-        dark: color.a > 0.5 && luminance(color) < 0.4,
-      });
-    }
-    return views;
+    return colorSwatches(this.swatchList(), this.color(), format, alpha);
   });
 
   /** Index of the suggested color in the Tab sequence. */
@@ -395,7 +355,9 @@ export class ColorPickerComponent
 
   /** Text of the empty field. */
   get placeholderText(): string {
-    return this.placeholder || EXAMPLES[this.format] || EXAMPLES.hex;
+    return (
+      this.placeholder || COLOR_EXAMPLES[this.format] || COLOR_EXAMPLES.hex
+    );
   }
 
   /** Accessible name of the field when it has no label, otherwise null. */
@@ -417,7 +379,7 @@ export class ColorPickerComponent
 
   /** Whether the browser has an eye dropper and the button is wanted. */
   get showEyeDropper(): boolean {
-    return this.eyeDropper && this.eyeDropperApi() !== null;
+    return this.eyeDropper && eyeDropperOf(this.document.defaultView) !== null;
   }
 
   /** Saturation of the dialog color in percent. */
@@ -645,42 +607,15 @@ export class ColorPickerComponent
 
   /** Keys of the area: the arrows change the saturation and brightness. */
   onAreaKeydown(event: KeyboardEvent): void {
-    const step = event.shiftKey ? STEP * 10 : STEP;
-    let { s, v } = this.hsva();
-    switch (event.key) {
-      case 'ArrowLeft':
-        s -= step / 100;
-        break;
-      case 'ArrowRight':
-        s += step / 100;
-        break;
-      case 'ArrowDown':
-        v -= step / 100;
-        break;
-      case 'ArrowUp':
-        v += step / 100;
-        break;
-      case 'PageDown':
-        v -= (STEP * 10) / 100;
-        break;
-      case 'PageUp':
-        v += (STEP * 10) / 100;
-        break;
-      case 'Home':
-        s = 0;
-        break;
-      case 'End':
-        s = 1;
-        break;
-      case 'Enter':
-        event.preventDefault();
-        this.close(true);
-        return;
-      default:
-        return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      this.close(true);
+      return;
     }
+    const color = colorAfterKey(this.hsva(), event.key, event.shiftKey);
+    if (!color) return;
     event.preventDefault();
-    this.update({ ...this.hsva(), s: clamp(s), v: clamp(v) });
+    this.update(color);
   }
 
   /** Takes the hue of the slider. */
@@ -692,7 +627,10 @@ export class ColorPickerComponent
   /** Takes the opacity of the slider. */
   onAlphaInput(event: Event): void {
     const opacity = Number((event.target as HTMLInputElement).value);
-    this.update({ ...this.hsva(), a: clamp(opacity / 100) });
+    this.update({
+      ...this.hsva(),
+      a: Math.min(Math.max(opacity / 100, 0), 1),
+    });
   }
 
   /** Closes the dialog with Enter on a slider. */
@@ -704,7 +642,7 @@ export class ColorPickerComponent
 
   /** Picks a color from the screen with the eye dropper of the browser. */
   async pickFromScreen(): Promise<void> {
-    const api = this.eyeDropperApi();
+    const api = eyeDropperOf(this.document.defaultView);
     if (!api) return;
     try {
       const { sRGBHex } = await api.open();
@@ -730,35 +668,14 @@ export class ColorPickerComponent
 
   /** Keys of the suggested colors: the arrows choose the next or previous. */
   onSwatchKeydown(event: KeyboardEvent, index: number): void {
-    const count = this.swatchViews().length;
-    let next: number;
-    switch (event.key) {
-      case 'ArrowRight':
-      case 'ArrowDown':
-        next = Math.min(index + 1, count - 1);
-        break;
-      case 'ArrowLeft':
-      case 'ArrowUp':
-        next = Math.max(index - 1, 0);
-        break;
-      case 'Home':
-        next = 0;
-        break;
-      case 'End':
-        next = count - 1;
-        break;
-      case ' ':
-        event.preventDefault();
-        this.chooseSwatch(index);
-        return;
-      case 'Enter':
-        event.preventDefault();
-        this.chooseSwatch(index);
-        this.close(true);
-        return;
-      default:
-        return;
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      this.chooseSwatch(index);
+      if (event.key === 'Enter') this.close(true);
+      return;
     }
+    const next = swatchAfterKey(index, this.swatchViews().length, event.key);
+    if (next === null) return;
     event.preventDefault();
     this.chooseSwatch(next);
     this.cdr.detectChanges();
@@ -883,30 +800,20 @@ export class ColorPickerComponent
 
   /** Moves the color of the area to a pointer. */
   private moveTo(event: PointerEvent): void {
-    const area = this.area?.nativeElement;
-    if (!area) return;
-    const box = area.getBoundingClientRect();
-    if (!box.width || !box.height) return;
-    const s = clamp((event.clientX - box.left) / box.width);
-    const v = clamp(1 - (event.clientY - box.top) / box.height);
-    this.update({ ...this.hsva(), s, v });
+    const box = this.area?.nativeElement.getBoundingClientRect();
+    if (!box) return;
+    const color = colorAtPointer(
+      this.hsva(),
+      box,
+      event.clientX,
+      event.clientY,
+    );
+    if (color) this.update(color);
   }
 
   /** Shows the chosen color in the dialog, keeping the hue of gray colors. */
   private syncDialog(): void {
-    const color = this.color();
-    if (!color) {
-      this.hsva.set({ ...EMPTY, h: this.hsva().h });
-      return;
-    }
-    const shown = hsvToRgb(this.hsva());
-    const same =
-      shown.r === color.r &&
-      shown.g === color.g &&
-      shown.b === color.b &&
-      Math.abs(this.hsva().a - color.a) < 0.005;
-    // Keep the exact position of the area when it gives the same color.
-    if (!same) this.hsva.set(rgbToHsv(color, this.hsva().h));
+    this.hsva.set(dialogColor(this.color(), this.hsva()));
   }
 
   /**
@@ -920,22 +827,12 @@ export class ColorPickerComponent
     const text = this.draft().trim();
     if (!text) this.setValue(null);
     else {
-      const color = parseColor(text);
-      if (color) {
-        const { format, alpha } = this.settings();
-        const shown = alpha ? color : { ...color, a: 1 };
-        this.setValue(formatColor(shown, format, alpha, this.hsva().h));
-      }
+      const { format, alpha } = this.settings();
+      const color = typedColor(text, format, alpha, this.hsva().h);
+      if (color) this.setValue(color);
     }
     this.syncDialog();
     this.writeText();
-  }
-
-  /** The eye dropper of the browser, or null. */
-  private eyeDropperApi(): EyeDropperApi | null {
-    const view = this.document.defaultView as
-      (Window & { EyeDropper?: new () => EyeDropperApi }) | null;
-    return view?.EyeDropper ? new view.EyeDropper() : null;
   }
 
   /** Sets the value and emits it when it changes. */
@@ -974,9 +871,4 @@ export class ColorPickerComponent
       this.frame = 0;
     }
   }
-}
-
-/** A number between 0 and 1. */
-function clamp(value: number): number {
-  return Math.min(Math.max(value, 0), 1);
 }
