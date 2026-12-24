@@ -55,6 +55,8 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `<span ohmyuiAlertActions>` in an Alert      | `actions` of the Alert                        |
 | `[ohmyuiTooltip]="text"` on an element       | `<Tooltip text={text}>` around the element    |
 | `[ohmyuiPopoverTrigger]` on a button         | `trigger` of the Popover, with the button     |
+| `[ohmyuiMenuTrigger]` on a button            | `trigger` of a DropdownMenu, with the button  |
+| `<ohmyui-step>` in a Stepper                 | `steps` of the Stepper, with their `content`  |
 | `inject(ToastService).success('Saved')`      | `toast.success('Saved')`                      |
 | `provideOhmyuiToast({ duration: 5000 })`     | `<ToastContainer duration={5000} />`          |
 
@@ -65,7 +67,7 @@ The components that use state, events or context are client components (`'use cl
 - **Base**: Button, Badge, Text, Email, Link, Divider, Kbd, Avatar, AvatarGroup, AvatarProfilePanel
 - **Cards**: Card, CardSimple, CardMinimal, CardStat, CardStatus, CardNav, CardReview, CardTeam
 - **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, ToggleGroup, Rating, Input, NumberInput, Otp, Slider, Select, Combobox, TagInput, Calendar, DatePicker, TimePicker, DateTimePicker, ColorPicker, FileUpload, Filter
-- **Navigation**: Tabs, Pagination
+- **Navigation**: Tabs, Pagination, Breadcrumb, Stepper, DropdownMenu
 - **Overlays and feedback**: Modal, Popover, Tooltip, Toast, Alert, Progress, Spinner, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
 - **Data**: Accordion, Image, Embed
 
