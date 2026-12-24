@@ -137,7 +137,7 @@ const meta: Meta<typeof Slider> = {
   ),
 };
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof Slider>;
 
 /* Playground */
 export const Playground: Story = {};

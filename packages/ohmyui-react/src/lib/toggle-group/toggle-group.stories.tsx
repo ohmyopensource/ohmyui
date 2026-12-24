@@ -153,7 +153,7 @@ const meta: Meta<typeof ToggleGroup> = {
   },
 };
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof ToggleGroup>;
 
 /* Playground */
 export const Playground: Story = {};
