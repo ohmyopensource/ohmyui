@@ -58,6 +58,10 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `[ohmyuiMenuTrigger]` on a button            | `trigger` of a DropdownMenu, with the button  |
 | `[ohmyuiContextMenu]="menu"` on an area      | `<ContextMenu items={items}>` around the area |
 | `<ohmyui-step>` in a Stepper                 | `steps` of the Stepper, with their `content`  |
+| `ohmyuiTableCell="status"` in a Table        | `render` of the column, from value and row    |
+| `ohmyuiTableEmptyActions` in a Table         | `emptyActions` of the Table, or of the List   |
+| `[itemTemplate]` of a List or a Timeline     | `renderItem`, from the item and its index     |
+| `ohmyuiDescriptionValue` in DescriptionList  | `content` of the item, a text or elements     |
 | `inject(ToastService).success('Saved')`      | `toast.success('Saved')`                      |
 | `provideOhmyuiToast({ duration: 5000 })`     | `<ToastContainer duration={5000} />`          |
 
@@ -69,8 +73,8 @@ The components that use state, events or context are client components (`'use cl
 - **Cards**: Card, CardSimple, CardMinimal, CardStat, CardStatus, CardNav, CardReview, CardTeam
 - **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, ToggleGroup, Rating, Input, NumberInput, Otp, Slider, Select, Combobox, TagInput, Calendar, DatePicker, TimePicker, DateTimePicker, ColorPicker, FileUpload, Filter
 - **Navigation**: Tabs, Pagination, Breadcrumb, Stepper, DropdownMenu, ContextMenu
-- **Overlays and feedback**: Modal, Popover, Tooltip, Toast, Alert, Progress, Spinner, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
-- **Data**: Accordion, Image, Embed
+- **Overlays and feedback**: Modal, Popover, Tooltip, Toast, Alert, Progress, Spinner, EmptyState, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
+- **Data**: Table, List, DescriptionList, Timeline, Accordion, Image, Embed
 
 ## Forms
 
@@ -101,7 +105,7 @@ export function Signup({ save }: { save: (data: FormData) => void }) {
 }
 ```
 
-The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select or a ToggleGroup with `multiple` and a TagInput take and pass an array, and send one entry for each value; a Slider with `range` takes and passes `[start, end]`, a Calendar or a DatePicker with `range` takes and passes `{ start, end }`, and they send `<name>-start` and `<name>-end`. A NumberInput sends its number with a point as the decimal separator, Calendar and DatePicker their days as `YYYY-MM-DD`, a TimePicker its time as `HH:mm` and a DateTimePicker both as `YYYY-MM-DDTHH:mm`, in every language; a ColorPicker sends its color in `format`. A FileUpload with `name` sends the chosen files. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`.
+The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select or a ToggleGroup with `multiple` and a TagInput take and pass an array, and send one entry for each value; a Slider with `range` takes and passes `[start, end]`, a Calendar or a DatePicker with `range` takes and passes `{ start, end }`, and they send `<name>-start` and `<name>-end`. A NumberInput sends its number with a point as the decimal separator, Calendar and DatePicker their days as `YYYY-MM-DD`, a TimePicker its time as `HH:mm` and a DateTimePicker both as `YYYY-MM-DDTHH:mm`, in every language; a ColorPicker sends its color in `format`. A FileUpload with `name` sends the chosen files. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`. So do `sort` with `onSortChange` in a Table and `selection` with `onSelectionChange` in a Table or a List, or `defaultSort` and `defaultSelection`.
 
 ## Toasts
 
