@@ -47,6 +47,7 @@ export * from './lib/rating/rating-values.js';
 export * from './lib/relative-time/relative-format.js';
 export * from './lib/router/split-href.js';
 export * from './lib/slider/slider-values.js';
+export * from './lib/speed-dial/dial-keys.js';
 export * from './lib/stepper/step-progress.js';
 export * from './lib/tag-input/tag-rules.js';
 export * from './lib/time-picker/clock-choice.js';

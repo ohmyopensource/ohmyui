@@ -28,6 +28,7 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Pages              | Number of pages, a page kept within them, and the page list with ellipses                       | Pagination                                                |
 | Paths              | Pages hidden in the middle of a long path                                                       | Breadcrumb                                                |
 | Steps              | Active step, completed steps and the step that stops a linear process                           | Stepper                                                   |
+| Speed dials        | Keys that move between the button and its actions in four directions                            | SpeedDial                                                 |
 | Names              | Initials of a name, for an avatar without an image                                              | Avatar                                                    |
 | Reviews            | Rating of a review kept between 0 and 5, and the fill of its five stars                         | CardReview                                                |
 | Numbers            | Typed numbers with a point or a comma, their text in each language, limits and steps            | NumberInput                                               |
