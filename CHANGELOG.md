@@ -62,6 +62,11 @@ released together and share one version number.
   before, `#` became part of the path.
 - Avatar no longer breaks the initials of a name that starts with an emoji or
   another character of two code units.
+- Slider reaches a `max` on a decimal step, such as 0.3 with `step` 0.1, and
+  keeps the decimals of `min`: before, it stopped one step earlier, or rounded
+  its values to whole numbers.
+- TagInput keeps its list closed when Escape clears a text without matching
+  suggestions: before, the list opened again with all the suggestions.
 
 ## [0.4.0] - 2026-12-08
 
