@@ -46,6 +46,14 @@
         ]
       }
     },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "options": {
+        "command": "pnpm exec tsc --noEmit -p packages/ohmyui-react/tsconfig.storybook.json"
+      }
+    },
     "storybook": {
       "dependsOn": [
         { "projects": ["ohmyui-tokens"], "target": "build" },
