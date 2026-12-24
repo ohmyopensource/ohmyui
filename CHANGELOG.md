@@ -73,6 +73,9 @@ released together and share one version number.
 - List goes on to the next row that starts with a letter when the same letter
   is typed again, as the menus and Select do: before, only the first press
   moved the focus.
+- The text and the time of a chosen or current row of List, and the labels of a
+  selected row of Table shown as a card, keep their contrast on the tint of the
+  row: before, many colors were below 4.5:1, above all in the dark theme.
 
 ## [0.4.0] - 2026-12-08
 
