@@ -278,6 +278,12 @@ describe('ColorPickerComponent', () => {
     expect(component.value).toBe('#3b82f6');
     expect(toggle().getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(toggle());
+    open();
+    input().focus();
+    type('#000');
+    key(input(), 'Escape');
+    expect(component.value).toBe('#3b82f6');
+    expect(input().value).toBe('#3b82f6');
   });
 
   it('should pick a color from the screen where the browser can', async () => {

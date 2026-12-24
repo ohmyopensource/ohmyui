@@ -572,12 +572,18 @@ export class DateTimePickerComponent
     this.closed.emit();
   }
 
-  /** Closes the dialog and gives back the value it had when it opened. */
-  cancel(): void {
+  /**
+   * Closes the dialog and gives back the value it had when it opened.
+   *
+   * @param restoreFocus Whether the focus goes back to the element that
+   * opened the dialog.
+   */
+  cancel(restoreFocus = true): void {
     if (!this.isOpen()) return;
+    this.typed.set(false);
     this.setValue(this.openedWith);
     this.writeText();
-    this.close(true);
+    this.close(restoreFocus);
   }
 
   /** Opens the dialog when it is closed and closes it when it is open. */
@@ -687,7 +693,7 @@ export class DateTimePickerComponent
         return;
       case 'Escape':
         if (this.isOpen()) {
-          this.cancel();
+          this.cancel(false);
         } else if (this.typed()) {
           this.typed.set(false);
           this.writeText();

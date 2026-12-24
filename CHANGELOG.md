@@ -67,6 +67,9 @@ released together and share one version number.
   its values to whole numbers.
 - TagInput keeps its list closed when Escape clears a text without matching
   suggestions: before, the list opened again with all the suggestions.
+- TimePicker, DateTimePicker and ColorPicker drop the typed text when Escape
+  closes their dialog from the field, and leave the focus there: before, the
+  text became the value when the focus went back to the button.
 
 ## [0.4.0] - 2026-12-08
 

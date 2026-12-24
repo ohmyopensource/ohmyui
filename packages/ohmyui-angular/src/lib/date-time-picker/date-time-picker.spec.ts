@@ -188,6 +188,12 @@ describe('DateTimePickerComponent', () => {
     expect(component.value).toBe('2027-03-15T10:30');
     expect(toggle().getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(toggle());
+    open();
+    input().focus();
+    type('04/20/2027, 9:00');
+    key(input(), 'Escape');
+    expect(component.value).toBe('2027-03-15T10:30');
+    expect(input().value).toBe('03/15/2027, 10:30 AM');
   });
 
   it('should read a typed day and time', () => {
