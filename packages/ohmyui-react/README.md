@@ -2,7 +2,7 @@
 
 `@ohmyopensource/ohmyui-react` holds the React components of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular library rewritten for React: each one renders the same HTML, with the same tag and the same classes, and uses the same styles, converted from the Angular stylesheets, so the two libraries look and behave the same.
 
-> **In development.** The package is not published yet. It contains the components listed below; the others follow, in the order of the Angular library.
+> **In development.** The package is not published yet. It contains every component of the Angular library, listed below.
 
 ## Requirements
 
@@ -57,6 +57,8 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `[ohmyuiPopoverTrigger]` on a button         | `trigger` of the Popover, with the button     |
 | `[ohmyuiMenuTrigger]` on a button            | `trigger` of a DropdownMenu, with the button  |
 | `[ohmyuiContextMenu]="menu"` on an area      | `<ContextMenu items={items}>` around the area |
+| `[ohmyuiCommandPaletteTrigger]` on a button  | `trigger` of the CommandPalette               |
+| `palette.hotkeyKeys` of a CommandPalette     | `useHotkeyKeys('mod+k')`                      |
 | `<ohmyui-step>` in a Stepper                 | `steps` of the Stepper, with their `content`  |
 | `<ohmyui-carousel-slide>` in a Carousel      | `slides` of the Carousel, with their content  |
 | `box.open(2)` of a Lightbox                  | `visible`, with `index` or `defaultIndex`     |
@@ -83,7 +85,7 @@ The components that use state, events or context are client components (`'use cl
 - **Base**: Button, Fab, SpeedDial, CopyButton, Badge, Text, Email, Link, Divider, Kbd, Avatar, AvatarGroup, AvatarProfilePanel
 - **Cards**: Card, CardSimple, CardMinimal, CardStat, CardStatus, CardNav, CardReview, CardTeam
 - **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, ToggleGroup, Rating, Input, NumberInput, Otp, Slider, Select, Combobox, TagInput, Calendar, DatePicker, TimePicker, DateTimePicker, ColorPicker, FileUpload, Filter
-- **Navigation**: Tabs, Pagination, Breadcrumb, Stepper, DropdownMenu, ContextMenu
+- **Navigation**: Tabs, Pagination, Breadcrumb, Stepper, DropdownMenu, ContextMenu, CommandPalette
 - **Overlays and feedback**: Modal, Popover, Tooltip, Toast, Alert, Progress, Spinner, EmptyState, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
 - **Data**: Table, DataTable, List, VirtualList, DescriptionList, TreeView, Timeline, Accordion, CodeBlock, QrCode, Image, Lightbox, Carousel, Embed
 - **Chat**: ChatThread, ChatMessage, ChatComposer, ConversationItem, Reactions, TypingIndicator, RelativeTime

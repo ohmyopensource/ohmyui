@@ -41,6 +41,8 @@ export * from './lib/checkbox/checkbox-group.js';
 export * from './lib/code-block/code-block.js';
 export * from './lib/color-picker/color-picker.js';
 export * from './lib/combobox/combobox.js';
+export * from './lib/command-palette/command-palette.js';
+export * from './lib/command-palette/hotkey-keys.js';
 export * from './lib/conversation-item/conversation-item.js';
 export * from './lib/copy-button/copy-button.js';
 export * from './lib/data-table/data-table.js';
