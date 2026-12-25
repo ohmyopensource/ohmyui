@@ -23,8 +23,8 @@ import {
   inject,
 } from '@angular/core';
 import { NgClass } from '@angular/common';
-import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import { typingText } from '@ohmyopensource/ohmyui-core-js';
+import { OhmyuiI18n } from '../i18n/i18n';
 
 /** Color of the dots. */
 export type TypingIndicatorVariant =
@@ -75,23 +75,9 @@ export class TypingIndicatorComponent {
   /** Size of the dots and of the text. */
   @Input() size: TypingIndicatorSize = 'md';
 
-  /** Texts of the component in the current language. */
-  get messages(): OhmyuiMessages['typingIndicator'] {
-    return this.i18n.messages().typingIndicator;
-  }
-
   /** Text that says who is writing. */
   get text(): string {
-    const names = this.names.map((name) => name.trim()).filter(Boolean);
-    const [first, second] = names;
-    if (names.length === 0) return this.messages.someone;
-    if (names.length === 1) {
-      return interpolate(this.messages.one, { name: first });
-    }
-    if (names.length === 2) {
-      return interpolate(this.messages.two, { first, second });
-    }
-    return interpolate(this.messages.many, { count: names.length });
+    return typingText(this.names, this.i18n.messages().typingIndicator);
   }
 
   /** CSS classes of the indicator. */

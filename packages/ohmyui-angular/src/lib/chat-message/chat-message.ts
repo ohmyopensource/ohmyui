@@ -39,29 +39,34 @@ import { AvatarComponent } from '../avatar/avatar';
 import type { AvatarSize } from '../avatar/avatar';
 import { fileTypeIcon } from '../file-upload/files';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type {
-  OhmyuiMessages,
-  RelativeTimeValue,
-} from '@ohmyopensource/ohmyui-core-js';
 import type { LucideIconClass } from '../icon/lucide-icon-class';
 import {
+  attachmentPreview,
+  endsChatGroup,
   formatFileSize,
   formatInstant,
   parseTime,
+  splitAttachments,
+  startsChatGroup,
+} from '@ohmyopensource/ohmyui-core-js';
+import type {
+  ChatAttachment,
+  ChatAttachmentEntry,
+  ChatMessageDirection,
+  ChatMessageGroupPosition,
+  ChatMessageReply,
+  ChatMessageStatus,
+  OhmyuiMessages,
+  RelativeTimeValue,
 } from '@ohmyopensource/ohmyui-core-js';
 
-/** Who wrote the message: someone else, or the current user. */
-export type ChatMessageDirection = 'incoming' | 'outgoing';
-
-/**
- * Place of the message among the messages of the same author in a row:
- * alone, first, in the middle or last.
- */
-export type ChatMessageGroupPosition = 'single' | 'first' | 'middle' | 'last';
-
-/** State of delivery of an outgoing message. */
-export type ChatMessageStatus =
-  'sending' | 'sent' | 'delivered' | 'read' | 'failed';
+export type {
+  ChatAttachment,
+  ChatMessageDirection,
+  ChatMessageGroupPosition,
+  ChatMessageReply,
+  ChatMessageStatus,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the outgoing bubbles, of the quotes and of the focus. */
 export type ChatMessageVariant =
@@ -76,32 +81,6 @@ export type ChatMessageVariant =
 
 /** Size of the text and of the bubble. */
 export type ChatMessageSize = 'sm' | 'md' | 'lg';
-
-/** The message quoted by a reply. */
-export interface ChatMessageReply {
-  /** Author of the quoted message. */
-  author: string;
-  /** Text of the quoted message. */
-  text: string;
-  /** Key of the quoted message: with it the quote emits `replyClicked`. */
-  id?: string | number;
-}
-
-/** A file attached to a message. */
-export interface ChatAttachment {
-  /** Name of the file. */
-  name: string;
-  /** Address of the file: with it the attachment is a link. */
-  url?: string;
-  /** MIME type of the file; images show a preview. */
-  type?: string;
-  /** Size of the file, in bytes. */
-  size?: number;
-  /** Address of a small preview of an image. */
-  thumbnail?: string;
-  /** Text of an image for screen readers; the name without it. */
-  alt?: string;
-}
 
 /** A click on an attachment. */
 export interface ChatAttachmentEvent {
@@ -213,8 +192,7 @@ export class ChatMessageComponent {
 
   /** Whether the name is shown above the bubble. */
   get nameVisible(): boolean {
-    const starts =
-      this.groupPosition === 'single' || this.groupPosition === 'first';
+    const starts = startsChatGroup(this.groupPosition);
     return !this.outgoing && starts && !!this.author;
   }
 
@@ -225,9 +203,7 @@ export class ChatMessageComponent {
 
   /** Whether the avatar is drawn: on the last message of a group. */
   get avatarVisible(): boolean {
-    const ends =
-      this.groupPosition === 'single' || this.groupPosition === 'last';
-    return this.hasAvatarColumn && ends;
+    return this.hasAvatarColumn && endsChatGroup(this.groupPosition);
   }
 
   /** Size of the avatar. */
@@ -286,13 +262,13 @@ export class ChatMessageComponent {
   }
 
   /** Attachments that are images with a preview. */
-  get images(): { attachment: ChatAttachment; index: number }[] {
-    return this.indexed().filter(({ attachment }) => this.isImage(attachment));
+  get images(): ChatAttachmentEntry[] {
+    return splitAttachments(this.shownAttachments).images;
   }
 
   /** Attachments shown as files. */
-  get files(): { attachment: ChatAttachment; index: number }[] {
-    return this.indexed().filter(({ attachment }) => !this.isImage(attachment));
+  get files(): ChatAttachmentEntry[] {
+    return splitAttachments(this.shownAttachments).files;
   }
 
   /** CSS classes of the message. */
@@ -310,7 +286,7 @@ export class ChatMessageComponent {
 
   /** Address of the preview of an image. */
   previewOf(attachment: ChatAttachment): string {
-    return attachment.thumbnail || attachment.url || '';
+    return attachmentPreview(attachment);
   }
 
   /** Icon of a file. */
@@ -337,20 +313,8 @@ export class ChatMessageComponent {
     if (id !== undefined) this.replyClicked.emit(id);
   }
 
-  /** Attachments with their index. */
-  private indexed(): { attachment: ChatAttachment; index: number }[] {
-    if (this.deleted) return [];
-    return this.attachments.map((attachment, index) => ({
-      attachment,
-      index,
-    }));
-  }
-
-  /** Whether an attachment is an image with a preview. */
-  private isImage(attachment: ChatAttachment): boolean {
-    const image =
-      !!attachment.thumbnail ||
-      (attachment.type ?? '').toLowerCase().startsWith('image/');
-    return image && !!this.previewOf(attachment);
+  /** Attachments shown: none when the message was deleted. */
+  private get shownAttachments(): readonly ChatAttachment[] {
+    return this.deleted ? [] : this.attachments;
   }
 }

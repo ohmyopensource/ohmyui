@@ -35,11 +35,27 @@ import {
   LucideIconData,
   LucideFaceSlightlySmilingPlus,
 } from '@lucide/angular';
+import {
+  REACTION_OPTIONS,
+  activeReactionIndex,
+  hasReacted,
+  reactionCount,
+  reactionKeyMove,
+  shownReactions,
+} from '@ohmyopensource/ohmyui-core-js';
+import type {
+  ActiveReaction,
+  OhmyuiMessages,
+  Reaction,
+  ReactionToggle,
+} from '@ohmyopensource/ohmyui-core-js';
 import { OhmyuiI18n } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
 import { PopoverComponent } from '../popover/popover';
 import { PopoverTriggerDirective } from '../popover/popover-trigger';
 import { TooltipDirective } from '../tooltip/tooltip';
+
+export { REACTION_OPTIONS } from '@ohmyopensource/ohmyui-core-js';
+export type { Reaction, ReactionToggle } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the reactions of the current user and of the focus. */
 export type ReactionsVariant =
@@ -54,39 +70,6 @@ export type ReactionsVariant =
 
 /** Size of the reactions. */
 export type ReactionsSize = 'sm' | 'md' | 'lg';
-
-/** A reaction with an emoji. */
-export interface Reaction {
-  /** The emoji. */
-  emoji: string;
-  /** Number of people who reacted with it; under 1 it is not shown. */
-  count: number;
-  /** Whether the current user reacted with it. */
-  reacted?: boolean;
-  /** Who reacted, shown in a tooltip: "Luca, Anna and you". */
-  label?: string;
-}
-
-/** A reaction added or removed by the current user. */
-export interface ReactionToggle {
-  /** The emoji. */
-  emoji: string;
-  /** Whether the current user now reacts with it. */
-  reacted: boolean;
-}
-
-/** Emoji offered by the button that adds a reaction, by default. */
-export const REACTION_OPTIONS: readonly string[] = [
-  '👍',
-  '❤️',
-  '😂',
-  '😮',
-  '😢',
-  '🙏',
-];
-
-/** Cached formatters of the counts, by language. */
-const countFormatters = new Map<string, Intl.NumberFormat>();
 
 /**
  * The reactions to a message or a post: each emoji with its count is a
@@ -117,8 +100,8 @@ export class ReactionsComponent implements OnChanges {
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
-  /** Item that had the focus last, to keep the focus when it disappears. */
-  private focusedItem: HTMLElement | null = null;
+  /** Item of the toolbar that had the focus last. */
+  private active: ActiveReaction = { index: 0, emoji: '' };
 
   /** The reactions. */
   @Input() reactions: readonly Reaction[] = [];
@@ -147,10 +130,19 @@ export class ReactionsComponent implements OnChanges {
   activeIndex = 0;
 
   ngOnChanges(): void {
-    this.activeIndex = Math.min(this.activeIndex, this.itemCount - 1);
-    this.activeIndex = Math.max(this.activeIndex, 0);
-    if (this.focusedItem) {
-      afterNextRender(() => this.keepFocus(), { injector: this.injector });
+    this.activeIndex = activeReactionIndex(
+      this.active,
+      this.shown,
+      this.canAdd,
+    );
+    this.active = { ...this.active, index: this.activeIndex };
+    // The new reactions are not on the page yet: the item with the focus may
+    // go away with the old ones.
+    const focused = this.document.activeElement;
+    if (focused && this.host.nativeElement.contains(focused)) {
+      afterNextRender(() => this.keepFocus(focused), {
+        injector: this.injector,
+      });
     }
   }
 
@@ -166,19 +158,12 @@ export class ReactionsComponent implements OnChanges {
 
   /** Reactions shown: those with an emoji and a count of at least 1. */
   get shown(): Reaction[] {
-    return this.reactions.filter(
-      (reaction) => !!reaction.emoji && reaction.count >= 1,
-    );
+    return shownReactions(this.reactions);
   }
 
   /** Whether the button that adds a reaction is shown. */
   get canAdd(): boolean {
     return this.addable && !this.readonly && this.options.length > 0;
-  }
-
-  /** Number of items in the toolbar. */
-  get itemCount(): number {
-    return this.shown.length + (this.canAdd ? 1 : 0);
   }
 
   /** CSS classes of the reactions. */
@@ -191,28 +176,17 @@ export class ReactionsComponent implements OnChanges {
 
   /** Count written in the language of the page, short when it is large. */
   countText(count: number): string {
-    const locale = this.i18n.locale();
-    let formatter = countFormatters.get(locale);
-    if (!formatter) {
-      formatter = new Intl.NumberFormat(locale, {
-        notation: 'compact',
-        maximumFractionDigits: 1,
-      });
-      countFormatters.set(locale, formatter);
-    }
-    return formatter.format(Math.floor(count));
+    return reactionCount(count, this.i18n.locale());
   }
 
   /** Whether the current user reacted with an emoji. */
   isReacted(emoji: string): boolean {
-    return this.shown.some(
-      (reaction) => reaction.emoji === emoji && !!reaction.reacted,
-    );
+    return hasReacted(this.shown, emoji);
   }
 
   /** Adds or removes the reaction of the user to an emoji shown. */
   toggle(reaction: Reaction, index: number): void {
-    this.activeIndex = index;
+    this.activate(index);
     this.toggled.emit({ emoji: reaction.emoji, reacted: !reaction.reacted });
   }
 
@@ -223,18 +197,10 @@ export class ReactionsComponent implements OnChanges {
     this.toggled.emit({ emoji, reacted });
   }
 
-  /** Makes an item the one reached with Tab when it takes the focus. */
-  onFocus(index: number, event: FocusEvent): void {
+  /** Makes an item the one reached with Tab. */
+  activate(index: number): void {
     this.activeIndex = index;
-    this.focusedItem = event.target as HTMLElement;
-  }
-
-  /** Forgets the item when the focus goes to another element. */
-  onFocusout(event: FocusEvent): void {
-    const next = event.relatedTarget as Node | null;
-    if (next && !this.host.nativeElement.contains(next)) {
-      this.focusedItem = null;
-    }
+    this.active = { index, emoji: this.shown[index]?.emoji ?? null };
   }
 
   /** Moves the focus in the toolbar with the arrows, Home and End. */
@@ -263,29 +229,26 @@ export class ReactionsComponent implements OnChanges {
     const rtl =
       this.document.defaultView?.getComputedStyle(event.target as Element)
         .direction === 'rtl';
-    const step = (key: string): number => {
-      if (key === 'ArrowRight') return rtl ? -1 : 1;
-      if (key === 'ArrowLeft') return rtl ? 1 : -1;
-      if (vertical && key === 'ArrowDown') return 1;
-      if (vertical && key === 'ArrowUp') return -1;
-      return 0;
-    };
-    const count = elements.length;
-    let next: number;
-    if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = count - 1;
-    else if (step(event.key) !== 0) {
-      next = (current + step(event.key) + count) % count;
-    } else return;
+    const next = reactionKeyMove(
+      event,
+      current,
+      elements.length,
+      rtl,
+      vertical,
+    );
+    if (next === null) return;
     event.preventDefault();
-    elements[next]?.focus();
+    elements[next].focus();
   }
 
-  /** Gives the focus back to the toolbar when the focused item went away. */
-  private keepFocus(): void {
-    const item = this.focusedItem;
+  /**
+   * Gives the focus back to the toolbar when the item that had it went away.
+   *
+   * @param item The item.
+   */
+  private keepFocus(item: Element): void {
     const active = this.document.activeElement;
-    if (!item || item.isConnected) return;
+    if (item.isConnected) return;
     if (active && active !== this.document.body) return;
     const items = this.host.nativeElement.querySelectorAll<HTMLElement>(
       '.ohmyui-reactions__item',

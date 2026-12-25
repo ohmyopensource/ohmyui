@@ -22,7 +22,9 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Lists of options   | Comparison without case and accents, filters, groups and moves between enabled options          | Select, Combobox, TagInput, the menus, CommandPalette     |
 | Menus              | Groups of items, the state of the checkbox and radio items, typed letters and the placement     | DropdownMenu, the context menus                           |
 | Overlays           | Placement next to an anchor, scroll lock of the page, focus kept inside an overlay              | Popover, Tooltip, the menus, the pickers, Modal, Lightbox |
-| Relative time      | Reading of an instant and the time passed in the largest unit that fits                         | RelativeTime, the chat components                         |
+| Relative time      | Reading of an instant, the time passed in the largest unit that fits, and one clock for a page  | RelativeTime, the chat components                         |
+| Messages           | Place of a message in its group, its images and other files, and who is writing                 | ChatMessage, ChatThread, TypingIndicator                  |
+| Reactions          | Emoji shown with their counts, the moves with the keys and the emoji reached with Tab           | Reactions                                                 |
 | Keyboard shortcuts | Shortcuts such as `mod+k`, with Cmd on Apple devices and Ctrl elsewhere                         | CommandPalette                                            |
 | Router links       | Splitting of `/path?query#fragment` into the parts that a router link takes                     | Every component with an internal link                     |
 | Email links        | `mailto:` URLs with the subject and the body, encoded as mail clients read them                 | Email                                                     |

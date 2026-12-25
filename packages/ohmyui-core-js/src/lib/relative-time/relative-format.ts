@@ -32,6 +32,9 @@ const YEAR = 365.25 * DAY;
 /** Milliseconds of a day, for the thresholds in days. */
 export const DAY_MS = DAY;
 
+/** Last instant that a `Date` can hold, in milliseconds since 1970. */
+const MAX_TIME = 8.64e15;
+
 /** A time passed or to come, in one unit of `Intl.RelativeTimeFormat`. */
 export interface RelativeTimeAmount {
   /** Number of units, negative in the past; 0 is "now". */
@@ -53,7 +56,7 @@ export function parseTime(
   if (value instanceof Date) time = value.getTime();
   else if (typeof value === 'number') time = value;
   else if (typeof value === 'string' && value.trim()) time = Date.parse(value);
-  return Number.isFinite(time) ? time : null;
+  return Math.abs(time) <= MAX_TIME ? time : null;
 }
 
 /**
@@ -157,4 +160,37 @@ export function formatDay(
     month,
     ...(sameYear ? {} : { year: 'numeric' }),
   });
+}
+
+/** How a time relative to now is written. */
+export interface RelativeTextOptions {
+  /** The language. */
+  locale: string;
+  /** Length of the text. */
+  format: RelativeTimeFormat;
+  /**
+   * Days after which the date is written instead of the time passed or left;
+   * null to always write the time.
+   */
+  threshold: number | null;
+}
+
+/**
+ * Writes the time passed since an instant, or left until it: "5 minutes ago",
+ * "in 2 days", or its date after the threshold.
+ *
+ * @param time Milliseconds since 1970.
+ * @param now The current time.
+ * @param options Language, length and threshold of the text.
+ */
+export function relativeText(
+  time: number,
+  now: number,
+  { locale, format, threshold }: RelativeTextOptions,
+): string {
+  const diff = time - now;
+  if (threshold !== null && Math.abs(diff) > threshold * DAY_MS) {
+    return formatDay(time, now, locale);
+  }
+  return formatAmount(relativeAmount(diff), locale, format);
 }

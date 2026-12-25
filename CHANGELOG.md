@@ -86,12 +86,18 @@ released together and share one version number.
 - Carousel emits `indexChange` also when fewer positions remain, as when a wider
   page shows more slides: before, the position changed without the event.
 - Alt with Left or Right goes back and forward in the history of the browser
-  also from the row of a Carousel, instead of moving its slides.
+  also from the row of a Carousel and from the emoji of Reactions, instead of
+  moving the slides or the focus.
 - Escape closes a Lightbox inside a Modal without closing the Modal, and Tab
   stays inside the Lightbox.
 - Lightbox zooms with the keys and with two fingers only once the image has
   loaded, as with its buttons, and stays at the same image when the browser
   cancels a swipe.
+- Tab goes back to the last item of Reactions that had the focus also when
+  another reaction comes or goes before it, and a reaction that goes away
+  moves the focus only when the focus was on it.
+- RelativeTime and the chat components write no time for a number outside the
+  range of dates, instead of failing.
 
 ## [0.4.0] - 2026-12-08
 
