@@ -63,6 +63,7 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `[itemTemplate]` of a List or a Timeline     | `renderItem`, from the item and its index     |
 | `ohmyuiVirtualItem` in a VirtualList         | `renderItem`, from the item and its index     |
 | `list.scrollToIndex(100)` of a VirtualList   | `handle.current.scrollToIndex(100)`           |
+| `code.download('svg')` of a QrCode           | `handle.current.download('svg')`              |
 | `ohmyuiDescriptionValue` in DescriptionList  | `content` of the item, a text or elements     |
 | `inject(ToastService).success('Saved')`      | `toast.success('Saved')`                      |
 | `provideOhmyuiToast({ duration: 5000 })`     | `<ToastContainer duration={5000} />`          |
@@ -71,12 +72,12 @@ The components that use state, events or context are client components (`'use cl
 
 ## Components
 
-- **Base**: Button, Fab, SpeedDial, Badge, Text, Email, Link, Divider, Kbd, Avatar, AvatarGroup, AvatarProfilePanel
+- **Base**: Button, Fab, SpeedDial, CopyButton, Badge, Text, Email, Link, Divider, Kbd, Avatar, AvatarGroup, AvatarProfilePanel
 - **Cards**: Card, CardSimple, CardMinimal, CardStat, CardStatus, CardNav, CardReview, CardTeam
 - **Forms**: Checkbox, CheckboxGroup, RadioGroup, Switch, ToggleGroup, Rating, Input, NumberInput, Otp, Slider, Select, Combobox, TagInput, Calendar, DatePicker, TimePicker, DateTimePicker, ColorPicker, FileUpload, Filter
 - **Navigation**: Tabs, Pagination, Breadcrumb, Stepper, DropdownMenu, ContextMenu
 - **Overlays and feedback**: Modal, Popover, Tooltip, Toast, Alert, Progress, Spinner, EmptyState, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
-- **Data**: Table, DataTable, List, VirtualList, DescriptionList, TreeView, Timeline, Accordion, Image, Embed
+- **Data**: Table, DataTable, List, VirtualList, DescriptionList, TreeView, Timeline, Accordion, CodeBlock, QrCode, Image, Embed
 
 ## Forms
 
@@ -109,9 +110,9 @@ export function Signup({ save }: { save: (data: FormData) => void }) {
 
 The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select or a ToggleGroup with `multiple` and a TagInput take and pass an array, and send one entry for each value; a Slider with `range` takes and passes `[start, end]`, a Calendar or a DatePicker with `range` takes and passes `{ start, end }`, and they send `<name>-start` and `<name>-end`. A NumberInput sends its number with a point as the decimal separator, Calendar and DatePicker their days as `YYYY-MM-DD`, a TimePicker its time as `HH:mm` and a DateTimePicker both as `YYYY-MM-DDTHH:mm`, in every language; a ColorPicker sends its color in `format`. A FileUpload with `name` sends the chosen files. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`. So do `sort` with `onSortChange` in a Table and `selection` with `onSelectionChange` in a Table or a List, or `defaultSort` and `defaultSelection`; `expanded` with `onExpandedChange` and `selected` with `onSelectedChange` in a TreeView, or `defaultExpanded` and `defaultSelected`.
 
-## Long lists
+## Functions of a component
 
-A VirtualList draws only the rows in view. `handleRef` receives the functions that scroll it, `scrollToIndex` and `scrollToEnd`, while `ref` gives the element that scrolls:
+Most components only take props. The ones that also do something on request give their functions to `handleRef`, while `ref` gives their element: a VirtualList has `scrollToIndex` and `scrollToEnd`, a QrCode has `download`, `copy`, `toBlob` and `toSvg`:
 
 ```tsx
 import { useRef } from 'react';
