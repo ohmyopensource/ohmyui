@@ -33,6 +33,7 @@ export * from './lib/card/card-stat.js';
 export * from './lib/card/card-status.js';
 export * from './lib/card/card-team.js';
 export * from './lib/carousel/carousel.js';
+export * from './lib/chat-message/chat-message.js';
 export * from './lib/checkbox/checkbox.js';
 export * from './lib/checkbox/checkbox-group.js';
 export * from './lib/code-block/code-block.js';
@@ -67,6 +68,8 @@ export * from './lib/progress/progress.js';
 export * from './lib/qr-code/qr-code.js';
 export * from './lib/radio/radio-group.js';
 export * from './lib/rating/rating.js';
+export * from './lib/reactions/reactions.js';
+export * from './lib/relative-time/relative-time.js';
 export * from './lib/select/select.js';
 export * from './lib/skeleton/skeleton.js';
 export * from './lib/skeleton/skeleton-card.js';
@@ -89,6 +92,7 @@ export * from './lib/toast/toast-item.js';
 export * from './lib/toggle-group/toggle-group.js';
 export * from './lib/tooltip/tooltip.js';
 export * from './lib/tree-view/tree-view.js';
+export * from './lib/typing-indicator/typing-indicator.js';
 export * from './lib/virtual-list/virtual-list.js';
 export {
   OhmyuiI18nProvider,

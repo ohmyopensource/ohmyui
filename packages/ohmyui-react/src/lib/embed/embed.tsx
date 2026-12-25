@@ -19,7 +19,7 @@
 
 'use client';
 
-import { createElement, useState, useSyncExternalStore, type Ref } from 'react';
+import { createElement, useState, type Ref } from 'react';
 import { Frame, LoaderCircle } from 'lucide-react';
 import {
   EMBED_SANDBOX,
@@ -29,6 +29,7 @@ import {
 } from '@ohmyopensource/ohmyui-core-js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
+import { useInBrowser } from '../utils/in-browser.js';
 
 export type { EmbedSandbox } from '@ohmyopensource/ohmyui-core-js';
 
@@ -83,9 +84,6 @@ interface FrameResult {
   state: 'loaded' | 'error';
 }
 
-/** The browser never becomes a server: there is no change to follow. */
-const noChanges = () => () => undefined;
-
 /**
  * External page in an iframe, in a frame that keeps its aspect ratio or a
  * fixed height, with a spinner while it loads. Only `http` and `https`
@@ -115,11 +113,7 @@ export function Embed({
 }: EmbedProps) {
   const texts = useOhmyuiI18n().messages.embed;
   // The server leaves the iframe out: it would load before React listens.
-  const inBrowser = useSyncExternalStore(
-    noChanges,
-    () => true,
-    () => false,
-  );
+  const inBrowser = useInBrowser();
   const url = inBrowser ? embedUrl(src, document.baseURI) : null;
   const allow = embedAllow({
     camera: allowCamera,

@@ -67,10 +67,12 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `list.scrollToIndex(100)` of a VirtualList   | `handle.current.scrollToIndex(100)`           |
 | `code.download('svg')` of a QrCode           | `handle.current.download('svg')`              |
 | `ohmyuiDescriptionValue` in DescriptionList  | `content` of the item, a text or elements     |
+| `ohmyuiChatMessageActions` in a ChatMessage  | `actions` of the ChatMessage                  |
+| `<ohmyui-reactions>` in a ChatMessage        | `reactions` of the ChatMessage                |
 | `inject(ToastService).success('Saved')`      | `toast.success('Saved')`                      |
 | `provideOhmyuiToast({ duration: 5000 })`     | `<ToastContainer duration={5000} />`          |
 
-The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; the others, such as Text and CardSimple, render on the server too.
+The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; the others, such as Text and CardSimple, render on the server too. On a server RelativeTime and ChatMessage write only the instant of their time: its text, which depends on the time zone of the reader, comes in the browser.
 
 ## Components
 
@@ -80,6 +82,7 @@ The components that use state, events or context are client components (`'use cl
 - **Navigation**: Tabs, Pagination, Breadcrumb, Stepper, DropdownMenu, ContextMenu
 - **Overlays and feedback**: Modal, Popover, Tooltip, Toast, Alert, Progress, Spinner, EmptyState, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
 - **Data**: Table, DataTable, List, VirtualList, DescriptionList, TreeView, Timeline, Accordion, CodeBlock, QrCode, Image, Lightbox, Carousel, Embed
+- **Chat**: ChatMessage, Reactions, TypingIndicator, RelativeTime
 
 ## Forms
 

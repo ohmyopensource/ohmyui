@@ -58,6 +58,7 @@ import {
 } from '@ohmyopensource/ohmyui-core-js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
+import { noChanges } from '../utils/in-browser.js';
 
 /** Color of the chosen days and of the focus ring. */
 export type CalendarVariant =
@@ -112,9 +113,6 @@ export interface CalendarPanelProps {
   /** Hidden fields of a form. */
   children?: ReactNode;
 }
-
-/** Subscription to the day of today, which does not tell its changes. */
-const noChanges = () => () => undefined;
 
 /** Today on a server, which does not know the time zone of the user. */
 const noToday = () => null;
