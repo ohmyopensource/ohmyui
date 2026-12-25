@@ -84,4 +84,9 @@ describe('Spinner', () => {
     expect(spinner.hasAttribute('role')).toBe(false);
     expect(message).toBeNull();
   });
+
+  it('should pass the class to the host element', () => {
+    const { spinner } = renderSpinner({ className: 'page-spinner' });
+    expect(spinner.parentElement?.className).toBe('page-spinner');
+  });
 });

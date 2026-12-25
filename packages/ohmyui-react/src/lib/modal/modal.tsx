@@ -32,7 +32,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
   type Ref,
-  type RefObject,
 } from 'react';
 import { X } from 'lucide-react';
 import {
@@ -45,6 +44,7 @@ import { Button, type ButtonVariant } from '../button/button.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
+import { restoreFocus } from '../utils/restore-focus.js';
 
 /** Layout of a modal: centered, as a drawer on one side, or fullscreen. */
 export type ModalType =
@@ -140,13 +140,6 @@ function toCssSize(value: number | string): string {
 function reducesMotion(): boolean {
   const query = '(prefers-reduced-motion: reduce)';
   return window.matchMedia?.(query).matches ?? false;
-}
-
-/** Gives the focus back to the element that had it before the modal. */
-function restoreFocus(previous: RefObject<HTMLElement | null>): void {
-  const target = previous.current;
-  previous.current = null;
-  if (target?.isConnected) target.focus();
 }
 
 /**

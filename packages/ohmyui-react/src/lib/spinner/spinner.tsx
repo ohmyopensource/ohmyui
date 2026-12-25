@@ -62,6 +62,8 @@ export interface SpinnerProps {
    * around the spinner already announces the loading state.
    */
   decorative?: boolean;
+  /** CSS class of the host element, for the layout around the spinner. */
+  className?: string;
 }
 
 /**
@@ -75,6 +77,7 @@ export function Spinner({
   labelPosition = 'end',
   ariaLabel = '',
   decorative = false,
+  className,
 }: SpinnerProps) {
   const texts = useOhmyuiI18n().messages.spinner;
   const classes = classNames({
@@ -85,7 +88,7 @@ export function Spinner({
   });
   return createElement(
     'ohmyui-spinner',
-    null,
+    className ? { className } : null,
     <span
       className={classes}
       role={decorative ? undefined : 'status'}
