@@ -65,15 +65,9 @@
     [class.ohmyui-lightbox__stage--zoomable]="zoomable && status === 'loaded'"
     [class.ohmyui-lightbox__stage--zoomed]="zoom > 1"
     [class.ohmyui-lightbox__stage--dragging]="dragging"
-    (pointerdown)="onPointerDown($event)"
-    (pointermove)="onPointerMove($event)"
-    (pointerup)="onPointerUp($event)"
-    (pointercancel)="onPointerUp($event)"
-    (wheel)="onWheel($event)"
   >
     @for (item of shown; track item.index) {
     <img
-      #image
       class="ohmyui-lightbox__image"
       draggable="false"
       [class.ohmyui-lightbox__image--loaded]="status === 'loaded'"

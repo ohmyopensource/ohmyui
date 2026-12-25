@@ -83,6 +83,15 @@ released together and share one version number.
   with the focus when it went out of view.
 - The comments on the highlighted lines of CodeBlock keep their contrast on the
   tint of the line: before, it was below 4.5:1 in both themes.
+- Carousel emits `indexChange` also when fewer positions remain, as when a wider
+  page shows more slides: before, the position changed without the event.
+- Alt with Left or Right goes back and forward in the history of the browser
+  also from the row of a Carousel, instead of moving its slides.
+- Escape closes a Lightbox inside a Modal without closing the Modal, and Tab
+  stays inside the Lightbox.
+- Lightbox zooms with the keys and with two fingers only once the image has
+  loaded, as with its buttons, and stays at the same image when the browser
+  cancels a swipe.
 
 ## [0.4.0] - 2026-12-08
 

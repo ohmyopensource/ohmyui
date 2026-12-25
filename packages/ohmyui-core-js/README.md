@@ -34,6 +34,8 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Lists              | Choice of one or more rows, and the moves with the arrows, Home, End and typed letters          | List                                                      |
 | Chosen rows        | Keys of the chosen rows after one row, or all of them, change                                   | Table, List                                               |
 | Long lists         | Rows in view and drawn, their measured heights, the rows kept in place and the scroll to a row  | VirtualList                                               |
+| Slides             | Positions of a row of slides that scrolls and snaps, the scroll to a slide, the rotation        | Carousel                                                  |
+| Images             | Zoom, moves and swipes of an image under the pointer, its keys, and the loading of the others   | Lightbox                                                  |
 | Trees              | Rows of the open nodes, checkboxes that follow their children and the moves with the keys       | TreeView                                                  |
 | Pairs              | Values of the pairs, and the columns of a grid that fit its width                               | DescriptionList                                           |
 | Events             | Dates of the events, written in each language                                                   | Timeline                                                  |

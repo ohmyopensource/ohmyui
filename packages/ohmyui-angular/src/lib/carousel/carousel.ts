@@ -19,7 +19,6 @@
 import {
   AfterContentInit,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   ContentChildren,
   DestroyRef,
@@ -34,6 +33,7 @@ import {
   ViewChild,
   afterNextRender,
   inject,
+  signal,
 } from '@angular/core';
 import { NgClass } from '@angular/common';
 import {
@@ -45,7 +45,11 @@ import {
   LucidePlay,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import type {
+  CarouselOptions,
+  OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
+import { CarouselScroller } from '@ohmyopensource/ohmyui-core-js';
 import { CarouselSlideComponent } from './carousel-slide';
 
 /** Color of the current dot and of the focus. */
@@ -61,9 +65,6 @@ export type CarouselVariant =
 
 /** Where the arrows are: over the sides of the slides, or under them. */
 export type CarouselArrowPlacement = 'sides' | 'below';
-
-/** Time without scroll events after which a scroll is over, in ms. */
-const SCROLL_IDLE_MS = 150;
 
 /**
  * Slides in a row. Each `ohmyui-carousel-slide` takes the width of the
@@ -86,17 +87,9 @@ const SCROLL_IDLE_MS = 150;
 })
 export class CarouselComponent implements AfterContentInit, OnChanges {
   private readonly i18n = inject(OhmyuiI18n);
-  private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private ready = false;
-  private hovered = false;
-  private hidden = false;
-  private reducedMotion = false;
-  private timer: ReturnType<typeof setInterval> | null = null;
-  private idleTimer: ReturnType<typeof setTimeout> | null = null;
-  private target: number | null = null;
-  private observer: ResizeObserver | null = null;
 
   /** Name of the carousel for screen readers, as "Featured courses". */
   @Input() label = '';
@@ -124,19 +117,13 @@ export class CarouselComponent implements AfterContentInit, OnChanges {
   @Output() indexChange = new EventEmitter<number>();
 
   @ContentChildren(CarouselSlideComponent)
-  private slideList!: QueryList<CarouselSlideComponent>;
+  private slideList = new QueryList<CarouselSlideComponent>();
 
   @ViewChild('track', { static: true })
   private trackRef!: ElementRef<HTMLElement>;
 
-  /** Position shown, from 0: the first slide in view. */
-  current = 0;
-  /** Number of positions: the slides less those in view, plus one. */
-  positions = 1;
-  /** Whether the slides change by themselves. */
-  playing = false;
-  /** Text of the live region. */
-  announcement = '';
+  private readonly scroller = new CarouselScroller(this.options);
+  private readonly view = signal(this.scroller.view);
 
   readonly previousIcon: LucideIconData = LucideChevronLeft.icon;
   readonly nextIcon: LucideIconData = LucideChevronRight.icon;
@@ -144,33 +131,56 @@ export class CarouselComponent implements AfterContentInit, OnChanges {
   readonly pauseIcon: LucideIconData = LucidePause.icon;
 
   constructor() {
-    afterNextRender(() => this.start(), { injector: this.injector });
-    this.destroyRef.onDestroy(() => {
-      this.stopTimer();
-      if (this.idleTimer !== null) clearTimeout(this.idleTimer);
-      this.observer?.disconnect();
-    });
+    this.scroller.subscribe(() => this.view.set(this.scroller.view));
+    this.scroller.listen((index) => this.indexChange.emit(index));
+    afterNextRender(
+      () => {
+        const detach = this.scroller.attach(this.trackRef.nativeElement);
+        this.ready = true;
+        this.destroyRef.onDestroy(detach);
+      },
+      { injector: this.injector },
+    );
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (!this.ready) return;
-    if (changes['autoplay']) {
-      this.playing = this.autoplay > 0 && !this.reducedMotion;
-      this.schedule();
-    }
-    if (changes['index'] && this.index !== this.current) {
-      this.goTo(this.index, false);
-    }
+    this.scroller.update(this.options);
+    if (!changes['index']) return;
+    if (!this.ready) this.scroller.show(this.index);
+    else if (this.index !== this.current) this.goTo(this.index, false);
   }
 
   ngAfterContentInit(): void {
-    this.number();
-    const subscription = this.slideList.changes.subscribe(() => {
-      this.number();
-      this.observeSlides();
-      this.measure();
-    });
+    this.followSlides();
+    const subscription = this.slideList.changes.subscribe(() =>
+      this.followSlides(),
+    );
     this.destroyRef.onDestroy(() => subscription.unsubscribe());
+  }
+
+  /** Position shown, from 0: the first slide in view. */
+  get current(): number {
+    return this.view().current;
+  }
+
+  /** Number of positions: the slides less those in view, plus one. */
+  get positions(): number {
+    return this.view().positions;
+  }
+
+  /** Whether the slides change by themselves. */
+  get playing(): boolean {
+    return this.view().playing;
+  }
+
+  /** Text of the live region. */
+  get announcement(): string {
+    const { announced } = this.view();
+    if (announced === null) return '';
+    return interpolate(this.messages.status, {
+      index: announced + 1,
+      count: this.slideList.length,
+    });
   }
 
   /** Texts of the component in the current language. */
@@ -208,12 +218,12 @@ export class CarouselComponent implements AfterContentInit, OnChanges {
 
   /** Shows the previous position. */
   previous(): void {
-    this.goTo(this.current - 1);
+    this.scroller.previous();
   }
 
   /** Shows the next position. */
   next(): void {
-    this.goTo(this.current + 1);
+    this.scroller.next();
   }
 
   /**
@@ -224,26 +234,17 @@ export class CarouselComponent implements AfterContentInit, OnChanges {
    * @param announce Whether the live region says the new slide.
    */
   goTo(index: number, announce = true): void {
-    const count = this.positions;
-    const page = this.loop
-      ? ((index % count) + count) % count
-      : Math.min(Math.max(index, 0), count - 1);
-    this.scrollTo(page, !this.reducedMotion);
-    this.setCurrent(page, announce);
+    this.scroller.goTo(index, announce);
   }
 
   /** Starts or stops the automatic rotation. */
   toggleRotation(): void {
-    this.playing = !this.playing;
-    this.schedule();
-    this.cdr.markForCheck();
+    this.scroller.toggleRotation();
   }
 
   /** Pauses the rotation while the mouse is over the carousel. */
   onHover(event: PointerEvent, hovered: boolean): void {
-    if (event.pointerType !== 'mouse') return;
-    this.hovered = hovered;
-    this.schedule();
+    if (event.pointerType === 'mouse') this.scroller.hover(hovered);
   }
 
   /** Stops the rotation when the focus enters the carousel. */
@@ -251,197 +252,32 @@ export class CarouselComponent implements AfterContentInit, OnChanges {
     const rotation = (event.target as HTMLElement).closest(
       '.ohmyui-carousel__rotation',
     );
-    if (this.playing && !rotation) {
-      this.playing = false;
-      this.schedule();
-      this.cdr.markForCheck();
-    }
+    if (!rotation) this.scroller.stopRotation();
   }
 
   /** Moves with the arrow keys, Home and End on the row. */
   onKeydown(event: KeyboardEvent): void {
-    const rtl = this.isRtl();
-    const keys: Record<string, () => void> = {
-      ArrowLeft: () => (rtl ? this.next() : this.previous()),
-      ArrowRight: () => (rtl ? this.previous() : this.next()),
-      Home: () => this.goTo(0),
-      End: () => this.goTo(this.positions - 1),
-    };
-    const action = keys[event.key];
-    if (event.target !== this.trackRef.nativeElement || !action) return;
-    event.preventDefault();
-    action();
+    if (event.target !== this.trackRef.nativeElement) return;
+    if (this.scroller.moveWithKey(event)) event.preventDefault();
   }
 
-  /** Follows the scroll of the row. */
-  private onScroll(): void {
-    if (this.idleTimer !== null) clearTimeout(this.idleTimer);
-    this.idleTimer = setTimeout(() => this.onScrollEnd(), SCROLL_IDLE_MS);
-    if (this.target === null) this.setCurrent(this.nearest(), false);
-  }
-
-  /** Ends a scroll and keeps the position in view. */
-  private onScrollEnd(): void {
-    if (this.idleTimer !== null) clearTimeout(this.idleTimer);
-    this.idleTimer = null;
-    this.target = null;
-    this.setCurrent(this.nearest(), false);
-  }
-
-  /** Measures the row, shows `index` and starts the rotation. */
-  private start(): void {
-    const view = this.trackRef.nativeElement.ownerDocument.defaultView;
-    this.reducedMotion = !!view?.matchMedia?.(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    if (typeof ResizeObserver !== 'undefined') {
-      this.observer = new ResizeObserver(() => this.measure());
-      this.observer.observe(this.trackRef.nativeElement);
-      this.observeSlides();
-    }
-    const track = this.trackRef.nativeElement;
-    const listen = (target: EventTarget, type: string, run: () => void) => {
-      target.addEventListener(type, run, { passive: true });
-      this.destroyRef.onDestroy(() => target.removeEventListener(type, run));
+  /** Options of the row that scrolls. */
+  private get options(): CarouselOptions {
+    return {
+      count: this.slideList.length,
+      perView: this.perView,
+      loop: this.loop,
+      autoplay: this.autoplay,
     };
-    listen(track, 'scroll', () => this.onScroll());
-    listen(track, 'scrollend', () => this.onScrollEnd());
-    // The user takes over a scroll of the arrows.
-    for (const type of ['wheel', 'touchstart', 'pointerdown']) {
-      listen(track, type, () => (this.target = null));
-    }
-    const document = track.ownerDocument;
-    const visibility = (): void => {
-      this.hidden = document.visibilityState === 'hidden';
-      this.schedule();
-    };
-    listen(document, 'visibilitychange', visibility);
-    this.ready = true;
-    this.measure();
-    const first = Math.min(Math.max(this.index, 0), this.positions - 1);
-    this.scrollTo(first, false);
-    this.current = first;
-    this.playing = this.autoplay > 0 && !this.reducedMotion;
-    this.schedule();
-    this.cdr.markForCheck();
   }
 
   /** Gives each slide its position and the number of slides. */
-  private number(): void {
+  private followSlides(): void {
     const slides = this.slideList.toArray();
     slides.forEach((slide, i) => {
       slide.position.set(i + 1);
       slide.count.set(slides.length);
     });
-  }
-
-  /** Watches the size of each slide. */
-  private observeSlides(): void {
-    if (!this.observer) return;
-    this.observer.disconnect();
-    this.observer.observe(this.trackRef.nativeElement);
-    for (const slide of this.slideList) this.observer.observe(slide.element);
-  }
-
-  /** Counts the slides in view and the positions. */
-  private measure(): void {
-    if (!this.ready) return;
-    const track = this.trackRef.nativeElement;
-    const slides = this.slideList.toArray();
-    let positions = 1;
-    if (slides.length) {
-      const width = slides[0].element.getBoundingClientRect().width;
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      const inView =
-        width > 0
-          ? Math.max(1, Math.round((track.clientWidth + gap) / (width + gap)))
-          : 1;
-      positions = Math.max(slides.length - inView + 1, 1);
-    }
-    if (positions !== this.positions) {
-      this.positions = positions;
-      this.current = Math.min(this.current, positions - 1);
-      this.schedule();
-      this.cdr.markForCheck();
-    }
-  }
-
-  /** Position whose slide starts closest to the start of the row. */
-  private nearest(): number {
-    const track = this.trackRef.nativeElement;
-    const end = track.scrollWidth - track.clientWidth;
-    if (end > 0 && Math.abs(track.scrollLeft) >= end - 1) {
-      return this.positions - 1;
-    }
-    const box = track.getBoundingClientRect();
-    const rtl = this.isRtl();
-    let best = 0;
-    let distance = Infinity;
-    this.slideList.forEach((slide, i) => {
-      if (i >= this.positions) return;
-      const rect = slide.element.getBoundingClientRect();
-      const d = Math.abs(rtl ? box.right - rect.right : rect.left - box.left);
-      if (d < distance) {
-        distance = d;
-        best = i;
-      }
-    });
-    return best;
-  }
-
-  /** Scrolls the row to the slide of a position. */
-  private scrollTo(page: number, smooth: boolean): void {
-    const slide = this.slideList.get(page);
-    if (!slide) return;
-    const track = this.trackRef.nativeElement;
-    const box = track.getBoundingClientRect();
-    const rect = slide.element.getBoundingClientRect();
-    const delta = this.isRtl() ? rect.right - box.right : rect.left - box.left;
-    if (Math.abs(delta) < 1) return;
-    this.target = smooth ? page : null;
-    track.scrollBy({ left: delta, behavior: smooth ? 'smooth' : 'auto' });
-  }
-
-  /** Keeps a new position, emits it and maybe says it. */
-  private setCurrent(page: number, announce: boolean): void {
-    if (announce) {
-      this.announcement = interpolate(this.messages.status, {
-        index: page + 1,
-        count: this.slideList.length,
-      });
-    }
-    if (page !== this.current) {
-      this.current = page;
-      this.indexChange.emit(page);
-    }
-    this.cdr.markForCheck();
-  }
-
-  /** Starts or stops the timer of the rotation. */
-  private schedule(): void {
-    this.stopTimer();
-    const run =
-      this.playing &&
-      this.autoplay > 0 &&
-      this.positions > 1 &&
-      !this.hovered &&
-      !this.hidden;
-    if (!run) return;
-    this.timer = setInterval(() => {
-      const next = this.current >= this.positions - 1 ? 0 : this.current + 1;
-      this.scrollTo(next, !this.reducedMotion);
-      this.setCurrent(next, false);
-    }, this.autoplay);
-  }
-
-  /** Stops the timer of the rotation. */
-  private stopTimer(): void {
-    if (this.timer !== null) clearInterval(this.timer);
-    this.timer = null;
-  }
-
-  /** Whether the row goes from right to left. */
-  private isRtl(): boolean {
-    return getComputedStyle(this.trackRef.nativeElement).direction === 'rtl';
+    this.scroller.update(this.options);
   }
 }
