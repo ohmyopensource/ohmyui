@@ -7,9 +7,12 @@
 // SPDX-License-Identifier: MPL-2.0
 
 // @file ohmyui_flutter.dart
-// @description Public API of the ohmyui_flutter package: the design tokens,
-// Button and Badge.
+// @description Public API of the ohmyui_flutter package.
 
+/// Flutter widgets of OhMyUI!, the OhMyOpenSource! design system.
+library;
+
+export 'src/i18n/messages.dart';
+export 'src/icons/icons.dart';
+export 'src/tokens/colors.dart';
 export 'src/tokens/tokens.dart';
-export 'src/components/button/button.dart';
-export 'src/components/badge/badge.dart';

@@ -27,6 +27,11 @@ released together and share one version number.
   `OhmyuiI18nProvider` sets the language of the texts and
   `OhmyuiRouterProvider` opens internal links with the router of the
   application.
+- `ohmyui_flutter`, not released yet: the Flutter package starts again, for
+  Flutter 3.50 and without Material or Cupertino. It has the design tokens, the
+  colors of the light and of the dark theme, the icons of Lucide, the fonts and
+  the texts in English and Italian, all generated from the sources of the web
+  libraries. The widgets follow.
 
 ### Fixed
 

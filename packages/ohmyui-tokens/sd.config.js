@@ -12,9 +12,9 @@
  * @file sd.config.js
  * @description Style Dictionary configuration of the light theme and of the
  * shared tokens. It writes the CSS custom properties on :root
- * (build/css/variables.css) and the Dart class (build/dart/tokens.dart), and
- * copies the entry stylesheet (build/css/styles.css) and the fonts. The dark
- * theme is built by sd.dark.config.js.
+ * (build/css/variables.css) and copies the entry stylesheet
+ * (build/css/styles.css) and the fonts. The dark theme is built by
+ * sd.dark.config.js, and the Dart code by tools/flutter/generate.mjs.
  */
 
 import { copyFileSync, mkdirSync, rmSync } from 'fs';
@@ -23,7 +23,7 @@ import StyleDictionary from 'style-dictionary';
 
 /**
  * Font files and their licenses, copied from src/fonts. The TrueType files stay
- * in src/fonts: every browser reads WOFF2.
+ * in src/fonts, for the Flutter package: every browser reads WOFF2.
  */
 const FONT_FILES = [
   'Outfit-VariableFont_wght.woff2',
@@ -88,16 +88,6 @@ export default {
         },
       ],
       actions: ['copy-assets'],
-    },
-    dart: {
-      transformGroup: 'flutter',
-      buildPath: 'build/dart/',
-      files: [
-        {
-          destination: 'tokens.dart',
-          format: 'flutter/class.dart',
-        },
-      ],
     },
   },
 };

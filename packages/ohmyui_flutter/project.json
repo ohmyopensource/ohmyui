@@ -1,0 +1,36 @@
+{
+  "name": "ohmyui_flutter",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "root": "packages/ohmyui_flutter",
+  "targets": {
+    "generate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/flutter/generate.mjs"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/flutter/generate.mjs --check"
+      },
+      "inputs": [
+        "{projectRoot}/fonts/**/*",
+        "{projectRoot}/lib/src/**/*",
+        "{workspaceRoot}/tools/flutter/**/*",
+        "{workspaceRoot}/packages/ohmyui-tokens/src/**/*",
+        { "externalDependencies": ["lucide-static"] }
+      ],
+      "cache": true
+    },
+    "check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["flutter pub get", "flutter analyze", "flutter test"],
+        "cwd": "{projectRoot}",
+        "parallel": false
+      }
+    }
+  }
+}

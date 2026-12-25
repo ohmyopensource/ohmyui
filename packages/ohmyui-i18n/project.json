@@ -19,7 +19,9 @@
       },
       "inputs": [
         "{projectRoot}/**/*",
-        "{workspaceRoot}/packages/ohmyui-core-js/src/lib/i18n/messages.ts"
+        "{workspaceRoot}/tools/flutter/dart.mjs",
+        "{workspaceRoot}/packages/ohmyui-core-js/src/lib/i18n/messages.ts",
+        "{workspaceRoot}/packages/ohmyui_flutter/lib/src/i18n/messages.dart"
       ],
       "cache": true
     }

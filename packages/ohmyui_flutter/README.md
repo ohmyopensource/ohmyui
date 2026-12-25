@@ -1,39 +1,55 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# OhMyUI! - Flutter
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+`ohmyui_flutter` holds the Flutter widgets of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular and React libraries written for Flutter, with the same look, on every platform. They are built on the widgets layer of Flutter, without Material or Cupertino, so they work in any application.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+> **In development.** The package is not published yet. It has the design tokens, the colors of the themes, the icons, the fonts and the texts below; the widgets follow, in the order of the Angular library.
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+## Requirements
 
-## Features
+- Flutter 3.50 or later
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+## Tokens and colors
 
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+`OhmyuiTokens` has the design tokens that do not change with the theme, with the names of the custom properties of the web libraries: `--ohmyui-spacing-4` is `OhmyuiTokens.spacing4`. `OhmyuiColors.light` and `OhmyuiColors.dark` have the colors of the two themes: `--ohmyui-color-text-muted` is `textMuted`.
 
 ```dart
-const like = 'sample';
+import 'package:flutter/widgets.dart';
+import 'package:ohmyui_flutter/ohmyui_flutter.dart';
+
+const OhmyuiColors colors = OhmyuiColors.light;
+
+final Widget panel = Container(
+  padding: const EdgeInsets.all(OhmyuiTokens.spacing4),
+  decoration: BoxDecoration(
+    color: colors.surfaceDefault,
+    borderRadius: BorderRadius.circular(OhmyuiTokens.radiusMd),
+    boxShadow: OhmyuiTokens.shadowSm,
+  ),
+  child: Text(
+    'Enrolled',
+    style: TextStyle(
+      color: colors.textDefault,
+      fontFamily: OhmyuiTokens.fontFamilyBody,
+      fontSize: OhmyuiTokens.fontSizeMd,
+    ),
+  ),
+);
 ```
 
-## Additional information
+An application changes the colors with `copyWith`. A color that follows another one keeps following it: with a new `primary`, the text and the border of the outlined controls change too.
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+## Icons
+
+`OhmyuiIcons` has the icons of [Lucide](https://lucide.dev/icons), with the names of the Angular and React packages of Lucide: `circle-check` is `OhmyuiIcons.circleCheck`. A release build keeps only the icons that the application uses.
+
+```dart
+const Icon(OhmyuiIcons.circleCheck, size: OhmyuiTokens.iconSizeLg);
+```
+
+## Texts
+
+`OhmyuiMessages` has the texts of the widgets, in English (`OhmyuiMessages.en`) and Italian (`OhmyuiMessages.it`). `copyWith` replaces some of them.
+
+## License
+
+The package is released under the [Mozilla Public License 2.0](LICENSE). Its fonts keep their licenses, which are in the `fonts` folder: Outfit and Quicksand the SIL Open Font License 1.1, Lucide the ISC License.

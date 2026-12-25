@@ -42,7 +42,7 @@ Open an issue using the **Feature request** template. Describe the component, wh
 
 - Node.js 26
 - pnpm 12 (the exact version is set in the `packageManager` field of `package.json`)
-- Flutter 3.44, only to work on `packages/ohmyui_flutter`
+- Flutter 3.50, only to work on `packages/ohmyui_flutter`
 - Google Chrome, only for the accessibility check of Storybook (the `CHROME_PATH` variable sets another Chrome executable)
 - npm, which comes with Node.js, and access to the npm registry, only for the package check
 
@@ -62,8 +62,10 @@ pnpm install
 | `pnpm nx run ohmyui-react:styles`          | Converts the Angular styles into the stylesheet of the React library           |
 | `pnpm nx test ohmyui-angular`              | Runs the unit tests of the Angular library                                     |
 | `pnpm nx build ohmyui-angular`             | Builds the Angular library and checks every template in strict mode            |
-| `pnpm nx build ohmyui-tokens`              | Generates the CSS and Dart tokens in `packages/ohmyui-tokens/build`            |
-| `pnpm nx run ohmyui-i18n:generate`         | Writes the translations of `packages/ohmyui-i18n/src` into the JavaScript core |
+| `pnpm nx build ohmyui-tokens`              | Generates the CSS tokens in `packages/ohmyui-tokens/build`                     |
+| `pnpm nx run ohmyui-i18n:generate`         | Writes the translations into the JavaScript core and into the Flutter package  |
+| `pnpm nx run ohmyui_flutter:generate`      | Writes the tokens, the colors, the icons and the fonts of the Flutter package  |
+| `pnpm nx run ohmyui_flutter:check`         | Runs the analysis and the unit tests of the Flutter package (it needs the SDK) |
 | `pnpm nx format:check --all`               | Checks the formatting of every file with Prettier, as the CI does              |
 | `pnpm nx run-many -t lint test build`      | Runs lint, tests and builds of every project, as the CI does                   |
 | `pnpm nx typecheck ohmyui-react`           | Checks the types of the React stories and tests, which no other command reads  |
@@ -72,7 +74,7 @@ pnpm install
 | `pnpm nx run ohmyui-angular:package-check` | Packs the packages as npm would and builds a new Angular app with them         |
 | `pnpm nx run ohmyui-react:package-check`   | Packs the token, core and React packages and builds a new Vite app with them   |
 
-For the Flutter package, run `flutter analyze` and `flutter test` in `packages/ohmyui_flutter`.
+The Flutter package keeps its generated files in the repository, because pub.dev publishes them: after a change to the tokens, the translations or the version of `lucide-static`, run the two `generate` commands and commit what they write. `lint` reports the files that are not up to date.
 
 The package check compares the files of each package with the lists in `tools/package-check.mjs`: when a change adds or removes a file of a published package, update the list in the same pull request.
 
@@ -126,7 +128,7 @@ The React library ports the components of the Angular library, one by one: a Rea
 
 ## Key rules
 
-- **Use design tokens** — never hardcode colors, spacing or typography. Use the `--ohmyui-*` custom properties in CSS and `OhMyUITokens.*` in Dart.
+- **Use design tokens** — never hardcode colors, spacing or typography. Use the `--ohmyui-*` custom properties in CSS, and `OhmyuiTokens` and `OhmyuiColors` in Dart.
 - **Translate every text** — the texts of the components live in `packages/ohmyui-i18n/src`, in English and Italian.
 - **One component per PR** — keep PRs focused and easy to review.
 - **Add yourself to `AUTHORS`** — in your first PR, append a line `Name <email address>` to [AUTHORS](AUTHORS): the copyright notice of the source files refers to the people listed there.
