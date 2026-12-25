@@ -35,7 +35,13 @@ import { NgClass } from '@angular/common';
 import { CopyButtonComponent } from '../copy-button/copy-button';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
-import { languageLabel, tokenizeCode } from '@ohmyopensource/ohmyui-core-js';
+import {
+  codeLineDigits,
+  codeLines,
+  codeText,
+  languageLabel,
+  tokenizeCode,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** A piece of a shown line, with the CSS class of its kind. */
 export interface CodeBlockToken {
@@ -135,15 +141,14 @@ export class CodeBlockComponent implements OnChanges {
   }
 
   ngOnChanges(): void {
-    this.text = (this.code ?? '').replace(/\r\n?/g, '\n').replace(/\n$/, '');
-    const highlighted = new Set(this.highlight ?? []);
-    this.lines = tokenizeCode(this.text, this.language ?? '').map(
-      (tokens, i) => ({
-        number: this.startLine + i,
-        highlighted: highlighted.has(this.startLine + i),
-        tokens: tokens.map((token) => ({
-          className: token.type ? `ohmyui-code-block__${token.type}` : null,
-          text: token.text,
+    this.text = codeText(this.code ?? '');
+    const tokens = tokenizeCode(this.text, this.language ?? '');
+    this.lines = codeLines(tokens, this.startLine, this.highlight ?? []).map(
+      (line) => ({
+        ...line,
+        tokens: line.tokens.map(({ type, text }) => ({
+          className: type ? `ohmyui-code-block__${type}` : null,
+          text,
         })),
       }),
     );
@@ -179,7 +184,7 @@ export class CodeBlockComponent implements OnChanges {
 
   /** Number of digits of the last line number. */
   get digits(): number {
-    return String(this.startLine + Math.max(this.lines.length - 1, 0)).length;
+    return codeLineDigits(this.startLine, this.lines.length);
   }
 
   /** CSS classes of the block. */

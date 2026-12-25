@@ -36,6 +36,7 @@ import {
 } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
 import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import { copyText } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the button. */
 export type CopyButtonVariant =
@@ -155,11 +156,9 @@ export class CopyButtonComponent {
    * @returns Whether the text was copied.
    */
   async copy(): Promise<boolean> {
-    const clipboard =
-      this.host.nativeElement.ownerDocument.defaultView?.navigator.clipboard;
+    const view = this.host.nativeElement.ownerDocument.defaultView;
     try {
-      if (!clipboard) throw new Error('Clipboard not available');
-      await clipboard.writeText(this.value);
+      await copyText(this.value, view);
       this.show('copied', this.messages.copiedMessage);
       this.copied.emit(this.value);
       return true;

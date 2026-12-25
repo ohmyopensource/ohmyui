@@ -43,14 +43,19 @@ import type {
   OhmyuiMessages,
   QrErrorCorrection,
   QrEyeShape,
+  QrImage,
+  QrImageFormat,
   QrMatrix,
   QrModuleShape,
   QrPaths,
 } from '@ohmyopensource/ohmyui-core-js';
 import {
-  encodeQr,
-  qrLogoMinVersion,
-  qrPaths,
+  copyImage,
+  downloadBlob,
+  drawQrCode,
+  qrColors,
+  qrImageBlob,
+  qrSvgText,
 } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the frame and of the colored parts of the code. */
@@ -86,10 +91,7 @@ export type QrCodeEyeShape = QrEyeShape;
 export type QrCodeColored = 'none' | 'eyes' | 'all';
 
 /** Format of the downloaded file. */
-export type QrCodeFormat = 'png' | 'svg';
-
-/** Side of the PNG image, in pixels, at least. */
-const PNG_SIDE = 1024;
+export type QrCodeFormat = QrImageFormat;
 
 /** Time during which the copy button shows that the code was copied. */
 const COPIED_DURATION = 2000;
@@ -177,14 +179,16 @@ export class QrCodeComponent implements OnChanges {
   }
 
   ngOnChanges(): void {
-    const level = this.logo ? 'H' : this.errorCorrection;
-    const ratio = this.logo ? Math.min(Math.max(this.logoSize, 0.1), 0.3) : 0;
-    this.matrix = this.value
-      ? encodeQr(this.value, level, undefined, qrLogoMinVersion(ratio))
-      : null;
-    this.paths = this.matrix
-      ? qrPaths(this.matrix, this.moduleShape, this.eyeShape, ratio)
-      : null;
+    const code = drawQrCode({
+      value: this.value,
+      errorCorrection: this.errorCorrection,
+      moduleShape: this.moduleShape,
+      eyeShape: this.eyeShape,
+      logo: this.logo,
+      logoSize: this.logoSize,
+    });
+    this.matrix = code?.matrix ?? null;
+    this.paths = code?.paths ?? null;
   }
 
   /** Texts of the component in the current language. */
@@ -221,80 +225,22 @@ export class QrCodeComponent implements OnChanges {
 
   /** The code as a standalone SVG document, with its colors. */
   toSvg(): string {
-    const paths = this.paths;
-    if (!paths) return '';
-    const colors = this.colors();
-    const e = paths.extent;
-    const logo = paths.logo
-      ? `<image href="${escapeXml(this.logo)}" x="${paths.logo.x}" ` +
-        `y="${paths.logo.y}" width="${paths.logo.size}" ` +
-        `height="${paths.logo.size}"/>`
-      : '';
-    return (
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${e} ${e}" ` +
-      `width="${e * 8}" height="${e * 8}">` +
-      `<rect width="${e}" height="${e}" fill="${colors.light}"/>` +
-      `<path d="${paths.modules}" fill="${colors.modules}"/>` +
-      `<path d="${paths.eyes}" fill="${colors.eyes}" fill-rule="evenodd"/>` +
-      `<path d="${paths.pupils}" fill="${colors.eyes}"/>` +
-      `${logo}</svg>`
-    );
+    const image = this.image();
+    return image ? qrSvgText(image) : '';
   }
 
   /** The code as an image file: a PNG of at least 1024 pixels or an SVG. */
   async toBlob(format: QrCodeFormat = 'png'): Promise<Blob> {
-    if (!this.paths) throw new Error('No QR code to export.');
-    if (format === 'svg') {
-      return new Blob([this.toSvg()], { type: 'image/svg+xml' });
-    }
-    const paths = this.paths;
-    const colors = this.colors();
-    // Whole pixels per module keep the edges of the modules sharp.
-    const scale = Math.ceil(PNG_SIDE / paths.extent);
-    const canvas = this.document.createElement('canvas');
-    canvas.width = canvas.height = paths.extent * scale;
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Canvas is not available.');
-    context.scale(scale, scale);
-    context.fillStyle = colors.light;
-    context.fillRect(0, 0, paths.extent, paths.extent);
-    context.fillStyle = colors.modules;
-    context.fill(new Path2D(paths.modules));
-    context.fillStyle = colors.eyes;
-    context.fill(new Path2D(paths.eyes), 'evenodd');
-    context.fill(new Path2D(paths.pupils));
-    if (paths.logo) {
-      const image = new Image();
-      image.crossOrigin = 'anonymous';
-      image.src = this.logo;
-      await image.decode();
-      const { x, y, size } = paths.logo;
-      const fit = Math.min(
-        size / image.naturalWidth,
-        size / image.naturalHeight,
-      );
-      const w = image.naturalWidth * fit;
-      const h = image.naturalHeight * fit;
-      context.drawImage(image, x + (size - w) / 2, y + (size - h) / 2, w, h);
-    }
-    return new Promise((resolve, reject) =>
-      canvas.toBlob((blob) =>
-        blob ? resolve(blob) : reject(new Error('The PNG could not be made.')),
-      ),
-    );
+    const image = this.image();
+    if (!image) throw new Error('No QR code to export.');
+    return qrImageBlob(image, format);
   }
 
   /** Downloads the code as a file. */
   async download(format: QrCodeFormat = this.downloadFormat): Promise<void> {
     try {
       const blob = await this.toBlob(format);
-      const url = URL.createObjectURL(blob);
-      const link = this.document.createElement('a');
-      link.href = url;
-      link.download = `${this.downloadName || 'qr-code'}.${format}`;
-      link.click();
-      // Revoke later: some browsers read the address after the click.
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadBlob(blob, `${this.downloadName || 'qr-code'}.${format}`);
       this.announce('');
       this.downloaded.emit(format);
     } catch {
@@ -305,13 +251,7 @@ export class QrCodeComponent implements OnChanges {
   /** Copies the code to the clipboard as a PNG image. */
   async copy(): Promise<void> {
     try {
-      const view = this.document.defaultView;
-      const Item = view?.ClipboardItem;
-      if (!Item || !view?.navigator.clipboard) throw new Error();
-      // Pass the promise: Safari allows the copy only during the click.
-      await view.navigator.clipboard.write([
-        new Item({ 'image/png': this.toBlob('png') }),
-      ]);
+      await copyImage(() => this.toBlob('png'), this.document.defaultView);
       this.justCopied = true;
       clearTimeout(this.copiedTimer);
       this.copiedTimer = setTimeout(() => {
@@ -325,20 +265,11 @@ export class QrCodeComponent implements OnChanges {
     }
   }
 
-  /** Colors of the rendered code, read from its elements. */
-  private colors(): { light: string; modules: string; eyes: string } {
-    const svg = this.svgRef?.nativeElement;
-    const view = this.document.defaultView;
-    const fill = (selector: string, fallback: string) => {
-      const element = svg?.querySelector(selector);
-      const value = element && view?.getComputedStyle(element).fill;
-      return value && value !== 'none' ? value : fallback;
-    };
-    return {
-      light: fill('.ohmyui-qr-code__background', '#ffffff'),
-      modules: fill('.ohmyui-qr-code__modules', '#000000'),
-      eyes: fill('.ohmyui-qr-code__eyes', '#000000'),
-    };
+  /** What the exported image shows, with the colors of the page. */
+  private image(): QrImage | null {
+    if (!this.paths) return null;
+    const colors = qrColors(this.svgRef?.nativeElement);
+    return { paths: this.paths, colors, logo: this.logo };
   }
 
   /** Writes a message in the live region. */
@@ -346,18 +277,4 @@ export class QrCodeComponent implements OnChanges {
     this.status = message;
     this.cdr.markForCheck();
   }
-}
-
-/** Entities of the XML special characters. */
-const XML_ENTITIES: Record<string, string> = {
-  '<': '&lt;',
-  '>': '&gt;',
-  '&': '&amp;',
-  '"': '&quot;',
-  "'": '&apos;',
-};
-
-/** Text with the XML special characters escaped. */
-function escapeXml(text: string): string {
-  return text.replace(/[<>&"']/g, (c) => XML_ENTITIES[c] ?? c);
 }

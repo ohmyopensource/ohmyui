@@ -16,8 +16,9 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Times              | Times of the day as `HH:mm` or `HH:mm:ss`: steps, limits, 12-hour and 24-hour text, the columns | TimePicker, DateTimePicker                                |
 | Dates with a time  | A day and a time as `YYYY-MM-DDTHH:mm`: limits of the days and of their times, typed text       | DateTimePicker                                            |
 | Colors             | Typed CSS colors, conversions between RGB, HSV and HSL, moves in the color area, eye dropper    | ColorPicker                                               |
-| QR codes           | Encoder (ISO/IEC 18004, versions 1 to 40) and the SVG paths of the modules and eyes             | QRCode                                                    |
-| Code               | Tokenizer of eleven languages for the syntax colors                                             | CodeBlock                                                 |
+| QR codes           | Encoder (ISO/IEC 18004, versions 1 to 40), the SVG paths, and the code as an SVG or PNG file    | QRCode                                                    |
+| Code               | Tokenizer of eleven languages for the syntax colors, the lines and their numbers                | CodeBlock                                                 |
+| Clipboard          | Copy of a text or of an image, which fails where the browser does not allow it                  | CopyButton, QRCode                                        |
 | Lists of options   | Comparison without case and accents, filters, groups and moves between enabled options          | Select, Combobox, TagInput, the menus, CommandPalette     |
 | Menus              | Groups of items, the state of the checkbox and radio items, typed letters and the placement     | DropdownMenu, the context menus                           |
 | Overlays           | Placement next to an anchor, scroll lock of the page, focus kept inside an overlay              | Popover, Tooltip, the menus, the pickers, Modal, Lightbox |
