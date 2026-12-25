@@ -189,6 +189,11 @@
   font-style: italic;
 }
 
+/* Comments keep their contrast on the tint of a highlighted line. */
+.ohmyui-code-block__line--highlighted .ohmyui-code-block__comment {
+  color: var(--ohmyui-color-text-muted);
+}
+
 .ohmyui-code-block__string {
   color: var(--ohmyui-code-block-string);
 }

@@ -81,6 +81,8 @@ released together and share one version number.
 - VirtualList keeps drawn the row with the focus also when the row holds rows
   of its own, such as the ones of a TreeView: before, the row left the page
   with the focus when it went out of view.
+- The comments on the highlighted lines of CodeBlock keep their contrast on the
+  tint of the line: before, it was below 4.5:1 in both themes.
 
 ## [0.4.0] - 2026-12-08
 
