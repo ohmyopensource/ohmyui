@@ -79,7 +79,9 @@
     "uploading": "Uploading {name}",
     "failed": "Upload failed",
     "charactersLeft": "{count} characters left",
+    "charactersLeftOne": "1 character left",
     "charactersOver": "{count} characters too many",
+    "charactersOverOne": "1 character too many",
     "drop": "Drop the files to attach them"
   },
   "chatMessage": {
