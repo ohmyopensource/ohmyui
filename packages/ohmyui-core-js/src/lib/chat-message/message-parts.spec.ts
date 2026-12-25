@@ -10,14 +10,15 @@
 
 /**
  * @file message-parts.spec.ts
- * @description Unit tests of the parts of a message: its place in a group and
- * its attachments.
+ * @description Unit tests of the parts of a message: its place in a group, its
+ * attachments and the number of messages in a badge.
  */
 
 import { describe, expect, it } from 'vitest';
 import {
   attachmentPreview,
   endsChatGroup,
+  messageCount,
   splitAttachments,
   startsChatGroup,
   type ChatMessageGroupPosition,
@@ -65,5 +66,13 @@ describe('attachmentPreview', () => {
     expect(attachmentPreview(image)).toBe('/a.png');
     expect(attachmentPreview({ ...image, thumbnail: '/s.png' })).toBe('/s.png');
     expect(attachmentPreview({ name: 'a' })).toBe('');
+  });
+});
+
+describe('messageCount', () => {
+  it('should stop at 99', () => {
+    expect(messageCount(3)).toBe('3');
+    expect(messageCount(99)).toBe('99');
+    expect(messageCount(250)).toBe('99+');
   });
 });

@@ -83,7 +83,9 @@ export interface OhmyuiMessages {
     uploading: string;
     failed: string;
     charactersLeft: string;
+    charactersLeftOne: string;
     charactersOver: string;
+    charactersOverOne: string;
     drop: string;
   };
   chatMessage: {
@@ -455,7 +457,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       uploading: 'Uploading {name}',
       failed: 'Upload failed',
       charactersLeft: '{count} characters left',
+      charactersLeftOne: '1 character left',
       charactersOver: '{count} characters too many',
+      charactersOverOne: '1 character too many',
       drop: 'Drop the files to attach them',
     },
     chatMessage: {
@@ -889,7 +893,9 @@ export const OHMYUI_TRANSLATIONS: Record<OhmyuiLocale, OhmyuiMessages> = {
       uploading: 'Caricamento di {name}',
       failed: 'Caricamento non riuscito',
       charactersLeft: '{count} caratteri rimasti',
+      charactersLeftOne: '1 carattere rimasto',
       charactersOver: '{count} caratteri di troppo',
+      charactersOverOne: '1 carattere di troppo',
       drop: 'Rilascia i file per allegarli',
     },
     chatMessage: {

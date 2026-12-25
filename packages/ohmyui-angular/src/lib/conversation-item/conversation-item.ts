@@ -34,17 +34,18 @@ import {
 } from '@lucide/angular';
 import { AvatarComponent } from '../avatar/avatar';
 import type { AvatarDotStatus, AvatarSize } from '../avatar/avatar';
-import { OhmyuiI18n, interpolate } from '../i18n/i18n';
+import { OhmyuiI18n } from '../i18n/i18n';
 import type {
   OhmyuiMessages,
   RelativeTimeValue,
 } from '@ohmyopensource/ohmyui-core-js';
 import {
-  DAY_MS,
-  formatDay,
+  conversationTime,
   formatInstant,
+  messageCount,
   parseTime,
   splitHref,
+  unreadText,
   type RouterTarget,
 } from '@ohmyopensource/ohmyui-core-js';
 
@@ -68,12 +69,6 @@ const AVATAR_SIZES: Record<ConversationItemSize, AvatarSize> = {
   md: 'md',
   lg: 'lg',
 };
-
-/** Days of the date of the device, as a number, for "yesterday". */
-function dayNumber(time: number): number {
-  const date = new Date(time);
-  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS;
-}
 
 /**
  * A conversation in a list of chats: the avatar with its presence, the name
@@ -186,13 +181,7 @@ export class ConversationItemComponent {
   get timeText(): string {
     const time = this.timestamp;
     if (time === null) return '';
-    const locale = this.i18n.locale();
-    const now = Date.now();
-    const days = dayNumber(now) - dayNumber(time);
-    if (days <= 0) return formatInstant(time, locale, { timeStyle: 'short' });
-    if (days === 1) return this.texts.yesterday;
-    if (days < 7) return formatInstant(time, locale, { weekday: 'short' });
-    return formatDay(time, now, locale);
+    return conversationTime(time, Date.now(), this.texts, this.i18n.locale());
   }
 
   /** The full date and time, shown on hover. */
@@ -210,16 +199,14 @@ export class ConversationItemComponent {
     return Math.max(Math.floor(this.unread), 0);
   }
 
-  /** Count shown on the badge. */
+  /** Count shown on the badge, or an empty text. */
   get countText(): string {
-    return this.count > 99 ? '99+' : String(this.count);
+    return this.count > 0 ? messageCount(this.count) : '';
   }
 
   /** Count read by screen readers. */
   get unreadText(): string {
-    if (this.count === 0) return '';
-    if (this.count === 1) return this.texts.unreadOne;
-    return interpolate(this.texts.unreadMany, { count: this.count });
+    return unreadText(this.count, this.texts);
   }
 
   /** Path, query params and fragment of the router link. */

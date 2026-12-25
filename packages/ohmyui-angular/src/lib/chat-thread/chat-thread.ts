@@ -35,7 +35,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   LucideChevronDown,
   LucideDynamicIcon,
@@ -50,24 +50,28 @@ import type {
   ChatMessageVariant,
 } from '../chat-message/chat-message';
 import { EmptyStateComponent } from '../empty-state/empty-state';
-import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import { OhmyuiI18n } from '../i18n/i18n';
 import { ReactionsComponent } from '../reactions/reactions';
 import type { ReactionToggle } from '../reactions/reactions';
-import {
-  DAY_MS,
-  formatDay,
-  formatInstant,
-} from '@ohmyopensource/ohmyui-core-js';
 import { SpinnerComponent } from '../spinner/spinner';
-import { buildRows, dayOf } from './chat-rows';
+import {
+  ChatScroller,
+  chatDayText,
+  chatEndText,
+  chatRows,
+  messageCount,
+} from '@ohmyopensource/ohmyui-core-js';
 import type {
   ChatThreadKey,
   ChatThreadMessage,
   ChatThreadRow,
-} from './chat-rows';
+  OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
 
-export type { ChatThreadKey, ChatThreadMessage } from './chat-rows';
+export type {
+  ChatThreadKey,
+  ChatThreadMessage,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the outgoing bubbles, of the separators and of the focus. */
 export type ChatThreadVariant = ChatMessageVariant;
@@ -107,21 +111,6 @@ export interface ChatThreadAttachment extends ChatAttachmentEvent {
   message: ChatThreadMessage;
 }
 
-/** Distance from the end, in pixels, within which the log is at the end. */
-const END_MARGIN = 48;
-
-/** Distance from the start, in pixels, that asks for older messages. */
-const START_MARGIN = 200;
-
-/** Time during which a message reached from a quote is highlighted. */
-const HIGHLIGHT_MS = 2000;
-
-/** Element of a row in view and its distance from the top of the log. */
-interface ScrollAnchor {
-  key: string;
-  offset: number;
-}
-
 /**
  * The messages of a conversation, from the oldest to the newest, in a log
  * (`role="log"`) that screen readers read as messages arrive. The thread
@@ -158,12 +147,7 @@ export class ChatThreadComponent implements OnChanges {
   private readonly i18n = inject(OhmyuiI18n);
   private readonly zone = inject(NgZone);
   private readonly injector = inject(Injector);
-  private readonly document = inject(DOCUMENT);
-  private attached = false;
-  private stuck = true;
-  private startArmed = true;
-  private highlightTimer: ReturnType<typeof setTimeout> | null = null;
-  private detach: (() => void) | null = null;
+  private readonly scroller = new ChatScroller();
 
   /** Messages from the oldest to the newest. */
   @Input() messages: readonly ChatThreadMessage[] = [];
@@ -216,35 +200,39 @@ export class ChatThreadComponent implements OnChanges {
   readonly emptyIcon: LucideIconData = LucideMessagesSquare.icon;
   /** Rows of the thread. */
   rows: ChatThreadRow[] = [];
-  /** Whether the log is at the end. */
-  readonly atEnd = signal(true);
-  /** Messages arrived since the user left the end. */
-  readonly unseen = signal(0);
-  /** Key of the highlighted message. */
-  readonly highlighted = signal<ChatThreadKey | null>(null);
+  /** The end, the messages not seen yet and the highlighted message. */
+  readonly view = signal(this.scroller.view);
 
   constructor() {
-    afterNextRender(() => this.attach());
-    inject(DestroyRef).onDestroy(() => {
-      this.detach?.();
-      if (this.highlightTimer !== null) clearTimeout(this.highlightTimer);
+    this.scroller.subscribe(() => this.view.set(this.scroller.view));
+    this.scroller.listen({
+      atEndChange: (atEnd) => this.zone.run(() => this.atEndChange.emit(atEnd)),
+      startReached: () => this.zone.run(() => this.startReached.emit()),
     });
+    let detach: (() => void) | undefined;
+    afterNextRender(() => {
+      detach = this.zone.runOutsideAngular(() =>
+        this.scroller.attach(
+          this.logRef.nativeElement,
+          this.contentRef.nativeElement,
+        ),
+      );
+    });
+    inject(DestroyRef).onDestroy(() => detach?.());
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (
-      changes['messages'] ||
-      changes['unreadFrom'] ||
-      changes['groupWithin']
-    ) {
-      this.rows = buildRows(this.messages, {
+    const { messages, unreadFrom, groupWithin, loading } = changes;
+    if (messages || unreadFrom || groupWithin) {
+      this.rows = chatRows(this.messages, {
         unreadFrom: this.unreadFrom,
-        groupWithin: Math.max(this.groupWithin, 0) * 60 * 1000,
+        groupWithin: this.groupWithin,
       });
     }
-    const change = changes['messages'];
-    if (change && this.attached) {
-      this.update(change.previousValue ?? [], this.messages);
+    if (messages || unreadFrom || loading) {
+      afterNextRender(() => this.updateScroller(), {
+        injector: this.injector,
+      });
     }
   }
 
@@ -260,16 +248,13 @@ export class ChatThreadComponent implements OnChanges {
 
   /** Name of the button that goes to the end. */
   get endLabel(): string {
-    const count = this.unseen();
-    if (count === 0) return this.texts.jump;
-    if (count === 1) return this.texts.jumpOne;
-    return interpolate(this.texts.jumpMany, { count });
+    return chatEndText(this.view().unseen, this.texts);
   }
 
   /** Number shown on the button that goes to the end. */
   get unseenText(): string {
-    const count = this.unseen();
-    return count > 99 ? '99+' : String(count);
+    const { unseen } = this.view();
+    return unseen > 0 ? messageCount(unseen) : '';
   }
 
   /** CSS classes of the thread. */
@@ -282,22 +267,7 @@ export class ChatThreadComponent implements OnChanges {
 
   /** Text of a separator of a day. */
   dayLabel(time: number): string {
-    const locale = this.i18n.locale();
-    const now = Date.now();
-    const day = dayOf(time);
-    if (day === dayOf(now)) return this.texts.today;
-    const today = new Date(now);
-    const yesterday = new Date(
-      today.getFullYear(),
-      today.getMonth(),
-      today.getDate() - 1,
-    ).getTime();
-    if (day === dayOf(yesterday)) return this.texts.yesterday;
-    const text =
-      now - time < 6 * DAY_MS && time < now
-        ? formatInstant(time, locale, { weekday: 'long' })
-        : formatDay(time, now, locale, 'long');
-    return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
+    return chatDayText(time, Date.now(), this.texts, this.i18n.locale());
   }
 
   /**
@@ -306,11 +276,7 @@ export class ChatThreadComponent implements OnChanges {
    * @param behavior Smooth or instant scrolling.
    */
   scrollToEnd(behavior: ScrollBehavior = 'auto'): void {
-    const log = this.logRef.nativeElement;
-    this.stuck = true;
-    log.scrollTo?.({ top: log.scrollHeight, behavior: this.motion(behavior) });
-    if (!log.scrollTo) log.scrollTop = log.scrollHeight;
-    this.unseen.set(0);
+    this.zone.runOutsideAngular(() => this.scroller.scrollToEnd(behavior));
   }
 
   /**
@@ -324,17 +290,9 @@ export class ChatThreadComponent implements OnChanges {
     id: ChatThreadKey,
     behavior: ScrollBehavior = 'smooth',
   ): boolean {
-    const element = this.rowElement(`message-${id}`);
-    if (!element) return false;
-    const log = this.logRef.nativeElement;
-    const box = log.getBoundingClientRect();
-    const rect = element.getBoundingClientRect();
-    const top =
-      log.scrollTop + rect.top - box.top - (log.clientHeight - rect.height) / 2;
-    this.stuck = false;
-    log.scrollTo?.({ top, behavior: this.motion(behavior) });
-    this.highlight(id);
-    return true;
+    return this.zone.runOutsideAngular(() =>
+      this.scroller.scrollToMessage(id, behavior),
+    );
   }
 
   /** Goes to the end from the button, keeping the focus in the log. */
@@ -359,166 +317,11 @@ export class ChatThreadComponent implements OnChanges {
     this.attachmentClicked.emit({ ...event, message });
   }
 
-  /** Listens to the log, then opens it at the new messages or at the end. */
-  private attach(): void {
-    const log = this.logRef.nativeElement;
-    this.attached = true;
-    this.zone.runOutsideAngular(() => {
-      const onScroll = () => this.onScroll();
-      log.addEventListener('scroll', onScroll, { passive: true });
-      let resize: ResizeObserver | null = null;
-      if (typeof ResizeObserver !== 'undefined') {
-        resize = new ResizeObserver(() => this.onResize());
-        resize.observe(log);
-        resize.observe(this.contentRef.nativeElement);
-      }
-      this.detach = () => {
-        log.removeEventListener('scroll', onScroll);
-        resize?.disconnect();
-      };
-    });
-    this.open();
-  }
-
-  /** Puts the separator of the new messages at the top, or goes to the end. */
-  private open(): void {
-    const log = this.logRef.nativeElement;
-    const separator = this.rowElement('unread');
-    if (separator) {
-      const box = log.getBoundingClientRect();
-      const top = separator.getBoundingClientRect().top - box.top;
-      log.scrollTop += top - END_MARGIN / 2;
-      const start = this.messages.findIndex((m) => m.id === this.unreadFrom);
-      const unseen = this.messages
-        .slice(Math.max(start, 0))
-        .filter((message) => message.direction !== 'outgoing').length;
-      this.onScroll();
-      if (!this.atEnd()) this.unseen.set(unseen);
-    } else {
-      this.scrollToEnd();
-      this.onScroll();
-    }
-  }
-
-  /**
-   * Keeps the place of the log when the messages change: at the end when it
-   * was at the end or the user sent a message, else on the row in view.
-   */
-  private update(
-    previous: readonly ChatThreadMessage[],
-    next: readonly ChatThreadMessage[],
-  ): void {
-    const log = this.logRef.nativeElement;
-    const atEnd = this.distanceToEnd(log) <= END_MARGIN;
-    const anchor = atEnd ? null : this.captureAnchor();
-    const last = previous.at(-1)?.id;
-    const lastIndex = next.findIndex((message) => message.id === last);
-    const added = lastIndex === -1 ? [] : next.slice(lastIndex + 1);
-    const sent = added.some((message) => message.direction === 'outgoing');
-    const first = previous.length === 0;
-    this.startArmed = true;
-    afterNextRender(
-      () => {
-        if (first) {
-          this.open();
-          return;
-        }
-        if (atEnd || sent) {
-          this.scrollToEnd();
-        } else {
-          if (anchor) this.restoreAnchor(anchor);
-          const arrived = added.filter((m) => m.direction !== 'outgoing');
-          this.unseen.update((count) => count + arrived.length);
-        }
-        this.onScroll();
-      },
-      { injector: this.injector },
+  /** Tells the scroller the messages, whose rows are now on the page. */
+  private updateScroller(): void {
+    const { messages, unreadFrom, loading } = this;
+    this.zone.runOutsideAngular(() =>
+      this.scroller.update({ messages, unreadFrom, loading }),
     );
-  }
-
-  /** Follows the scroll: the end, the messages seen and the start. */
-  private onScroll(): void {
-    const log = this.logRef.nativeElement;
-    const atEnd = this.distanceToEnd(log) <= END_MARGIN;
-    this.stuck = atEnd;
-    if (atEnd) this.unseen.set(0);
-    if (atEnd !== this.atEnd()) {
-      this.atEnd.set(atEnd);
-      this.zone.run(() => this.atEndChange.emit(atEnd));
-    }
-    if (log.scrollTop > START_MARGIN) {
-      this.startArmed = true;
-    } else if (this.startArmed && !this.loading && this.messages.length) {
-      this.startArmed = false;
-      this.zone.run(() => this.startReached.emit());
-    }
-  }
-
-  /** Stays at the end when the content or the log change size. */
-  private onResize(): void {
-    if (this.stuck) {
-      const log = this.logRef.nativeElement;
-      log.scrollTop = log.scrollHeight;
-    }
-  }
-
-  /** Distance between the bottom of the view and the end of the log. */
-  private distanceToEnd(log: HTMLElement): number {
-    return log.scrollHeight - log.scrollTop - log.clientHeight;
-  }
-
-  /** The first row in view and its distance from the top of the log. */
-  private captureAnchor(): ScrollAnchor | null {
-    const log = this.logRef.nativeElement;
-    const top = log.getBoundingClientRect().top;
-    for (const row of this.rowElements()) {
-      const rect = row.getBoundingClientRect();
-      if (rect.bottom > top) {
-        return { key: row.dataset['key'] ?? '', offset: rect.top - top };
-      }
-    }
-    return null;
-  }
-
-  /** Puts the row of an anchor back at its distance from the top. */
-  private restoreAnchor(anchor: ScrollAnchor): void {
-    const row = this.rowElement(anchor.key);
-    if (!row) return;
-    const log = this.logRef.nativeElement;
-    const offset =
-      row.getBoundingClientRect().top - log.getBoundingClientRect().top;
-    log.scrollTop += offset - anchor.offset;
-  }
-
-  /** Highlights a message for a moment. */
-  private highlight(id: ChatThreadKey): void {
-    if (this.highlightTimer !== null) clearTimeout(this.highlightTimer);
-    this.highlighted.set(id);
-    this.highlightTimer = setTimeout(() => {
-      this.highlightTimer = null;
-      this.highlighted.set(null);
-    }, HIGHLIGHT_MS);
-  }
-
-  /** Smooth scrolling, unless the user asks for less motion. */
-  private motion(behavior: ScrollBehavior): ScrollBehavior {
-    const reduce = this.document.defaultView?.matchMedia?.(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    return reduce ? 'auto' : behavior;
-  }
-
-  /** Elements of the rows. */
-  private rowElements(): HTMLElement[] {
-    return Array.from(
-      this.contentRef.nativeElement.querySelectorAll<HTMLElement>(
-        ':scope > .ohmyui-chat-thread__row',
-      ),
-    );
-  }
-
-  /** Element of the row with a key. */
-  private rowElement(key: string): HTMLElement | null {
-    return this.rowElements().find((row) => row.dataset['key'] === key) ?? null;
   }
 }

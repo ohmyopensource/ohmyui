@@ -24,6 +24,8 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Overlays           | Placement next to an anchor, scroll lock of the page, focus kept inside an overlay              | Popover, Tooltip, the menus, the pickers, Modal, Lightbox |
 | Relative time      | Reading of an instant, the time passed in the largest unit that fits, and one clock for a page  | RelativeTime, the chat components                         |
 | Messages           | Place of a message in its group, its images and other files, and who is writing                 | ChatMessage, ChatThread, TypingIndicator                  |
+| Conversations      | Rows and separators of a conversation, its scroll, and the texts of a list of chats             | ChatThread, ConversationItem                              |
+| New messages       | Limit of characters, keys, files and height of the field where a message is written             | ChatComposer                                              |
 | Reactions          | Emoji shown with their counts, the moves with the keys and the emoji reached with Tab           | Reactions                                                 |
 | Keyboard shortcuts | Shortcuts such as `mod+k`, with Cmd on Apple devices and Ctrl elsewhere                         | CommandPalette                                            |
 | Router links       | Splitting of `/path?query#fragment` into the parts that a router link takes                     | Every component with an internal link                     |

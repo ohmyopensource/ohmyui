@@ -98,6 +98,20 @@ released together and share one version number.
   moves the focus only when the focus was on it.
 - RelativeTime and the chat components write no time for a number outside the
   range of dates, instead of failing.
+- ChatThread keeps its place when older messages of the day in view load above:
+  before, it went to the first of them. It also keeps it when an image above the
+  view loads, and in a hidden tab.
+- ChatThread opens at the new messages or at the end when its messages become
+  the ones of another conversation, and a scroll to the end reaches it also when
+  messages arrive on the way. A new message no longer emits `startReached` again
+  near the start.
+- The send button of ChatComposer gives the focus back to the field: before, the
+  focus was lost, as the button turns off.
+- The field of ChatComposer fits its text again when its width changes: before,
+  the last lines were hidden until the next key.
+- The cells of a spreadsheet pasted in ChatComposer are pasted as text, and not
+  as the picture that comes with them.
+- ChatComposer says "1 character left", and no longer "1 characters left".
 
 ## [0.4.0] - 2026-12-08
 

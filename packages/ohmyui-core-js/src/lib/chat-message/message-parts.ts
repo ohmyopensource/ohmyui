@@ -12,7 +12,8 @@
  * @file message-parts.ts
  * @description Parts of a message of a conversation: its place in the group of
  * its author, the message it replies to and its attachments, split between the
- * images with a preview and the other files.
+ * images with a preview and the other files. It also writes the number of
+ * messages in a badge.
  */
 
 /** Who wrote the message: someone else, or the current user. */
@@ -112,4 +113,13 @@ export function splitAttachments(attachments: readonly ChatAttachment[]): {
     (isImage(attachment) ? images : files).push({ attachment, index });
   });
   return { images, files };
+}
+
+/**
+ * Number of messages in a badge: "99+" when there are more.
+ *
+ * @param count Number of messages.
+ */
+export function messageCount(count: number): string {
+  return count > 99 ? '99+' : String(count);
 }

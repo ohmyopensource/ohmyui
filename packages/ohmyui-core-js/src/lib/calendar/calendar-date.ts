@@ -108,10 +108,19 @@ export function isValidDate(date: string | null | undefined): boolean {
   return partsOf(date) !== null;
 }
 
+/**
+ * The date of an instant in the time zone of the device.
+ *
+ * @param time Milliseconds since 1970.
+ */
+export function dateOf(time: number): CalendarDate {
+  const value = new Date(time);
+  return toDate(value.getFullYear(), value.getMonth() + 1, value.getDate());
+}
+
 /** Today in the time zone of the device. */
 export function todayDate(): CalendarDate {
-  const now = new Date();
-  return toDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  return dateOf(Date.now());
 }
 
 /** Milliseconds of a date at midnight UTC, for the arithmetic of days. */

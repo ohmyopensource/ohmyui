@@ -26,6 +26,7 @@ import {
   EventEmitter,
   Injector,
   Input,
+  NgZone,
   OnChanges,
   Output,
   SimpleChanges,
@@ -34,7 +35,7 @@ import {
   forwardRef,
   inject,
 } from '@angular/core';
-import { DOCUMENT, NgClass } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   LucideCircleExclamationPoint,
@@ -51,11 +52,32 @@ import { FieldValueDirective } from '../field/field-value';
 import { fileTypeIcon } from '../file-upload/files';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import {
-  acceptsFile,
+  TypingWatch,
+  canSendMessage,
+  carriesFiles,
+  composerCount,
+  composerCountText,
+  composerFiles,
+  composerKey,
+  fitField,
+  followWidth,
   formatFileSize,
-  type OhmyuiMessages,
+  pastedFiles,
+} from '@ohmyopensource/ohmyui-core-js';
+import type {
+  ChatComposerAttachment,
+  ChatComposerMessage,
+  ChatComposerRemoval,
+  ComposerCount,
+  OhmyuiMessages,
 } from '@ohmyopensource/ohmyui-core-js';
 import { ProgressComponent } from '../progress/progress';
+
+export type {
+  ChatComposerAttachment,
+  ChatComposerMessage,
+  ChatComposerRemoval,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the send button, of the reply bar and of the focus. */
 export type ChatComposerVariant =
@@ -70,45 +92,6 @@ export type ChatComposerVariant =
 
 /** Size of the field. */
 export type ChatComposerSize = 'sm' | 'md' | 'lg';
-
-/** A file attached to the message being written. */
-export interface ChatComposerAttachment {
-  /** Key of the attachment. */
-  id?: string | number;
-  /** Name of the file. */
-  name: string;
-  /** Size of the file, in bytes. */
-  size?: number;
-  /** MIME type of the file. */
-  type?: string;
-  /** Address of a preview of an image. */
-  thumbnail?: string;
-  /** State of the upload, given by the page. */
-  status?: 'uploading' | 'done' | 'error';
-  /** Progress of the upload, from 0 to 100. */
-  progress?: number;
-  /** Message of a failed upload. */
-  error?: string;
-}
-
-/** A message sent by the user. */
-export interface ChatComposerMessage {
-  /** Text of the message, without spaces and empty lines at its ends. */
-  text: string;
-  /** Files attached to the message. */
-  attachments: readonly ChatComposerAttachment[];
-}
-
-/** An attachment removed by the user. */
-export interface ChatComposerRemoval {
-  /** The attachment. */
-  attachment: ChatComposerAttachment;
-  /** Its index. */
-  index: number;
-}
-
-/** Share of `maxLength` after which the count of characters shows. */
-const COUNT_FROM = 0.8;
 
 let nextComposerId = 0;
 
@@ -144,10 +127,11 @@ let nextComposerId = 0;
 export class ChatComposerComponent implements OnChanges, ControlValueAccessor {
   private readonly i18n = inject(OhmyuiI18n);
   private readonly cdr = inject(ChangeDetectorRef);
-  private readonly document = inject(DOCUMENT);
+  private readonly zone = inject(NgZone);
   private readonly injector = inject(Injector);
-  private typingTimer: ReturnType<typeof setTimeout> | null = null;
-  private typing = false;
+  private readonly typing = new TypingWatch((typing) =>
+    this.typingChange.emit(typing),
+  );
   private dragDepth = 0;
 
   /** Text of the message. */
@@ -221,8 +205,17 @@ export class ChatComposerComponent implements OnChanges, ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   constructor() {
-    afterNextRender(() => this.resize());
-    inject(DestroyRef).onDestroy(() => this.clearTypingTimer());
+    let stop: (() => void) | undefined;
+    afterNextRender(() => {
+      this.resize();
+      stop = this.zone.runOutsideAngular(() =>
+        followWidth(this.fieldRef.nativeElement, () => this.resize()),
+      );
+    });
+    inject(DestroyRef).onDestroy(() => {
+      stop?.();
+      this.typing.dispose();
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -236,46 +229,20 @@ export class ChatComposerComponent implements OnChanges, ControlValueAccessor {
     return this.i18n.messages().chatComposer;
   }
 
-  /** Number of characters of the message. */
-  get length(): number {
-    return Array.from(this.value).length;
-  }
-
-  /** Whether the count of characters shows. */
-  get countVisible(): boolean {
-    const max = this.maxLength;
-    return max !== null && max > 0 && this.length >= max * COUNT_FROM;
-  }
-
-  /** Characters left, negative past the limit. */
-  get remaining(): number {
-    return (this.maxLength ?? 0) - this.length;
-  }
-
-  /** Whether the message is longer than `maxLength`. */
-  get tooLong(): boolean {
-    return this.maxLength !== null && this.remaining < 0;
+  /** Characters of the message against its limit. */
+  get count(): ComposerCount {
+    return composerCount(this.value, this.maxLength);
   }
 
   /** Words of the count of characters, read by screen readers. */
   get countText(): string {
-    if (!this.countVisible) return '';
-    const count = Math.abs(this.remaining);
-    const text = this.tooLong
-      ? this.texts.charactersOver
-      : this.texts.charactersLeft;
-    return interpolate(text, { count });
-  }
-
-  /** Whether some attachment is still uploading. */
-  get uploading(): boolean {
-    return this.attachments.some((file) => file.status === 'uploading');
+    return composerCountText(this.count, this.texts);
   }
 
   /** Whether the message can be sent now. */
   get canSend(): boolean {
-    const content = this.value.trim() !== '' || this.attachments.length > 0;
-    return !this.disabled && content && !this.tooLong && !this.uploading;
+    const { value, attachments, maxLength, disabled } = this;
+    return !disabled && canSendMessage(value, attachments, maxLength);
   }
 
   /** Name of the send button. */
@@ -304,7 +271,7 @@ export class ChatComposerComponent implements OnChanges, ControlValueAccessor {
       [`ohmyui-chat-composer--${this.size}`]: true,
       'ohmyui-chat-composer--disabled': this.disabled,
       'ohmyui-chat-composer--dragging': this.dragging,
-      'ohmyui-chat-composer--invalid': this.tooLong,
+      'ohmyui-chat-composer--invalid': this.count.tooLong,
     };
   }
 
@@ -342,7 +309,13 @@ export class ChatComposerComponent implements OnChanges, ControlValueAccessor {
     const text = this.value.trim();
     this.sent.emit({ text, attachments: this.attachments });
     this.setValue('');
-    this.stopTyping();
+    this.typing.stop();
+  }
+
+  /** Sends from the button, which turns off, and goes back to the field. */
+  onSend(): void {
+    this.send();
+    this.focus();
   }
 
   /** Implemented as part of ControlValueAccessor. */
@@ -375,27 +348,22 @@ export class ChatComposerComponent implements OnChanges, ControlValueAccessor {
     this.onChange(text);
     this.valueChange.emit(text);
     this.resize();
-    if (text) this.startTyping();
-    else this.stopTyping();
+    if (text) this.typing.write(this.typingTimeout);
+    else this.typing.stop();
   }
 
   /** Sends with Enter, or Ctrl+Enter; cancels the bar with Escape. */
   onKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape' && (this.replyTo || this.editing)) {
-      event.preventDefault();
-      event.stopPropagation();
-      this.cancelled.emit();
-      return;
-    }
-    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) {
-      return;
-    }
-    const modifier = event.ctrlKey || event.metaKey;
-    const plain = !event.shiftKey && !event.altKey && !modifier;
-    if (modifier || (this.sendOnEnter && plain)) {
-      event.preventDefault();
+    const cancellable = !!this.replyTo || this.editing;
+    const action = composerKey(event, this.sendOnEnter, cancellable);
+    if (!action) return;
+    event.preventDefault();
+    if (action === 'send') {
       this.send();
+      return;
     }
+    event.stopPropagation();
+    this.cancelled.emit();
   }
 
   /** Marks the field as touched. */
@@ -405,7 +373,7 @@ export class ChatComposerComponent implements OnChanges, ControlValueAccessor {
 
   /** Takes the files pasted in the field. */
   onPaste(event: ClipboardEvent): void {
-    const files = Array.from(event.clipboardData?.files ?? []);
+    const files = pastedFiles(event.clipboardData);
     if (!this.attachable || this.disabled || files.length === 0) return;
     event.preventDefault();
     this.addFiles(files);
@@ -468,15 +436,15 @@ export class ChatComposerComponent implements OnChanges, ControlValueAccessor {
 
   /** Emits the files accepted. */
   private addFiles(files: File[]): void {
-    const accepted = files.filter((file) => acceptsFile(file, this.accept));
-    const chosen = this.multiple ? accepted : accepted.slice(0, 1);
+    const chosen = composerFiles(files, this.accept, this.multiple);
     if (chosen.length) this.filesAdded.emit(chosen);
   }
 
   /** Whether a drag carries files and the field takes them. */
   private hasFiles(event: DragEvent): boolean {
-    const types = Array.from(event.dataTransfer?.types ?? []);
-    return this.attachable && !this.disabled && types.includes('Files');
+    return (
+      this.attachable && !this.disabled && carriesFiles(event.dataTransfer)
+    );
   }
 
   /** Changes the value and tells the forms. */
@@ -491,51 +459,6 @@ export class ChatComposerComponent implements OnChanges, ControlValueAccessor {
 
   /** Grows the field with the text, up to `maxRows` lines. */
   private resize(): void {
-    const field = this.fieldRef.nativeElement;
-    const view = this.document.defaultView;
-    if (!view) return;
-    const style = view.getComputedStyle(field);
-    const line = parseFloat(style.lineHeight);
-    const border =
-      (parseFloat(style.borderTopWidth) || 0) +
-      (parseFloat(style.borderBottomWidth) || 0);
-    const padding =
-      (parseFloat(style.paddingTop) || 0) +
-      (parseFloat(style.paddingBottom) || 0);
-    field.style.height = 'auto';
-    // Without a layout (jsdom, a hidden field) the field keeps its rows.
-    if (!line || !field.scrollHeight) {
-      field.style.height = '';
-      return;
-    }
-    const content = field.scrollHeight + border;
-    const max = line * Math.max(this.maxRows, 1) + padding + border;
-    field.style.height = `${Math.min(content, max)}px`;
-    field.style.overflowY = content > max ? 'auto' : 'hidden';
-  }
-
-  /** Says that the user writes, and stops after a pause. */
-  private startTyping(): void {
-    if (!this.typing) {
-      this.typing = true;
-      this.typingChange.emit(true);
-    }
-    this.clearTypingTimer();
-    this.typingTimer = setTimeout(() => this.stopTyping(), this.typingTimeout);
-  }
-
-  /** Says that the user stopped writing. */
-  private stopTyping(): void {
-    this.clearTypingTimer();
-    if (this.typing) {
-      this.typing = false;
-      this.typingChange.emit(false);
-    }
-  }
-
-  /** Stops the timer of the pause. */
-  private clearTypingTimer(): void {
-    if (this.typingTimer !== null) clearTimeout(this.typingTimer);
-    this.typingTimer = null;
+    fitField(this.fieldRef.nativeElement, this.maxRows);
   }
 }

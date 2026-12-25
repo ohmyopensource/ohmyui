@@ -132,6 +132,14 @@ describe('ChatComposerComponent', () => {
     expect(sent.length).toBe(1);
   });
 
+  it('should go back to the field after the send button', () => {
+    type('Hello');
+    sendButton().focus();
+    sendButton().click();
+    expect(sent.length).toBe(1);
+    expect(document.activeElement).toBe(field());
+  });
+
   it('should send with Ctrl+Enter when Enter adds a line', () => {
     set({ sendOnEnter: false });
     const hint = field().getAttribute('aria-describedby')?.split(' ')[0] ?? '';
@@ -166,7 +174,7 @@ describe('ChatComposerComponent', () => {
     expect(text('.ohmyui-chat-composer__count')).toBe('1');
     const count = field().getAttribute('aria-describedby')?.split(' ')[1];
     expect(document.getElementById(count ?? '')?.textContent?.trim()).toBe(
-      '1 characters left',
+      '1 character left',
     );
     type('Hello you all');
     expect(text('.ohmyui-chat-composer__count')).toBe('-3');
