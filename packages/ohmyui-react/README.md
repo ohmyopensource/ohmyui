@@ -69,10 +69,14 @@ The props have the names of the Angular inputs, and the callbacks the names of t
 | `ohmyuiDescriptionValue` in DescriptionList  | `content` of the item, a text or elements     |
 | `ohmyuiChatMessageActions` in a ChatMessage  | `actions` of the ChatMessage                  |
 | `<ohmyui-reactions>` in a ChatMessage        | `reactions` of the ChatMessage                |
+| `[messageTemplate]` of a ChatThread          | `renderMessage`, from the message and place   |
+| `[actionsTemplate]` of a ChatThread          | `renderActions`, from the message and place   |
+| `<ohmyui-typing-indicator>` in a ChatThread  | `typing` of the ChatThread                    |
+| `ohmyuiChatComposerActions` in ChatComposer  | `actions` of the ChatComposer                 |
 | `inject(ToastService).success('Saved')`      | `toast.success('Saved')`                      |
 | `provideOhmyuiToast({ duration: 5000 })`     | `<ToastContainer duration={5000} />`          |
 
-The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; the others, such as Text and CardSimple, render on the server too. On a server RelativeTime and ChatMessage write only the instant of their time: its text, which depends on the time zone of the reader, comes in the browser.
+The components that use state, events or context are client components (`'use client'`), so they work in the App Router of Next.js too; the others, such as Text and CardSimple, render on the server too. On a server RelativeTime, ChatMessage and ConversationItem write only the instant of their time: its text, which depends on the time zone of the reader, comes in the browser, and so do the days of a ChatThread.
 
 ## Components
 
@@ -82,7 +86,7 @@ The components that use state, events or context are client components (`'use cl
 - **Navigation**: Tabs, Pagination, Breadcrumb, Stepper, DropdownMenu, ContextMenu
 - **Overlays and feedback**: Modal, Popover, Tooltip, Toast, Alert, Progress, Spinner, EmptyState, Skeleton, SkeletonCard, SkeletonListItem, SkeletonStat
 - **Data**: Table, DataTable, List, VirtualList, DescriptionList, TreeView, Timeline, Accordion, CodeBlock, QrCode, Image, Lightbox, Carousel, Embed
-- **Chat**: ChatMessage, Reactions, TypingIndicator, RelativeTime
+- **Chat**: ChatThread, ChatMessage, ChatComposer, ConversationItem, Reactions, TypingIndicator, RelativeTime
 
 ## Forms
 
@@ -113,11 +117,11 @@ export function Signup({ save }: { save: (data: FormData) => void }) {
 }
 ```
 
-The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select or a ToggleGroup with `multiple` and a TagInput take and pass an array, and send one entry for each value; a Slider with `range` takes and passes `[start, end]`, a Calendar or a DatePicker with `range` takes and passes `{ start, end }`, and they send `<name>-start` and `<name>-end`. A NumberInput sends its number with a point as the decimal separator, Calendar and DatePicker their days as `YYYY-MM-DD`, a TimePicker its time as `HH:mm` and a DateTimePicker both as `YYYY-MM-DDTHH:mm`, in every language; a ColorPicker sends its color in `format`. A FileUpload with `name` sends the chosen files. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`. So do `sort` with `onSortChange` in a Table and `selection` with `onSelectionChange` in a Table or a List, or `defaultSort` and `defaultSelection`; `expanded` with `onExpandedChange` and `selected` with `onSelectedChange` in a TreeView, or `defaultExpanded` and `defaultSelected`; `index` with `onIndexChange` in a Carousel or a Lightbox, or `defaultIndex`.
+The reset of the form, which React also does after its action, brings a field that keeps its own value back to its starting value, and leaves a field controlled by the application as it is. A Select or a ToggleGroup with `multiple` and a TagInput take and pass an array, and send one entry for each value; a Slider with `range` takes and passes `[start, end]`, a Calendar or a DatePicker with `range` takes and passes `{ start, end }`, and they send `<name>-start` and `<name>-end`. A NumberInput sends its number with a point as the decimal separator, Calendar and DatePicker their days as `YYYY-MM-DD`, a TimePicker its time as `HH:mm` and a DateTimePicker both as `YYYY-MM-DDTHH:mm`, in every language; a ColorPicker sends its color in `format`. A FileUpload with `name` sends the chosen files. Tabs and Pagination follow the same model: `activeTab` with `onTabChange`, or `defaultActiveTab`; `currentPage` with `onPageChange` and `pageSize` with `onPageSizeChange`, or `defaultCurrentPage` and `defaultPageSize`. So do `sort` with `onSortChange` in a Table and `selection` with `onSelectionChange` in a Table or a List, or `defaultSort` and `defaultSelection`; `expanded` with `onExpandedChange` and `selected` with `onSelectedChange` in a TreeView, or `defaultExpanded` and `defaultSelected`; `index` with `onIndexChange` in a Carousel or a Lightbox, or `defaultIndex`; `value` with `onValueChange` in a ChatComposer, or `defaultValue`.
 
 ## Functions of a component
 
-Most components only take props. The ones that also do something on request give their functions to `handleRef`, while `ref` gives their element: a VirtualList has `scrollToIndex` and `scrollToEnd`, a QrCode has `download`, `copy`, `toBlob` and `toSvg`:
+Most components only take props. The ones that also do something on request give their functions to `handleRef`, while `ref` gives their element: a VirtualList has `scrollToIndex` and `scrollToEnd`, a ChatThread has `scrollToMessage` and `scrollToEnd`, a QrCode has `download`, `copy`, `toBlob` and `toSvg`:
 
 ```tsx
 import { useRef } from 'react';
