@@ -48,29 +48,34 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type {
-  ListboxTextPart,
-  OhmyuiMessages,
-} from '@ohmyopensource/ohmyui-core-js';
 import { FieldValueDirective } from '../field/field-value';
 import { KbdComponent } from '../kbd/kbd';
 import type { KbdSize } from '../kbd/kbd';
 import {
+  commandCountText,
+  commandGroups,
+  commandKeyAction,
+  currentPages,
+  followsHotkey,
+  highlightedIndex,
   hotkeyAria,
   hotkeyKeys,
   isApplePlatform,
   lockPageScroll,
-  matchesHotkey,
+  moveHighlight,
+  noCommandsText,
   parseHotkey,
   unlockPageScroll,
-  type Hotkey,
 } from '@ohmyopensource/ohmyui-core-js';
-import {
-  commandScore,
-  findCommand,
-  flattenCommands,
-  highlightLabel,
-} from './command-search';
+import type {
+  CommandFilter,
+  CommandGroup,
+  CommandHighlight,
+  CommandMove,
+  CommandOption,
+  Hotkey,
+  OhmyuiMessages,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** A command of the palette. */
 export interface CommandPaletteItem {
@@ -112,7 +117,7 @@ export interface CommandPaletteSelection {
  * them, or the application gives them already filtered, for example from a
  * server, with `searchChange`.
  */
-export type CommandPaletteFilter = 'contains' | 'none';
+export type CommandPaletteFilter = CommandFilter;
 
 /** Color of the highlighted command and of the focus. */
 export type CommandPaletteVariant =
@@ -127,29 +132,6 @@ export type CommandPaletteVariant =
 
 /** Size of the palette: 480, 640 or 800 pixels wide at most. */
 export type CommandPaletteSize = 'sm' | 'md' | 'lg';
-
-/** A command as the list shows it. */
-interface CommandOption {
-  id: string;
-  /** Index of the command in the list. */
-  index: number;
-  item: CommandPaletteItem;
-  path: CommandPaletteItem[];
-  /** Labels of the commands between the page and the command. */
-  trail: string[];
-  parts: ListboxTextPart[];
-  keys: string[];
-}
-
-/** A group of commands as the list shows it. */
-interface CommandGroup {
-  label: string;
-  id: string;
-  options: CommandOption[];
-}
-
-/** Commands that Page Up and Page Down move by. */
-const PAGE = 5;
 
 /** Time in milliseconds after the last key before the count is said. */
 const ANNOUNCE_DELAY = 500;
@@ -187,7 +169,7 @@ let nextCommandPaletteId = 0;
   styleUrl: './command-palette.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '(keydown)': 'onHostKeydown($event)',
+    '(keydown)': 'onKeydown($event)',
     '(pointerdown)': 'onPointerDown($event)',
     '(pointermove)': 'onPointerMove($event)',
     '(click)': 'onClick($event)',
@@ -248,7 +230,11 @@ export class CommandPaletteComponent implements OnChanges {
 
   /** Emitted with the command that the user chooses. */
   @Output() selected = new EventEmitter<CommandPaletteSelection>();
-  /** Emitted with the typed text, for commands filtered elsewhere. */
+  /**
+   * Emitted with the typed text, for commands filtered elsewhere, and with an
+   * empty text when the palette empties the field: on another page and when it
+   * closes.
+   */
   @Output() searchChange = new EventEmitter<string>();
   /** Emitted when the palette opens or closes. */
   @Output() visibleChange = new EventEmitter<boolean>();
@@ -268,14 +254,16 @@ export class CommandPaletteComponent implements OnChanges {
   readonly isOpen = signal(false);
   /** Typed text. */
   readonly query = signal('');
-  /** Commands whose pages are open, from the first one. */
-  readonly pages = signal<CommandPaletteItem[]>([]);
-  /** Index of the highlighted command, or -1. */
-  readonly activeIndex = signal(-1);
-  /** Text of the live region. */
-  readonly announcement = signal('');
 
   private readonly list = signal<readonly CommandPaletteItem[]>([]);
+  /** Commands whose pages the user opened, as they were then. */
+  private readonly openedPages = signal<readonly CommandPaletteItem[]>([]);
+  /** Command that the user highlighted, or null for the first one. */
+  private readonly highlight = signal<CommandHighlight | null>(null);
+  /** What the live region says. */
+  private readonly announced = signal<'nothing' | 'results' | 'page'>(
+    'nothing',
+  );
   private readonly recentKeys = signal<readonly string[]>([]);
   private readonly settings = signal({
     filter: 'contains' as CommandPaletteFilter,
@@ -316,102 +304,31 @@ export class CommandPaletteComponent implements OnChanges {
     );
   }
 
+  /** Commands whose pages are open, from the first one. */
+  readonly pages = computed<CommandPaletteItem[]>(() =>
+    currentPages(this.list(), this.openedPages()),
+  );
+
   /** Groups of commands that the list shows. */
-  readonly groups = computed<CommandGroup[]>(() => {
-    const pages = this.pages();
-    const page = pages.at(-1);
-    const items = page ? (page.children ?? []) : this.list();
-    const query = this.query().trim();
-    const { filter, recentLimit } = this.settings();
-    const texts = this.i18n.messages().commandPalette;
-    const rows: {
-      option: Omit<CommandOption, 'id' | 'index'>;
-      group: string;
-      recent: boolean;
-    }[] = [];
-    const row = (
-      item: CommandPaletteItem,
-      path: CommandPaletteItem[],
-      group: string,
-      recent = false,
-    ) => {
-      const trail = path.slice(pages.length).map((entry) => entry.label);
-      rows.push({
-        option: {
-          item,
-          path,
-          trail,
-          parts:
-            filter === 'none' && !query
-              ? [{ text: item.label, match: false }]
-              : highlightLabel(item.label, query),
-          keys: shortcutKeys(item.shortcut),
-        },
-        group,
-        recent,
-      });
-    };
-    if (query && filter === 'contains') {
-      const scored = flattenCommands(items, pages)
-        .map((entry) => {
-          const trail = entry.path
-            .slice(pages.length)
-            .map((parent) => parent.label);
-          return { entry, score: commandScore(entry.item, trail, query) };
-        })
-        .filter((match) => match.score > 0)
-        .sort((a, b) => b.score - a.score);
-      for (const { entry } of scored) {
-        const parent = entry.path
-          .slice(pages.length)
-          .find((step) => step.group);
-        row(entry.item, entry.path, entry.item.group ?? parent?.group ?? '');
-      }
-    } else {
-      if (!query && !page) {
-        const seen = new Set<string>();
-        for (const key of this.recentKeys()) {
-          if (seen.size >= Math.max(recentLimit, 0)) break;
-          const entry = findCommand(items, key);
-          if (!entry || seen.has(key)) continue;
-          seen.add(key);
-          row(entry.item, entry.path, texts.recent, true);
-        }
-      }
-      for (const item of items) row(item, pages, item.group ?? '');
-    }
-    // The recent commands form a group of their own, even when a group of
-    // commands has the same name.
-    const groups: {
-      label: string;
-      recent: boolean;
-      options: Omit<CommandOption, 'id' | 'index'>[];
-    }[] = [];
-    for (const { option, group, recent } of rows) {
-      let entry = groups.find(
-        (candidate) => candidate.label === group && candidate.recent === recent,
-      );
-      if (!entry) {
-        entry = { label: group, recent, options: [] };
-        groups.push(entry);
-      }
-      entry.options.push(option);
-    }
-    // Number the commands in the order of the list, group after group.
-    let index = 0;
-    return groups.map(({ label, options }, g) => ({
-      label,
-      id: this.groupId(g),
-      options: options.map((option) => {
-        const at = index++;
-        return { ...option, index: at, id: this.optionId(at) };
-      }),
-    }));
-  });
+  readonly groups = computed<CommandGroup<CommandPaletteItem>[]>(() =>
+    commandGroups({
+      ...this.settings(),
+      commands: this.list(),
+      pages: this.pages(),
+      query: this.query(),
+      recent: this.recentKeys(),
+      recentLabel: this.i18n.messages().commandPalette.recent,
+    }),
+  );
 
   /** Commands in the order of the list. */
-  readonly options = computed(() =>
+  readonly options = computed<CommandOption<CommandPaletteItem>[]>(() =>
     this.groups().flatMap((group) => group.options),
+  );
+
+  /** Index of the highlighted command, or -1. */
+  readonly activeIndex = computed(() =>
+    highlightedIndex(this.options(), this.highlight()),
   );
 
   /** Texts in the current language. */
@@ -444,10 +361,19 @@ export class CommandPaletteComponent implements OnChanges {
 
   /** Text of the row without commands. */
   get emptyText(): string {
-    const query = this.query().trim();
-    return query
-      ? interpolate(this.texts.noResults, { query })
-      : this.texts.empty;
+    return noCommandsText(this.query(), this.texts);
+  }
+
+  /** Text of the live region. */
+  get announcement(): string {
+    const announced = this.announced();
+    if (announced === 'nothing') return '';
+    const count = this.options().length;
+    const results = this.loading
+      ? this.texts.loading
+      : commandCountText(count, this.query(), this.texts);
+    const page = announced === 'page' ? this.page : null;
+    return page ? `${page.label}, ${results}` : results;
   }
 
   /** Id of the dialog. */
@@ -462,7 +388,8 @@ export class CommandPaletteComponent implements OnChanges {
 
   /** Id of the highlighted command, or null. */
   get activeId(): string | null {
-    return this.options()[this.activeIndex()]?.id ?? null;
+    const index = this.activeIndex();
+    return index < 0 ? null : this.optionId(index);
   }
 
   /** Keys of the shortcut that opens the palette, such as `['Ctrl', 'K']`. */
@@ -498,10 +425,9 @@ export class CommandPaletteComponent implements OnChanges {
       });
     }
     if (changes['hotkey']) this.shortcut = this.readHotkey();
-    if (changes['commands'] || changes['filter']) this.keepActive();
     if (changes['visible']) {
       if (this.visible) this.open();
-      else this.close();
+      else if (this.isOpen()) this.closeAfterRender();
     }
   }
 
@@ -520,12 +446,8 @@ export class CommandPaletteComponent implements OnChanges {
     if (this.isOpen()) return;
     const focused = this.document.activeElement;
     this.previousFocus = focused instanceof HTMLElement ? focused : null;
-    this.query.set('');
-    this.pages.set([]);
-    this.announcement.set('');
     this.isOpen.set(true);
     this.setVisible(true);
-    this.activeIndex.set(this.firstEnabled());
     this.cdr.markForCheck();
     afterNextRender(() => this.enter(), { injector: this.injector });
   }
@@ -551,18 +473,12 @@ export class CommandPaletteComponent implements OnChanges {
       this.close();
       return;
     }
-    this.pages.update((pages) => pages.slice(0, -1));
-    this.query.set('');
-    this.activeIndex.set(this.firstEnabled());
-    this.announcePage();
-    this.focusInput();
+    this.showPages(this.pages().slice(0, -1));
   }
 
   /** Clears the typed text and moves the focus to the field. */
   clear(): void {
-    this.query.set('');
-    this.searchChange.emit('');
-    this.activeIndex.set(this.firstEnabled());
+    this.search('');
     this.announceLater();
     this.focusInput();
   }
@@ -577,11 +493,7 @@ export class CommandPaletteComponent implements OnChanges {
     const option = this.options()[index];
     if (!option || option.item.disabled) return;
     if (option.item.children) {
-      this.pages.set([...option.path, option.item]);
-      this.query.set('');
-      this.activeIndex.set(this.firstEnabled());
-      this.announcePage();
-      this.focusInput();
+      this.showPages([...option.path, option.item]);
       return;
     }
     if (this.closeOnSelect) this.close();
@@ -590,54 +502,32 @@ export class CommandPaletteComponent implements OnChanges {
 
   /** Keeps the typed text and highlights the best command. */
   onInput(event: Event): void {
-    const text = (event.target as HTMLInputElement).value;
-    this.query.set(text);
-    this.searchChange.emit(text);
-    this.activeIndex.set(this.firstEnabled());
+    this.search((event.target as HTMLInputElement).value);
     this.announceLater();
     this.scrollToActive();
   }
 
-  /** Keys of the field: move, choose and go back. */
+  /**
+   * Handles the keys of the palette. Escape and Tab stop here, so that a Modal
+   * around the palette does not handle them too.
+   */
   onKeydown(event: KeyboardEvent): void {
-    switch (event.key) {
-      case 'ArrowDown':
-        event.preventDefault();
-        this.move(1);
-        return;
-      case 'ArrowUp':
-        event.preventDefault();
-        this.move(-1);
-        return;
-      case 'PageDown':
-        event.preventDefault();
-        this.move(PAGE, false);
-        return;
-      case 'PageUp':
-        event.preventDefault();
-        this.move(-PAGE, false);
-        return;
-      case 'Enter':
-        if (event.isComposing) return;
-        event.preventDefault();
-        this.choose(this.activeIndex());
-        return;
-      case 'Backspace': {
-        const input = event.target as HTMLInputElement;
-        if (input.value || !this.pages().length) return;
-        event.preventDefault();
-        this.back();
-        return;
-      }
-    }
+    if (!this.isOpen()) return;
+    if (event.key === 'Escape' || event.key === 'Tab') event.stopPropagation();
+    const input = this.inputRef?.nativeElement;
+    const field = input && event.target === input ? input : null;
+    const action = commandKeyAction(event, field, this.pages().length > 0);
+    if (!action) return;
+    // Escape would also close the dialog: a page goes back instead.
+    event.preventDefault();
+    if (action === 'back') this.back();
+    else if (action === 'choose') this.choose(this.activeIndex());
+    else this.move(action);
   }
 
-  /** Escape goes back a page or closes the palette. */
-  onHostKeydown(event: KeyboardEvent): void {
-    if (event.key !== 'Escape' || !this.isOpen() || event.isComposing) return;
-    // Stop the dialog from closing by itself: a page goes back instead.
+  /** Goes back when the browser asks to close, as the gesture of a phone. */
+  onDialogCancel(event: Event): void {
     event.preventDefault();
-    event.stopPropagation();
     this.back();
   }
 
@@ -650,8 +540,8 @@ export class CommandPaletteComponent implements OnChanges {
   onPointerMove(event: PointerEvent): void {
     const index = this.optionIndex(event.target);
     if (index < 0 || index === this.activeIndex()) return;
-    if (this.options()[index]?.item.disabled) return;
-    this.activeIndex.set(index);
+    const option = this.options()[index];
+    if (option && !option.item.disabled) this.highlight.set(option);
   }
 
   /**
@@ -676,11 +566,10 @@ export class CommandPaletteComponent implements OnChanges {
   onDialogClose(): void {
     if (!this.isOpen()) return;
     this.isOpen.set(false);
-    this.pages.set([]);
-    this.query.set('');
-    this.activeIndex.set(-1);
+    this.openedPages.set([]);
+    this.search('');
     this.clearAnnounceTimer();
-    this.announcement.set('');
+    this.announced.set('nothing');
     this.unlock();
     this.setVisible(false);
     this.closed.emit();
@@ -692,9 +581,7 @@ export class CommandPaletteComponent implements OnChanges {
 
   /** Opens and closes the palette with the shortcut, from the whole page. */
   private onDocumentKeydown(event: KeyboardEvent): void {
-    if (event.defaultPrevented || event.repeat) return;
-    const hotkey = this.shortcut.hotkey;
-    if (!hotkey || !matchesHotkey(event, hotkey)) return;
+    if (!followsHotkey(event, this.shortcut.hotkey)) return;
     event.preventDefault();
     this.zone.run(() => this.toggle());
   }
@@ -713,6 +600,19 @@ export class CommandPaletteComponent implements OnChanges {
     };
   }
 
+  /**
+   * Closes the palette for `visible`, after the change detection that set it:
+   * the application can change its data on the events of the closing.
+   */
+  private closeAfterRender(): void {
+    afterNextRender(
+      () => {
+        if (!this.visible) this.close();
+      },
+      { injector: this.injector },
+    );
+  }
+
   /** Shows the dialog once its content is there. */
   private enter(): void {
     if (!this.isOpen()) return;
@@ -729,39 +629,29 @@ export class CommandPaletteComponent implements OnChanges {
     this.opened.emit();
   }
 
-  /**
-   * Moves the highlight between the enabled commands.
-   *
-   * @param step Commands to move by, negative upwards.
-   * @param wrap Whether the arrows go from the last command to the first.
-   */
-  private move(step: number, wrap = true): void {
+  /** Changes the typed text, tells it and highlights the best command. */
+  private search(text: string): void {
+    this.highlight.set(null);
+    if (text === this.query()) return;
+    this.query.set(text);
+    this.searchChange.emit(text);
+  }
+
+  /** Shows a page, with an empty field, and says it. */
+  private showPages(pages: readonly CommandPaletteItem[]): void {
+    this.openedPages.set(pages);
+    this.search('');
+    this.clearAnnounceTimer();
+    this.announced.set('page');
+    this.focusInput();
+  }
+
+  /** Moves the highlight between the enabled commands. */
+  private move(move: CommandMove): void {
     const options = this.options();
-    const enabled = options
-      .map((option, index) => (option.item.disabled ? -1 : index))
-      .filter((index) => index >= 0);
-    if (!enabled.length) return;
-    const at = enabled.indexOf(this.activeIndex());
-    let next: number;
-    if (at < 0) next = step > 0 ? 0 : enabled.length - 1;
-    else if (wrap) next = (at + step + enabled.length) % enabled.length;
-    else next = Math.min(Math.max(at + step, 0), enabled.length - 1);
-    this.activeIndex.set(enabled[next]);
+    const index = moveHighlight(options, this.activeIndex(), move);
+    this.highlight.set(options[index] ?? null);
     this.scrollToActive();
-  }
-
-  /** Index of the first enabled command, or -1. */
-  private firstEnabled(): number {
-    return this.options().findIndex((option) => !option.item.disabled);
-  }
-
-  /** Keeps the highlighted command when the commands change. */
-  private keepActive(): void {
-    if (!this.isOpen()) return;
-    const options = this.options();
-    const current = options[this.activeIndex()];
-    if (current && !current.item.disabled) return;
-    this.activeIndex.set(this.firstEnabled());
   }
 
   /** Whether a pointer event is on the backdrop, outside the palette. */
@@ -803,32 +693,14 @@ export class CommandPaletteComponent implements OnChanges {
     this.inputRef?.nativeElement.focus({ preventScroll: true });
   }
 
-  /** Text that says how many commands the list shows. */
-  private resultsText(): string {
-    const count = this.options().length;
-    if (!count) return this.emptyText;
-    return count === 1
-      ? this.texts.resultsOne
-      : interpolate(this.texts.results, { count });
-  }
-
   /** Says the number of commands once the user stops typing. */
   private announceLater(): void {
     this.clearAnnounceTimer();
+    this.announced.set('nothing');
     this.announceTimer = setTimeout(() => {
       this.announceTimer = null;
-      if (!this.isOpen()) return;
-      this.announcement.set(this.resultsText());
-      this.cdr.markForCheck();
+      if (this.isOpen()) this.announced.set('results');
     }, ANNOUNCE_DELAY);
-  }
-
-  /** Says the page that opened and how many commands it has. */
-  private announcePage(): void {
-    this.clearAnnounceTimer();
-    const page = this.page;
-    const results = this.resultsText();
-    this.announcement.set(page ? `${page.label}, ${results}` : results);
   }
 
   /** Stops the count that waits to be said. */
@@ -851,16 +723,4 @@ export class CommandPaletteComponent implements OnChanges {
     this.visible = visible;
     this.visibleChange.emit(visible);
   }
-}
-
-/**
- * Keys of a shortcut text such as `Ctrl+Shift+P`; a final `+` is the plus
- * key.
- */
-function shortcutKeys(shortcut: string | undefined): string[] {
-  if (!shortcut) return [];
-  return shortcut
-    .split(/\+(?!$)/)
-    .map((key) => key.trim())
-    .filter(Boolean);
 }

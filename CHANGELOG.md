@@ -112,6 +112,22 @@ released together and share one version number.
 - The cells of a spreadsheet pasted in ChatComposer are pasted as text, and not
   as the picture that comes with them.
 - ChatComposer says "1 character left", and no longer "1 characters left".
+- CommandPalette with a `hotkey` such as `/` leaves the character to the fields
+  where the user writes, its own field included, and opens also with the
+  keyboards that need Shift for it. A `hotkey` with a letter no longer answers
+  to the letter that another keyboard has in its place.
+- CommandPalette keeps the same command highlighted when its list changes, as
+  when `recent` changes while it is open, and an open page follows the changes
+  of its commands.
+- CommandPalette emits `searchChange` also when it empties the field itself, on
+  another page and when it closes: before, commands filtered elsewhere stayed
+  filtered.
+- Escape and Tab in a CommandPalette inside a Modal stay in the palette, the
+  keys that compose a character no longer move or choose, and the back gesture
+  of a phone goes back a page.
+- CommandPalette says how many commands there are once they have loaded, and the
+  description and the shortcut of the highlighted command keep their contrast on
+  its tint.
 
 ## [0.4.0] - 2026-12-08
 

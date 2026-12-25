@@ -10,24 +10,42 @@
 
 /**
  * @file command-search.ts
- * @description Search of CommandPaletteComponent: the key of a command, the
- * commands under a page with the commands that lead to them, the score of
- * a command for the typed text and the part of its label to show in bold.
- * They are not part of the public API.
+ * @description Search of the CommandPalette components: the key of a command,
+ * the commands under a page with the commands that lead to them, the score of a
+ * command for the typed text and the part of its label to show in bold.
  */
 
-import type { CommandPaletteItem } from './command-palette';
 import {
   matchRange,
   normalizeText,
   type ListboxTextPart,
-} from '@ohmyopensource/ohmyui-core-js';
+} from '../listbox/listbox.js';
+
+/** Fields of a command that the search and the list read. */
+export interface CommandData {
+  /** Key of the command; the label without it. */
+  id?: string;
+  /** Text of the command. */
+  label: string;
+  /** Second line of the command. */
+  description?: string;
+  /** Name of the group of the command. */
+  group?: string;
+  /** More words that find the command. */
+  keywords?: readonly string[];
+  /** Keyboard shortcut shown at the end, such as `Ctrl+Shift+P`. */
+  shortcut?: string;
+  /** Whether the command cannot be chosen. */
+  disabled?: boolean;
+  /** Commands of the page that the command opens. */
+  children?: readonly CommandData[];
+}
 
 /** A command with the commands that lead to it. */
-export interface CommandEntry {
-  item: CommandPaletteItem;
-  /** Commands with children that lead to the command, from the root. */
-  path: CommandPaletteItem[];
+export interface CommandEntry<T extends CommandData> {
+  item: T;
+  /** Commands with children that lead to the command, from the first page. */
+  path: readonly T[];
 }
 
 /** Points lost for each level below the page, so that its own commands win. */
@@ -38,61 +56,50 @@ const DEPTH_COST = 5;
  *
  * @param item The command.
  */
-export function commandKey(item: CommandPaletteItem): string {
+export function commandKey(item: CommandData): string {
   return item.id ?? item.label;
 }
 
 /**
- * Commands under some commands, at every level, each after the command
- * that leads to it.
+ * Commands of the page that a command opens.
+ *
+ * @param item The command.
+ */
+export function commandChildren<T extends CommandData>(item: T): readonly T[] {
+  return (item.children ?? []) as readonly T[];
+}
+
+/**
+ * Commands under some commands, at every level, each after the command that
+ * leads to it.
  *
  * @param items The commands.
  * @param path Commands that lead to them.
  */
-export function flattenCommands(
-  items: readonly CommandPaletteItem[],
-  path: CommandPaletteItem[] = [],
-): CommandEntry[] {
-  const entries: CommandEntry[] = [];
-  for (const item of items) {
-    entries.push({ item, path });
-    if (item.children?.length) {
-      entries.push(...flattenCommands(item.children, [...path, item]));
-    }
-  }
-  return entries;
+export function flattenCommands<T extends CommandData>(
+  items: readonly T[],
+  path: readonly T[] = [],
+): CommandEntry<T>[] {
+  return items.flatMap((item) => [
+    { item, path },
+    ...flattenCommands(commandChildren(item), [...path, item]),
+  ]);
 }
 
 /**
- * First command with a key at any level, or null.
- *
- * @param items The commands.
- * @param key The key.
- */
-export function findCommand(
-  items: readonly CommandPaletteItem[],
-  key: string,
-): CommandEntry | null {
-  return (
-    flattenCommands(items).find((entry) => commandKey(entry.item) === key) ??
-    null
-  );
-}
-
-/**
- * Score of a command for the typed text, higher for a better match, or 0
- * when it does not match: the whole label, the start of the label, the
- * start of a word, the label that contains the text, a keyword, every word
- * in the label, then every word in the label or at the start of a word of
- * the keywords, the description or the commands that lead to it. Each level
- * below the page costs some points.
+ * Score of a command for the typed text, higher for a better match, or 0 when
+ * it does not match: the whole label, the start of the label, the start of a
+ * word, the label that contains the text, a keyword, every word in the label,
+ * then every word in the label or at the start of a word of the keywords, the
+ * description or the commands that lead to it. Each level below the page costs
+ * some points.
  *
  * @param item The command.
  * @param trail Labels of the commands between the page and the command.
  * @param query The typed text.
  */
 export function commandScore(
-  item: CommandPaletteItem,
+  item: CommandData,
   trail: readonly string[],
   query: string,
 ): number {
@@ -126,8 +133,8 @@ export function commandScore(
 }
 
 /**
- * Parts of a label around the typed text, or else around its first word
- * found in the label, to show the match in bold.
+ * Parts of a label around the typed text, or else around its first word found
+ * in the label, to show the match in bold.
  *
  * @param label The label.
  * @param query The typed text.

@@ -35,6 +35,8 @@ export * from './lib/code-block/code-lines.js';
 export * from './lib/code-block/code-tokens.js';
 export * from './lib/color-picker/color-convert.js';
 export * from './lib/color-picker/color-panel.js';
+export * from './lib/command-palette/command-list.js';
+export * from './lib/command-palette/command-search.js';
 export * from './lib/command-palette/hotkey.js';
 export * from './lib/conversation-item/conversation-text.js';
 export * from './lib/date-time-picker/date-time.js';

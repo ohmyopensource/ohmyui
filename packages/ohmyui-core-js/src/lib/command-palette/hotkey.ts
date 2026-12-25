@@ -11,10 +11,10 @@
 /**
  * @file hotkey.ts
  * @description Keyboard shortcut of the CommandPalette components: the text
- * of a shortcut such as `mod+k`, the check of a key press, the keys shown on
- * the screen and the value of `aria-keyshortcuts`, with `mod` as Cmd on
- * Apple devices and Ctrl elsewhere. The component packages do not export
- * them.
+ * of a shortcut such as `mod+k`, the check of a key press, also while the user
+ * writes, the keys shown on the screen and the value of `aria-keyshortcuts`,
+ * with `mod` as Cmd on Apple devices and Ctrl elsewhere. The component
+ * packages do not export them.
  */
 
 /** A keyboard shortcut read from its text. */
@@ -36,6 +36,23 @@ const ARIA_KEYS: Record<string, string> = {
   esc: 'Escape',
   tab: 'Tab',
 };
+
+/** Elements where the user writes, or chooses by typing. */
+const TEXT_FIELDS =
+  'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+
+/** Types of the inputs where the user does not write. */
+const OTHER_INPUTS = [
+  'button',
+  'checkbox',
+  'color',
+  'file',
+  'image',
+  'radio',
+  'range',
+  'reset',
+  'submit',
+];
 
 /**
  * Whether the device is an Apple one, where `mod` is the Command key.
@@ -86,9 +103,10 @@ export function parseHotkey(
 }
 
 /**
- * Whether a key press is a shortcut, with exactly its modifier keys. A
- * letter or a digit also matches by its place on the keyboard, so that
- * Alt or Option, which change the character, do not stop the shortcut.
+ * Whether a key press is a shortcut, with exactly its modifier keys. A symbol
+ * such as `/` matches with or without Shift, which some keyboards need to write
+ * it. A letter or a digit also matches by its place on the keyboard when the
+ * key writes another character, as with Alt or Option or in another alphabet.
  *
  * @param event The key press.
  * @param hotkey The shortcut.
@@ -97,15 +115,46 @@ export function matchesHotkey(event: KeyboardEvent, hotkey: Hotkey): boolean {
   if (
     event.ctrlKey !== hotkey.ctrl ||
     event.metaKey !== hotkey.meta ||
-    event.altKey !== hotkey.alt ||
-    event.shiftKey !== hotkey.shift
+    event.altKey !== hotkey.alt
   ) {
     return false;
   }
-  const key = (event.key ?? '').toLowerCase();
+  const key = event.key === ' ' ? 'space' : (event.key ?? '').toLowerCase();
+  if (key === hotkey.key && /^[^\p{L}\p{N}\s]$/u.test(key)) return true;
+  if (event.shiftKey !== hotkey.shift) return false;
   if (key === hotkey.key) return true;
+  // Another letter is another shortcut: Ctrl+Z is not Ctrl+Y on a German
+  // keyboard, where the two keys change places.
+  if (/^[a-z0-9]$/.test(key)) return false;
   const code = (event.code ?? '').toLowerCase();
   return code === `key${hotkey.key}` || code === `digit${hotkey.key}`;
+}
+
+/**
+ * Whether a key press in the page is a shortcut to follow: nothing has handled
+ * it, the key is not held down, and a shortcut without Ctrl, Cmd or Alt, such
+ * as `/`, is not a character that the user writes in a field. The function keys
+ * write nothing, so they work there too.
+ *
+ * @param event The key press.
+ * @param hotkey The shortcut, or null for none.
+ */
+export function followsHotkey(
+  event: KeyboardEvent,
+  hotkey: Hotkey | null,
+): boolean {
+  if (!hotkey || event.defaultPrevented || event.repeat) return false;
+  if (!matchesHotkey(event, hotkey)) return false;
+  if (hotkey.ctrl || hotkey.meta || hotkey.alt) return true;
+  return /^f\d+$/.test(hotkey.key) || !isWriting(event);
+}
+
+/** Whether a key press happens where the user writes. */
+function isWriting(event: KeyboardEvent): boolean {
+  const target = event.composedPath()[0];
+  const field = target instanceof Element ? target.closest(TEXT_FIELDS) : null;
+  if (!field) return false;
+  return !OTHER_INPUTS.includes((field as HTMLInputElement).type);
 }
 
 /**

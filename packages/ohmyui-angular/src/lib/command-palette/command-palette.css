@@ -457,6 +457,9 @@
   outline-offset: var(--ohmyui-spacing-px);
 }
 .ohmyui-command-palette__option--active {
+  /* The lighter text keeps its contrast on the tint, also in the key caps. */
+  --ohmyui-command-palette-subtle: var(--ohmyui-color-text-muted);
+  --ohmyui-color-text-subtle: var(--ohmyui-color-text-muted);
   background-color: color-mix(
     in srgb,
     var(--ohmyui-command-palette-accent) var(--ohmyui-command-palette-tint),

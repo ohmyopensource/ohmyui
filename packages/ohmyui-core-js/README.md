@@ -27,6 +27,7 @@ Every OhMyUI! release publishes the core, the tokens and the component libraries
 | Conversations      | Rows and separators of a conversation, its scroll, and the texts of a list of chats             | ChatThread, ConversationItem                              |
 | New messages       | Limit of characters, keys, files and height of the field where a message is written             | ChatComposer                                              |
 | Reactions          | Emoji shown with their counts, the moves with the keys and the emoji reached with Tab           | Reactions                                                 |
+| Commands           | Search of the commands at every level, their groups, the highlighted one and its moves          | CommandPalette                                            |
 | Keyboard shortcuts | Shortcuts such as `mod+k`, with Cmd on Apple devices and Ctrl elsewhere                         | CommandPalette                                            |
 | Router links       | Splitting of `/path?query#fragment` into the parts that a router link takes                     | Every component with an internal link                     |
 | Email links        | `mailto:` URLs with the subject and the body, encoded as mail clients read them                 | Email                                                     |

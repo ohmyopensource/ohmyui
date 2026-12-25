@@ -11,12 +11,14 @@
 /**
  * @file hotkey.spec.ts
  * @description Unit tests of the keyboard shortcut of the command palette:
- * the text of a shortcut, the check of a key press, the keys shown and
- * `aria-keyshortcuts`, on Apple devices and elsewhere.
+ * the text of a shortcut, the check of a key press on different keyboards and
+ * while the user writes, the keys shown and `aria-keyshortcuts`, on Apple
+ * devices and elsewhere.
  */
 
 import { describe, it, expect } from 'vitest';
 import {
+  followsHotkey,
   hotkeyAria,
   hotkeyKeys,
   isApplePlatform,
@@ -70,6 +72,58 @@ describe('hotkey', () => {
     expect(
       matchesHotkey(press('π', { altKey: true, code: 'KeyP' }), option),
     ).toBe(true);
+    const space = shortcut('ctrl+space', false);
+    expect(matchesHotkey(press(' ', { ctrlKey: true }), space)).toBe(true);
+  });
+
+  it('should match on every keyboard', () => {
+    const ctrl = (key: string, code: string) =>
+      press(key, { ctrlKey: true, code });
+    // Another alphabet: the letter counts by its place.
+    const open = shortcut('mod+k', false);
+    expect(matchesHotkey(ctrl('л', 'KeyK'), open)).toBe(true);
+    // Another place for the same letters: the place does not count.
+    const undo = shortcut('mod+z', false);
+    expect(matchesHotkey(ctrl('z', 'KeyY'), undo)).toBe(true);
+    expect(matchesHotkey(ctrl('y', 'KeyZ'), undo)).toBe(false);
+    // A symbol that needs Shift on some keyboards.
+    const search = shortcut('/', false);
+    const slash = press('/', { shiftKey: true, code: 'Digit7' });
+    expect(matchesHotkey(slash, search)).toBe(true);
+    expect(matchesHotkey(press('/', { ctrlKey: true }), search)).toBe(false);
+  });
+
+  it('should leave the characters to the fields where the user writes', () => {
+    /** Whether a key pressed on an element of the page is a shortcut. */
+    const follows = (
+      html: string,
+      text: string,
+      key: string,
+      init: KeyboardEventInit = {},
+    ) => {
+      document.body.innerHTML = html;
+      let result: boolean | undefined;
+      const listener = (event: KeyboardEvent) => {
+        result = followsHotkey(event, parseHotkey(text, false));
+      };
+      document.addEventListener('keydown', listener, { once: true });
+      document.body.firstElementChild?.dispatchEvent(
+        press(key, { bubbles: true, ...init }),
+      );
+      document.body.innerHTML = '';
+      return result;
+    };
+    expect(follows('<main></main>', '/', '/')).toBe(true);
+    expect(follows('<button></button>', '/', '/')).toBe(true);
+    expect(follows('<input type="checkbox">', '/', '/')).toBe(true);
+    expect(follows('<input>', '/', '/')).toBe(false);
+    expect(follows('<textarea></textarea>', '/', '/')).toBe(false);
+    expect(follows('<p contenteditable></p>', '/', '/')).toBe(false);
+    expect(follows('<input>', 'f2', 'F2')).toBe(true);
+    expect(follows('<input>', 'mod+k', 'k', { ctrlKey: true })).toBe(true);
+    const held = { ctrlKey: true, repeat: true };
+    expect(follows('<input>', 'mod+k', 'k', held)).toBe(false);
+    expect(follows('<main></main>', '', 'k')).toBe(false);
   });
 
   it('should name the keys for the device and for screen readers', () => {

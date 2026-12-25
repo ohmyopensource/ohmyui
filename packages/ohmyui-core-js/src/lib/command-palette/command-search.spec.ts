@@ -10,32 +10,32 @@
 
 /**
  * @file command-search.spec.ts
- * @description Unit tests of the search of the command palette: the
- * commands at every level with their path, the commands found by key, the
- * score of a command and the part of its label shown in bold.
+ * @description Unit tests of the search of the command palette: the commands at
+ * every level with their path, the score of a command and the part of its label
+ * shown in bold.
  */
 
-import { describe, it, expect } from 'vitest';
-import type { CommandPaletteItem } from './command-palette';
+import { describe, expect, it } from 'vitest';
 import {
+  commandKey,
   commandScore,
-  findCommand,
   flattenCommands,
   highlightLabel,
-} from './command-search';
+  type CommandData,
+} from './command-search.js';
 
-const theme: CommandPaletteItem = {
+const theme: CommandData = {
   id: 'theme',
   label: 'Change theme',
   children: [{ id: 'dark', label: 'Dark' }, { label: 'Light' }],
 };
-const items: CommandPaletteItem[] = [{ label: 'Dashboard' }, theme];
+const items: CommandData[] = [{ label: 'Dashboard' }, theme];
 
 /** Score of a label with some changes. */
 function score(
   label: string,
   query: string,
-  extra: Partial<CommandPaletteItem> = {},
+  extra: Partial<CommandData> = {},
   trail: string[] = [],
 ): number {
   return commandScore({ label, ...extra }, trail, query);
@@ -44,16 +44,14 @@ function score(
 describe('command search', () => {
   it('should list the commands at every level with their path', () => {
     const entries = flattenCommands(items);
-    expect(entries.map((entry) => entry.item.label)).toEqual([
+    expect(entries.map(({ item }) => commandKey(item))).toEqual([
       'Dashboard',
-      'Change theme',
-      'Dark',
+      'theme',
+      'dark',
       'Light',
     ]);
+    expect(entries[0].path).toEqual([]);
     expect(entries[2].path).toEqual([theme]);
-    expect(findCommand(items, 'dark')?.path).toEqual([theme]);
-    expect(findCommand(items, 'Light')?.item.label).toBe('Light');
-    expect(findCommand(items, 'nope')).toBeNull();
   });
 
   it('should score the better matches higher', () => {
