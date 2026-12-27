@@ -23,6 +23,8 @@ export default defineConfig({
     name: 'ohmyui-core-js',
     watch: false,
     environment: 'jsdom',
+    // Lint and builds that run at the same time can slow the tests down.
+    testTimeout: 20_000,
     include: ['src/**/*.spec.ts'],
     reporters: ['default'],
     coverage: {

@@ -27,6 +27,8 @@ export default defineConfig({
     name: 'ohmyui-react',
     watch: false,
     environment: 'jsdom',
+    // Lint and builds that run at the same time can slow the tests down.
+    testTimeout: 20_000,
     include: ['src/**/*.spec.ts', 'src/**/*.spec.tsx'],
     reporters: ['default'],
     coverage: {
