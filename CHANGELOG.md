@@ -31,7 +31,10 @@ released together and share one version number.
   Flutter 3.50 and without Material or Cupertino. It has the design tokens, the
   colors of the light and of the dark theme, the icons of Lucide, the fonts and
   the texts in English and Italian, all generated from the sources of the web
-  libraries. The widgets follow.
+  libraries. `OhmyuiTheme` follows the theme of the device and changes the
+  colors and the fonts; `OhmyuiI18n` sets the language and replaces the texts.
+  Its widgets, listed in its README, have the look of the Angular components,
+  follow the habits of Android and iOS and take at least their touch area.
 
 ### Fixed
 

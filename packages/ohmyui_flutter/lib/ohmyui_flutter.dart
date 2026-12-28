@@ -12,7 +12,12 @@
 /// Flutter widgets of OhMyUI!, the OhMyOpenSource! design system.
 library;
 
+export 'src/badge/badge.dart';
+export 'src/button/button.dart';
+export 'src/i18n/i18n.dart';
 export 'src/i18n/messages.dart';
 export 'src/icons/icons.dart';
+export 'src/text/text.dart';
+export 'src/theme/theme.dart';
 export 'src/tokens/colors.dart';
 export 'src/tokens/tokens.dart';

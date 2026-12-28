@@ -27,7 +27,12 @@
     "check": {
       "executor": "nx:run-commands",
       "options": {
-        "commands": ["flutter pub get", "flutter analyze", "flutter test"],
+        "commands": [
+          "flutter pub get",
+          "dart format --output=none --set-exit-if-changed lib test",
+          "flutter analyze",
+          "flutter test"
+        ],
         "cwd": "{projectRoot}",
         "parallel": false
       }
