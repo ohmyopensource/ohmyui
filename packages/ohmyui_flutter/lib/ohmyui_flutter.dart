@@ -12,6 +12,7 @@
 /// Flutter widgets of OhMyUI!, the OhMyOpenSource! design system.
 library;
 
+export 'src/accordion/accordion.dart';
 export 'src/avatar/avatar.dart';
 export 'src/badge/badge.dart';
 export 'src/button/button.dart';
@@ -31,8 +32,11 @@ export 'src/i18n/messages.dart';
 export 'src/icons/icons.dart';
 export 'src/input/input.dart';
 export 'src/link/link.dart';
+export 'src/modal/modal.dart';
 export 'src/pagination/pagination.dart';
 export 'src/router/router.dart' show OhmyuiRouter;
+export 'src/skeleton/skeleton.dart';
+export 'src/skeleton/skeleton_presets.dart';
 export 'src/tabs/tabs.dart';
 export 'src/text/text.dart';
 export 'src/theme/theme.dart';

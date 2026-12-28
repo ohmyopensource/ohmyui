@@ -15,6 +15,7 @@ import 'package:flutter/widgets.dart';
 import 'package:ohmyui_flutter/ohmyui_flutter.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+import 'src/use_cases/accordion.dart';
 import 'src/use_cases/avatar.dart';
 import 'src/use_cases/badge.dart';
 import 'src/use_cases/button.dart';
@@ -23,7 +24,9 @@ import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/email.dart';
 import 'src/use_cases/input.dart';
 import 'src/use_cases/link.dart';
+import 'src/use_cases/modal.dart';
 import 'src/use_cases/pagination.dart';
+import 'src/use_cases/skeleton.dart';
 import 'src/use_cases/tabs.dart';
 import 'src/use_cases/text.dart';
 
@@ -63,6 +66,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
         WidgetbookFolder(
           name: 'Components',
           children: <WidgetbookNode>[
+            accordionComponent,
             avatarComponent,
             badgeComponent,
             buttonComponent,
@@ -79,7 +83,10 @@ class OhmyuiWidgetbook extends StatelessWidget {
             emailComponent,
             inputComponent,
             linkComponent,
+            modalComponent,
             paginationComponent,
+            skeletonComponent,
+            skeletonPresetsComponent,
             tabsComponent,
             textComponent,
           ],

@@ -10,27 +10,32 @@
 
 ## Widgets
 
-| Widget                | What it is                                                                              |
-| --------------------- | --------------------------------------------------------------------------------------- |
-| `OhmyuiAvatar`        | Image of a person or of an entity, or its initials, with a ring and a presence dot      |
-| `OhmyuiBadge`         | Label, counter or status dot, with an icon and a remove button                          |
-| `OhmyuiButton`        | Button with a label, an icon or both, and a loading and a succeeded state               |
-| `OhmyuiCard`          | Surface for grouped content, also as a button or a link                                 |
-| `OhmyuiCardMinimal`   | Compact card with an icon next to a title and a subtitle                                |
-| `OhmyuiCardNav`       | Card that leads to another place, with an arrow                                         |
-| `OhmyuiCardReview`    | Card for a review, with its stars and its author                                        |
-| `OhmyuiCardSimple`    | Card with an icon, a title and a text, one below the other                              |
-| `OhmyuiCardStat`      | Card for one figure, with a label and a trend                                           |
-| `OhmyuiCardStatus`    | Card for a state or an outcome                                                          |
-| `OhmyuiCardTeam`      | Card for a member of a team                                                             |
-| `OhmyuiCheckbox`      | Checkbox with a label, a description and an error message, also indeterminate           |
-| `OhmyuiCheckboxGroup` | Related checkboxes under a common label                                                 |
-| `OhmyuiEmail`         | Link that starts an email, with a prefilled subject and body                            |
-| `OhmyuiInput`         | Text field of one or more lines, with icons, a prefix, a suffix and validation messages |
-| `OhmyuiLink`          | Link to a path of the application or to a site, on its own or inside a text             |
-| `OhmyuiPagination`    | Navigation between the pages of a list, reduced to the arrows on a phone                |
-| `OhmyuiTabs`          | List of tabs to switch between views, in a row or in a column                           |
-| `OhmyuiText`          | Typography scale, from display to caption, with colors, gradient and truncation         |
+| Widget                   | What it is                                                                              |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| `OhmyuiAccordion`        | List of items that open and close                                                       |
+| `OhmyuiAvatar`           | Image of a person or of an entity, or its initials, with a ring and a presence dot      |
+| `OhmyuiBadge`            | Label, counter or status dot, with an icon and a remove button                          |
+| `OhmyuiButton`           | Button with a label, an icon or both, and a loading and a succeeded state               |
+| `OhmyuiCard`             | Surface for grouped content, also as a button or a link                                 |
+| `OhmyuiCardMinimal`      | Compact card with an icon next to a title and a subtitle                                |
+| `OhmyuiCardNav`          | Card that leads to another place, with an arrow                                         |
+| `OhmyuiCardReview`       | Card for a review, with its stars and its author                                        |
+| `OhmyuiCardSimple`       | Card with an icon, a title and a text, one below the other                              |
+| `OhmyuiCardStat`         | Card for one figure, with a label and a trend                                           |
+| `OhmyuiCardStatus`       | Card for a state or an outcome                                                          |
+| `OhmyuiCardTeam`         | Card for a member of a team                                                             |
+| `OhmyuiCheckbox`         | Checkbox with a label, a description and an error message, also indeterminate           |
+| `OhmyuiCheckboxGroup`    | Related checkboxes under a common label                                                 |
+| `OhmyuiEmail`            | Link that starts an email, with a prefilled subject and body                            |
+| `OhmyuiInput`            | Text field of one or more lines, with icons, a prefix, a suffix and validation messages |
+| `OhmyuiLink`             | Link to a path of the application or to a site, on its own or inside a text             |
+| `OhmyuiPagination`       | Navigation between the pages of a list, reduced to the arrows on a phone                |
+| `OhmyuiSkeleton`         | Placeholders in the shape of the content that is loading, or a spinner                  |
+| `OhmyuiSkeletonCard`     | Placeholder in the shape of a simple card                                               |
+| `OhmyuiSkeletonListItem` | Placeholder in the shape of a row of a list                                             |
+| `OhmyuiSkeletonStat`     | Placeholder in the shape of a card for a figure                                         |
+| `OhmyuiTabs`             | List of tabs to switch between views, in a row or in a column                           |
+| `OhmyuiText`             | Typography scale, from display to caption, with colors, gradient and truncation         |
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -78,6 +83,23 @@ OhmyuiRouter(
 ```
 
 `OhmyuiLink` also takes an `onPressed`, called in place of opening the address. Inside an `OhmyuiText.rich` a link goes in a `WidgetSpan`, aligned to the baseline, and takes only the space of its text.
+
+## Modals
+
+`showOhmyuiModal` opens a dialog in the center of the screen, on one side or on the full screen. It completes when the dialog closes, with the value passed to `Navigator.pop` or returned by `onConfirmed`:
+
+```dart
+final bool? confirmed = await showOhmyuiModal<bool>(
+  context: context,
+  title: 'Withdraw from the exam?',
+  confirmLabel: 'Withdraw',
+  confirmVariant: .error,
+  onConfirmed: () => true,
+  builder: (context) => const OhmyuiText('You can enroll again.'),
+);
+```
+
+The backdrop, the Escape key and the back gesture of Android close it, unless it is `persistent`.
 
 ## Forms
 

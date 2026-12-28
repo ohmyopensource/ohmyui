@@ -7,7 +7,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 // @file fill_width.dart
-// @description Box as wide as its container, as a block of CSS.
+// @description Box as wide as its container, as a block of CSS, or as a part of
+// it.
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
@@ -16,17 +17,38 @@ import 'package:flutter/widgets.dart';
 /// has no limit, such as in a [Row].
 class FillWidth extends SingleChildRenderObjectWidget {
   /// Creates a box as wide as its container.
-  const FillWidth({super.key, required super.child});
+  const FillWidth({super.key, this.factor = 1, required super.child});
+
+  /// Part of the width of the container, from 0 to 1.
+  final double factor;
 
   @override
-  RenderFillWidth createRenderObject(BuildContext context) => RenderFillWidth();
+  RenderFillWidth createRenderObject(BuildContext context) =>
+      RenderFillWidth(factor);
+
+  @override
+  void updateRenderObject(BuildContext context, RenderFillWidth renderObject) {
+    renderObject.factor = factor;
+  }
 }
 
 /// Render object of [FillWidth].
 class RenderFillWidth extends RenderProxyBox {
+  /// Creates the render object of a box as wide as a part of its container.
+  RenderFillWidth(this._factor);
+
+  /// Part of the width of the container, from 0 to 1.
+  double get factor => _factor;
+  double _factor;
+  set factor(double value) {
+    if (value == _factor) return;
+    _factor = value;
+    markNeedsLayout();
+  }
+
   BoxConstraints _filled(BoxConstraints constraints) =>
       constraints.hasBoundedWidth
-      ? constraints.tighten(width: constraints.maxWidth)
+      ? constraints.tighten(width: constraints.maxWidth * factor)
       : constraints;
 
   @override
