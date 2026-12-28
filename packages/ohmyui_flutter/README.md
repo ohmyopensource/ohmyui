@@ -30,8 +30,10 @@
 | `OhmyuiCardTeam`           | Card for a member of a team                                                             |
 | `OhmyuiCheckbox`           | Checkbox with a label, a description and an error message, also indeterminate           |
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
+| `OhmyuiColorPicker`        | Text field for a color, with a button that opens an area, sliders and suggested colors  |
 | `OhmyuiCombobox`           | Text field that filters a list of options, also with free text or from a server         |
 | `OhmyuiDatePicker`         | Text field for a date, or for a range, with a button that opens a calendar              |
+| `OhmyuiDateTimePicker`     | Text field for a date with a time, with a button that opens a calendar and the hours    |
 | `OhmyuiDivider`            | Horizontal or vertical line between two contents, with an optional label                |
 | `OhmyuiEmail`              | Link that starts an email, with a prefilled subject and body                            |
 | `OhmyuiEmbed`              | External page in a frame, such as a map, with the web view of the application           |
@@ -59,6 +61,7 @@
 | `OhmyuiTabs`               | List of tabs to switch between views, in a row or in a column                           |
 | `OhmyuiTagInput`           | Field that turns the typed text into tags, with suggestions and a limit                 |
 | `OhmyuiText`               | Typography scale, from display to caption, with colors, gradient and truncation         |
+| `OhmyuiTimePicker`         | Text field for a time, with a button that opens a column for each part of it            |
 | `OhmyuiToastContainer`     | Notifications above the application, which `ohmyuiToast` shows and closes               |
 | `OhmyuiToggleGroup`        | Buttons joined together that choose one option, or turn more on and off                 |
 | `OhmyuiTooltip`            | Short text that describes a control, with the mouse, the keyboard or a long press       |

@@ -7,9 +7,9 @@
 // SPDX-License-Identifier: MPL-2.0
 
 // @file picker_field.dart
-// @description Text field with a button that opens a dialog, which the date
-// fields share: the typed text and its value, the clear button, the keys, the
-// dialog and where the focus goes when it closes.
+// @description Text field with a button that opens a dialog, which the fields for
+// a date, a time and a color share: the typed text and its value, the clear
+// button, the keys, the dialog and where the focus goes when it closes.
 
 import 'dart:math' as math;
 
@@ -44,6 +44,10 @@ typedef PickerTexts = ({
   String format,
 });
 
+/// What the content of the dialog of a [PickerField] can do: change the value,
+/// which leaves the dialog open, and close the dialog.
+typedef PickerDialog<T> = ({ValueChanged<T> change, VoidCallback close});
+
 /// Field whose value the user types, or chooses in a dialog.
 ///
 /// The application keeps the value. While the user types, it gets each text
@@ -57,6 +61,7 @@ class PickerField<T extends Object> extends StatefulWidget {
     required this.format,
     required this.parse,
     required this.icon,
+    this.leading,
     required this.texts,
     this.keyboardType,
     required this.label,
@@ -73,6 +78,7 @@ class PickerField<T extends Object> extends StatefulWidget {
     required this.required,
     required this.focusNode,
     required this.onChanged,
+    this.isReversible = false,
     required this.dialogBuilder,
   });
 
@@ -90,6 +96,9 @@ class PickerField<T extends Object> extends StatefulWidget {
 
   /// Icon of the button that opens the dialog.
   final IconData icon;
+
+  /// What is before the text, such as the sample of a color.
+  final Widget? leading;
 
   /// Texts in the current language.
   final PickerTexts texts;
@@ -140,9 +149,13 @@ class PickerField<T extends Object> extends StatefulWidget {
   /// clears it. When null, the field is disabled.
   final ValueChanged<T?>? onChanged;
 
-  /// Builds the content of the dialog, which calls `onChosen` with the value
-  /// that the user chooses: the dialog closes.
-  final Widget Function(BuildContext context, ValueChanged<T> onChosen)
+  /// Whether Escape, or the back gesture of Android, gives back the value that
+  /// the field had when the dialog opened: for a dialog that changes it many
+  /// times.
+  final bool isReversible;
+
+  /// Builds the content of the dialog.
+  final Widget Function(BuildContext context, PickerDialog<T> dialog)
   dialogBuilder;
 
   @override
@@ -165,6 +178,9 @@ class _PickerFieldState<T extends Object> extends State<PickerField<T>> {
   /// value.
   bool _isTyping = false;
   bool _isOpen = false;
+
+  /// Value that the field had when the dialog opened.
+  T? _openedWith;
 
   /// Whether the dialog was opened from the text with the keyboard, which gets
   /// the focus back.
@@ -243,6 +259,7 @@ class _PickerFieldState<T extends Object> extends State<PickerField<T>> {
   void _open({bool isFromText = false}) {
     if (_isOpen) return;
     _finishTyping();
+    _openedWith = _value;
     setState(() {
       _isOpen = true;
       _isOpenedFromText = isFromText;
@@ -259,9 +276,10 @@ class _PickerFieldState<T extends Object> extends State<PickerField<T>> {
     setState(() => _isOpen = false);
   }
 
-  void _choose(T value) {
+  /// Closes the dialog without a choice.
+  void _cancel() {
+    if (widget.isReversible) _setValue(_openedWith);
     _close();
-    _setValue(value);
   }
 
   void _clear() {
@@ -285,7 +303,7 @@ class _PickerFieldState<T extends Object> extends State<PickerField<T>> {
           when HardwareKeyboard.instance.isAltPressed:
         _open(isFromText: true);
       case LogicalKeyboardKey.escape when _isOpen:
-        _close();
+        _cancel();
       case LogicalKeyboardKey.escape when _isTyping:
         _isTyping = false;
         _showValue();
@@ -342,7 +360,7 @@ class _PickerFieldState<T extends Object> extends State<PickerField<T>> {
         isDialog: true,
         placed: _placed,
         inset: FieldBox.insetOf(metrics.height),
-        onClosed: _close,
+        onClosed: _cancel,
         onLeft: _leave,
         overlayBuilder: (BuildContext context) => _dialog(context, theme),
         child: Row(
@@ -418,7 +436,13 @@ class _PickerFieldState<T extends Object> extends State<PickerField<T>> {
           start: metrics.paddingX,
           end: math.max(0, metrics.gap - _overhang),
         ),
-        child: Align(alignment: AlignmentDirectional.centerStart, child: text),
+        child: Row(
+          spacing: 0.5 * metrics.fontSize,
+          children: <Widget>[
+            ?widget.leading,
+            Expanded(child: text),
+          ],
+        ),
       ),
     );
   }
@@ -477,7 +501,7 @@ class _PickerFieldState<T extends Object> extends State<PickerField<T>> {
     const double border = OhmyuiTokens.borderWidthXs;
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
-        const SingleActivator(LogicalKeyboardKey.escape): _close,
+        const SingleActivator(LogicalKeyboardKey.escape): _cancel,
       },
       // Tab stays in the dialog.
       child: FocusScope(
@@ -505,7 +529,10 @@ class _PickerFieldState<T extends Object> extends State<PickerField<T>> {
                 child: SingleChildScrollView(
                   primary: false,
                   padding: const EdgeInsets.all(OhmyuiTokens.spacing3),
-                  child: widget.dialogBuilder(context, _choose),
+                  child: widget.dialogBuilder(context, (
+                    change: _setValue,
+                    close: _close,
+                  )),
                 ),
               ),
             ),

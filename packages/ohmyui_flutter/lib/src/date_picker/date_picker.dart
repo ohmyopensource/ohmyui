@@ -353,8 +353,11 @@ class OhmyuiDatePicker extends StatelessWidget {
       required: required,
       focusNode: focusNode,
       onChanged: onChanged,
-      dialogBuilder: (BuildContext context, ValueChanged<T> onChosen) =>
-          calendarBuilder(onChosen),
+      dialogBuilder: (BuildContext context, PickerDialog<T> dialog) =>
+          calendarBuilder((T value) {
+            dialog.close();
+            dialog.change(value);
+          }),
     );
   }
 

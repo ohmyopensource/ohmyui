@@ -25,8 +25,10 @@ import 'src/use_cases/button.dart';
 import 'src/use_cases/calendar.dart';
 import 'src/use_cases/card.dart';
 import 'src/use_cases/checkbox.dart';
+import 'src/use_cases/color_picker.dart';
 import 'src/use_cases/combobox.dart';
 import 'src/use_cases/date_picker.dart';
+import 'src/use_cases/date_time_picker.dart';
 import 'src/use_cases/divider.dart';
 import 'src/use_cases/email.dart';
 import 'src/use_cases/embed.dart';
@@ -52,6 +54,7 @@ import 'src/use_cases/switch.dart';
 import 'src/use_cases/tabs.dart';
 import 'src/use_cases/tag_input.dart';
 import 'src/use_cases/text.dart';
+import 'src/use_cases/time_picker.dart';
 import 'src/use_cases/toast.dart';
 import 'src/use_cases/toggle_group.dart';
 import 'src/use_cases/tooltip.dart';
@@ -110,8 +113,10 @@ class OhmyuiWidgetbook extends StatelessWidget {
             cardTeamComponent,
             checkboxComponent,
             checkboxGroupComponent,
+            colorPickerComponent,
             comboboxComponent,
             datePickerComponent,
+            dateTimePickerComponent,
             dividerComponent,
             emailComponent,
             embedComponent,
@@ -138,6 +143,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             tabsComponent,
             tagInputComponent,
             textComponent,
+            timePickerComponent,
             toastComponent,
             toggleGroupComponent,
             tooltipComponent,

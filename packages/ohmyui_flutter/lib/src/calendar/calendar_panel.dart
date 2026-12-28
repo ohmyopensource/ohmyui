@@ -75,6 +75,9 @@ enum CalendarSize {
 
   /// Size of the icons.
   final double iconSize;
+
+  /// Width of the numbers of the weeks.
+  double get weekNumber => 0.8 * day;
 }
 
 /// Page of a calendar that chooses a day or a range of days.
@@ -147,6 +150,11 @@ class CalendarPanel extends StatefulWidget {
 
   /// Called with the first day of the month shown when the user changes it.
   final ValueChanged<DateTime>? onMonthChanged;
+
+  /// Width of a page without a border, where there is room for it.
+  static double widthOf(CalendarSize size, {required bool showWeekNumbers}) =>
+      DateTime.daysPerWeek * math.max(size.day, touchTargetSize) +
+      (showWeekNumbers ? size.weekNumber : 0);
 
   @override
   State<CalendarPanel> createState() => _CalendarPanelState();
@@ -324,8 +332,6 @@ class _CalendarPanelState extends State<CalendarPanel> {
     final OhmyuiThemeData theme = OhmyuiTheme.of(context);
     final DateLanguage language = _language;
     final CalendarSize size = widget.size;
-    final double slot = math.max(size.day, touchTargetSize);
-    final double weekNumber = widget.showWeekNumbers ? _numberWidth : 0;
     final double border = widget.bordered ? OhmyuiTokens.borderWidthXs : 0;
     final double inset = widget.bordered ? OhmyuiTokens.spacing3 + border : 0;
     final ({bool previous, bool next}) pages = calendarPages(
@@ -340,7 +346,12 @@ class _CalendarPanelState extends State<CalendarPanel> {
       heightFactor: 1,
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          maxWidth: DateTime.daysPerWeek * slot + weekNumber + 2 * inset,
+          maxWidth:
+              CalendarPanel.widthOf(
+                size,
+                showWeekNumbers: widget.showWeekNumbers,
+              ) +
+              2 * inset,
         ),
         child: CustomPaint(
           painter: !widget.bordered
@@ -550,9 +561,6 @@ class _CalendarPanelState extends State<CalendarPanel> {
   /// Height of the names of the days of the week.
   double get _namesHeight => 0.75 * widget.size.day;
 
-  /// Width of the numbers of the weeks.
-  double get _numberWidth => 0.8 * widget.size.day;
-
   Widget _days(OhmyuiThemeData theme, DateLanguage language) {
     final DateTime? start = _start;
     final List<List<CalendarDay>> weeks = calendarWeeks(
@@ -576,7 +584,8 @@ class _CalendarPanelState extends State<CalendarPanel> {
               child: ExcludeSemantics(
                 child: Row(
                   children: <Widget>[
-                    if (widget.showWeekNumbers) SizedBox(width: _numberWidth),
+                    if (widget.showWeekNumbers)
+                      SizedBox(width: widget.size.weekNumber),
                     for (final CalendarDay day in weeks.first)
                       Expanded(
                         child: _smallText(
@@ -623,7 +632,7 @@ class _CalendarPanelState extends State<CalendarPanel> {
               label: '${OhmyuiI18n.of(context).calendar.week} $number',
               child: ExcludeSemantics(
                 child: SizedBox(
-                  width: _numberWidth,
+                  width: widget.size.weekNumber,
                   child: _smallText(theme, '$number'),
                 ),
               ),
