@@ -11,6 +11,7 @@
 // keyboard, focus, screen readers, the feedback of the platform and the
 // smallest touch area. Each control draws itself from the current states.
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import 'touch_target.dart';
@@ -31,6 +32,8 @@ class Pressable extends StatefulWidget {
     super.key,
     required this.label,
     this.value = '',
+    this.semantics = const SemanticsProperties(button: true),
+    this.enlarged = true,
     required this.onPressed,
     bool? focusable,
     this.focusNode,
@@ -43,6 +46,12 @@ class Pressable extends StatefulWidget {
 
   /// State of the control in words, such as "Loading".
   final String value;
+
+  /// What the control is for screen readers: a button by default.
+  final SemanticsProperties semantics;
+
+  /// Whether the control takes at least the touch area of the platform.
+  final bool enlarged;
 
   /// Called with the position of the tap on the screen, or null when the
   /// control is activated without a pointer. When null, the control does not
@@ -109,36 +118,40 @@ class _PressableState extends State<Pressable> {
     };
     return Semantics(
       container: true,
-      button: true,
       enabled: enabled,
       label: widget.label,
       value: widget.value,
       onTap: enabled ? _activate : null,
-      child: FocusableActionDetector(
-        enabled: widget.focusable,
-        focusNode: widget.focusNode,
-        autofocus: widget.autofocus,
-        mouseCursor: WidgetStateMouseCursor.adaptiveClickable.resolve(states),
-        actions: _actions,
-        onShowHoverHighlight: (bool value) => setState(() => _hovered = value),
-        onShowFocusHighlight: (bool value) => setState(() => _focused = value),
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          excludeFromSemantics: true,
-          onTapDown: enabled
-              ? (TapDownDetails details) {
-                  _tapPosition = details.globalPosition;
-                  _setPressed(true);
-                }
-              : null,
-          onTapUp: enabled
-              ? (TapUpDetails details) => _setPressed(false)
-              : null,
-          onTapCancel: enabled ? () => _setPressed(false) : null,
-          onTap: enabled ? () => _activate(_tapPosition) : null,
-          child: TouchTarget(
-            size: touchTargetSize,
-            child: ExcludeSemantics(child: widget.builder(context, states)),
+      child: Semantics.fromProperties(
+        properties: widget.semantics,
+        child: FocusableActionDetector(
+          enabled: widget.focusable,
+          focusNode: widget.focusNode,
+          autofocus: widget.autofocus,
+          mouseCursor: WidgetStateMouseCursor.adaptiveClickable.resolve(states),
+          actions: _actions,
+          onShowHoverHighlight: (bool value) =>
+              setState(() => _hovered = value),
+          onShowFocusHighlight: (bool value) =>
+              setState(() => _focused = value),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            excludeFromSemantics: true,
+            onTapDown: enabled
+                ? (TapDownDetails details) {
+                    _tapPosition = details.globalPosition;
+                    _setPressed(true);
+                  }
+                : null,
+            onTapUp: enabled
+                ? (TapUpDetails details) => _setPressed(false)
+                : null,
+            onTapCancel: enabled ? () => _setPressed(false) : null,
+            onTap: enabled ? () => _activate(_tapPosition) : null,
+            child: TouchTarget(
+              size: widget.enlarged ? touchTargetSize : 0,
+              child: ExcludeSemantics(child: widget.builder(context, states)),
+            ),
           ),
         ),
       ),

@@ -17,6 +17,10 @@ import 'package:widgetbook/widgetbook.dart';
 
 import 'src/use_cases/badge.dart';
 import 'src/use_cases/button.dart';
+import 'src/use_cases/checkbox.dart';
+import 'src/use_cases/email.dart';
+import 'src/use_cases/input.dart';
+import 'src/use_cases/link.dart';
 import 'src/use_cases/text.dart';
 
 void main() => runApp(const OhmyuiWidgetbook());
@@ -57,6 +61,11 @@ class OhmyuiWidgetbook extends StatelessWidget {
           children: <WidgetbookNode>[
             badgeComponent,
             buttonComponent,
+            checkboxComponent,
+            checkboxGroupComponent,
+            emailComponent,
+            inputComponent,
+            linkComponent,
             textComponent,
           ],
         ),
@@ -80,7 +89,8 @@ Widget _buildApp(BuildContext context, Widget child) {
   );
 }
 
-/// Theme chosen in the side panel, on the background of a page.
+/// Theme chosen in the side panel, on the background of a page. The links do
+/// not open anything.
 Widget _buildTheme(BuildContext context, Brightness brightness, Widget child) {
   return OhmyuiTheme(
     brightness: brightness,
@@ -94,7 +104,11 @@ Widget _buildTheme(BuildContext context, Brightness brightness, Widget child) {
                 padding: const EdgeInsets.all(OhmyuiTokens.spacing6),
                 child: Align(
                   alignment: AlignmentDirectional.topStart,
-                  child: child,
+                  child: OhmyuiRouter(
+                    navigate: (BuildContext context, String path) {},
+                    launch: (Uri url) {},
+                    child: child,
+                  ),
                 ),
               ),
             ),

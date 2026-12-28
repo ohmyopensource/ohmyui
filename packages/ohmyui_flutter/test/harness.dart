@@ -44,8 +44,11 @@ Future<void> pumpInApp(
               builder: (BuildContext context) {
                 return ColoredBox(
                   color: OhmyuiTheme.of(context).colors.surfaceSubtle,
-                  child: Center(
-                    child: SizedBox(width: containerWidth, child: child),
+                  // The menu and the handles of the text fields go in it.
+                  child: Overlay.wrap(
+                    child: Center(
+                      child: SizedBox(width: containerWidth, child: child),
+                    ),
                   ),
                 );
               },

@@ -10,11 +10,16 @@
 
 ## Widgets
 
-| Widget         | What it is                                                                      |
-| -------------- | ------------------------------------------------------------------------------- |
-| `OhmyuiBadge`  | Label, counter or status dot, with an icon and a remove button                  |
-| `OhmyuiButton` | Button with a label, an icon or both, and a loading and a succeeded state       |
-| `OhmyuiText`   | Typography scale, from display to caption, with colors, gradient and truncation |
+| Widget                | What it is                                                                              |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| `OhmyuiBadge`         | Label, counter or status dot, with an icon and a remove button                          |
+| `OhmyuiButton`        | Button with a label, an icon or both, and a loading and a succeeded state               |
+| `OhmyuiCheckbox`      | Checkbox with a label, a description and an error message, also indeterminate           |
+| `OhmyuiCheckboxGroup` | Related checkboxes under a common label                                                 |
+| `OhmyuiEmail`         | Link that starts an email, with a prefilled subject and body                            |
+| `OhmyuiInput`         | Text field of one or more lines, with icons, a prefix, a suffix and validation messages |
+| `OhmyuiLink`          | Link to a path of the application or to a site, on its own or inside a text             |
+| `OhmyuiText`          | Typography scale, from display to caption, with colors, gradient and truncation         |
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -48,6 +53,41 @@ class SaveBar extends StatelessWidget {
 The widgets fill the width of their container, except the ones that have a size of their own, such as the badge. The parameters have the names of the Angular inputs, or the ones that Flutter uses: a button without `onPressed` is disabled.
 
 The look is the same on every platform, while the behavior is the one of the platform: on Android a control plays the click sound, and on Android and iOS it takes at least 48 or 44 pixels, also when it looks smaller. The widgets work with the keyboard and with screen readers, follow the text size of the device and move less when the user reduces the motion.
+
+## Links
+
+`OhmyuiRouter` goes around the application and opens the links of the widgets. `navigate` opens the paths of the application with its router, such as `go_router`; without it they open as named routes. `launch` opens the sites and the emails: the package has no plugin of its own, so the application passes a function, such as `launchUrl` of [url_launcher](https://pub.dev/packages/url_launcher), which works on Android, iOS, the web and the computers.
+
+```dart
+OhmyuiRouter(
+  navigate: (BuildContext context, String path) => context.push(path),
+  launch: launchUrl,
+  child: const MyApp(),
+);
+```
+
+`OhmyuiLink` also takes an `onPressed`, called in place of opening the address. Inside an `OhmyuiText.rich` a link goes in a `WidgetSpan`, aligned to the baseline, and takes only the space of its text.
+
+## Forms
+
+The fields do not need a form: they have a value, `onChanged` and an error message. In a `Form` of Flutter, a `FormField` connects them:
+
+```dart
+FormField<String>(
+  initialValue: '',
+  validator: (String? email) =>
+      email!.contains('@') ? null : 'Write your email address',
+  builder: (FormFieldState<String> field) => OhmyuiInput(
+    label: 'Email',
+    type: .email,
+    value: field.value,
+    errorMessage: field.errorText ?? '',
+    onChanged: field.didChange,
+  ),
+);
+```
+
+The text fields select, copy and paste as the platform does: handles, a magnifier and a menu on the phones, where iOS shows its own menu, and the right button of the mouse on a computer. The names of the actions come from the localizations of Flutter, which are in English without the `flutter_localizations` package.
 
 ## Theme
 

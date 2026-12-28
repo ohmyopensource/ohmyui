@@ -32,7 +32,10 @@ import 'messages.dart';
 ///   child: const HomePage(),
 /// )
 /// ```
-class OhmyuiI18n extends InheritedWidget {
+class OhmyuiI18n extends InheritedTheme {
+  // An InheritedTheme reaches the menus and the dialogs too, which Flutter
+  // builds in another place of the tree.
+
   /// Creates the language of a part of the application.
   const OhmyuiI18n({
     super.key,
@@ -60,6 +63,10 @@ class OhmyuiI18n extends InheritedWidget {
 
   static OhmyuiMessages? _messagesOf(OhmyuiI18n? i18n, String? language) =>
       i18n?.messages[language] ?? OhmyuiMessages.byLanguage[language];
+
+  @override
+  Widget wrap(BuildContext context, Widget child) =>
+      OhmyuiI18n(locale: locale, messages: messages, child: child);
 
   @override
   bool updateShouldNotify(OhmyuiI18n oldWidget) =>

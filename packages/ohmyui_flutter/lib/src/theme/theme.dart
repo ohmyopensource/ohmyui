@@ -143,11 +143,16 @@ class OhmyuiTheme extends StatelessWidget {
   }
 }
 
-/// Passes the data of an [OhmyuiTheme] to the widgets inside it.
-class _ThemeScope extends InheritedWidget {
+/// Passes the data of an [OhmyuiTheme] to the widgets inside it, and to the
+/// menus and dialogs that they open.
+class _ThemeScope extends InheritedTheme {
   const _ThemeScope({required this.data, required super.child});
 
   final OhmyuiThemeData data;
+
+  @override
+  Widget wrap(BuildContext context, Widget child) =>
+      _ThemeScope(data: data, child: child);
 
   @override
   bool updateShouldNotify(_ThemeScope oldWidget) => data != oldWidget.data;

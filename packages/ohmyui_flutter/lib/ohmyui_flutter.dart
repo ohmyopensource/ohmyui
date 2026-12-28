@@ -14,9 +14,15 @@ library;
 
 export 'src/badge/badge.dart';
 export 'src/button/button.dart';
+export 'src/checkbox/checkbox.dart';
+export 'src/checkbox/checkbox_group.dart';
+export 'src/email/email.dart';
 export 'src/i18n/i18n.dart';
 export 'src/i18n/messages.dart';
 export 'src/icons/icons.dart';
+export 'src/input/input.dart';
+export 'src/link/link.dart';
+export 'src/router/router.dart' show OhmyuiRouter;
 export 'src/text/text.dart';
 export 'src/theme/theme.dart';
 export 'src/tokens/colors.dart';
