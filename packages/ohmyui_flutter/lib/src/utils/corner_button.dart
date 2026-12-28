@@ -32,6 +32,7 @@ class CornerButton extends StatelessWidget {
     required this.end,
     this.radius = OhmyuiTokens.radiusXs,
     this.ringOffset = 2,
+    this.ringColor,
     this.restOpacity = 1,
     required this.onPressed,
   });
@@ -42,7 +43,7 @@ class CornerButton extends StatelessWidget {
   /// Name that screen readers read.
   final String label;
 
-  /// Color of the icon and of the focus ring.
+  /// Color of the icon.
   final Color color;
 
   /// Space above the button.
@@ -56,6 +57,9 @@ class CornerButton extends StatelessWidget {
 
   /// Space between the button and the focus ring.
   final double ringOffset;
+
+  /// Color of the focus ring. When null, the one of the icon.
+  final Color? ringColor;
 
   /// Opacity of the icon when nobody uses the button.
   final double restOpacity;
@@ -89,7 +93,7 @@ class CornerButton extends StatelessWidget {
                       ? const Color.fromRGBO(255, 255, 255, 0.12)
                       : const Color.fromRGBO(0, 0, 0, 0.08),
                   ringColor: states.contains(WidgetState.focused)
-                      ? color
+                      ? ringColor ?? color
                       : null,
                   ringWidth: 2,
                   ringOffset: ringOffset,

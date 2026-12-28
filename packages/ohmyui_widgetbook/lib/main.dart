@@ -33,16 +33,20 @@ import 'src/use_cases/input.dart';
 import 'src/use_cases/kbd.dart';
 import 'src/use_cases/link.dart';
 import 'src/use_cases/modal.dart';
+import 'src/use_cases/number_input.dart';
 import 'src/use_cases/pagination.dart';
+import 'src/use_cases/popover.dart';
 import 'src/use_cases/progress.dart';
 import 'src/use_cases/radio_group.dart';
 import 'src/use_cases/select.dart';
 import 'src/use_cases/skeleton.dart';
+import 'src/use_cases/slider.dart';
 import 'src/use_cases/spinner.dart';
 import 'src/use_cases/switch.dart';
 import 'src/use_cases/tabs.dart';
 import 'src/use_cases/text.dart';
 import 'src/use_cases/toast.dart';
+import 'src/use_cases/tooltip.dart';
 
 void main() => runApp(const OhmyuiWidgetbook());
 
@@ -106,17 +110,21 @@ class OhmyuiWidgetbook extends StatelessWidget {
             kbdComponent,
             linkComponent,
             modalComponent,
+            numberInputComponent,
             paginationComponent,
+            popoverComponent,
             progressComponent,
             radioGroupComponent,
             selectComponent,
             skeletonComponent,
             skeletonPresetsComponent,
+            sliderComponent,
             spinnerComponent,
             switchComponent,
             tabsComponent,
             textComponent,
             toastComponent,
+            tooltipComponent,
           ],
         ),
       ],

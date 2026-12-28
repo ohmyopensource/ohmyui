@@ -26,6 +26,7 @@ class FieldFeedback extends StatelessWidget {
     required this.hint,
     required this.errorMessage,
     required this.successMessage,
+    this.hintColor,
   });
 
   /// Help, shown without other messages.
@@ -36,6 +37,9 @@ class FieldFeedback extends StatelessWidget {
 
   /// Success, shown without an error.
   final String successMessage;
+
+  /// Color of the [hint]. When null, the muted one of the texts.
+  final Color? hintColor;
 
   /// Whether there is something to show.
   bool get isNotEmpty =>
@@ -48,7 +52,10 @@ class FieldFeedback extends StatelessWidget {
       errorMessage: errorMessage,
       successMessage: successMessage,
     )) {
-      FieldStatus.none => FieldMessage(hint, color: colors.textMuted),
+      FieldStatus.none => FieldMessage(
+        hint,
+        color: hintColor ?? colors.textMuted,
+      ),
       FieldStatus.success => FieldMessage(
         successMessage,
         color: colors.success.strong,

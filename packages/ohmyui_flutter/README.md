@@ -37,7 +37,9 @@
 | `OhmyuiInput`              | Text field of one or more lines, with icons, a prefix, a suffix and validation messages |
 | `OhmyuiKbd`                | Key of the keyboard, or a combination of keys                                           |
 | `OhmyuiLink`               | Link to a path of the application or to a site, on its own or inside a text             |
+| `OhmyuiNumberInput`        | Field for a number, with buttons, limits, a step, a prefix and a suffix                 |
 | `OhmyuiPagination`         | Navigation between the pages of a list, reduced to the arrows on a phone                |
+| `OhmyuiPopover`            | Panel that opens next to its trigger, with a title and any content                      |
 | `OhmyuiProgress`           | Bar or circle that shows how much of a task is done, or that it is running              |
 | `OhmyuiRadioGroup`         | Choice of one option, plain or as cards, with descriptions                              |
 | `OhmyuiSelect`             | Field that opens a list of options, with a search, groups and one or more choices       |
@@ -45,11 +47,13 @@
 | `OhmyuiSkeletonCard`       | Placeholder in the shape of a simple card                                               |
 | `OhmyuiSkeletonListItem`   | Placeholder in the shape of a row of a list                                             |
 | `OhmyuiSkeletonStat`       | Placeholder in the shape of a card for a figure                                         |
+| `OhmyuiSlider`             | Value or range picked along a track, with marks                                         |
 | `OhmyuiSpinner`            | Ring that turns while something loads, with an optional label                           |
 | `OhmyuiSwitch`             | On/off switch with a label, a text for each state and a message                         |
 | `OhmyuiTabs`               | List of tabs to switch between views, in a row or in a column                           |
 | `OhmyuiText`               | Typography scale, from display to caption, with colors, gradient and truncation         |
 | `OhmyuiToastContainer`     | Notifications above the application, which `ohmyuiToast` shows and closes               |
+| `OhmyuiTooltip`            | Short text that describes a control, with the mouse, the keyboard or a long press       |
 
 ```dart
 import 'package:flutter/widgets.dart';

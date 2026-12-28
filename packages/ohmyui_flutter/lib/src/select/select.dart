@@ -19,6 +19,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../field/field_box.dart';
+import '../field/field_size.dart';
 import '../field/fieldset.dart';
 import '../i18n/i18n.dart';
 import '../i18n/interpolate.dart';
@@ -582,7 +583,7 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
 
   Widget _field(BuildContext context, {required bool isDisabled}) {
     final OhmyuiSelectMessages texts = OhmyuiI18n.of(context).select;
-    final _SelectMetrics metrics = _metricsOf(widget.size);
+    final FieldSize metrics = _metricsOf(widget.size);
     final FieldStatus status = FieldStatus.of(
       errorMessage: widget.errorMessage,
       successMessage: widget.successMessage,
@@ -689,7 +690,7 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
   /// The choice, or the text of the empty field, and the icons.
   Widget _content(
     BuildContext context,
-    _SelectMetrics metrics,
+    FieldSize metrics,
     FieldStatus status,
     OhmyuiSelectMessages texts, {
     required bool isClearable,
@@ -752,7 +753,7 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
 
   Widget _panel(BuildContext context, RawMenuOverlayInfo info) {
     final OhmyuiSelectMessages texts = OhmyuiI18n.of(context).select;
-    final _SelectMetrics metrics = _metricsOf(widget.size);
+    final FieldSize metrics = _metricsOf(widget.size);
     final double inset = FieldBox.insetOf(metrics.height);
     // The one of the screen: the page around the field can have a keyboard that
     // it already took away from its own space.
@@ -876,58 +877,10 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
   };
 }
 
-/// Measures of a select. The padding includes the border.
-typedef _SelectMetrics = ({
-  double height,
-  double fontSize,
-  double iconSize,
-  double paddingX,
-  double gap,
-});
-
-_SelectMetrics _metricsOf(OhmyuiSelectSize size) {
-  _SelectMetrics metricsOf(
-    double height,
-    double fontSize,
-    double iconSize,
-    double paddingX,
-  ) => (
-    height: height,
-    fontSize: fontSize,
-    iconSize: iconSize,
-    paddingX: paddingX * fontSize + FieldBox.borderWidth,
-    gap: 0.4 * fontSize,
-  );
-  return switch (size) {
-    OhmyuiSelectSize.xs => metricsOf(
-      OhmyuiTokens.controlHeightXs,
-      OhmyuiTokens.fontSizeXs,
-      OhmyuiTokens.iconSizeXs,
-      0.65,
-    ),
-    OhmyuiSelectSize.sm => metricsOf(
-      OhmyuiTokens.controlHeightSm,
-      OhmyuiTokens.fontSizeSm,
-      OhmyuiTokens.iconSizeSm,
-      0.75,
-    ),
-    OhmyuiSelectSize.md => metricsOf(
-      OhmyuiTokens.controlHeightMd,
-      OhmyuiTokens.fontSizeMd,
-      OhmyuiTokens.iconSizeMd,
-      0.9,
-    ),
-    OhmyuiSelectSize.lg => metricsOf(
-      OhmyuiTokens.controlHeightLg,
-      OhmyuiTokens.fontSizeLg,
-      OhmyuiTokens.iconSizeLg,
-      1,
-    ),
-    OhmyuiSelectSize.xl => metricsOf(
-      56,
-      OhmyuiTokens.fontSizeXl,
-      OhmyuiTokens.iconSizeXl,
-      1,
-    ),
-  };
-}
+FieldSize _metricsOf(OhmyuiSelectSize size) => switch (size) {
+  OhmyuiSelectSize.xs => FieldSize.xs,
+  OhmyuiSelectSize.sm => FieldSize.sm,
+  OhmyuiSelectSize.md => FieldSize.md,
+  OhmyuiSelectSize.lg => FieldSize.lg,
+  OhmyuiSelectSize.xl => FieldSize.xl,
+};

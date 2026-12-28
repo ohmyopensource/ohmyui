@@ -52,16 +52,23 @@ class OhmyuiI18n extends InheritedTheme {
 
   /// Texts in the language of [context], or in English when the language has no
   /// texts.
-  static OhmyuiMessages of(BuildContext context) {
-    final OhmyuiI18n? i18n = context
-        .dependOnInheritedWidgetOfExactType<OhmyuiI18n>();
+  static OhmyuiMessages of(BuildContext context) =>
+      _messagesOf(_maybeOf(context), languageOf(context)) ?? OhmyuiMessages.en;
+
+  /// Code of the language of the texts in [context], such as `it`.
+  static String languageOf(BuildContext context) {
+    final OhmyuiI18n? i18n = _maybeOf(context);
     final Locale? locale = i18n?.locale ?? Localizations.maybeLocaleOf(context);
-    return _messagesOf(i18n, locale?.languageCode) ??
-        _messagesOf(i18n, 'en') ??
-        OhmyuiMessages.en;
+    final String? language = locale?.languageCode;
+    return language != null && _messagesOf(i18n, language) != null
+        ? language
+        : 'en';
   }
 
-  static OhmyuiMessages? _messagesOf(OhmyuiI18n? i18n, String? language) =>
+  static OhmyuiI18n? _maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<OhmyuiI18n>();
+
+  static OhmyuiMessages? _messagesOf(OhmyuiI18n? i18n, String language) =>
       i18n?.messages[language] ?? OhmyuiMessages.byLanguage[language];
 
   @override

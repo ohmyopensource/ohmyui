@@ -27,6 +27,7 @@ class AnimatedSurface extends ImplicitlyAnimatedWidget {
     required this.ringColor,
     required this.ringWidth,
     required this.ringOffset,
+    this.shadows = const <BoxShadow>[],
     super.duration = OhmyuiTokens.transitionDurationFast,
     this.child,
   }) : super(curve: OhmyuiTokens.transitionEasingEaseInOut);
@@ -52,6 +53,9 @@ class AnimatedSurface extends ImplicitlyAnimatedWidget {
   /// Space between the box and the focus ring.
   final double ringOffset;
 
+  /// Shadows around the box.
+  final List<BoxShadow> shadows;
+
   /// Content of the box.
   final Widget? child;
 
@@ -64,6 +68,7 @@ class _AnimatedSurfaceState extends AnimatedWidgetBaseState<AnimatedSurface> {
   ColorTween? _color;
   ColorTween? _borderColor;
   ColorTween? _ringColor;
+  Tween<double>? _ringWidth;
 
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
@@ -75,6 +80,11 @@ class _AnimatedSurfaceState extends AnimatedWidgetBaseState<AnimatedSurface> {
     _color = visit(_color, widget.color);
     _borderColor = visit(_borderColor, widget.borderColor);
     _ringColor = visit(_ringColor, widget.ringColor);
+    _ringWidth = visitor(
+      _ringWidth,
+      widget.ringWidth,
+      (dynamic value) => Tween<double>(begin: value as double),
+    ) as Tween<double>?;
   }
 
   @override
@@ -86,8 +96,9 @@ class _AnimatedSurfaceState extends AnimatedWidgetBaseState<AnimatedSurface> {
         borderColor: _borderColor!.evaluate(animation),
         borderWidth: widget.borderWidth,
         ringColor: _ringColor!.evaluate(animation),
-        ringWidth: widget.ringWidth,
+        ringWidth: _ringWidth!.evaluate(animation),
         ringOffset: widget.ringOffset,
+        shadows: widget.shadows,
       ),
       child: widget.child,
     );

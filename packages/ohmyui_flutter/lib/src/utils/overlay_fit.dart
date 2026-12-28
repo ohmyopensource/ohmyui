@@ -55,6 +55,9 @@ enum OverlayAlign {
 /// Side and alignment of a panel.
 typedef OverlayFit = ({OverlaySide side, OverlayAlign align});
 
+/// Side of a panel and its top left corner.
+typedef OverlayPlacement = ({OverlaySide side, Offset position});
+
 /// Space for a panel between its [anchor] and the edge of the [screen],
 /// [offset] pixels away from the anchor.
 double overlayRoom({
@@ -87,14 +90,8 @@ OverlayFit fitOverlay({
   final bool moves =
       roomOn(side) < needed && roomOn(side.opposite) > roomOn(side);
 
-  bool fits(OverlayAlign align) {
-    final Offset position = _alignedOffset(anchor, overlay, side, align);
-    return side.isVertical
-        ? position.dx >= screen.left &&
-              position.dx + overlay.width <= screen.right
-        : position.dy >= screen.top &&
-              position.dy + overlay.height <= screen.bottom;
-  }
+  bool fits(OverlayAlign align) =>
+      _fitsAlong(anchor, overlay, screen, side, align);
 
   return (
     side: moves ? side.opposite : side,
@@ -139,6 +136,72 @@ Offset overlayPosition({
     OverlaySide.left => Offset(anchor.left - offset - overlay.width, top),
     OverlaySide.right => Offset(anchor.right + offset, top),
   };
+}
+
+/// Puts a panel of the size of [overlay] next to its [anchor], [offset] pixels
+/// away and inside the [screen].
+///
+/// The panel moves to the opposite side when its own has no room and the other
+/// one has more. A panel that fits neither on the left nor on the right, as on
+/// a phone, goes below the anchor or above it. Along the anchor it takes the
+/// alignment with the other edge when only that one fits, or else it slides
+/// inside the screen.
+OverlayPlacement placeOverlay({
+  required Rect anchor,
+  required Size overlay,
+  required Rect screen,
+  required OverlaySide side,
+  required OverlayAlign align,
+  required double offset,
+}) {
+  double roomOn(OverlaySide side) =>
+      overlayRoom(anchor: anchor, screen: screen, side: side, offset: offset);
+  OverlaySide roomier(OverlaySide side, double needed) =>
+      roomOn(side) < needed && roomOn(side.opposite) > roomOn(side)
+      ? side.opposite
+      : side;
+  final OverlaySide beside = roomier(side, overlay.width);
+  final OverlaySide placed = side.isVertical
+      ? roomier(side, overlay.height)
+      : roomOn(beside) < overlay.width
+      ? roomier(OverlaySide.bottom, overlay.height)
+      : beside;
+
+  final OverlayAlign other = switch (align) {
+    OverlayAlign.start => OverlayAlign.end,
+    OverlayAlign.center => OverlayAlign.center,
+    OverlayAlign.end => OverlayAlign.start,
+  };
+  bool fits(OverlayAlign align) =>
+      _fitsAlong(anchor, overlay, screen, placed, align);
+
+  return (
+    side: placed,
+    position: overlayPosition(
+      anchor: anchor,
+      overlay: overlay,
+      screen: screen,
+      fit: (side: placed, align: !fits(align) && fits(other) ? other : align),
+      offset: offset,
+    ),
+  );
+}
+
+/// Whether a panel that is aligned with its anchor along [side] stays inside
+/// the screen in that direction.
+bool _fitsAlong(
+  Rect anchor,
+  Size overlay,
+  Rect screen,
+  OverlaySide side,
+  OverlayAlign align,
+) {
+  final Offset position = _alignedOffset(anchor, overlay, side, align);
+  return side.isVertical
+      ? position.dx >= screen.left &&
+            position.dx + overlay.width <= screen.right
+      : position.dy >= screen.top &&
+            position.dy + overlay.height <= screen.bottom;
 }
 
 /// Position of a panel that is aligned with its anchor along [side]. The other
