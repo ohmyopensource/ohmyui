@@ -7,8 +7,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 // @file outside_tap.dart
-// @description Tells when the user taps outside of a panel that can have text
-// fields.
+// @description Tells when the user taps outside of a panel or of a field that
+// can have text fields.
 
 import 'package:flutter/widgets.dart';
 
@@ -35,8 +35,23 @@ class OutsideTap extends StatefulWidget {
   /// The panel.
   final Widget child;
 
+  /// Group of the panel around [context], or null. A list that opens above that
+  /// panel belongs to it too.
+  static Object? groupOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_OutsideTapScope>()?.groupId;
+
   @override
   State<OutsideTap> createState() => _OutsideTapState();
+}
+
+class _OutsideTapScope extends InheritedWidget {
+  const _OutsideTapScope({required this.groupId, required super.child});
+
+  final Object? groupId;
+
+  @override
+  bool updateShouldNotify(_OutsideTapScope oldWidget) =>
+      groupId != oldWidget.groupId;
 }
 
 class _OutsideTapState extends State<OutsideTap> {
@@ -68,7 +83,7 @@ class _OutsideTapState extends State<OutsideTap> {
           onFocusChange: (bool hasFocus) {
             if (!hasFocus && _outsidePanel != null) widget.onTapOutside();
           },
-          child: widget.child,
+          child: _OutsideTapScope(groupId: widget.groupId, child: widget.child),
         ),
       ),
     );

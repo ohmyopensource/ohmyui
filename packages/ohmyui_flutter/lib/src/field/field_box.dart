@@ -13,6 +13,7 @@
 
 import 'dart:math' as math;
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/theme.dart';
@@ -20,8 +21,11 @@ import '../tokens/colors.dart';
 import '../tokens/tokens.dart';
 import '../utils/animated_surface.dart';
 import '../utils/css_paint.dart';
+import '../utils/motion.dart';
 import '../utils/pressable.dart';
+import '../utils/spinning_loader.dart';
 import '../utils/touch_target.dart';
+import 'field_frame.dart';
 import 'field_texts.dart';
 
 /// Validation state of a field.
@@ -77,6 +81,7 @@ class FieldBox extends StatefulWidget {
     this.required = false,
     this.onLabelPressed,
     this.message = '',
+    this.counter,
     this.prefix = '',
     this.suffix = '',
     this.button,
@@ -135,6 +140,9 @@ class FieldBox extends StatefulWidget {
   /// Text below the box: a help, or the message of the validation state.
   final String message;
 
+  /// Counter below the box, after the [message].
+  final Widget? counter;
+
   /// Text at the start of the box.
   final String prefix;
 
@@ -157,69 +165,68 @@ class _FieldBoxState extends State<FieldBox> {
   @override
   Widget build(BuildContext context) {
     final OhmyuiThemeData theme = OhmyuiTheme.of(context);
-    final OhmyuiColors colors = theme.colors;
     final double inset = FieldBox.insetOf(widget.height);
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      // The touch area is part of the space around the box.
-      spacing: math.max(0, OhmyuiTokens.spacing1_5 - inset),
-      children: <Widget>[
-        if (widget.label != '')
-          GestureDetector(
-            excludeFromSemantics: true,
-            onTap: widget.disabled ? null : widget.onLabelPressed,
-            child: FieldLabel(
-              widget.label,
-              required: widget.required,
-              style: TextStyle(
-                color: colors.neutral.shade600,
-                fontSize: OhmyuiTokens.fontSizeSm,
-                fontWeight: OhmyuiTokens.fontWeightSemibold,
-                height: OhmyuiTokens.fontLineHeightTight,
-              ),
-            ),
-          ),
-        IgnorePointer(
-          ignoring: widget.disabled,
-          child: Opacity(
-            opacity: widget.disabled ? 0.65 : 1,
-            child: MouseRegion(
-              onEnter: (_) => setState(() => _hovered = true),
-              onExit: (_) => setState(() => _hovered = false),
-              child: Stack(
-                children: <Widget>[
-                  Positioned.fill(
-                    top: inset,
-                    bottom: inset,
-                    child: _surface(theme),
+    return FieldFrame(
+      label: widget.label,
+      required: widget.required,
+      onLabelPressed: widget.disabled ? null : widget.onLabelPressed,
+      inset: inset,
+      footer: _footer(theme),
+      child: IgnorePointer(
+        ignoring: widget.disabled,
+        child: Opacity(
+          opacity: widget.disabled ? 0.65 : 1,
+          child: MouseRegion(
+            onEnter: (_) => setState(() => _hovered = true),
+            onExit: (_) => setState(() => _hovered = false),
+            child: Stack(
+              children: <Widget>[
+                Positioned.fill(
+                  top: inset,
+                  bottom: inset,
+                  child: FieldSurface(
+                    color: widget.color,
+                    appearance: widget.appearance,
+                    status: widget.status,
+                    focused: widget.focused,
+                    hovered: _hovered,
+                    disabled: widget.disabled,
+                    readOnly: widget.readOnly,
                   ),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: widget.height + 2 * inset,
-                    ),
-                    child: IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          if (widget.prefix != '')
-                            _addon(theme, widget.prefix, inset, isStart: true),
-                          Expanded(child: widget.child),
-                          ?widget.button,
-                          if (widget.suffix != '')
-                            _addon(theme, widget.suffix, inset, isStart: false),
-                        ],
-                      ),
+                ),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: widget.height + 2 * inset,
+                  ),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        if (widget.prefix != '')
+                          _addon(theme, widget.prefix, inset, isStart: true),
+                        Expanded(child: widget.child),
+                        ?widget.button,
+                        if (widget.suffix != '')
+                          _addon(theme, widget.suffix, inset, isStart: false),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
-        if (widget.message != '')
-          FieldMessage(
+      ),
+    );
+  }
+
+  /// The message and the counter.
+  Widget? _footer(OhmyuiThemeData theme) {
+    final OhmyuiColors colors = theme.colors;
+    final Widget? message = widget.message == ''
+        ? null
+        : FieldMessage(
             widget.message,
             color: switch (widget.status) {
               FieldStatus.none => colors.textSubtle,
@@ -230,71 +237,18 @@ class _FieldBoxState extends State<FieldBox> {
                 ? OhmyuiTokens.fontWeightRegular
                 : OhmyuiTokens.fontWeightMedium,
             isAlert: widget.status == FieldStatus.error,
-          ),
+          );
+    final Widget? counter = widget.counter;
+    if (counter == null) return message;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: OhmyuiTokens.spacing3,
+      children: <Widget>[
+        Expanded(child: message ?? const SizedBox.shrink()),
+        counter,
       ],
     );
   }
-
-  /// Background, border and focus ring.
-  Widget _surface(OhmyuiThemeData theme) {
-    final OhmyuiColors colors = theme.colors;
-    final bool isInert = widget.disabled || widget.readOnly;
-    final bool isPlain = widget.status == FieldStatus.none;
-    final Color background = theme.isDark
-        ? colors.neutral.shade100
-        : colors.neutral.shade0;
-    final OhmyuiColorSet color = FieldBox.colorsOf(
-      colors,
-      widget.status,
-      widget.color,
-    );
-    return AnimatedSurface(
-      radius: OhmyuiTokens.radiusMd,
-      color: isInert
-          ? colors.neutral.shade100
-          : isPlain
-          ? _plainColorOf(theme, background)
-          : Color.lerp(background, color.light, 0.15)!,
-      borderColor: widget.focused
-          ? color.strong
-          : !isPlain && !isInert
-          ? color.strong
-          : isPlain && widget.appearance != FieldAppearance.outline
-          ? background.withValues(alpha: 0)
-          : _hovered && !widget.disabled
-          ? colors.borderControlHover
-          : isInert
-          ? _dividerOf(theme)
-          : colors.borderControl,
-      borderWidth: FieldBox.borderWidth,
-      ringColor: widget.focused
-          ? color.focus
-          : color.focus.withValues(alpha: 0),
-      ringWidth: 3,
-      ringOffset: 0,
-    );
-  }
-
-  /// Background of the box without a validation state.
-  Color _plainColorOf(OhmyuiThemeData theme, Color background) {
-    final OhmyuiNeutralColors neutral = theme.colors.neutral;
-    final bool isDark = theme.isDark;
-    return switch (widget.appearance) {
-      FieldAppearance.outline => background,
-      FieldAppearance.filled when widget.focused => background,
-      FieldAppearance.filled when _hovered =>
-        isDark ? neutral.shade300 : neutral.shade200,
-      FieldAppearance.filled => isDark ? neutral.shade200 : neutral.shade100,
-      FieldAppearance.ghost when _hovered && !widget.focused =>
-        isDark ? neutral.shade200 : neutral.shade100,
-      FieldAppearance.ghost => background.withValues(alpha: 0),
-    };
-  }
-
-  /// Color of the line next to an addon.
-  Color _dividerOf(OhmyuiThemeData theme) => theme.isDark
-      ? theme.colors.neutral.shade500
-      : theme.colors.neutral.shade200;
 
   /// Text at one end of the box, on a gray background.
   Widget _addon(
@@ -307,7 +261,7 @@ class _FieldBoxState extends State<FieldBox> {
     const Radius corner = Radius.circular(OhmyuiTokens.radiusMd - border);
     final Widget divider = SizedBox(
       width: border,
-      child: ColoredBox(color: _dividerOf(theme)),
+      child: ColoredBox(color: _dividerColorOf(theme)),
     );
     return Padding(
       padding: EdgeInsetsDirectional.only(
@@ -356,6 +310,98 @@ class _FieldBoxState extends State<FieldBox> {
   }
 }
 
+/// Color of the lines of a field that cannot be used, and next to an addon.
+Color _dividerColorOf(OhmyuiThemeData theme) => theme.isDark
+    ? theme.colors.neutral.shade500
+    : theme.colors.neutral.shade200;
+
+/// Background, border and focus ring of a field.
+class FieldSurface extends StatelessWidget {
+  /// Creates the surface of a field.
+  const FieldSurface({
+    super.key,
+    required this.color,
+    required this.appearance,
+    required this.status,
+    required this.focused,
+    required this.hovered,
+    this.disabled = false,
+    this.readOnly = false,
+  });
+
+  /// Colors of the border and of the focus ring of the focused field.
+  final OhmyuiColorSet color;
+
+  /// Look of the field without a validation state.
+  final FieldAppearance appearance;
+
+  /// Validation state.
+  final FieldStatus status;
+
+  /// Whether the field has the focus.
+  final bool focused;
+
+  /// Whether the mouse is on the field.
+  final bool hovered;
+
+  /// Whether the field is disabled.
+  final bool disabled;
+
+  /// Whether the value cannot be changed.
+  final bool readOnly;
+
+  @override
+  Widget build(BuildContext context) {
+    final OhmyuiThemeData theme = OhmyuiTheme.of(context);
+    final OhmyuiColors colors = theme.colors;
+    final bool isInert = disabled || readOnly;
+    final bool isPlain = status == FieldStatus.none;
+    final Color background = theme.isDark
+        ? colors.neutral.shade100
+        : colors.neutral.shade0;
+    final OhmyuiColorSet color = FieldBox.colorsOf(colors, status, this.color);
+    return AnimatedSurface(
+      radius: OhmyuiTokens.radiusMd,
+      color: isInert
+          ? colors.neutral.shade100
+          : isPlain
+          ? _plainColorOf(theme, background)
+          : Color.lerp(background, color.light, 0.15)!,
+      borderColor: focused
+          ? color.strong
+          : !isPlain && !isInert
+          ? color.strong
+          : isPlain && appearance != FieldAppearance.outline
+          ? background.withValues(alpha: 0)
+          : hovered && !disabled
+          ? colors.borderControlHover
+          : isInert
+          ? _dividerColorOf(theme)
+          : colors.borderControl,
+      borderWidth: FieldBox.borderWidth,
+      ringColor: focused ? color.focus : color.focus.withValues(alpha: 0),
+      ringWidth: 3,
+      ringOffset: 0,
+    );
+  }
+
+  /// Background of the field without a validation state.
+  Color _plainColorOf(OhmyuiThemeData theme, Color background) {
+    final OhmyuiNeutralColors neutral = theme.colors.neutral;
+    final bool isDark = theme.isDark;
+    return switch (appearance) {
+      FieldAppearance.outline => background,
+      FieldAppearance.filled when focused => background,
+      FieldAppearance.filled when hovered =>
+        isDark ? neutral.shade300 : neutral.shade200,
+      FieldAppearance.filled => isDark ? neutral.shade200 : neutral.shade100,
+      FieldAppearance.ghost when hovered && !focused =>
+        isDark ? neutral.shade200 : neutral.shade100,
+      FieldAppearance.ghost => background.withValues(alpha: 0),
+    };
+  }
+}
+
 /// Button with an icon inside a [FieldBox], as large as a finger on a phone.
 class FieldButton extends StatelessWidget {
   /// Creates a button.
@@ -365,6 +411,8 @@ class FieldButton extends StatelessWidget {
     required this.iconSize,
     required this.label,
     this.end,
+    this.isOpen,
+    this.isLoading = false,
     required this.onPressed,
   });
 
@@ -380,6 +428,14 @@ class FieldButton extends StatelessWidget {
   /// Space after the button. When null, the icon is where a plain icon is.
   final double? end;
 
+  /// Whether the list of the field is open, for a button that opens it: the
+  /// icon turns with the list. The keyboard does not stop on this button, since
+  /// the arrows open the list from the field.
+  final bool? isOpen;
+
+  /// Whether a loader takes the place of the icon.
+  final bool isLoading;
+
   /// Called when the button is pressed.
   final VoidCallback? onPressed;
 
@@ -391,11 +447,18 @@ class FieldButton extends StatelessWidget {
     final VoidCallback? onPressed = this.onPressed;
     return Pressable(
       label: label,
+      semantics: SemanticsProperties(button: true, expanded: isOpen),
+      focusable: isOpen == null ? null : false,
       onPressed: onPressed == null ? null : (Offset? position) => onPressed(),
       builder: (BuildContext context, Set<WidgetState> states) {
         final bool isActive =
             states.contains(WidgetState.hovered) ||
             states.contains(WidgetState.pressed);
+        final Color color = !isActive
+            ? colors.textSubtle
+            : theme.isDark
+            ? colors.neutral.shade200
+            : colors.neutral.shade600;
         return ConstrainedBox(
           constraints: BoxConstraints(minWidth: touchTargetSize),
           child: Padding(
@@ -425,15 +488,20 @@ class FieldButton extends StatelessWidget {
                 child: SizedBox.square(
                   dimension: target,
                   child: Center(
-                    child: Icon(
-                      icon,
-                      size: iconSize,
-                      color: !isActive
-                          ? colors.textSubtle
-                          : theme.isDark
-                          ? colors.neutral.shade200
-                          : colors.neutral.shade600,
-                    ),
+                    child: isLoading
+                        ? SpinningLoader(
+                            size: iconSize,
+                            color: color,
+                            slowsDown: true,
+                          )
+                        : AnimatedRotation(
+                            turns: isOpen ?? false ? 0.5 : 0,
+                            duration: reducesMotionOf(context)
+                                ? Duration.zero
+                                : OhmyuiTokens.transitionDurationFast,
+                            curve: OhmyuiTokens.transitionEasingEaseInOut,
+                            child: Icon(icon, size: iconSize, color: color),
+                          ),
                   ),
                 ),
               ),

@@ -26,6 +26,18 @@ abstract interface class ListboxItem {
   bool get disabled;
 }
 
+/// How the text that the user types filters the options.
+enum ListboxFilter {
+  /// The options with the text anywhere in their label.
+  contains,
+
+  /// The options whose label starts with the text.
+  startsWith,
+
+  /// Every option: they come already filtered, such as from a server.
+  none,
+}
+
 /// Letters with an accent, by the letter without it.
 const Map<String, String> _accented = <String, String>{
   'a': 'àáâãäåāăąǎǟǡǻȁȃȧḁạảấầẩẫậắằẳẵặ',
@@ -132,13 +144,35 @@ List<LabelPart> splitMatch(String label, String query) {
 
 /// Options whose label has the text that the user typed, in the order of the
 /// list: the groups one after the other, from the one of the first option.
-List<T> searchItems<T extends ListboxItem>(List<T> items, String query) {
+List<T> searchItems<T extends ListboxItem>(
+  List<T> items,
+  String query, {
+  ListboxFilter filter = ListboxFilter.contains,
+}) {
   final Map<String, List<T>> groups = <String, List<T>>{};
   for (final T item in items) {
-    if (query.trim() != '' && matchRange(item.label, query) == null) continue;
+    if (!_isFound(item.label, query, filter)) continue;
     (groups[item.group] ??= <T>[]).add(item);
   }
   return <T>[for (final List<T> group in groups.values) ...group];
+}
+
+bool _isFound(String label, String query, ListboxFilter filter) {
+  if (query.trim() == '') return true;
+  return switch (filter) {
+    ListboxFilter.contains => matchRange(label, query) != null,
+    ListboxFilter.startsWith => matchRange(label, query)?.$1 == 0,
+    ListboxFilter.none => true,
+  };
+}
+
+/// Index of the option that can be chosen whose label is the text that the user
+/// typed, or -1.
+int labelIndex(List<ListboxItem> items, String text) {
+  final String term = foldText(text.trim());
+  return items.indexWhere(
+    (ListboxItem item) => !item.disabled && foldText(item.label) == term,
+  );
 }
 
 /// Index of the first option that can be chosen, or -1.

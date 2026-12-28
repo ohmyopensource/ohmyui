@@ -24,6 +24,7 @@ import 'src/use_cases/badge.dart';
 import 'src/use_cases/button.dart';
 import 'src/use_cases/card.dart';
 import 'src/use_cases/checkbox.dart';
+import 'src/use_cases/combobox.dart';
 import 'src/use_cases/divider.dart';
 import 'src/use_cases/email.dart';
 import 'src/use_cases/embed.dart';
@@ -34,18 +35,22 @@ import 'src/use_cases/kbd.dart';
 import 'src/use_cases/link.dart';
 import 'src/use_cases/modal.dart';
 import 'src/use_cases/number_input.dart';
+import 'src/use_cases/otp.dart';
 import 'src/use_cases/pagination.dart';
 import 'src/use_cases/popover.dart';
 import 'src/use_cases/progress.dart';
 import 'src/use_cases/radio_group.dart';
+import 'src/use_cases/rating.dart';
 import 'src/use_cases/select.dart';
 import 'src/use_cases/skeleton.dart';
 import 'src/use_cases/slider.dart';
 import 'src/use_cases/spinner.dart';
 import 'src/use_cases/switch.dart';
 import 'src/use_cases/tabs.dart';
+import 'src/use_cases/tag_input.dart';
 import 'src/use_cases/text.dart';
 import 'src/use_cases/toast.dart';
+import 'src/use_cases/toggle_group.dart';
 import 'src/use_cases/tooltip.dart';
 
 void main() => runApp(const OhmyuiWidgetbook());
@@ -101,6 +106,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             cardTeamComponent,
             checkboxComponent,
             checkboxGroupComponent,
+            comboboxComponent,
             dividerComponent,
             emailComponent,
             embedComponent,
@@ -111,10 +117,12 @@ class OhmyuiWidgetbook extends StatelessWidget {
             linkComponent,
             modalComponent,
             numberInputComponent,
+            otpComponent,
             paginationComponent,
             popoverComponent,
             progressComponent,
             radioGroupComponent,
+            ratingComponent,
             selectComponent,
             skeletonComponent,
             skeletonPresetsComponent,
@@ -122,8 +130,10 @@ class OhmyuiWidgetbook extends StatelessWidget {
             spinnerComponent,
             switchComponent,
             tabsComponent,
+            tagInputComponent,
             textComponent,
             toastComponent,
+            toggleGroupComponent,
             tooltipComponent,
           ],
         ),

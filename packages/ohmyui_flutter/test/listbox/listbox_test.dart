@@ -81,6 +81,23 @@ void main() {
     );
   });
 
+  test('should search only the start of the labels, or not at all', () {
+    expect(
+      _labelsOf(searchItems(_cities, 'an', filter: ListboxFilter.startsWith)),
+      <String>['Ancona'],
+    );
+    expect(
+      searchItems(_cities, 'zzz', filter: ListboxFilter.none),
+      hasLength(_cities.length),
+    );
+  });
+
+  test('should find the enabled option with a label', () {
+    expect(labelIndex(_cities, ' CANTU '), 1);
+    expect(labelIndex(_cities, 'cant'), -1);
+    expect(labelIndex(_cities, 'Ancona'), -1);
+  });
+
   test('should move between the enabled options without starting again', () {
     expect(firstEnabled(_cities), 1);
     expect(lastEnabled(_cities), 3);

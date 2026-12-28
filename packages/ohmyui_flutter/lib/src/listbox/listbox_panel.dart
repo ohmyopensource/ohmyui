@@ -8,8 +8,8 @@
 
 // @file listbox_panel.dart
 // @description Panel with the options of a field: the groups, the text that the
-// user typed in bold, a second line, a check on the chosen options and a
-// message when there are none.
+// user typed in bold, a second line, a check on the chosen options, a loader
+// and a message when there are none.
 
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
@@ -21,8 +21,44 @@ import '../tokens/tokens.dart';
 import '../utils/css_paint.dart';
 import '../utils/motion.dart';
 import '../utils/pressable.dart';
+import '../utils/spinning_loader.dart';
 import '../utils/touch_target.dart';
 import 'listbox.dart';
+
+/// Focus of the options of a list, which also tells where they are.
+class ListboxNodes {
+  final List<FocusNode> _nodes = <FocusNode>[];
+
+  /// Focus of the option at an index.
+  FocusNode operator [](int index) {
+    while (_nodes.length <= index) {
+      _nodes.add(FocusNode());
+    }
+    return _nodes[index];
+  }
+
+  /// Scrolls the list to an option that is not in sight. It does nothing with a
+  /// negative index.
+  void reveal(int index) {
+    if (index < 0) return;
+    final BuildContext? option = this[index].context;
+    if (option == null || !option.mounted) return;
+    for (final ScrollPositionAlignmentPolicy policy
+        in const <ScrollPositionAlignmentPolicy>[
+          ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+          ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+        ]) {
+      Scrollable.ensureVisible(option, alignmentPolicy: policy);
+    }
+  }
+
+  /// Releases the focus of the options.
+  void dispose() {
+    for (final FocusNode node in _nodes) {
+      node.dispose();
+    }
+  }
+}
 
 /// Options of a field, on a surface above the page.
 class ListboxPanel extends StatelessWidget {
@@ -33,8 +69,10 @@ class ListboxPanel extends StatelessWidget {
     required this.items,
     required this.isChosen,
     required this.isMultiple,
+    this.hasCheck = true,
     required this.activeIndex,
-    required this.nodeOf,
+    this.showsActive = false,
+    required this.nodes,
     required this.accent,
     required this.fontSize,
     required this.iconSize,
@@ -42,6 +80,7 @@ class ListboxPanel extends StatelessWidget {
     this.header,
     this.query = '',
     required this.emptyText,
+    this.loadingText = '',
     this.resultsText = '',
     required this.onActivated,
     required this.onChosen,
@@ -59,11 +98,19 @@ class ListboxPanel extends StatelessWidget {
   /// Whether the user can choose more options.
   final bool isMultiple;
 
+  /// Whether the chosen options have a check. Without it, the list only adds
+  /// something to the field.
+  final bool hasCheck;
+
   /// Index of the highlighted option, or -1.
   final int activeIndex;
 
-  /// Focus of the option at an index.
-  final FocusNode Function(int index) nodeOf;
+  /// Whether the option is highlighted also on a phone, where the keyboard can
+  /// confirm the first one that the search finds.
+  final bool showsActive;
+
+  /// Focus of the options.
+  final ListboxNodes nodes;
 
   /// Color of the check and of the background of the chosen options.
   final Color accent;
@@ -86,7 +133,11 @@ class ListboxPanel extends StatelessWidget {
   /// Message without options.
   final String emptyText;
 
-  /// Number of options in words, which screen readers read when it changes.
+  /// Message after the options while others are loading. When empty, nothing is
+  /// loading.
+  final String loadingText;
+
+  /// What screen readers read when it changes, such as the number of options.
   final String resultsText;
 
   /// Called with the index of the option under the mouse.
@@ -130,7 +181,11 @@ class ListboxPanel extends StatelessWidget {
                   liveRegion: resultsText != '',
                   label: resultsText != '' ? '$label, $resultsText' : label,
                   child: items.isEmpty
-                      ? ExcludeSemantics(child: _message(theme))
+                      ? ExcludeSemantics(
+                          child: loadingText != ''
+                              ? _loader(theme)
+                              : _message(theme),
+                        )
                       : ConstrainedBox(
                           constraints: BoxConstraints(maxHeight: maxHeight),
                           child: SingleChildScrollView(
@@ -156,6 +211,8 @@ class ListboxPanel extends StatelessWidget {
                         ),
                 ),
               ),
+              if (loadingText != '' && items.isNotEmpty)
+                ExcludeSemantics(child: _loader(theme)),
             ],
           ),
         ),
@@ -186,6 +243,34 @@ class ListboxPanel extends StatelessWidget {
         emptyText,
         textAlign: TextAlign.center,
         style: _textStyle(theme, color: theme.colors.textMuted, size: size),
+      ),
+    );
+  }
+
+  Widget _loader(OhmyuiThemeData theme) {
+    const double size = OhmyuiTokens.fontSizeSm;
+    return Padding(
+      padding: const EdgeInsets.all(0.75 * size),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 0.5 * size,
+        children: <Widget>[
+          SpinningLoader(
+            size: iconSize,
+            color: theme.colors.textMuted,
+            slowsDown: true,
+          ),
+          Flexible(
+            child: Text(
+              loadingText,
+              style: _textStyle(
+                theme,
+                color: theme.colors.textMuted,
+                size: size,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -234,7 +319,9 @@ class ListboxPanel extends StatelessWidget {
     // With a finger there is no option to highlight until it is pressed.
     final bool isActive =
         index == activeIndex &&
-        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+        (showsActive ||
+            FocusManager.instance.highlightMode ==
+                FocusHighlightMode.traditional);
     return MouseRegion(
       onHover: item.disabled || index == activeIndex
           ? null
@@ -243,11 +330,11 @@ class ListboxPanel extends StatelessWidget {
         label: item.label,
         semantics: SemanticsProperties(
           button: true,
-          selected: isChosen,
-          inMutuallyExclusiveGroup: !isMultiple,
+          selected: hasCheck ? isChosen : null,
+          inMutuallyExclusiveGroup: hasCheck && !isMultiple,
           hint: item.description,
         ),
-        focusNode: nodeOf(index),
+        focusNode: nodes[index],
         onPressed: item.disabled ? null : (Offset? position) => onChosen(index),
         builder: (BuildContext context, Set<WidgetState> states) {
           final bool isOn = isActive || states.contains(WidgetState.pressed);
@@ -275,16 +362,17 @@ class ListboxPanel extends StatelessWidget {
                     spacing: 0.5 * fontSize,
                     children: <Widget>[
                       Expanded(child: _texts(theme, item, style)),
-                      SizedBox(
-                        width: iconSize,
-                        child: isChosen
-                            ? Icon(
-                                OhmyuiIcons.check,
-                                size: iconSize,
-                                color: accent,
-                              )
-                            : null,
-                      ),
+                      if (hasCheck)
+                        SizedBox(
+                          width: iconSize,
+                          child: isChosen
+                              ? Icon(
+                                  OhmyuiIcons.check,
+                                  size: iconSize,
+                                  color: accent,
+                                )
+                              : null,
+                        ),
                     ],
                   ),
                 ),

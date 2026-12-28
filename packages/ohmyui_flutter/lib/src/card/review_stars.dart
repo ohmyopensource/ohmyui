@@ -43,7 +43,12 @@ List<ReviewStar> reviewStars(double rating) {
 /// Star of Lucide, filled.
 class FilledStar extends StatelessWidget {
   /// Creates a star.
-  const FilledStar({super.key, required this.size, required this.color});
+  const FilledStar({
+    super.key,
+    required this.size,
+    required this.color,
+    this.fill,
+  });
 
   /// Side of the star.
   final double size;
@@ -51,15 +56,21 @@ class FilledStar extends StatelessWidget {
   /// Color of the star.
   final Color color;
 
+  /// Color inside the star. When null, the same [color].
+  final Color? fill;
+
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(size: Size.square(size), painter: _StarPainter(color));
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: _StarPainter(color, fill ?? color),
+  );
 }
 
 class _StarPainter extends CustomPainter {
-  const _StarPainter(this.color);
+  const _StarPainter(this.color, this.fill);
 
   final Color color;
+  final Color fill;
 
   /// Path of the icon `star`, in a square of 24 pixels.
   static final Path _star = _buildStar();
@@ -100,7 +111,7 @@ class _StarPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas
       ..scale(size.width / 24)
-      ..drawPath(_star, Paint()..color = color)
+      ..drawPath(_star, Paint()..color = fill)
       ..drawPath(
         _star,
         Paint()
@@ -112,5 +123,6 @@ class _StarPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_StarPainter oldDelegate) => color != oldDelegate.color;
+  bool shouldRepaint(_StarPainter oldDelegate) =>
+      color != oldDelegate.color || fill != oldDelegate.fill;
 }

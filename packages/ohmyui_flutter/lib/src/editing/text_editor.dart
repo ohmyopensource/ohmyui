@@ -12,6 +12,7 @@
 // the menu of the platform and what screen readers read.
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart' show TapDragUpDetails;
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -34,6 +35,7 @@ class TextEditor extends StatefulWidget {
     this.placeholder = '',
     this.semanticLabel = '',
     this.semanticHint = '',
+    this.expanded,
     this.invalid = false,
     this.required = false,
     this.disabled = false,
@@ -48,6 +50,9 @@ class TextEditor extends StatefulWidget {
     this.corrected = true,
     this.autofillHints,
     this.formatters = const <TextInputFormatter>[],
+    this.hasHandles = true,
+    this.keepsFocus = false,
+    this.onTapped,
     this.onChanged,
     this.onSubmitted,
     required this.builder,
@@ -76,6 +81,10 @@ class TextEditor extends StatefulWidget {
 
   /// Help that screen readers read after the name.
   final String semanticHint;
+
+  /// Whether the list below the text is open, for screen readers. When null,
+  /// there is no list.
+  final bool? expanded;
 
   /// Whether the text is not valid, for screen readers.
   final bool invalid;
@@ -119,6 +128,17 @@ class TextEditor extends StatefulWidget {
   /// Rules that change the text while the user writes it.
   final List<TextInputFormatter> formatters;
 
+  /// Whether a selection made with a finger has the handles at its ends.
+  final bool hasHandles;
+
+  /// Whether the text keeps the focus, and a phone its keyboard, when the user
+  /// confirms it.
+  final bool keepsFocus;
+
+  /// Called with the position of a tap on the screen, or null when a screen
+  /// reader activates the text.
+  final ValueChanged<Offset?>? onTapped;
+
   /// Called with the text when the user changes it.
   final ValueChanged<String>? onChanged;
 
@@ -137,8 +157,7 @@ class _TextEditorState extends State<TextEditor>
     implements TextSelectionGestureDetectorBuilderDelegate {
   static final TextHandles _handles = TextHandles();
 
-  late final TextSelectionGestureDetectorBuilder _gestures =
-      TextSelectionGestureDetectorBuilder(delegate: this);
+  late final _TextGestures _gestures = _TextGestures(this);
   bool _showsHandles = false;
 
   @override
@@ -151,7 +170,8 @@ class _TextEditorState extends State<TextEditor>
   @override
   bool get selectionEnabled => !widget.disabled;
 
-  /// Gives the focus to the text and opens the keyboard of a phone.
+  /// Gives the focus to the text and opens the keyboard of a phone, for a
+  /// screen reader.
   void _edit() {
     final TextEditingController controller = widget.controller;
     if (!controller.selection.isValid) {
@@ -160,6 +180,7 @@ class _TextEditorState extends State<TextEditor>
       );
     }
     editableTextKey.currentState!.requestKeyboard();
+    widget.onTapped?.call(null);
   }
 
   void _handleSelectionChanged(
@@ -167,6 +188,7 @@ class _TextEditorState extends State<TextEditor>
     SelectionChangedCause? cause,
   ) {
     final bool byTouch =
+        widget.hasHandles &&
         _gestures.shouldShowSelectionToolbar &&
         _gestures.shouldShowSelectionHandles &&
         cause != SelectionChangedCause.keyboard;
@@ -212,6 +234,7 @@ class _TextEditorState extends State<TextEditor>
             enabled: !isDisabled,
             label: widget.semanticLabel,
             hint: widget.semanticHint,
+            expanded: widget.expanded,
             isRequired: widget.required,
             validationResult: widget.invalid
                 ? SemanticsValidationResult.invalid
@@ -319,6 +342,9 @@ class _TextEditorState extends State<TextEditor>
             rendererIgnoresPointer: true,
             mouseCursor: MouseCursor.defer,
             onChanged: widget.onChanged,
+            onEditingComplete: widget.keepsFocus
+                ? widget.controller.clearComposing
+                : null,
             onSubmitted: widget.onSubmitted,
             onSelectionChanged: _handleSelectionChanged,
             onSelectionHandleTapped: _handleHandleTapped,
@@ -326,5 +352,18 @@ class _TextEditorState extends State<TextEditor>
         ),
       ],
     );
+  }
+}
+
+/// Gestures of the platform on a text, which also tell where it is tapped.
+class _TextGestures extends TextSelectionGestureDetectorBuilder {
+  _TextGestures(this._state) : super(delegate: _state);
+
+  final _TextEditorState _state;
+
+  @override
+  void onSingleTapUp(TapDragUpDetails details) {
+    super.onSingleTapUp(details);
+    _state.widget.onTapped?.call(details.globalPosition);
   }
 }

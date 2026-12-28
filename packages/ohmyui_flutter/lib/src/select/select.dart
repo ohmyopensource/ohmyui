@@ -33,6 +33,7 @@ import '../tokens/colors.dart';
 import '../tokens/tokens.dart';
 import '../utils/list_layout.dart';
 import '../utils/motion.dart';
+import '../utils/outside_tap.dart';
 import '../utils/pressable.dart';
 import '../utils/spinning_loader.dart';
 import '../utils/touch_target.dart';
@@ -282,7 +283,7 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
   final FocusScopeNode _panelNode = FocusScopeNode();
   final TextEditingController _search = TextEditingController();
   final FocusNode _searchNode = FocusNode();
-  final List<FocusNode> _optionNodes = <FocusNode>[];
+  final ListboxNodes _options = ListboxNodes();
   FocusNode? _ownFocusNode;
 
   bool _isOpen = false;
@@ -332,18 +333,9 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
     _panelNode.dispose();
     _search.dispose();
     _searchNode.dispose();
-    for (final FocusNode node in _optionNodes) {
-      node.dispose();
-    }
+    _options.dispose();
     _ownFocusNode?.dispose();
     super.dispose();
-  }
-
-  FocusNode _nodeOf(int index) {
-    while (_optionNodes.length <= index) {
-      _optionNodes.add(FocusNode());
-    }
-    return _optionNodes[index];
   }
 
   /// Opens the list with the option at [index] highlighted. Without an index,
@@ -369,7 +361,7 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
         if (!mounted || !_isOpen) return;
         // On a phone the keyboard opens when the search field is pressed.
         if (widget.searchable && (!isTouchPlatform || _search.text != '')) {
-          _reveal(_activeIndex);
+          _options.reveal(_activeIndex);
           _focusSearch();
         } else if (_activeIndex >= 0) {
           _moveTo(_activeIndex);
@@ -418,22 +410,8 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
   void _moveTo(int index) {
     if (index < 0) return;
     setState(() => _activeIndex = index);
-    _nodeOf(index).requestFocus();
-    _reveal(index);
-  }
-
-  /// Scrolls the list to an option that is not in sight.
-  void _reveal(int index) {
-    if (index < 0) return;
-    final BuildContext? option = _nodeOf(index).context;
-    if (option == null || !option.mounted) return;
-    for (final ScrollPositionAlignmentPolicy policy
-        in const <ScrollPositionAlignmentPolicy>[
-          ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-          ScrollPositionAlignmentPolicy.keepVisibleAtStart,
-        ]) {
-      Scrollable.ensureVisible(option, alignmentPolicy: policy);
-    }
+    _options[index].requestFocus();
+    _options.reveal(index);
   }
 
   /// Gives the focus to the search field, with the cursor after its text.
@@ -451,7 +429,7 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
   void _handleSearch(String query) {
     setState(() => _activeIndex = firstEnabled(_shown));
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _isOpen) _reveal(_activeIndex);
+      if (mounted && _isOpen) _options.reveal(_activeIndex);
     });
   }
 
@@ -783,58 +761,56 @@ class _OhmyuiSelectState<T extends Object> extends State<OhmyuiSelect<T>>
         fillsAnchor: true,
         side: _side,
       ),
-      child: TapRegion(
+      child: OutsideTap(
         groupId: info.tapRegionGroupId,
-        onTapOutside: (PointerDownEvent event) => _menu.close(),
-        // The search field keeps the focus when an option is pressed.
-        child: TextFieldTapRegion(
-          child: FocusScope(
-            node: _panelNode,
-            child: Focus(
-              canRequestFocus: false,
-              skipTraversal: true,
-              onKeyEvent: _handlePanelKey,
-              child: ListboxPanel(
-                label: _nameOf(texts),
-                items: shown,
-                isChosen: (int index) => _isChosen(shown[index]),
-                isMultiple: widget.isMultiple,
-                activeIndex: _activeIndex,
-                nodeOf: _nodeOf,
-                accent: accent,
-                fontSize: metrics.fontSize,
-                iconSize: metrics.iconSize,
-                maxHeight: widget.maxHeight,
-                header: widget.searchable
-                    ? ListboxSearch(
-                        controller: _search,
-                        focusNode: _searchNode,
-                        label: texts.search,
-                        placeholder: widget.searchPlaceholder != ''
-                            ? widget.searchPlaceholder
-                            : texts.searchPlaceholder,
-                        accent: accent,
-                        fontSize: metrics.fontSize,
-                        iconSize: metrics.iconSize,
-                        onChanged: _handleSearch,
-                        onSubmitted: _handleSearchSubmitted,
-                      )
-                    : null,
-                query: _search.text,
-                emptyText: texts.noResults,
-                resultsText: !isSearching
-                    ? ''
-                    : shown.isEmpty
-                    ? texts.noResults
-                    : interpolate(texts.results, <String, Object>{
-                        'count': shown.length,
-                      }),
-                onActivated: (int index) {
-                  setState(() => _activeIndex = index);
-                  if (!_searchNode.hasFocus) _nodeOf(index).requestFocus();
-                },
-                onChosen: _choose,
-              ),
+        onTapOutside: _menu.close,
+        child: FocusScope(
+          node: _panelNode,
+          child: Focus(
+            canRequestFocus: false,
+            skipTraversal: true,
+            onKeyEvent: _handlePanelKey,
+            child: ListboxPanel(
+              label: _nameOf(texts),
+              items: shown,
+              isChosen: (int index) => _isChosen(shown[index]),
+              isMultiple: widget.isMultiple,
+              activeIndex: _activeIndex,
+              showsActive: isSearching,
+              nodes: _options,
+              accent: accent,
+              fontSize: metrics.fontSize,
+              iconSize: metrics.iconSize,
+              maxHeight: widget.maxHeight,
+              header: widget.searchable
+                  ? ListboxSearch(
+                      controller: _search,
+                      focusNode: _searchNode,
+                      label: texts.search,
+                      placeholder: widget.searchPlaceholder != ''
+                          ? widget.searchPlaceholder
+                          : texts.searchPlaceholder,
+                      accent: accent,
+                      fontSize: metrics.fontSize,
+                      iconSize: metrics.iconSize,
+                      onChanged: _handleSearch,
+                      onSubmitted: _handleSearchSubmitted,
+                    )
+                  : null,
+              query: _search.text,
+              emptyText: texts.noResults,
+              resultsText: !isSearching
+                  ? ''
+                  : shown.isEmpty
+                  ? texts.noResults
+                  : interpolate(texts.results, <String, Object>{
+                      'count': shown.length,
+                    }),
+              onActivated: (int index) {
+                setState(() => _activeIndex = index);
+                if (!_searchNode.hasFocus) _options[index].requestFocus();
+              },
+              onChosen: _choose,
             ),
           ),
         ),

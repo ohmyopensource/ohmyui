@@ -29,6 +29,7 @@
 | `OhmyuiCardTeam`           | Card for a member of a team                                                             |
 | `OhmyuiCheckbox`           | Checkbox with a label, a description and an error message, also indeterminate           |
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
+| `OhmyuiCombobox`           | Text field that filters a list of options, also with free text or from a server         |
 | `OhmyuiDivider`            | Horizontal or vertical line between two contents, with an optional label                |
 | `OhmyuiEmail`              | Link that starts an email, with a prefilled subject and body                            |
 | `OhmyuiEmbed`              | External page in a frame, such as a map, with the web view of the application           |
@@ -38,10 +39,12 @@
 | `OhmyuiKbd`                | Key of the keyboard, or a combination of keys                                           |
 | `OhmyuiLink`               | Link to a path of the application or to a site, on its own or inside a text             |
 | `OhmyuiNumberInput`        | Field for a number, with buttons, limits, a step, a prefix and a suffix                 |
+| `OhmyuiOtp`                | Field for a one-time code, with a box for each character                                |
 | `OhmyuiPagination`         | Navigation between the pages of a list, reduced to the arrows on a phone                |
 | `OhmyuiPopover`            | Panel that opens next to its trigger, with a title and any content                      |
 | `OhmyuiProgress`           | Bar or circle that shows how much of a task is done, or that it is running              |
 | `OhmyuiRadioGroup`         | Choice of one option, plain or as cards, with descriptions                              |
+| `OhmyuiRating`             | Rating with stars or another icon, also with half values or read only                   |
 | `OhmyuiSelect`             | Field that opens a list of options, with a search, groups and one or more choices       |
 | `OhmyuiSkeleton`           | Placeholders in the shape of the content that is loading, or a spinner                  |
 | `OhmyuiSkeletonCard`       | Placeholder in the shape of a simple card                                               |
@@ -51,8 +54,10 @@
 | `OhmyuiSpinner`            | Ring that turns while something loads, with an optional label                           |
 | `OhmyuiSwitch`             | On/off switch with a label, a text for each state and a message                         |
 | `OhmyuiTabs`               | List of tabs to switch between views, in a row or in a column                           |
+| `OhmyuiTagInput`           | Field that turns the typed text into tags, with suggestions and a limit                 |
 | `OhmyuiText`               | Typography scale, from display to caption, with colors, gradient and truncation         |
 | `OhmyuiToastContainer`     | Notifications above the application, which `ohmyuiToast` shows and closes               |
+| `OhmyuiToggleGroup`        | Buttons joined together that choose one option, or turn more on and off                 |
 | `OhmyuiTooltip`            | Short text that describes a control, with the mouse, the keyboard or a long press       |
 
 ```dart
