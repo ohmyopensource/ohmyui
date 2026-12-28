@@ -1,0 +1,106 @@
+// Copyright 2026 The OhMyOpenSource! Authors
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// SPDX-License-Identifier: MPL-2.0
+
+// @file main.dart
+// @description Widgetbook of the Flutter widgets of OhMyUI!: the widgets in
+// every variant and state, with the screen of a phone, the theme, the language
+// and the size of the text chosen in the side panel.
+
+import 'package:flutter/widgets.dart';
+import 'package:ohmyui_flutter/ohmyui_flutter.dart';
+import 'package:widgetbook/widgetbook.dart';
+
+import 'src/use_cases/badge.dart';
+import 'src/use_cases/button.dart';
+import 'src/use_cases/text.dart';
+
+void main() => runApp(const OhmyuiWidgetbook());
+
+/// Catalog of the widgets.
+class OhmyuiWidgetbook extends StatelessWidget {
+  /// Creates the catalog.
+  const OhmyuiWidgetbook({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Widgetbook(
+      appBuilder: _buildApp,
+      addons: <WidgetbookAddon<dynamic>>[
+        ViewportAddon(<ViewportData>[
+          Viewports.none,
+          ...IosViewports.phones,
+          ...AndroidViewports.phones,
+        ]),
+        ThemeAddon<Brightness>(
+          themes: const <WidgetbookTheme<Brightness>>[
+            WidgetbookTheme<Brightness>(name: 'Light', data: Brightness.light),
+            WidgetbookTheme<Brightness>(name: 'Dark', data: Brightness.dark),
+          ],
+          themeBuilder: _buildTheme,
+        ),
+        LocalizationAddon(
+          locales: const <Locale>[Locale('en'), Locale('it')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            DefaultWidgetsLocalizations.delegate,
+          ],
+        ),
+        TextScaleAddon(min: 1, max: 2, divisions: 4),
+      ],
+      directories: <WidgetbookNode>[
+        WidgetbookFolder(
+          name: 'Components',
+          children: <WidgetbookNode>[
+            badgeComponent,
+            buttonComponent,
+            textComponent,
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Application around a widget, without Material or Cupertino.
+Widget _buildApp(BuildContext context, Widget child) {
+  return WidgetsApp(
+    color: OhmyuiColors.light.primary.strong,
+    debugShowCheckedModeBanner: false,
+    pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) {
+      return PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (BuildContext context, _, _) => builder(context),
+      );
+    },
+    home: child,
+  );
+}
+
+/// Theme chosen in the side panel, on the background of a page.
+Widget _buildTheme(BuildContext context, Brightness brightness, Widget child) {
+  return OhmyuiTheme(
+    brightness: brightness,
+    child: Builder(
+      builder: (BuildContext context) {
+        return SizedBox.expand(
+          child: ColoredBox(
+            color: OhmyuiTheme.of(context).colors.surfaceSubtle,
+            child: SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(OhmyuiTokens.spacing6),
+                child: Align(
+                  alignment: AlignmentDirectional.topStart,
+                  child: child,
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}

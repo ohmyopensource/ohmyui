@@ -6,14 +6,15 @@ Design system with design tokens and components for Angular, React and Flutter.
 
 OhMyUI! is the design system of OhMyOpenSource!. This repository is an Nx monorepo, managed with pnpm, that holds the source code of every package:
 
-| Package                          | Folder                    | Contents                                                                                                                                                                           |
-| -------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@ohmyopensource/ohmyui-tokens`  | `packages/ohmyui-tokens`  | Design tokens generated with Style Dictionary: CSS custom properties for the light and the dark theme, and the fonts; the Dart constants of the Flutter package come from them too |
-| `ohmyui-i18n`                    | `packages/ohmyui-i18n`    | Texts of the components in English and Italian, the single source of the translations of every library; not published                                                              |
-| `@ohmyopensource/ohmyui-core-js` | `packages/ohmyui-core-js` | Logic and texts that the JavaScript libraries share, without a framework: dates, times, colors, QR codes, lists of options, placement of overlays and the translations             |
-| `@ohmyopensource/ohmyui-angular` | `packages/ohmyui-angular` | Angular components: actions, form fields, navigation, overlays, data display and chat                                                                                              |
-| `@ohmyopensource/ohmyui-react`   | `packages/ohmyui-react`   | React components with the HTML and the styles of the Angular ones, in development and not released yet: [the list](packages/ohmyui-react/README.md#components)                     |
-| `ohmyui_flutter`                 | `packages/ohmyui_flutter` | Flutter widgets without Material, at an early stage: tokens, colors, icons, fonts and texts                                                                                        |
+| Package                          | Folder                       | Contents                                                                                                                                                                           |
+| -------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@ohmyopensource/ohmyui-tokens`  | `packages/ohmyui-tokens`     | Design tokens generated with Style Dictionary: CSS custom properties for the light and the dark theme, and the fonts; the Dart constants of the Flutter package come from them too |
+| `ohmyui-i18n`                    | `packages/ohmyui-i18n`       | Texts of the components in English and Italian, the single source of the translations of every library; not published                                                              |
+| `@ohmyopensource/ohmyui-core-js` | `packages/ohmyui-core-js`    | Logic and texts that the JavaScript libraries share, without a framework: dates, times, colors, QR codes, lists of options, placement of overlays and the translations             |
+| `@ohmyopensource/ohmyui-angular` | `packages/ohmyui-angular`    | Angular components: actions, form fields, navigation, overlays, data display and chat                                                                                              |
+| `@ohmyopensource/ohmyui-react`   | `packages/ohmyui-react`      | React components with the HTML and the styles of the Angular ones, in development and not released yet: [the list](packages/ohmyui-react/README.md#components)                     |
+| `ohmyui_flutter`                 | `packages/ohmyui_flutter`    | Flutter widgets without Material, in development and not released yet: [the list](packages/ohmyui_flutter/README.md#widgets)                                                       |
+| `ohmyui_widgetbook`              | `packages/ohmyui_widgetbook` | Widgetbook of the Flutter widgets, with every variant and state; not published                                                                                                     |
 
 The Angular library, the JavaScript core and the tokens are released together, with one version number. Their READMEs explain how to install and use them: [Angular components](packages/ohmyui-angular/README.md), with the list of the components, [JavaScript core](packages/ohmyui-core-js/README.md), which the Angular library installs, and [design tokens](packages/ohmyui-tokens/README.md).
 
@@ -37,7 +38,7 @@ pnpm nx format:check --all
 pnpm nx run-many -t lint typecheck test build
 ```
 
-The first command checks the formatting of every file with Prettier, the second runs lint, type checks, unit tests and builds of every project, as the CI does. `pnpm nx run ohmyui_flutter:check` analyzes and tests the Flutter package. The other commands, such as the accessibility check of Storybook and the check of the packages as npm would publish them, are listed in [CONTRIBUTING.md](CONTRIBUTING.md).
+The first command checks the formatting of every file with Prettier, the second runs lint, type checks, unit tests and builds of every project, as the CI does. `pnpm nx run ohmyui_flutter:check` checks the formatting of the Flutter package, analyzes it and runs its tests. The other commands, such as the accessibility check of Storybook and the check of the packages as npm would publish them, are listed in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 

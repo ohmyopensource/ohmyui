@@ -42,7 +42,7 @@ Open an issue using the **Feature request** template. Describe the component, wh
 
 - Node.js 26
 - pnpm 12 (the exact version is set in the `packageManager` field of `package.json`)
-- Flutter 3.50, only to work on `packages/ohmyui_flutter`
+- Flutter 3.50, only to work on `packages/ohmyui_flutter` and `packages/ohmyui_widgetbook`
 - Google Chrome, only for the accessibility check of Storybook (the `CHROME_PATH` variable sets another Chrome executable)
 - npm, which comes with Node.js, and access to the npm registry, only for the package check
 
@@ -65,7 +65,8 @@ pnpm install
 | `pnpm nx build ohmyui-tokens`              | Generates the CSS tokens in `packages/ohmyui-tokens/build`                     |
 | `pnpm nx run ohmyui-i18n:generate`         | Writes the translations into the JavaScript core and into the Flutter package  |
 | `pnpm nx run ohmyui_flutter:generate`      | Writes the tokens, the colors, the icons and the fonts of the Flutter package  |
-| `pnpm nx run ohmyui_flutter:check`         | Runs the analysis and the unit tests of the Flutter package (it needs the SDK) |
+| `pnpm nx run ohmyui_flutter:check`         | Checks the formatting of the Flutter package, analyzes it and runs its tests   |
+| `pnpm nx run ohmyui_widgetbook:check`      | Checks the formatting of the Widgetbook of the Flutter widgets and analyzes it |
 | `pnpm nx format:check --all`               | Checks the formatting of every file with Prettier, as the CI does              |
 | `pnpm nx run-many -t lint test build`      | Runs lint, tests and builds of every project, as the CI does                   |
 | `pnpm nx typecheck ohmyui-react`           | Checks the types of the React stories and tests, which no other command reads  |
@@ -76,6 +77,8 @@ pnpm install
 
 The Flutter package keeps its generated files in the repository, because pub.dev publishes them: after a change to the tokens, the translations or the version of `lucide-static`, run the two `generate` commands and commit what they write. `lint` reports the files that are not up to date.
 
+Widgetbook is the Storybook of the Flutter widgets. To open it, run `flutter run -d chrome` in `packages/ohmyui_widgetbook`.
+
 The package check compares the files of each package with the lists in `tools/package-check.mjs`: when a change adds or removes a file of a published package, update the list in the same pull request.
 
 ### Continuous integration
@@ -85,7 +88,8 @@ Every pull request runs these jobs, and they must pass before it is merged:
 - **Web (lint, test, build)**: formatting, lint, the types of the React stories and tests, unit tests and builds of every project;
 - **Storybook (build)** and **Accessibility**: both Storybooks are built, and every Angular and React story is checked with axe in the light and in the dark theme;
 - **Package (pack, install, build)**: the packages are packed as npm would publish them; the Angular library is installed in a new Angular application and the React library in a new Vite application, each built with the lowest and the latest versions of the framework and of Lucide that the library accepts;
-- **Flutter (analyze, test)**: analysis and tests of the Flutter package.
+- **Flutter (analyze, test)**: formatting, analysis and tests of the Flutter package;
+- **Widgetbook (analyze, build)**: formatting, analysis and web build of the Widgetbook.
 
 ### Adding an Angular component
 
@@ -123,6 +127,19 @@ The React library ports the components of the Angular library, one by one: a Rea
 5. Export the component and its public types from `packages/ohmyui-react/src/index.ts`.
 6. Run `pnpm nx format:check --all` and `pnpm nx run-many -t lint typecheck test build`, and compare the stories with the Angular ones in Storybook, in the light and in the dark theme.
 7. Run `pnpm nx run ohmyui-react:a11y`: every story must pass axe in the light and in the dark theme.
+
+### Adding a Flutter widget
+
+The Flutter package ports the same components: the Angular one sets the look and the behavior.
+
+1. Create `packages/ohmyui_flutter/lib/src/<component>/<component>.dart`, with a widget named `Ohmyui<Component>`, and its tests in `packages/ohmyui_flutter/test/<component>/<component>_test.dart`. Every file starts with the license header and the `@file` and `@description` lines, and every public member has a `///` comment.
+2. Import only `package:flutter/widgets.dart` and the layers below it, never Material or Cupertino, and add no plugin: where a widget needs one, the application passes the widget or the function.
+3. Give the parameters the names of the Angular inputs, and use the ones of Flutter where it has a habit: `onPressed`, `onChanged`, `child`, `semanticLabel`. Icons are widgets.
+4. Read the colors and the fonts from `OhmyuiTheme.of(context)`, the measures from `OhmyuiTokens` and the texts from `OhmyuiI18n.of(context)`. `lib/src/utils/` has what the widgets share: `Pressable` for what can be pressed, `SurfacePainter` and `cssShadow` to paint as CSS does, `reducesMotionOf` for the users who reduce the motion.
+5. Follow the platform where the behavior is native, on Android and on iOS, with the same look on both. A control takes at least the touch area of the platform.
+6. Test the widget with the accessibility guidelines of Flutter (`meetsGuideline`): the touch area on Android and iOS, the labels, and the contrast in the light and in the dark theme.
+7. Export the widget from `packages/ohmyui_flutter/lib/ohmyui_flutter.dart` and add its use cases to `packages/ohmyui_widgetbook/lib/src/use_cases/`.
+8. Run `pnpm nx run ohmyui_flutter:check` and `pnpm nx run ohmyui_widgetbook:check`.
 
 ---
 

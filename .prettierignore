@@ -7,3 +7,4 @@
 pnpm-lock.yaml
 .dart_tool
 packages/ohmyui_flutter/build
+packages/ohmyui_widgetbook/build
