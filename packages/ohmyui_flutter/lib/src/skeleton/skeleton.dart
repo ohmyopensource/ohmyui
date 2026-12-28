@@ -20,6 +20,7 @@ import '../theme/theme.dart';
 import '../tokens/tokens.dart';
 import '../utils/fill_width.dart';
 import '../utils/motion.dart';
+import '../utils/ring_painter.dart';
 import 'skeleton_status.dart';
 
 /// Shape of the placeholders of an [OhmyuiSkeleton].
@@ -385,7 +386,7 @@ class _OhmyuiSkeletonState extends State<OhmyuiSkeleton>
         turns: _progress,
         child: CustomPaint(
           size: Size.square(widget.width ?? widget.height ?? size),
-          painter: _SpinnerPainter(
+          painter: RingPainter(
             track: theme.isDark
                 ? theme.colors.neutral.shade300
                 : theme.colors.neutral.shade200,
@@ -498,48 +499,4 @@ class _PlaceholderPainter extends CustomPainter {
       base != oldDelegate.base ||
       light != oldDelegate.light ||
       radius != oldDelegate.radius;
-}
-
-/// Paints a ring with a quarter in the accent color.
-class _SpinnerPainter extends CustomPainter {
-  const _SpinnerPainter({
-    required this.track,
-    required this.accent,
-    required this.width,
-  });
-
-  final Color track;
-  final Color accent;
-
-  /// Width of the ring.
-  final double width;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Rect ring = (Offset.zero & size).deflate(width / 2);
-    final Paint paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = width;
-    canvas
-      ..drawArc(
-        ring,
-        -math.pi / 4,
-        math.pi * 3 / 2,
-        false,
-        paint..color = track,
-      )
-      ..drawArc(
-        ring,
-        -math.pi * 3 / 4,
-        math.pi / 2,
-        false,
-        paint..color = accent,
-      );
-  }
-
-  @override
-  bool shouldRepaint(_SpinnerPainter oldDelegate) =>
-      track != oldDelegate.track ||
-      accent != oldDelegate.accent ||
-      width != oldDelegate.width;
 }

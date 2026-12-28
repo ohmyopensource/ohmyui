@@ -22,6 +22,8 @@ import '../icons/icons.dart';
 import '../theme/theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/tokens.dart';
+import '../utils/announcement.dart';
+import '../utils/corner_button.dart';
 import '../utils/css_paint.dart';
 import '../utils/motion.dart';
 import '../utils/pressable.dart';
@@ -38,10 +40,11 @@ String toastAnnouncement(OhmyuiToast toast, OhmyuiToastMessages texts) {
     OhmyuiToastVariant.info => texts.info,
     OhmyuiToastVariant.neutral => texts.neutral,
   };
-  final String title = toast.title.trim();
-  if (title == '') return '$variant: ${toast.message}';
-  final String end = title.contains(RegExp(r'[.!?:;…]$')) ? '' : '.';
-  return '$variant: $title$end ${toast.message}';
+  return announcementOf(
+    kind: variant,
+    title: toast.title,
+    message: toast.message,
+  );
 }
 
 /// Toast that appears, waits for its time to end and goes away.
@@ -474,7 +477,14 @@ class _ToastItemState extends State<ToastItem> with TickerProviderStateMixin {
           PositionedDirectional(
             top: 0,
             end: 0,
-            child: _closeButton(theme, look, texts.close),
+            child: CornerButton(
+              label: texts.close,
+              color: look.text,
+              top: OhmyuiTokens.spacing2_5,
+              end: OhmyuiTokens.spacing3,
+              restOpacity: 0.7,
+              onPressed: _dismiss,
+            ),
           ),
         if (toast.duration > Duration.zero)
           Positioned(
@@ -511,65 +521,14 @@ class _ToastItemState extends State<ToastItem> with TickerProviderStateMixin {
     );
   }
 
-  /// Button in the corner, whose touch area reaches the edges of the toast.
-  Widget _closeButton(OhmyuiThemeData theme, _ToastLook look, String label) {
-    const double size = OhmyuiTokens.spacing6;
-    const double top = OhmyuiTokens.spacing2_5;
-    const double end = OhmyuiTokens.spacing3;
-    return Pressable(
-      label: label,
-      onPressed: (Offset? position) => _dismiss(),
-      builder: (BuildContext context, Set<WidgetState> states) => SizedBox(
-        width: math.max(size + end, touchTargetSize),
-        height: math.max(size + top, touchTargetSize),
-        child: Align(
-          alignment: AlignmentDirectional.topEnd,
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(top: top, end: end),
-            child: CustomPaint(
-              painter: _ringOf(
-                states,
-                look.text,
-                color:
-                    states.contains(WidgetState.hovered) ||
-                        states.contains(WidgetState.pressed)
-                    ? (theme.isDark
-                          ? const Color.fromRGBO(255, 255, 255, 0.12)
-                          : const Color.fromRGBO(0, 0, 0, 0.08))
-                    : null,
-              ),
-              child: SizedBox.square(
-                dimension: size,
-                child: Center(
-                  child: Opacity(
-                    opacity: states.isEmpty ? 0.7 : 1,
-                    child: Icon(
-                      OhmyuiIcons.x,
-                      size: OhmyuiTokens.iconSizeSm,
-                      color: look.text,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Background of a button, with the focus ring in the color of the text.
-  SurfacePainter _ringOf(
-    Set<WidgetState> states,
-    Color ringColor, {
-    Color? color,
-  }) => SurfacePainter(
-    radius: OhmyuiTokens.radiusXs,
-    color: color,
-    ringColor: states.contains(WidgetState.focused) ? ringColor : null,
-    ringWidth: 2,
-    ringOffset: 2,
-  );
+  /// Focus ring of the action, in the color of its text.
+  SurfacePainter _ringOf(Set<WidgetState> states, Color color) =>
+      SurfacePainter(
+        radius: OhmyuiTokens.radiusXs,
+        ringColor: states.contains(WidgetState.focused) ? color : null,
+        ringWidth: 2,
+        ringOffset: 2,
+      );
 
   /// Time that is left.
   Widget _bar(OhmyuiThemeData theme, _ToastLook look) {

@@ -46,6 +46,18 @@ enum FieldStatus {
       : none;
 }
 
+/// Look of the box of a field.
+enum FieldAppearance {
+  /// A border.
+  outline,
+
+  /// A gray background.
+  filled,
+
+  /// Nothing until the pointer or the focus is on it.
+  ghost,
+}
+
 /// Box of a field, with its label and its message.
 ///
 /// On a phone a box lower than the touch area of the platform has an invisible
@@ -56,6 +68,7 @@ class FieldBox extends StatefulWidget {
     super.key,
     required this.height,
     required this.color,
+    this.appearance = FieldAppearance.outline,
     this.status = FieldStatus.none,
     required this.focused,
     this.disabled = false,
@@ -94,6 +107,9 @@ class FieldBox extends StatefulWidget {
 
   /// Colors of the border and of the focus ring of the focused field.
   final OhmyuiColorSet color;
+
+  /// Look of the box without a validation state.
+  final FieldAppearance appearance;
 
   /// Validation state.
   final FieldStatus status;
@@ -223,6 +239,7 @@ class _FieldBoxState extends State<FieldBox> {
   Widget _surface(OhmyuiThemeData theme) {
     final OhmyuiColors colors = theme.colors;
     final bool isInert = widget.disabled || widget.readOnly;
+    final bool isPlain = widget.status == FieldStatus.none;
     final Color background = theme.isDark
         ? colors.neutral.shade100
         : colors.neutral.shade0;
@@ -235,13 +252,15 @@ class _FieldBoxState extends State<FieldBox> {
       radius: OhmyuiTokens.radiusMd,
       color: isInert
           ? colors.neutral.shade100
-          : widget.status == FieldStatus.none
-          ? background
+          : isPlain
+          ? _plainColorOf(theme, background)
           : Color.lerp(background, color.light, 0.15)!,
       borderColor: widget.focused
           ? color.strong
-          : widget.status != FieldStatus.none && !isInert
+          : !isPlain && !isInert
           ? color.strong
+          : isPlain && widget.appearance != FieldAppearance.outline
+          ? background.withValues(alpha: 0)
           : _hovered && !widget.disabled
           ? colors.borderControlHover
           : isInert
@@ -254,6 +273,22 @@ class _FieldBoxState extends State<FieldBox> {
       ringWidth: 3,
       ringOffset: 0,
     );
+  }
+
+  /// Background of the box without a validation state.
+  Color _plainColorOf(OhmyuiThemeData theme, Color background) {
+    final OhmyuiNeutralColors neutral = theme.colors.neutral;
+    final bool isDark = theme.isDark;
+    return switch (widget.appearance) {
+      FieldAppearance.outline => background,
+      FieldAppearance.filled when widget.focused => background,
+      FieldAppearance.filled when _hovered =>
+        isDark ? neutral.shade300 : neutral.shade200,
+      FieldAppearance.filled => isDark ? neutral.shade200 : neutral.shade100,
+      FieldAppearance.ghost when _hovered && !widget.focused =>
+        isDark ? neutral.shade200 : neutral.shade100,
+      FieldAppearance.ghost => background.withValues(alpha: 0),
+    };
   }
 
   /// Color of the line next to an addon.
@@ -329,6 +364,7 @@ class FieldButton extends StatelessWidget {
     required this.icon,
     required this.iconSize,
     required this.label,
+    this.end,
     required this.onPressed,
   });
 
@@ -340,6 +376,9 @@ class FieldButton extends StatelessWidget {
 
   /// Name that screen readers read.
   final String label;
+
+  /// Space after the button. When null, the icon is where a plain icon is.
+  final double? end;
 
   /// Called when the button is pressed.
   final VoidCallback? onPressed;
@@ -360,12 +399,12 @@ class FieldButton extends StatelessWidget {
         return ConstrainedBox(
           constraints: BoxConstraints(minWidth: touchTargetSize),
           child: Padding(
-            // The icon is where a plain icon is.
             padding: EdgeInsetsDirectional.only(
               end:
+                  end ??
                   FieldBox.borderWidth +
-                  OhmyuiTokens.spacing3 -
-                  (target - iconSize) / 2,
+                      OhmyuiTokens.spacing3 -
+                      (target - iconSize) / 2,
             ),
             child: Align(
               alignment: AlignmentDirectional.centerEnd,

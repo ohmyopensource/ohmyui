@@ -12,11 +12,11 @@
 import 'package:flutter/widgets.dart';
 
 import '../icons/icons.dart';
-import 'motion.dart';
+import 'looping.dart';
 
 /// Loader icon that turns. It also turns when the user reduces the motion,
 /// because it tells that something is loading.
-class SpinningLoader extends StatefulWidget {
+class SpinningLoader extends StatelessWidget {
   /// Creates a loader.
   const SpinningLoader({
     super.key,
@@ -35,40 +35,15 @@ class SpinningLoader extends StatefulWidget {
   final bool slowsDown;
 
   @override
-  State<SpinningLoader> createState() => _SpinningLoaderState();
-}
-
-class _SpinningLoaderState extends State<SpinningLoader>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _turns = AnimationController(vsync: this);
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final Duration duration = Duration(
-      milliseconds: widget.slowsDown && reducesMotionOf(context) ? 1600 : 800,
-    );
-    if (_turns.duration == duration) return;
-    _turns
-      ..duration = duration
-      ..repeat();
-  }
-
-  @override
-  void dispose() {
-    _turns.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return RotationTransition(
-      turns: _turns,
-      child: Icon(
-        OhmyuiIcons.loaderCircle,
-        size: widget.size,
-        color: widget.color,
-      ),
+    return Looping(
+      duration: const Duration(milliseconds: 800),
+      slowDuration: Duration(milliseconds: slowsDown ? 1600 : 800),
+      builder: (BuildContext context, Animation<double> progress) =>
+          RotationTransition(
+            turns: progress,
+            child: Icon(OhmyuiIcons.loaderCircle, size: size, color: color),
+          ),
     );
   }
 }

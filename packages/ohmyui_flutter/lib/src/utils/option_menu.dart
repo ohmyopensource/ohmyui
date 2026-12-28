@@ -10,8 +10,6 @@
 // @description Control that opens a list of options and shows the chosen one,
 // for the selects inside other widgets.
 
-import 'dart:math' as math;
-
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -20,6 +18,7 @@ import '../theme/theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/tokens.dart';
 import 'css_paint.dart';
+import 'list_layout.dart';
 import 'pressable.dart';
 import 'touch_target.dart';
 
@@ -159,9 +158,9 @@ class _OptionMenuState<T> extends State<OptionMenu<T>> {
     final OhmyuiNeutralColors neutral = theme.colors.neutral;
     const double border = OhmyuiTokens.borderWidthXs;
     return CustomSingleChildLayout(
-      delegate: _ListLayout(
+      delegate: ListLayout(
         anchor: info.anchorRect,
-        padding: MediaQuery.paddingOf(context),
+        covered: MediaQuery.paddingOf(context),
         direction: Directionality.of(context),
       ),
       child: TapRegion(
@@ -277,60 +276,4 @@ class _OptionMenuState<T> extends State<OptionMenu<T>> {
       },
     );
   }
-}
-
-/// Puts the list below the control, or above it where there is more space.
-class _ListLayout extends SingleChildLayoutDelegate {
-  const _ListLayout({
-    required this.anchor,
-    required this.padding,
-    required this.direction,
-  });
-
-  /// Space between the control and the list, and between the list and the edges
-  /// of the screen.
-  static const double _gap = OhmyuiTokens.spacing1;
-
-  /// Place of the control on the screen.
-  final Rect anchor;
-
-  /// Parts of the screen that the device covers.
-  final EdgeInsets padding;
-
-  /// Direction of the text.
-  final TextDirection direction;
-
-  double _above() => anchor.top - padding.top - 2 * _gap;
-
-  double _below(double height) =>
-      height - padding.bottom - anchor.bottom - 2 * _gap;
-
-  @override
-  BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
-    return BoxConstraints(
-      minWidth: math.min(anchor.width, constraints.maxWidth),
-      maxWidth: constraints.maxWidth,
-      maxHeight: math.max(0, math.max(_above(), _below(constraints.maxHeight))),
-    );
-  }
-
-  @override
-  Offset getPositionForChild(Size size, Size childSize) {
-    final bool isBelow =
-        childSize.height <= _below(size.height) ||
-        _below(size.height) >= _above();
-    final double start = direction == TextDirection.ltr
-        ? anchor.left
-        : anchor.right - childSize.width;
-    return Offset(
-      start.clamp(0, math.max(0, size.width - childSize.width)),
-      isBelow ? anchor.bottom + _gap : anchor.top - _gap - childSize.height,
-    );
-  }
-
-  @override
-  bool shouldRelayout(_ListLayout oldDelegate) =>
-      anchor != oldDelegate.anchor ||
-      padding != oldDelegate.padding ||
-      direction != oldDelegate.direction;
 }

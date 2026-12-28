@@ -13,7 +13,9 @@
 | Widget                     | What it is                                                                              |
 | -------------------------- | --------------------------------------------------------------------------------------- |
 | `OhmyuiAccordion`          | List of items that open and close                                                       |
+| `OhmyuiAlert`              | Message inside the page, with an icon, a title, actions and a dismiss button            |
 | `OhmyuiAvatar`             | Image of a person or of an entity, or its initials, with a ring and a presence dot      |
+| `OhmyuiAvatarGroup`        | Row of avatars, with the number of the ones that are not shown                          |
 | `OhmyuiAvatarProfilePanel` | Avatar that opens a panel with the accounts of the user and the actions                 |
 | `OhmyuiBadge`              | Label, counter or status dot, with an icon and a remove button                          |
 | `OhmyuiButton`             | Button with a label, an icon or both, and a loading and a succeeded state               |
@@ -27,18 +29,23 @@
 | `OhmyuiCardTeam`           | Card for a member of a team                                                             |
 | `OhmyuiCheckbox`           | Checkbox with a label, a description and an error message, also indeterminate           |
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
+| `OhmyuiDivider`            | Horizontal or vertical line between two contents, with an optional label                |
 | `OhmyuiEmail`              | Link that starts an email, with a prefilled subject and body                            |
 | `OhmyuiEmbed`              | External page in a frame, such as a map, with the web view of the application           |
 | `OhmyuiFilter`             | Search field, selects and chips that filter a list                                      |
 | `OhmyuiImage`              | Image in a frame, with a loader, a caption and a message when it cannot load            |
 | `OhmyuiInput`              | Text field of one or more lines, with icons, a prefix, a suffix and validation messages |
+| `OhmyuiKbd`                | Key of the keyboard, or a combination of keys                                           |
 | `OhmyuiLink`               | Link to a path of the application or to a site, on its own or inside a text             |
 | `OhmyuiPagination`         | Navigation between the pages of a list, reduced to the arrows on a phone                |
+| `OhmyuiProgress`           | Bar or circle that shows how much of a task is done, or that it is running              |
 | `OhmyuiRadioGroup`         | Choice of one option, plain or as cards, with descriptions                              |
+| `OhmyuiSelect`             | Field that opens a list of options, with a search, groups and one or more choices       |
 | `OhmyuiSkeleton`           | Placeholders in the shape of the content that is loading, or a spinner                  |
 | `OhmyuiSkeletonCard`       | Placeholder in the shape of a simple card                                               |
 | `OhmyuiSkeletonListItem`   | Placeholder in the shape of a row of a list                                             |
 | `OhmyuiSkeletonStat`       | Placeholder in the shape of a card for a figure                                         |
+| `OhmyuiSpinner`            | Ring that turns while something loads, with an optional label                           |
 | `OhmyuiSwitch`             | On/off switch with a label, a text for each state and a message                         |
 | `OhmyuiTabs`               | List of tabs to switch between views, in a row or in a column                           |
 | `OhmyuiText`               | Typography scale, from display to caption, with colors, gradient and truncation         |
