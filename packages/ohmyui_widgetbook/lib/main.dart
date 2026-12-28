@@ -23,7 +23,9 @@ import 'src/use_cases/button.dart';
 import 'src/use_cases/card.dart';
 import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/email.dart';
+import 'src/use_cases/embed.dart';
 import 'src/use_cases/filter.dart';
+import 'src/use_cases/image.dart';
 import 'src/use_cases/input.dart';
 import 'src/use_cases/link.dart';
 import 'src/use_cases/modal.dart';
@@ -33,6 +35,7 @@ import 'src/use_cases/skeleton.dart';
 import 'src/use_cases/switch.dart';
 import 'src/use_cases/tabs.dart';
 import 'src/use_cases/text.dart';
+import 'src/use_cases/toast.dart';
 
 void main() => runApp(const OhmyuiWidgetbook());
 
@@ -86,7 +89,9 @@ class OhmyuiWidgetbook extends StatelessWidget {
             checkboxComponent,
             checkboxGroupComponent,
             emailComponent,
+            embedComponent,
             filterComponent,
+            imageComponent,
             inputComponent,
             linkComponent,
             modalComponent,
@@ -97,6 +102,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             switchComponent,
             tabsComponent,
             textComponent,
+            toastComponent,
           ],
         ),
       ],
@@ -119,32 +125,34 @@ Widget _buildApp(BuildContext context, Widget child) {
   );
 }
 
-/// Theme chosen in the side panel, on the background of a page. The links do
-/// not open anything.
+/// Theme chosen in the side panel, on the background of a page, with the toasts
+/// above it. The links do not open anything.
 Widget _buildTheme(BuildContext context, Brightness brightness, Widget child) {
   return OhmyuiTheme(
     brightness: brightness,
-    child: Builder(
-      builder: (BuildContext context) {
-        return SizedBox.expand(
-          child: ColoredBox(
-            color: OhmyuiTheme.of(context).colors.surfaceSubtle,
-            child: SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(OhmyuiTokens.spacing6),
-                child: Align(
-                  alignment: AlignmentDirectional.topStart,
-                  child: OhmyuiRouter(
-                    navigate: (BuildContext context, String path) {},
-                    launch: (Uri url) {},
-                    child: child,
+    child: OhmyuiToastContainer(
+      child: Builder(
+        builder: (BuildContext context) {
+          return SizedBox.expand(
+            child: ColoredBox(
+              color: OhmyuiTheme.of(context).colors.surfaceSubtle,
+              child: SafeArea(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(OhmyuiTokens.spacing6),
+                  child: Align(
+                    alignment: AlignmentDirectional.topStart,
+                    child: OhmyuiRouter(
+                      navigate: (BuildContext context, String path) {},
+                      launch: (Uri url) {},
+                      child: child,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     ),
   );
 }

@@ -23,6 +23,7 @@ import '../tokens/tokens.dart';
 import '../utils/css_paint.dart';
 import '../utils/motion.dart';
 import '../utils/pressable.dart';
+import '../utils/spinning_loader.dart';
 import '../utils/touch_target.dart';
 
 /// Color variant of an [OhmyuiButton].
@@ -438,7 +439,7 @@ class _OhmyuiButtonState extends State<OhmyuiButton>
         widget.loading ||
         widget.succeeded;
     final Widget? icon = widget.loading
-        ? const _SpinningLoader()
+        ? const SpinningLoader()
         : widget.succeeded
         ? const Icon(OhmyuiIcons.circleCheck)
         : widget.icon;
@@ -715,41 +716,4 @@ class _RipplePainter extends CustomPainter {
       center != oldDelegate.center ||
       color != oldDelegate.color ||
       radius != oldDelegate.radius;
-}
-
-/// Loader icon that turns. It also turns when the user reduces the motion,
-/// because it tells that the button is loading.
-class _SpinningLoader extends StatefulWidget {
-  const _SpinningLoader();
-
-  @override
-  State<_SpinningLoader> createState() => _SpinningLoaderState();
-}
-
-class _SpinningLoaderState extends State<_SpinningLoader>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _turns = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 800),
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    _turns.repeat();
-  }
-
-  @override
-  void dispose() {
-    _turns.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return RotationTransition(
-      turns: _turns,
-      child: const Icon(OhmyuiIcons.loaderCircle),
-    );
-  }
 }

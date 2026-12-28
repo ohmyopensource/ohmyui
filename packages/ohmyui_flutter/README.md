@@ -28,7 +28,9 @@
 | `OhmyuiCheckbox`           | Checkbox with a label, a description and an error message, also indeterminate           |
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
 | `OhmyuiEmail`              | Link that starts an email, with a prefilled subject and body                            |
+| `OhmyuiEmbed`              | External page in a frame, such as a map, with the web view of the application           |
 | `OhmyuiFilter`             | Search field, selects and chips that filter a list                                      |
+| `OhmyuiImage`              | Image in a frame, with a loader, a caption and a message when it cannot load            |
 | `OhmyuiInput`              | Text field of one or more lines, with icons, a prefix, a suffix and validation messages |
 | `OhmyuiLink`               | Link to a path of the application or to a site, on its own or inside a text             |
 | `OhmyuiPagination`         | Navigation between the pages of a list, reduced to the arrows on a phone                |
@@ -40,6 +42,7 @@
 | `OhmyuiSwitch`             | On/off switch with a label, a text for each state and a message                         |
 | `OhmyuiTabs`               | List of tabs to switch between views, in a row or in a column                           |
 | `OhmyuiText`               | Typography scale, from display to caption, with colors, gradient and truncation         |
+| `OhmyuiToastContainer`     | Notifications above the application, which `ohmyuiToast` shows and closes               |
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -104,6 +107,76 @@ final bool? confirmed = await showOhmyuiModal<bool>(
 ```
 
 The backdrop, the Escape key and the back gesture of Android close it, unless it is `persistent`.
+
+## Notifications
+
+`OhmyuiToastContainer` goes in the `builder` of the application, inside the theme, and draws the toasts above the pages and the dialogs:
+
+```dart
+OhmyuiTheme(
+  child: MaterialApp(
+    builder: (BuildContext context, Widget? child) =>
+        OhmyuiToastContainer(position: .bottomEnd, child: child!),
+    home: const HomePage(),
+  ),
+);
+```
+
+`ohmyuiToast` shows them from any code, without a context:
+
+```dart
+ohmyuiToast.success('Your exam plan is saved.');
+ohmyuiToast.error(
+  'The file is too large.',
+  title: 'Upload failed',
+  action: OhmyuiToastAction(label: 'Try again', onPressed: upload),
+);
+```
+
+A toast closes when its time ends, with its button, with a swipe or with `ohmyuiToast.dismiss`. Its time stops under the mouse and, when it has an action, while a screen reader is on.
+
+## Embedded pages
+
+`OhmyuiEmbed` draws the frame, the loader and the message of a page that does not load. The package has no plugin of its own, so the application passes the web view. This one uses [webview_flutter](https://pub.dev/packages/webview_flutter), which works on Android and iOS:
+
+```dart
+class WebPage extends StatefulWidget {
+  const WebPage(this.page, {super.key});
+
+  final OhmyuiEmbedPage page;
+
+  @override
+  State<WebPage> createState() => _WebPageState();
+}
+
+class _WebPageState extends State<WebPage> {
+  late final WebViewController _controller = WebViewController()
+    ..setJavaScriptMode(JavaScriptMode.unrestricted)
+    ..setNavigationDelegate(
+      NavigationDelegate(
+        onPageFinished: (String url) => widget.page.onLoaded(),
+        onWebResourceError: (WebResourceError error) {
+          if (error.isForMainFrame ?? true) widget.page.onFailed();
+        },
+      ),
+    )
+    ..loadRequest(widget.page.url);
+
+  @override
+  Widget build(BuildContext context) => WebViewWidget(controller: _controller);
+}
+```
+
+```dart
+OhmyuiEmbed(
+  src: 'https://www.openstreetmap.org/export/embed.html',
+  semanticLabel: 'Map of the campus',
+  builder: (BuildContext context, OhmyuiEmbedPage page) => WebPage(page),
+);
+```
+
+- On Android the `AndroidManifest.xml` needs the permission `android.permission.INTERNET`, and `android:usesCleartextTraffic` for an `http` address.
+- On iOS an `http` address needs an exception in `NSAppTransportSecurity` of the `Info.plist`. An `https` one needs nothing.
 
 ## Forms
 
