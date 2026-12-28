@@ -18,6 +18,7 @@
 | `OhmyuiAvatarGroup`        | Row of avatars, with the number of the ones that are not shown                          |
 | `OhmyuiAvatarProfilePanel` | Avatar that opens a panel with the accounts of the user and the actions                 |
 | `OhmyuiBadge`              | Label, counter or status dot, with an icon and a remove button                          |
+| `OhmyuiBreadcrumb`         | Path of pages that leads to the current one, with the middle of a long one hidden       |
 | `OhmyuiButton`             | Button with a label, an icon or both, and a loading and a succeeded state               |
 | `OhmyuiCalendar`           | Days of a month to choose one of them, or a range, with limits                          |
 | `OhmyuiCard`               | Surface for grouped content, also as a button or a link                                 |
@@ -35,6 +36,7 @@
 | `OhmyuiDatePicker`         | Text field for a date, or for a range, with a button that opens a calendar              |
 | `OhmyuiDateTimePicker`     | Text field for a date with a time, with a button that opens a calendar and the hours    |
 | `OhmyuiDivider`            | Horizontal or vertical line between two contents, with an optional label                |
+| `OhmyuiDropdownMenu`       | Menu that opens from a control, with actions, links, checks, choices and submenus       |
 | `OhmyuiEmail`              | Link that starts an email, with a prefilled subject and body                            |
 | `OhmyuiEmbed`              | External page in a frame, such as a map, with the web view of the application           |
 | `OhmyuiFileUpload`         | Area to choose files, with their list, the state of the upload and limits               |
@@ -57,6 +59,7 @@
 | `OhmyuiSkeletonStat`       | Placeholder in the shape of a card for a figure                                         |
 | `OhmyuiSlider`             | Value or range picked along a track, with marks                                         |
 | `OhmyuiSpinner`            | Ring that turns while something loads, with an optional label                           |
+| `OhmyuiStepper`            | Process split into steps, with their state, their content and the buttons to move       |
 | `OhmyuiSwitch`             | On/off switch with a label, a text for each state and a message                         |
 | `OhmyuiTabs`               | List of tabs to switch between views, in a row or in a column                           |
 | `OhmyuiTagInput`           | Field that turns the typed text into tags, with suggestions and a limit                 |

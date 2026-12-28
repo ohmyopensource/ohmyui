@@ -21,6 +21,7 @@ import 'src/use_cases/avatar.dart';
 import 'src/use_cases/avatar_group.dart';
 import 'src/use_cases/avatar_profile_panel.dart';
 import 'src/use_cases/badge.dart';
+import 'src/use_cases/breadcrumb.dart';
 import 'src/use_cases/button.dart';
 import 'src/use_cases/calendar.dart';
 import 'src/use_cases/card.dart';
@@ -30,6 +31,7 @@ import 'src/use_cases/combobox.dart';
 import 'src/use_cases/date_picker.dart';
 import 'src/use_cases/date_time_picker.dart';
 import 'src/use_cases/divider.dart';
+import 'src/use_cases/dropdown_menu.dart';
 import 'src/use_cases/email.dart';
 import 'src/use_cases/embed.dart';
 import 'src/use_cases/file_upload.dart';
@@ -50,6 +52,7 @@ import 'src/use_cases/select.dart';
 import 'src/use_cases/skeleton.dart';
 import 'src/use_cases/slider.dart';
 import 'src/use_cases/spinner.dart';
+import 'src/use_cases/stepper.dart';
 import 'src/use_cases/switch.dart';
 import 'src/use_cases/tabs.dart';
 import 'src/use_cases/tag_input.dart';
@@ -101,6 +104,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             avatarGroupComponent,
             avatarProfilePanelComponent,
             badgeComponent,
+            breadcrumbComponent,
             buttonComponent,
             calendarComponent,
             cardComponent,
@@ -118,6 +122,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             datePickerComponent,
             dateTimePickerComponent,
             dividerComponent,
+            dropdownMenuComponent,
             emailComponent,
             embedComponent,
             fileUploadComponent,
@@ -139,6 +144,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             skeletonPresetsComponent,
             sliderComponent,
             spinnerComponent,
+            stepperComponent,
             switchComponent,
             tabsComponent,
             tagInputComponent,
