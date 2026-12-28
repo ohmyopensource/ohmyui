@@ -270,18 +270,15 @@
   --ohmyui-input-focus-color: var(--ohmyui-color-info-focus);
 }
 
-/* Icons and prefix */
+/* Prefix and icons */
+.ohmyui-input-wrapper__field--has-prefix .ohmyui-input-wrapper__input {
+  padding-inline-start: 0.4em;
+}
 .ohmyui-input-wrapper__field--icon-left .ohmyui-input-wrapper__input {
   padding-inline-start: var(--ohmyui-input-icon-gutter);
 }
 .ohmyui-input-wrapper__field--icon-right .ohmyui-input-wrapper__input {
   padding-inline-end: var(--ohmyui-input-icon-gutter);
-}
-.ohmyui-input-wrapper__field--has-prefix:not(
-    .ohmyui-input-wrapper__field--icon-left
-  )
-  .ohmyui-input-wrapper__input {
-  padding-inline-start: 0.4em;
 }
 
 /* Full width */
