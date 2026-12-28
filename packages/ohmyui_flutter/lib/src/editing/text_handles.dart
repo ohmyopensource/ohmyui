@@ -19,6 +19,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/theme.dart';
 import '../tokens/colors.dart';
 import '../utils/css_paint.dart';
+import '../utils/touch_target.dart';
 
 /// Handles of a selected text: drops on Android, bars with a ball on iOS and
 /// nothing with a mouse. They have the color of the cursor.
@@ -166,21 +167,27 @@ class _HandlePainter extends CustomPainter {
 }
 
 /// Magnifier above the finger that moves the cursor or a handle, on Android and
-/// iOS.
-TextMagnifierConfiguration get textMagnifier {
-  final bool isIos = defaultTargetPlatform == TargetPlatform.iOS;
-  return TextMagnifierConfiguration(
-    shouldDisplayHandlesInMagnifier: isIos,
-    magnifierBuilder:
-        (
-          BuildContext context,
-          MagnifierController controller,
-          ValueNotifier<MagnifierInfo> info,
-        ) => isIos || defaultTargetPlatform == TargetPlatform.android
-        ? _Magnifier(info: info)
-        : null,
-  );
-}
+/// iOS. The configuration is always the same object: with a new one, a text that
+/// is built again closes its handles and its menu.
+TextMagnifierConfiguration get textMagnifier =>
+    defaultTargetPlatform == TargetPlatform.iOS
+    ? _iosMagnifier
+    : _androidMagnifier;
+
+const TextMagnifierConfiguration _iosMagnifier = TextMagnifierConfiguration(
+  magnifierBuilder: _buildMagnifier,
+);
+
+const TextMagnifierConfiguration _androidMagnifier = TextMagnifierConfiguration(
+  shouldDisplayHandlesInMagnifier: false,
+  magnifierBuilder: _buildMagnifier,
+);
+
+Widget? _buildMagnifier(
+  BuildContext context,
+  MagnifierController controller,
+  ValueNotifier<MagnifierInfo> info,
+) => isTouchPlatform ? _Magnifier(info: info) : null;
 
 class _Magnifier extends StatelessWidget {
   const _Magnifier({required this.info});

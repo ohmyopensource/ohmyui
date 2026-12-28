@@ -8,8 +8,8 @@
 
 // @file text_editor_test.dart
 // @description Unit tests of what the text fields share: the selection with a
-// finger and its menu on Android and iOS, the magnifier, and the menu of the
-// mouse.
+// finger and its menu on Android and iOS, the handles, the magnifier, and the
+// menu of the mouse.
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
@@ -89,6 +89,17 @@ void main() {
     await tester.pump();
     await tester.pump(animation);
     expect(find.byType(RawMagnifier), findsNothing);
+  }, variant: phones);
+
+  testWidgets('should keep its handles when it is built again', (
+    WidgetTester tester,
+  ) async {
+    await pumpField(tester);
+    await tester.enterText(find.byType(EditableText), 'Grace Hopper');
+    final EditableTextState text = tester.state(find.byType(EditableText));
+    final TextSelectionOverlay handles = text.selectionOverlay!;
+    await pumpField(tester);
+    expect(text.selectionOverlay, same(handles));
   }, variant: phones);
 
   testWidgets('should open the menu with the right button of the mouse', (

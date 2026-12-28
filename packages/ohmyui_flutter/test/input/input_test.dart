@@ -47,6 +47,7 @@ void main() {
     expect(changes, <String>['Ada']);
     await tester.testTextInput.receiveAction(TextInputAction.done);
     expect(submitted, 'Ada');
+    await tester.pump();
     expect(
       find.semantics.byLabel('Name'),
       isSemantics(label: 'Name', value: 'Ada', isTextField: true),
