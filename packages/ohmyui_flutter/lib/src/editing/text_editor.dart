@@ -29,6 +29,7 @@ class TextEditor extends StatefulWidget {
     required this.controller,
     required this.focusNode,
     required this.style,
+    this.align = TextAlign.start,
     required this.accent,
     this.placeholder = '',
     this.semanticLabel = '',
@@ -60,6 +61,9 @@ class TextEditor extends StatefulWidget {
 
   /// Style of the text, with the color, the font and the size.
   final TextStyle style;
+
+  /// Side of the text.
+  final TextAlign align;
 
   /// Color of the cursor, of the selection and of its handles.
   final Color accent;
@@ -278,6 +282,7 @@ class _TextEditorState extends State<TextEditor>
             controller: widget.controller,
             focusNode: widget.focusNode,
             style: widget.style,
+            textAlign: widget.align,
             readOnly: widget.readOnly || widget.disabled,
             autofocus: widget.autofocus,
             obscureText: widget.obscured,

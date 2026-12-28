@@ -25,12 +25,13 @@ typedef PressableBuilder = Widget Function(
 /// Control that calls [onPressed] when it is tapped, clicked, activated with
 /// Enter or Space, or by a screen reader.
 ///
-/// Screen readers read [label] and [value], not what [builder] draws.
+/// Screen readers read [label] and [value], not what [builder] draws. Without a
+/// [label] they read the texts of its content, as one.
 class Pressable extends StatefulWidget {
   /// Creates a control to press.
   const Pressable({
     super.key,
-    required this.label,
+    this.label,
     this.value = '',
     this.semantics = const SemanticsProperties(button: true),
     this.enlarged = true,
@@ -41,8 +42,8 @@ class Pressable extends StatefulWidget {
     required this.builder,
   }) : focusable = focusable ?? onPressed != null;
 
-  /// Name of the control.
-  final String label;
+  /// Name of the control. When null, the texts of its content.
+  final String? label;
 
   /// State of the control in words, such as "Loading".
   final String value;
@@ -116,7 +117,7 @@ class _PressableState extends State<Pressable> {
       if (enabled && _pressed) WidgetState.pressed,
       if (_focused) WidgetState.focused,
     };
-    return Semantics(
+    final Widget control = Semantics(
       container: true,
       enabled: enabled,
       label: widget.label,
@@ -150,11 +151,15 @@ class _PressableState extends State<Pressable> {
             onTap: enabled ? () => _activate(_tapPosition) : null,
             child: TouchTarget(
               size: widget.enlarged ? touchTargetSize : 0,
-              child: ExcludeSemantics(child: widget.builder(context, states)),
+              child: ExcludeSemantics(
+                excluding: widget.label != null,
+                child: widget.builder(context, states),
+              ),
             ),
           ),
         ),
       ),
     );
+    return widget.label == null ? MergeSemantics(child: control) : control;
   }
 }

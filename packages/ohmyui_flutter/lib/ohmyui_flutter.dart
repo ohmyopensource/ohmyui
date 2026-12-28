@@ -12,8 +12,17 @@
 /// Flutter widgets of OhMyUI!, the OhMyOpenSource! design system.
 library;
 
+export 'src/avatar/avatar.dart';
 export 'src/badge/badge.dart';
 export 'src/button/button.dart';
+export 'src/card/card.dart';
+export 'src/card/card_minimal.dart';
+export 'src/card/card_nav.dart';
+export 'src/card/card_review.dart';
+export 'src/card/card_simple.dart';
+export 'src/card/card_stat.dart';
+export 'src/card/card_status.dart';
+export 'src/card/card_team.dart';
 export 'src/checkbox/checkbox.dart';
 export 'src/checkbox/checkbox_group.dart';
 export 'src/email/email.dart';
@@ -22,7 +31,9 @@ export 'src/i18n/messages.dart';
 export 'src/icons/icons.dart';
 export 'src/input/input.dart';
 export 'src/link/link.dart';
+export 'src/pagination/pagination.dart';
 export 'src/router/router.dart' show OhmyuiRouter;
+export 'src/tabs/tabs.dart';
 export 'src/text/text.dart';
 export 'src/theme/theme.dart';
 export 'src/tokens/colors.dart';
