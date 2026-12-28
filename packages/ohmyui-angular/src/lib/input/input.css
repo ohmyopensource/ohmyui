@@ -108,12 +108,14 @@
   color: var(--ohmyui-input-placeholder-color);
 }
 
-/* Icon */
+/* Icon: it sits on the padding of the field, next to the prefix or the suffix.
+   Its margins cancel its width, so the field keeps its own. */
 .ohmyui-input-wrapper__icon {
+  --ohmyui-input-icon-inset: 0.75em;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: absolute;
+  position: relative;
   color: var(--ohmyui-input-icon-color);
   flex-shrink: 0;
   pointer-events: none;
@@ -123,10 +125,16 @@
   height: var(--ohmyui-input-icon-size);
 }
 .ohmyui-input-wrapper__icon--left {
-  left: 0.75em;
+  margin-inline-start: var(--ohmyui-input-icon-inset);
+  margin-inline-end: calc(
+    -1 * (var(--ohmyui-input-icon-inset) + var(--ohmyui-input-icon-size))
+  );
 }
 .ohmyui-input-wrapper__icon--right {
-  right: 0.75em;
+  margin-inline-start: calc(
+    -1 * (var(--ohmyui-input-icon-inset) + var(--ohmyui-input-icon-size))
+  );
+  margin-inline-end: var(--ohmyui-input-icon-inset);
 }
 .ohmyui-input-wrapper__icon--status.ohmyui-input-wrapper__icon--right {
   color: inherit;
@@ -135,9 +143,12 @@
   min-width: var(--ohmyui-control-target-min);
   min-height: var(--ohmyui-control-target-min);
   /* Minimum pointer target, centered where the icon sits with a 0.2em padding. */
-  margin-right: calc(
-    0.2em + (var(--ohmyui-input-icon-size) - var(--ohmyui-control-target-min)) /
-      2
+  --ohmyui-input-icon-inset: calc(
+    0.95em +
+      (var(--ohmyui-input-icon-size) - var(--ohmyui-control-target-min)) / 2
+  );
+  margin-inline-start: calc(
+    -1 * (var(--ohmyui-input-icon-inset) + var(--ohmyui-control-target-min))
   );
   pointer-events: all;
   cursor: pointer;
@@ -261,13 +272,16 @@
 
 /* Icons and prefix */
 .ohmyui-input-wrapper__field--icon-left .ohmyui-input-wrapper__input {
-  padding-left: var(--ohmyui-input-icon-gutter);
+  padding-inline-start: var(--ohmyui-input-icon-gutter);
 }
 .ohmyui-input-wrapper__field--icon-right .ohmyui-input-wrapper__input {
-  padding-right: var(--ohmyui-input-icon-gutter);
+  padding-inline-end: var(--ohmyui-input-icon-gutter);
 }
-.ohmyui-input-wrapper__field--has-prefix .ohmyui-input-wrapper__input {
-  padding-left: 0.4em;
+.ohmyui-input-wrapper__field--has-prefix:not(
+    .ohmyui-input-wrapper__field--icon-left
+  )
+  .ohmyui-input-wrapper__input {
+  padding-inline-start: 0.4em;
 }
 
 /* Full width */

@@ -136,6 +136,12 @@ released together and share one version number.
 - CommandPalette says how many commands there are once they have loaded, and the
   description and the shortcut of the highlighted command keep their contrast on
   its tint.
+- Badge, and Button as a link, have the size of their `size` also in a page
+  without a CSS reset: before, their padding was added to it, and a link was
+  taller than a button and wider than its container.
+- The icons and the buttons of Input sit next to `prefix` and `suffix`, and on
+  the side where the text of the page starts or ends: before, they covered
+  them.
 
 ## [0.4.0] - 2026-12-08
 

@@ -111,6 +111,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.5em;
+  /* A link does not include the padding in its size, as a button does. */
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
   font-family: inherit;
