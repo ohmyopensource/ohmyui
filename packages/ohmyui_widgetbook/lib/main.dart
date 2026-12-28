@@ -17,16 +17,20 @@ import 'package:widgetbook/widgetbook.dart';
 
 import 'src/use_cases/accordion.dart';
 import 'src/use_cases/avatar.dart';
+import 'src/use_cases/avatar_profile_panel.dart';
 import 'src/use_cases/badge.dart';
 import 'src/use_cases/button.dart';
 import 'src/use_cases/card.dart';
 import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/email.dart';
+import 'src/use_cases/filter.dart';
 import 'src/use_cases/input.dart';
 import 'src/use_cases/link.dart';
 import 'src/use_cases/modal.dart';
 import 'src/use_cases/pagination.dart';
+import 'src/use_cases/radio_group.dart';
 import 'src/use_cases/skeleton.dart';
+import 'src/use_cases/switch.dart';
 import 'src/use_cases/tabs.dart';
 import 'src/use_cases/text.dart';
 
@@ -68,6 +72,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
           children: <WidgetbookNode>[
             accordionComponent,
             avatarComponent,
+            avatarProfilePanelComponent,
             badgeComponent,
             buttonComponent,
             cardComponent,
@@ -81,12 +86,15 @@ class OhmyuiWidgetbook extends StatelessWidget {
             checkboxComponent,
             checkboxGroupComponent,
             emailComponent,
+            filterComponent,
             inputComponent,
             linkComponent,
             modalComponent,
             paginationComponent,
+            radioGroupComponent,
             skeletonComponent,
             skeletonPresetsComponent,
+            switchComponent,
             tabsComponent,
             textComponent,
           ],

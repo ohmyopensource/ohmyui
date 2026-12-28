@@ -15,6 +15,7 @@ import 'dart:math' as math;
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
+import '../field/control_colors.dart';
 import '../field/field_texts.dart';
 import '../field/fieldset.dart';
 import '../icons/icons.dart';
@@ -278,7 +279,10 @@ class OhmyuiCheckbox extends StatelessWidget {
 
   Widget _box(OhmyuiColors colors, Set<WidgetState> states) {
     final (double boxSize, double iconSize, _) = _metrics;
-    final (Color accent, Color mark, Color focus) = _lookOf(colors);
+    final (:Color accent, :Color mark, :Color focus) = controlColorsOf(
+      colors,
+      _colorOf(colors),
+    );
     final bool isActive =
         states.contains(WidgetState.hovered) ||
         states.contains(WidgetState.pressed);
@@ -335,27 +339,17 @@ class OhmyuiCheckbox extends StatelessWidget {
     ),
   };
 
-  /// Color of the box, of its icon and of the focus ring. The error state wins
-  /// over the variant.
-  (Color, Color, Color) _lookOf(OhmyuiColors colors) {
-    final OhmyuiColorSet? set = error
-        ? colors.error
-        : switch (variant) {
-            OhmyuiCheckboxVariant.primary => colors.primary,
-            OhmyuiCheckboxVariant.secondary => colors.secondary,
-            OhmyuiCheckboxVariant.tertiary => colors.tertiary,
-            OhmyuiCheckboxVariant.success => colors.success,
-            OhmyuiCheckboxVariant.warning => colors.warning,
-            OhmyuiCheckboxVariant.error => colors.error,
-            OhmyuiCheckboxVariant.info => colors.info,
-            OhmyuiCheckboxVariant.neutral => null,
-          };
-    return set == null
-        ? (
-            colors.neutral.shade700,
-            colors.neutral.shade50,
-            colors.borderControlHover,
-          )
-        : (set.strong, set.onStrong, set.focus);
-  }
+  /// Colors of the box, null for gray. The error state wins over the variant.
+  OhmyuiColorSet? _colorOf(OhmyuiColors colors) => error
+      ? colors.error
+      : switch (variant) {
+          OhmyuiCheckboxVariant.primary => colors.primary,
+          OhmyuiCheckboxVariant.secondary => colors.secondary,
+          OhmyuiCheckboxVariant.tertiary => colors.tertiary,
+          OhmyuiCheckboxVariant.success => colors.success,
+          OhmyuiCheckboxVariant.warning => colors.warning,
+          OhmyuiCheckboxVariant.error => colors.error,
+          OhmyuiCheckboxVariant.info => colors.info,
+          OhmyuiCheckboxVariant.neutral => null,
+        };
 }

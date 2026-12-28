@@ -27,11 +27,9 @@ class AnimatedSurface extends ImplicitlyAnimatedWidget {
     required this.ringColor,
     required this.ringWidth,
     required this.ringOffset,
+    super.duration = OhmyuiTokens.transitionDurationFast,
     this.child,
-  }) : super(
-         duration: OhmyuiTokens.transitionDurationFast,
-         curve: OhmyuiTokens.transitionEasingEaseInOut,
-       );
+  }) : super(curve: OhmyuiTokens.transitionEasingEaseInOut);
 
   /// Radius of the corners.
   final double radius;
