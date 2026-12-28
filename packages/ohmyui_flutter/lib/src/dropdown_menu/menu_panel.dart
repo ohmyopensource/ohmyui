@@ -29,6 +29,7 @@ import '../utils/css_paint.dart';
 import '../utils/motion.dart';
 import '../utils/overlay_fit.dart';
 import '../utils/pressable.dart';
+import '../utils/reveal_item.dart';
 import '../utils/touch_target.dart';
 import 'menu_entry.dart';
 import 'menu_rows.dart';
@@ -226,16 +227,8 @@ class MenuPanelState extends State<MenuPanel> {
   /// Moves the focus to an item and scrolls the menu, not the page, to it.
   void _focusRow(int? index) {
     if (index == null) return;
-    final FocusNode node = _nodes[index]..requestFocus();
-    final RenderObject? row = node.context?.findRenderObject();
-    if (row == null || !_scroll.hasClients) return;
-    for (final ScrollPositionAlignmentPolicy policy
-        in <ScrollPositionAlignmentPolicy>[
-          ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-          ScrollPositionAlignmentPolicy.keepVisibleAtStart,
-        ]) {
-      _scroll.position.ensureVisible(row, alignmentPolicy: policy);
-    }
+    _nodes[index].requestFocus();
+    revealItem(_scroll, _nodes[index]);
   }
 
   void _openSubmenu(int index, MenuFocus focus) {

@@ -28,12 +28,14 @@ import 'src/use_cases/card.dart';
 import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/color_picker.dart';
 import 'src/use_cases/combobox.dart';
+import 'src/use_cases/context_menu.dart';
 import 'src/use_cases/date_picker.dart';
 import 'src/use_cases/date_time_picker.dart';
 import 'src/use_cases/divider.dart';
 import 'src/use_cases/dropdown_menu.dart';
 import 'src/use_cases/email.dart';
 import 'src/use_cases/embed.dart';
+import 'src/use_cases/fab.dart';
 import 'src/use_cases/file_upload.dart';
 import 'src/use_cases/filter.dart';
 import 'src/use_cases/image.dart';
@@ -51,6 +53,7 @@ import 'src/use_cases/rating.dart';
 import 'src/use_cases/select.dart';
 import 'src/use_cases/skeleton.dart';
 import 'src/use_cases/slider.dart';
+import 'src/use_cases/speed_dial.dart';
 import 'src/use_cases/spinner.dart';
 import 'src/use_cases/stepper.dart';
 import 'src/use_cases/switch.dart';
@@ -119,12 +122,14 @@ class OhmyuiWidgetbook extends StatelessWidget {
             checkboxGroupComponent,
             colorPickerComponent,
             comboboxComponent,
+            contextMenuComponent,
             datePickerComponent,
             dateTimePickerComponent,
             dividerComponent,
             dropdownMenuComponent,
             emailComponent,
             embedComponent,
+            fabComponent,
             fileUploadComponent,
             filterComponent,
             imageComponent,
@@ -143,6 +148,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             skeletonComponent,
             skeletonPresetsComponent,
             sliderComponent,
+            speedDialComponent,
             spinnerComponent,
             stepperComponent,
             switchComponent,

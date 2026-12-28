@@ -15,55 +15,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/theme.dart';
-import '../tokens/colors.dart';
 import '../tokens/tokens.dart';
-import '../utils/neutral_set.dart';
 import '../utils/overlay_fit.dart';
 import 'menu_entry.dart';
+import 'menu_options.dart';
 import 'menu_panel.dart';
-
-/// Color of the highlighted item, of the checks and of the focus of an
-/// [OhmyuiDropdownMenu].
-enum OhmyuiDropdownMenuVariant {
-  /// Primary color.
-  primary,
-
-  /// Secondary color.
-  secondary,
-
-  /// Tertiary color.
-  tertiary,
-
-  /// Success color.
-  success,
-
-  /// Warning color.
-  warning,
-
-  /// Error color.
-  error,
-
-  /// Info color.
-  info,
-
-  /// Gray.
-  neutral,
-}
-
-/// Size of the text of an [OhmyuiDropdownMenu].
-enum OhmyuiDropdownMenuSize {
-  /// 11 pixels.
-  xs,
-
-  /// 13 pixels.
-  sm,
-
-  /// 15 pixels.
-  md,
-
-  /// 17 pixels.
-  lg,
-}
+import 'menu_style.dart';
 
 /// Side of the trigger where an [OhmyuiDropdownMenu] opens.
 enum OhmyuiDropdownMenuSide {
@@ -302,28 +259,12 @@ class _OhmyuiDropdownMenuState extends State<OhmyuiDropdownMenu> {
       offset: OhmyuiTokens.spacing1,
       minWidth: side.isVertical ? info.anchorRect.width : 0,
       semanticLabel: widget.semanticLabel,
-      color: _colorOf(OhmyuiTheme.of(context).colors),
-      fontSize: switch (widget.size) {
-        OhmyuiDropdownMenuSize.xs => OhmyuiTokens.fontSizeXs,
-        OhmyuiDropdownMenuSize.sm => OhmyuiTokens.fontSizeSm,
-        OhmyuiDropdownMenuSize.md => OhmyuiTokens.fontSizeMd,
-        OhmyuiDropdownMenuSize.lg => OhmyuiTokens.fontSizeLg,
-      },
+      color: menuColorsOf(OhmyuiTheme.of(context).colors, widget.variant),
+      fontSize: menuFontSizeOf(widget.size),
       focus: _focus,
       focusNode: _panelNode,
       tapRegionGroupId: info.tapRegionGroupId,
       onClosed: _menu.close,
     );
   }
-
-  OhmyuiColorSet _colorOf(OhmyuiColors colors) => switch (widget.variant) {
-    OhmyuiDropdownMenuVariant.primary => colors.primary,
-    OhmyuiDropdownMenuVariant.secondary => colors.secondary,
-    OhmyuiDropdownMenuVariant.tertiary => colors.tertiary,
-    OhmyuiDropdownMenuVariant.success => colors.success,
-    OhmyuiDropdownMenuVariant.warning => colors.warning,
-    OhmyuiDropdownMenuVariant.error => colors.error,
-    OhmyuiDropdownMenuVariant.info => colors.info,
-    OhmyuiDropdownMenuVariant.neutral => neutralSetOf(colors),
-  };
 }

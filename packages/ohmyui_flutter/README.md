@@ -33,12 +33,14 @@
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
 | `OhmyuiColorPicker`        | Text field for a color, with a button that opens an area, sliders and suggested colors  |
 | `OhmyuiCombobox`           | Text field that filters a list of options, also with free text or from a server         |
+| `OhmyuiContextMenu`        | Area with a menu that opens with a right click, a long press or the keyboard            |
 | `OhmyuiDatePicker`         | Text field for a date, or for a range, with a button that opens a calendar              |
 | `OhmyuiDateTimePicker`     | Text field for a date with a time, with a button that opens a calendar and the hours    |
 | `OhmyuiDivider`            | Horizontal or vertical line between two contents, with an optional label                |
 | `OhmyuiDropdownMenu`       | Menu that opens from a control, with actions, links, checks, choices and submenus       |
 | `OhmyuiEmail`              | Link that starts an email, with a prefilled subject and body                            |
 | `OhmyuiEmbed`              | External page in a frame, such as a map, with the web view of the application           |
+| `OhmyuiFab`                | Button of the main action of a page, round or with its label, also in a corner          |
 | `OhmyuiFileUpload`         | Area to choose files, with their list, the state of the upload and limits               |
 | `OhmyuiFilter`             | Search field, selects and chips that filter a list                                      |
 | `OhmyuiImage`              | Image in a frame, with a loader, a caption and a message when it cannot load            |
@@ -58,6 +60,7 @@
 | `OhmyuiSkeletonListItem`   | Placeholder in the shape of a row of a list                                             |
 | `OhmyuiSkeletonStat`       | Placeholder in the shape of a card for a figure                                         |
 | `OhmyuiSlider`             | Value or range picked along a track, with marks                                         |
+| `OhmyuiSpeedDial`          | Floating button that opens a few related actions, in four directions                    |
 | `OhmyuiSpinner`            | Ring that turns while something loads, with an optional label                           |
 | `OhmyuiStepper`            | Process split into steps, with their state, their content and the buttons to move       |
 | `OhmyuiSwitch`             | On/off switch with a label, a text for each state and a message                         |
