@@ -36,11 +36,12 @@ class AnchoredLayout extends SingleChildLayoutDelegate {
     this.align = OverlayAlign.center,
     required this.width,
     this.fillsWidth = false,
+    this.offset = _gap,
+    this.coversAnchor = false,
     this.placed,
   });
 
-  /// Space between the anchor and the panel, and between the panel and the
-  /// edges of the screen.
+  /// Space between the panel and the edges of the screen.
   static const double _gap = OhmyuiTokens.spacing2;
 
   /// Place of the anchor on the screen.
@@ -61,6 +62,13 @@ class AnchoredLayout extends SingleChildLayoutDelegate {
   /// Whether the panel is always as wide as [width], where the screen has room.
   final bool fillsWidth;
 
+  /// Space between the anchor and the panel.
+  final double offset;
+
+  /// Whether the panel covers a part of the anchor where neither side has room
+  /// for it. When false, it gets lower.
+  final bool coversAnchor;
+
   /// Gets the side where the panel is.
   final PlacedSide? placed;
 
@@ -71,7 +79,7 @@ class AnchoredLayout extends SingleChildLayoutDelegate {
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final Rect screen = _screenOf(constraints.biggest);
     double roomOn(OverlaySide side) =>
-        overlayRoom(anchor: anchor, screen: screen, side: side, offset: _gap);
+        overlayRoom(anchor: anchor, screen: screen, side: side, offset: offset);
     final double panelWidth = math.max(0, math.min(width, screen.width));
     final bool isBeside =
         !side.isVertical &&
@@ -81,7 +89,7 @@ class AnchoredLayout extends SingleChildLayoutDelegate {
       maxWidth: panelWidth,
       maxHeight: math.max(
         0,
-        isBeside
+        isBeside || coversAnchor
             ? screen.height
             : math.max(roomOn(OverlaySide.top), roomOn(OverlaySide.bottom)),
       ),
@@ -90,16 +98,23 @@ class AnchoredLayout extends SingleChildLayoutDelegate {
 
   @override
   Offset getPositionForChild(Size size, Size childSize) {
+    final Rect screen = _screenOf(size);
     final OverlayPlacement placement = placeOverlay(
       anchor: anchor,
       overlay: childSize,
-      screen: _screenOf(size),
+      screen: screen,
       side: side,
       align: align,
-      offset: _gap,
+      offset: offset,
     );
     placed?.value = placement.side;
-    return placement.position;
+    final Offset position = placement.position;
+    if (!coversAnchor) return position;
+    final double lowest = math.max(
+      screen.top,
+      screen.bottom - childSize.height,
+    );
+    return Offset(position.dx, position.dy.clamp(screen.top, lowest));
   }
 
   @override
@@ -110,5 +125,7 @@ class AnchoredLayout extends SingleChildLayoutDelegate {
       align != oldDelegate.align ||
       width != oldDelegate.width ||
       fillsWidth != oldDelegate.fillsWidth ||
+      offset != oldDelegate.offset ||
+      coversAnchor != oldDelegate.coversAnchor ||
       placed != oldDelegate.placed;
 }

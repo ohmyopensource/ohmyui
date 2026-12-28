@@ -411,8 +411,11 @@ class FieldButton extends StatelessWidget {
     required this.iconSize,
     required this.label,
     this.end,
+    this.color,
     this.isOpen,
+    this.isArrow = false,
     this.isLoading = false,
+    this.focusNode,
     required this.onPressed,
   });
 
@@ -428,13 +431,23 @@ class FieldButton extends StatelessWidget {
   /// Space after the button. When null, the icon is where a plain icon is.
   final double? end;
 
-  /// Whether the list of the field is open, for a button that opens it: the
-  /// icon turns with the list. The keyboard does not stop on this button, since
-  /// the arrows open the list from the field.
+  /// Color of the icon. When null, gray.
+  final Color? color;
+
+  /// Whether the list or the dialog of the field is open, for a button that
+  /// opens it.
   final bool? isOpen;
+
+  /// Whether the button is the arrow of a list: the icon turns when the list is
+  /// open. The keyboard does not stop on it, since the arrows open the list
+  /// from the field.
+  final bool isArrow;
 
   /// Whether a loader takes the place of the icon.
   final bool isLoading;
+
+  /// Focus of the button.
+  final FocusNode? focusNode;
 
   /// Called when the button is pressed.
   final VoidCallback? onPressed;
@@ -448,14 +461,15 @@ class FieldButton extends StatelessWidget {
     return Pressable(
       label: label,
       semantics: SemanticsProperties(button: true, expanded: isOpen),
-      focusable: isOpen == null ? null : false,
+      focusable: isArrow ? false : null,
+      focusNode: focusNode,
       onPressed: onPressed == null ? null : (Offset? position) => onPressed(),
       builder: (BuildContext context, Set<WidgetState> states) {
         final bool isActive =
             states.contains(WidgetState.hovered) ||
             states.contains(WidgetState.pressed);
         final Color color = !isActive
-            ? colors.textSubtle
+            ? this.color ?? colors.textSubtle
             : theme.isDark
             ? colors.neutral.shade200
             : colors.neutral.shade600;
@@ -495,7 +509,7 @@ class FieldButton extends StatelessWidget {
                             slowsDown: true,
                           )
                         : AnimatedRotation(
-                            turns: isOpen ?? false ? 0.5 : 0,
+                            turns: isArrow && (isOpen ?? false) ? 0.5 : 0,
                             duration: reducesMotionOf(context)
                                 ? Duration.zero
                                 : OhmyuiTokens.transitionDurationFast,

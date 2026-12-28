@@ -19,6 +19,7 @@
 | `OhmyuiAvatarProfilePanel` | Avatar that opens a panel with the accounts of the user and the actions                 |
 | `OhmyuiBadge`              | Label, counter or status dot, with an icon and a remove button                          |
 | `OhmyuiButton`             | Button with a label, an icon or both, and a loading and a succeeded state               |
+| `OhmyuiCalendar`           | Days of a month to choose one of them, or a range, with limits                          |
 | `OhmyuiCard`               | Surface for grouped content, also as a button or a link                                 |
 | `OhmyuiCardMinimal`        | Compact card with an icon next to a title and a subtitle                                |
 | `OhmyuiCardNav`            | Card that leads to another place, with an arrow                                         |
@@ -30,9 +31,11 @@
 | `OhmyuiCheckbox`           | Checkbox with a label, a description and an error message, also indeterminate           |
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
 | `OhmyuiCombobox`           | Text field that filters a list of options, also with free text or from a server         |
+| `OhmyuiDatePicker`         | Text field for a date, or for a range, with a button that opens a calendar              |
 | `OhmyuiDivider`            | Horizontal or vertical line between two contents, with an optional label                |
 | `OhmyuiEmail`              | Link that starts an email, with a prefilled subject and body                            |
 | `OhmyuiEmbed`              | External page in a frame, such as a map, with the web view of the application           |
+| `OhmyuiFileUpload`         | Area to choose files, with their list, the state of the upload and limits               |
 | `OhmyuiFilter`             | Search field, selects and chips that filter a list                                      |
 | `OhmyuiImage`              | Image in a frame, with a loader, a caption and a message when it cannot load            |
 | `OhmyuiInput`              | Text field of one or more lines, with icons, a prefix, a suffix and validation messages |
@@ -193,6 +196,51 @@ OhmyuiEmbed(
 
 - On Android the `AndroidManifest.xml` needs the permission `android.permission.INTERNET`, and `android:usesCleartextTraffic` for an `http` address.
 - On iOS an `http` address needs an exception in `NSAppTransportSecurity` of the `Info.plist`. An `https` one needs nothing.
+
+## Files
+
+`OhmyuiFileUpload` draws the area, checks the files and shows how the upload goes. The package has no plugin of its own, so the application opens the picker. This one uses [file_selector](https://pub.dev/packages/file_selector), which works on Android, iOS, the web and the computers:
+
+```dart
+Future<List<OhmyuiFile>> pickDocuments() async {
+  const XTypeGroup documents = XTypeGroup(
+    label: 'Documents',
+    // Windows reads the extensions, Android the MIME types too, iOS only the
+    // uniform type identifiers.
+    extensions: <String>['pdf', 'jpg', 'png'],
+    mimeTypes: <String>['application/pdf', 'image/*'],
+    uniformTypeIdentifiers: <String>['com.adobe.pdf', 'public.image'],
+  );
+  final List<XFile> files = await openFiles(
+    acceptedTypeGroups: const <XTypeGroup>[documents],
+  );
+  return <OhmyuiFile>[
+    for (final XFile file in files)
+      OhmyuiFile(
+        name: file.name,
+        size: await file.length(),
+        type: file.mimeType ?? '',
+        source: file,
+      ),
+  ];
+}
+```
+
+```dart
+OhmyuiFileUpload(
+  label: 'Documents',
+  accept: const <String>['.pdf', 'image/*'],
+  maxSize: 5000000,
+  multiple: true,
+  items: items,
+  pickFiles: pickDocuments,
+  onChanged: (List<OhmyuiFileUploadItem> value) =>
+      setState(() => items = value),
+  onAdded: upload,
+);
+```
+
+`onAdded` gets the new files: the application uploads them and changes the `status` and the `progress` of their items. `dropBuilder` connects the area to a plugin that takes the files dropped on it, such as [desktop_drop](https://pub.dev/packages/desktop_drop).
 
 ## Forms
 

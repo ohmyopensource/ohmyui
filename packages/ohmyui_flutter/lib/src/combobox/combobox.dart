@@ -20,6 +20,7 @@ import 'package:flutter/widgets.dart';
 
 import '../editing/text_editor.dart';
 import '../field/field_box.dart';
+import '../field/field_overlay.dart';
 import '../field/field_size.dart';
 import '../field/fieldset.dart';
 import '../i18n/i18n.dart';
@@ -27,7 +28,6 @@ import '../i18n/interpolate.dart';
 import '../i18n/messages.dart';
 import '../icons/icons.dart';
 import '../listbox/listbox.dart';
-import '../listbox/listbox_overlay.dart';
 import '../listbox/listbox_panel.dart';
 import '../theme/theme.dart';
 import '../tokens/colors.dart';
@@ -564,13 +564,13 @@ class _OhmyuiComboboxState<T extends Object> extends State<OhmyuiCombobox<T>> {
       required: widget.required,
       onLabelPressed: _focusNode.requestFocus,
       message: message,
-      child: ListboxOverlay(
+      child: FieldOverlay(
         isOpen: isVisible,
         inset: FieldBox.insetOf(metrics.height),
         onOpened: _revealActive,
         onClosed: _close,
         onLeft: _leave,
-        listBuilder: (BuildContext context) =>
+        overlayBuilder: (BuildContext context) =>
             _list(metrics, texts, accent, shown),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -699,6 +699,7 @@ class _OhmyuiComboboxState<T extends Object> extends State<OhmyuiCombobox<T>> {
         label: texts.toggle,
         end: metrics.paddingX - overhang,
         isOpen: isVisible,
+        isArrow: true,
         isLoading: widget.loading,
         onPressed: isDisabled ? null : _handleTogglePressed,
       ),

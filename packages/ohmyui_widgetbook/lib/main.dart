@@ -22,12 +22,15 @@ import 'src/use_cases/avatar_group.dart';
 import 'src/use_cases/avatar_profile_panel.dart';
 import 'src/use_cases/badge.dart';
 import 'src/use_cases/button.dart';
+import 'src/use_cases/calendar.dart';
 import 'src/use_cases/card.dart';
 import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/combobox.dart';
+import 'src/use_cases/date_picker.dart';
 import 'src/use_cases/divider.dart';
 import 'src/use_cases/email.dart';
 import 'src/use_cases/embed.dart';
+import 'src/use_cases/file_upload.dart';
 import 'src/use_cases/filter.dart';
 import 'src/use_cases/image.dart';
 import 'src/use_cases/input.dart';
@@ -96,6 +99,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             avatarProfilePanelComponent,
             badgeComponent,
             buttonComponent,
+            calendarComponent,
             cardComponent,
             cardMinimalComponent,
             cardNavComponent,
@@ -107,9 +111,11 @@ class OhmyuiWidgetbook extends StatelessWidget {
             checkboxComponent,
             checkboxGroupComponent,
             comboboxComponent,
+            datePickerComponent,
             dividerComponent,
             emailComponent,
             embedComponent,
+            fileUploadComponent,
             filterComponent,
             imageComponent,
             inputComponent,

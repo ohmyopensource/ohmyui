@@ -25,6 +25,7 @@ AnchoredLayout _layout(
   OverlayAlign align = OverlayAlign.center,
   double width = 120,
   bool fillsWidth = false,
+  bool coversAnchor = false,
   PlacedSide? placed,
 }) => AnchoredLayout(
   anchor: Rect.fromLTWH(left, top, 100, 40),
@@ -33,6 +34,7 @@ AnchoredLayout _layout(
   align: align,
   width: width,
   fillsWidth: fillsWidth,
+  coversAnchor: coversAnchor,
   placed: placed,
 );
 
@@ -98,5 +100,20 @@ void main() {
       _layout(OverlaySide.right, width: 60).getConstraintsForChild(screen),
       const BoxConstraints(maxWidth: 60, maxHeight: 364),
     );
+  });
+
+  test('should cover the anchor where no side has room', () {
+    final AnchoredLayout layout = _layout(
+      OverlaySide.bottom,
+      top: 180,
+      coversAnchor: true,
+    );
+    // All the space of the screen, without the part that is covered.
+    expect(
+      layout.getConstraintsForChild(BoxConstraints.tight(_screen)).maxHeight,
+      364,
+    );
+    expect(layout.getPositionForChild(_screen, const Size(120, 300)).dy, 8);
+    expect(layout.getPositionForChild(_screen, _panel).dy, 228);
   });
 }

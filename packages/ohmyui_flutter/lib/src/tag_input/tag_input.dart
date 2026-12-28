@@ -19,6 +19,7 @@ import 'package:flutter/widgets.dart';
 
 import '../editing/text_editor.dart';
 import '../field/field_box.dart';
+import '../field/field_overlay.dart';
 import '../field/field_size.dart';
 import '../field/fieldset.dart';
 import '../i18n/i18n.dart';
@@ -26,7 +27,6 @@ import '../i18n/interpolate.dart';
 import '../i18n/messages.dart';
 import '../icons/icons.dart';
 import '../listbox/listbox.dart';
-import '../listbox/listbox_overlay.dart';
 import '../listbox/listbox_panel.dart';
 import '../theme/theme.dart';
 import '../tokens/colors.dart';
@@ -627,13 +627,13 @@ class _OhmyuiTagInputState extends State<OhmyuiTagInput> {
       onLabelPressed: _focusNode.requestFocus,
       message: message,
       counter: widget.maxTags == null ? null : _counter(theme, texts.tagInput),
-      child: ListboxOverlay(
+      child: FieldOverlay(
         isOpen: isVisible,
         inset: inset,
         onOpened: _revealActive,
         onClosed: _close,
         onLeft: _leave,
-        listBuilder: (BuildContext context) =>
+        overlayBuilder: (BuildContext context) =>
             _list(metrics, texts.combobox, accent.strong, shown),
         child: Stack(
           fit: StackFit.passthrough,
