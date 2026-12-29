@@ -2,7 +2,7 @@
 
 `ohmyui_flutter` holds the Flutter widgets of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular and React libraries written for Flutter, with the same look, on every platform. They are built on the widgets layer of Flutter, without Material or Cupertino, so they work in any application.
 
-> **In development.** The package is not published yet, and the widgets below are the ones ready so far. The others follow, in the order of the Angular library.
+> **In development.** The package is not published yet. It has a widget for every component of the Angular and React libraries.
 
 ## Requirements
 
@@ -38,6 +38,7 @@
 | `OhmyuiCodeBlock`          | Code with the colors of its language, a copy button, line numbers and highlighted lines |
 | `OhmyuiColorPicker`        | Text field for a color, with a button that opens an area, sliders and suggested colors  |
 | `OhmyuiCombobox`           | Text field that filters a list of options, also with free text or from a server         |
+| `OhmyuiCommandPalette`     | Search of the commands of the application, opened with Ctrl+K, Cmd+K or a button        |
 | `OhmyuiContextMenu`        | Area with a menu that opens with a right click, a long press or the keyboard            |
 | `OhmyuiConversationItem`   | Conversation in a list of chats, with its last message and the unread ones              |
 | `OhmyuiCopyButton`         | Button that copies a text and shows for a moment that it did                            |

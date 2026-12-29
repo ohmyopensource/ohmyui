@@ -33,6 +33,7 @@ import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/code_block.dart';
 import 'src/use_cases/color_picker.dart';
 import 'src/use_cases/combobox.dart';
+import 'src/use_cases/command_palette.dart';
 import 'src/use_cases/context_menu.dart';
 import 'src/use_cases/conversation_item.dart';
 import 'src/use_cases/copy_button.dart';
@@ -147,6 +148,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             codeBlockComponent,
             colorPickerComponent,
             comboboxComponent,
+            commandPaletteComponent,
             contextMenuComponent,
             conversationItemComponent,
             copyButtonComponent,

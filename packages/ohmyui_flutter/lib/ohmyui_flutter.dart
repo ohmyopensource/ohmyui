@@ -42,6 +42,7 @@ export 'src/color_picker/color_format.dart' show OhmyuiColorFormat;
 export 'src/color_picker/color_picker.dart';
 export 'src/color_picker/color_swatch.dart';
 export 'src/combobox/combobox.dart';
+export 'src/command_palette/command_palette.dart';
 export 'src/context_menu/context_menu.dart';
 export 'src/conversation_item/conversation_item.dart';
 export 'src/copy_button/copy_button.dart';
