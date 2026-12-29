@@ -65,12 +65,15 @@ void main() {
         brightness: Brightness.dark,
         dark: colors,
         bodyFontFamily: 'Inter',
+        monoFontFamily: 'Fira Code',
         child: reader,
       ),
     );
     expect(data.colors, colors);
     expect(data.bodyFontFamily, 'Inter');
     expect(data.headingFontFamily, OhmyuiTokens.fontFamilyHeading);
+    expect(data.monoFontFamily, 'Fira Code');
+    expect(data.monoFontFamilyFallback.last, 'Inter');
     expect(textStyle.color, brand);
     expect(textStyle.fontFamily, 'Inter');
   });

@@ -25,6 +25,7 @@ class OhmyuiThemeData {
     required this.colors,
     this.bodyFontFamily = OhmyuiTokens.fontFamilyBody,
     this.headingFontFamily = OhmyuiTokens.fontFamilyHeading,
+    this.monoFontFamily = OhmyuiTokens.fontFamilyMono,
   });
 
   /// Whether the theme is light or dark.
@@ -39,8 +40,19 @@ class OhmyuiThemeData {
   /// Font of the headings.
   final String headingFontFamily;
 
+  /// Font of the code.
+  final String monoFontFamily;
+
   /// Whether the theme is dark.
   bool get isDark => brightness == Brightness.dark;
+
+  /// Fonts for the code where the device does not have [monoFontFamily]. The
+  /// last one is the font of the texts: on the web Flutter does not see the
+  /// fonts of the device.
+  List<String> get monoFontFamilyFallback => <String>[
+    ...OhmyuiTokens.fontFamilyMonoFallback,
+    bodyFontFamily,
+  ];
 
   @override
   bool operator ==(Object other) =>
@@ -48,11 +60,17 @@ class OhmyuiThemeData {
       other.brightness == brightness &&
       other.colors == colors &&
       other.bodyFontFamily == bodyFontFamily &&
-      other.headingFontFamily == headingFontFamily;
+      other.headingFontFamily == headingFontFamily &&
+      other.monoFontFamily == monoFontFamily;
 
   @override
-  int get hashCode =>
-      Object.hash(brightness, colors, bodyFontFamily, headingFontFamily);
+  int get hashCode => Object.hash(
+    brightness,
+    colors,
+    bodyFontFamily,
+    headingFontFamily,
+    monoFontFamily,
+  );
 }
 
 /// Theme of the widgets inside it.
@@ -79,6 +97,7 @@ class OhmyuiTheme extends StatelessWidget {
     this.dark = OhmyuiColors.dark,
     this.bodyFontFamily = OhmyuiTokens.fontFamilyBody,
     this.headingFontFamily = OhmyuiTokens.fontFamilyHeading,
+    this.monoFontFamily = OhmyuiTokens.fontFamilyMono,
     required this.child,
   });
 
@@ -96,6 +115,10 @@ class OhmyuiTheme extends StatelessWidget {
 
   /// Font of the headings.
   final String headingFontFamily;
+
+  /// Font of the code. By default the one of the device: on the web, where
+  /// Flutter does not see it, the application can add its own.
+  final String monoFontFamily;
 
   /// Part of the application that uses the theme.
   final Widget child;
@@ -126,6 +149,7 @@ class OhmyuiTheme extends StatelessWidget {
         colors: colors,
         bodyFontFamily: bodyFontFamily,
         headingFontFamily: headingFontFamily,
+        monoFontFamily: monoFontFamily,
       ),
       child: DefaultTextStyle(
         style: TextStyle(

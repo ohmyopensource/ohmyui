@@ -112,12 +112,8 @@ class OhmyuiKbd extends StatelessWidget {
     };
     final TextStyle style = TextStyle(
       color: accent ?? colors.textDefault,
-      fontFamily: OhmyuiTokens.fontFamilyMono,
-      // On the web Flutter does not see the fonts of the device.
-      fontFamilyFallback: <String>[
-        ...OhmyuiTokens.fontFamilyMonoFallback,
-        theme.bodyFontFamily,
-      ],
+      fontFamily: theme.monoFontFamily,
+      fontFamilyFallback: theme.monoFontFamilyFallback,
       fontSize: fontSize,
       fontWeight: OhmyuiTokens.fontWeightMedium,
       height: OhmyuiTokens.fontLineHeightNone,

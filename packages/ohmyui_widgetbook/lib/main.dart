@@ -26,9 +26,11 @@ import 'src/use_cases/button.dart';
 import 'src/use_cases/calendar.dart';
 import 'src/use_cases/card.dart';
 import 'src/use_cases/checkbox.dart';
+import 'src/use_cases/code_block.dart';
 import 'src/use_cases/color_picker.dart';
 import 'src/use_cases/combobox.dart';
 import 'src/use_cases/context_menu.dart';
+import 'src/use_cases/copy_button.dart';
 import 'src/use_cases/data_table.dart';
 import 'src/use_cases/date_picker.dart';
 import 'src/use_cases/date_time_picker.dart';
@@ -52,6 +54,7 @@ import 'src/use_cases/otp.dart';
 import 'src/use_cases/pagination.dart';
 import 'src/use_cases/popover.dart';
 import 'src/use_cases/progress.dart';
+import 'src/use_cases/qr_code.dart';
 import 'src/use_cases/radio_group.dart';
 import 'src/use_cases/rating.dart';
 import 'src/use_cases/select.dart';
@@ -128,9 +131,11 @@ class OhmyuiWidgetbook extends StatelessWidget {
             cardTeamComponent,
             checkboxComponent,
             checkboxGroupComponent,
+            codeBlockComponent,
             colorPickerComponent,
             comboboxComponent,
             contextMenuComponent,
+            copyButtonComponent,
             dataTableComponent,
             datePickerComponent,
             dateTimePickerComponent,
@@ -154,6 +159,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             paginationComponent,
             popoverComponent,
             progressComponent,
+            qrCodeComponent,
             radioGroupComponent,
             ratingComponent,
             selectComponent,

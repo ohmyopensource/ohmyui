@@ -260,11 +260,11 @@ class OhmyuiText extends StatelessWidget {
     return TextStyle(
       color: _colorOf(theme.colors),
       fontFamily: isCode
-          ? OhmyuiTokens.fontFamilyMono
+          ? theme.monoFontFamily
           : _isHeading(variant)
           ? theme.headingFontFamily
           : theme.bodyFontFamily,
-      fontFamilyFallback: isCode ? OhmyuiTokens.fontFamilyMonoFallback : null,
+      fontFamilyFallback: isCode ? theme.monoFontFamilyFallback : null,
       fontSize: fontSize,
       fontWeight: weight ?? step.weight,
       fontStyle: italic || variant == OhmyuiTextVariant.blockquote

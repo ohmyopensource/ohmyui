@@ -31,9 +31,11 @@
 | `OhmyuiCardTeam`           | Card for a member of a team                                                             |
 | `OhmyuiCheckbox`           | Checkbox with a label, a description and an error message, also indeterminate           |
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
+| `OhmyuiCodeBlock`          | Code with the colors of its language, a copy button, line numbers and highlighted lines |
 | `OhmyuiColorPicker`        | Text field for a color, with a button that opens an area, sliders and suggested colors  |
 | `OhmyuiCombobox`           | Text field that filters a list of options, also with free text or from a server         |
 | `OhmyuiContextMenu`        | Area with a menu that opens with a right click, a long press or the keyboard            |
+| `OhmyuiCopyButton`         | Button that copies a text and shows for a moment that it did                            |
 | `OhmyuiDataTable`          | Table with a search, filters and pages, which filters and sorts the rows by itself      |
 | `OhmyuiDatePicker`         | Text field for a date, or for a range, with a button that opens a calendar              |
 | `OhmyuiDateTimePicker`     | Text field for a date with a time, with a button that opens a calendar and the hours    |
@@ -56,6 +58,7 @@
 | `OhmyuiPagination`         | Navigation between the pages of a list, reduced to the arrows on a phone                |
 | `OhmyuiPopover`            | Panel that opens next to its trigger, with a title and any content                      |
 | `OhmyuiProgress`           | Bar or circle that shows how much of a task is done, or that it is running              |
+| `OhmyuiQrCode`             | QR code of a text, with a logo, a frame, a caption and buttons for its image            |
 | `OhmyuiRadioGroup`         | Choice of one option, plain or as cards, with descriptions                              |
 | `OhmyuiRating`             | Rating with stars or another icon, also with half values or read only                   |
 | `OhmyuiSelect`             | Field that opens a list of options, with a search, groups and one or more choices       |
@@ -282,7 +285,7 @@ The text fields select, copy and paste as the platform does: handles, a magnifie
 
 ## Theme
 
-`OhmyuiTheme` goes around the application, and the widgets inside it follow the light or dark theme of the device. `brightness` sets one of the two, `light` and `dark` change the colors, `bodyFontFamily` and `headingFontFamily` the fonts. The plain texts and icons of the application take the color and the font of the theme too.
+`OhmyuiTheme` goes around the application, and the widgets inside it follow the light or dark theme of the device. `brightness` sets one of the two, `light` and `dark` change the colors, `bodyFontFamily`, `headingFontFamily` and `monoFontFamily` the fonts. The plain texts and icons of the application take the color and the font of the theme too.
 
 ```dart
 OhmyuiTheme(
@@ -293,6 +296,8 @@ OhmyuiTheme(
 ```
 
 A widget of the application reads the current colors with `OhmyuiTheme.of(context).colors`. In a `MaterialApp`, put `OhmyuiTheme` around it: the widgets of both work together.
+
+The code uses the monospace font of the device. On the web Flutter does not see it, so an application that shows code there adds its own font and sets `monoFontFamily`.
 
 ## Tokens and colors
 
