@@ -74,6 +74,14 @@ class DateLanguage {
         : '$weekday, $month ${date.day}, ${date.year}';
   }
 
+  /// Short [date] to read, such as "Dec 3, 2026" or "3 dic 2026".
+  String shortLabel(DateTime date) {
+    final String month = _shortMonths[date.month - 1];
+    return _isDayFirst
+        ? '${date.day} $month ${date.year}'
+        : '$month ${date.day}, ${date.year}';
+  }
+
   /// A [date] as the user types it: 12/03/2026 in English, 03/12/2026 in
   /// Italian.
   String format(DateTime date) {

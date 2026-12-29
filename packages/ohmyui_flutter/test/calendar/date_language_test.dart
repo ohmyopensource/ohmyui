@@ -22,10 +22,12 @@ void main() {
     expect(english.label(date), 'Thursday, December 3, 2026');
     expect(english.monthTitle(date), 'December 2026');
     expect(english.shortWeekdayName(date), 'Thu');
+    expect(english.shortLabel(date), 'Dec 3, 2026');
     expect(english.format(date), '12/03/2026');
     expect(italian.label(date), 'giovedì 3 dicembre 2026');
     expect(italian.monthTitle(date), 'Dicembre 2026');
     expect(italian.shortMonthName(date), 'Dic');
+    expect(italian.shortLabel(date), '3 dic 2026');
     expect(italian.format(date), '03/12/2026');
     expect(DateLanguage.of('fr').monthName(date), 'December');
   });

@@ -36,10 +36,12 @@
 | `OhmyuiContextMenu`        | Area with a menu that opens with a right click, a long press or the keyboard            |
 | `OhmyuiDatePicker`         | Text field for a date, or for a range, with a button that opens a calendar              |
 | `OhmyuiDateTimePicker`     | Text field for a date with a time, with a button that opens a calendar and the hours    |
+| `OhmyuiDescriptionList`    | Pairs of a term and its value, side by side, stacked or in columns                      |
 | `OhmyuiDivider`            | Horizontal or vertical line between two contents, with an optional label                |
 | `OhmyuiDropdownMenu`       | Menu that opens from a control, with actions, links, checks, choices and submenus       |
 | `OhmyuiEmail`              | Link that starts an email, with a prefilled subject and body                            |
 | `OhmyuiEmbed`              | External page in a frame, such as a map, with the web view of the application           |
+| `OhmyuiEmptyState`         | Message in place of a content that is not there, with an icon, a text and actions       |
 | `OhmyuiFab`                | Button of the main action of a page, round or with its label, also in a corner          |
 | `OhmyuiFileUpload`         | Area to choose files, with their list, the state of the upload and limits               |
 | `OhmyuiFilter`             | Search field, selects and chips that filter a list                                      |
@@ -47,6 +49,7 @@
 | `OhmyuiInput`              | Text field of one or more lines, with icons, a prefix, a suffix and validation messages |
 | `OhmyuiKbd`                | Key of the keyboard, or a combination of keys                                           |
 | `OhmyuiLink`               | Link to a path of the application or to a site, on its own or inside a text             |
+| `OhmyuiList`               | Rows with an avatar or an icon, as links, buttons or items to choose one or more of     |
 | `OhmyuiNumberInput`        | Field for a number, with buttons, limits, a step, a prefix and a suffix                 |
 | `OhmyuiOtp`                | Field for a one-time code, with a box for each character                                |
 | `OhmyuiPagination`         | Navigation between the pages of a list, reduced to the arrows on a phone                |
@@ -64,10 +67,12 @@
 | `OhmyuiSpinner`            | Ring that turns while something loads, with an optional label                           |
 | `OhmyuiStepper`            | Process split into steps, with their state, their content and the buttons to move       |
 | `OhmyuiSwitch`             | On/off switch with a label, a text for each state and a message                         |
+| `OhmyuiTable`              | Rows of data in columns, to sort and to select, as cards on a phone                     |
 | `OhmyuiTabs`               | List of tabs to switch between views, in a row or in a column                           |
 | `OhmyuiTagInput`           | Field that turns the typed text into tags, with suggestions and a limit                 |
 | `OhmyuiText`               | Typography scale, from display to caption, with colors, gradient and truncation         |
 | `OhmyuiTimePicker`         | Text field for a time, with a button that opens a column for each part of it            |
+| `OhmyuiTimeline`           | Events in order along a line, done, in progress or to come                              |
 | `OhmyuiToastContainer`     | Notifications above the application, which `ohmyuiToast` shows and closes               |
 | `OhmyuiToggleGroup`        | Buttons joined together that choose one option, or turn more on and off                 |
 | `OhmyuiTooltip`            | Short text that describes a control, with the mouse, the keyboard or a long press       |

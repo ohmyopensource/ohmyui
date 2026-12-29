@@ -14,7 +14,6 @@
 // the picker.
 
 import 'dart:math' as math;
-import 'dart:ui' show PathMetric;
 
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
@@ -33,6 +32,7 @@ import '../progress/progress.dart';
 import '../theme/theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/tokens.dart';
+import '../utils/dashed_surface.dart';
 import 'file_check.dart';
 import 'file_row.dart';
 import 'upload_file.dart';
@@ -220,6 +220,9 @@ class OhmyuiFileUpload extends StatefulWidget {
 }
 
 class _OhmyuiFileUploadState extends State<OhmyuiFileUpload> {
+  /// Width of the border of the area.
+  static const double _border = 1.5;
+
   final FocusNode _buttonNode = FocusNode();
 
   /// Around the buttons of the files.
@@ -423,7 +426,7 @@ class _OhmyuiFileUploadState extends State<OhmyuiFileUpload> {
         excludeFromSemantics: true,
         onTap: isDisabled ? null : _pick,
         child: CustomPaint(
-          painter: _ZonePainter(
+          painter: DashedSurfacePainter(
             color: isDragged
                 ? Color.lerp(
                     colors.surfaceSubtle,
@@ -445,10 +448,12 @@ class _OhmyuiFileUploadState extends State<OhmyuiFileUpload> {
                           ? colors.borderControlHover
                           : colors.borderControl,
                   },
+            borderWidth: _border,
+            radius: OhmyuiTokens.radiusLg,
             isDashed: !isDragged,
           ),
           child: Padding(
-            padding: EdgeInsets.all(metrics.padding + _ZonePainter.width),
+            padding: EdgeInsets.all(metrics.padding + _border),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               spacing: OhmyuiTokens.spacing2,
@@ -624,58 +629,6 @@ class _OhmyuiFileUploadState extends State<OhmyuiFileUpload> {
     OhmyuiFileUploadVariant.error => colors.error,
     OhmyuiFileUploadVariant.info => colors.info,
   };
-}
-
-/// Paints the background of the area and its border, with dashes or without.
-class _ZonePainter extends CustomPainter {
-  const _ZonePainter({
-    required this.color,
-    required this.borderColor,
-    required this.isDashed,
-  });
-
-  /// Width of the border.
-  static const double width = 1.5;
-
-  /// Length of a dash and of the space after it.
-  static const double _dash = 3 * width;
-
-  final Color color;
-  final Color borderColor;
-  final bool isDashed;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final RRect box = RRect.fromRectAndRadius(
-      Offset.zero & size,
-      const Radius.circular(OhmyuiTokens.radiusLg),
-    );
-    final Path line = Path()..addRRect(box.deflate(width / 2));
-    final Paint paint = Paint()
-      ..color = borderColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = width;
-    canvas.drawRRect(box, Paint()..color = color);
-    if (!isDashed) {
-      canvas.drawPath(line, paint);
-      return;
-    }
-    for (final PathMetric metric in line.computeMetrics()) {
-      // Whole dashes all around.
-      final int count = math.max(1, (metric.length / (2 * _dash)).round());
-      final double step = metric.length / count;
-      for (int index = 0; index < count; index++) {
-        final double start = index * step;
-        canvas.drawPath(metric.extractPath(start, start + step / 2), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ZonePainter oldDelegate) =>
-      color != oldDelegate.color ||
-      borderColor != oldDelegate.borderColor ||
-      isDashed != oldDelegate.isDashed;
 }
 
 /// Measures of the area, and of the rows of the files.
