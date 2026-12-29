@@ -26,12 +26,15 @@ import 'src/use_cases/button.dart';
 import 'src/use_cases/calendar.dart';
 import 'src/use_cases/card.dart';
 import 'src/use_cases/carousel.dart';
+import 'src/use_cases/chat_composer.dart';
 import 'src/use_cases/chat_message.dart';
+import 'src/use_cases/chat_thread.dart';
 import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/code_block.dart';
 import 'src/use_cases/color_picker.dart';
 import 'src/use_cases/combobox.dart';
 import 'src/use_cases/context_menu.dart';
+import 'src/use_cases/conversation_item.dart';
 import 'src/use_cases/copy_button.dart';
 import 'src/use_cases/data_table.dart';
 import 'src/use_cases/date_picker.dart';
@@ -136,13 +139,16 @@ class OhmyuiWidgetbook extends StatelessWidget {
             cardStatusComponent,
             cardTeamComponent,
             carouselComponent,
+            chatComposerComponent,
             chatMessageComponent,
+            chatThreadComponent,
             checkboxComponent,
             checkboxGroupComponent,
             codeBlockComponent,
             colorPickerComponent,
             comboboxComponent,
             contextMenuComponent,
+            conversationItemComponent,
             copyButtonComponent,
             dataTableComponent,
             datePickerComponent,

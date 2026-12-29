@@ -30,13 +30,16 @@
 | `OhmyuiCardStatus`         | Card for a state or an outcome                                                          |
 | `OhmyuiCardTeam`           | Card for a member of a team                                                             |
 | `OhmyuiCarousel`           | Slides in a row, changed with a swipe, arrows, dots or the keyboard, or by themselves   |
+| `OhmyuiChatComposer`       | Field where a message is written, with its files, the reply and the limit of characters |
 | `OhmyuiChatMessage`        | Message of a conversation, with a quote, attachments, its delivery and reactions        |
+| `OhmyuiChatThread`         | Messages of a conversation, which stay at the end as others arrive                      |
 | `OhmyuiCheckbox`           | Checkbox with a label, a description and an error message, also indeterminate           |
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
 | `OhmyuiCodeBlock`          | Code with the colors of its language, a copy button, line numbers and highlighted lines |
 | `OhmyuiColorPicker`        | Text field for a color, with a button that opens an area, sliders and suggested colors  |
 | `OhmyuiCombobox`           | Text field that filters a list of options, also with free text or from a server         |
 | `OhmyuiContextMenu`        | Area with a menu that opens with a right click, a long press or the keyboard            |
+| `OhmyuiConversationItem`   | Conversation in a list of chats, with its last message and the unread ones              |
 | `OhmyuiCopyButton`         | Button that copies a text and shows for a moment that it did                            |
 | `OhmyuiDataTable`          | Table with a search, filters and pages, which filters and sorts the rows by itself      |
 | `OhmyuiDatePicker`         | Text field for a date, or for a range, with a button that opens a calendar              |

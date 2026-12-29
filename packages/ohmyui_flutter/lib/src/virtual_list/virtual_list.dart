@@ -26,10 +26,10 @@ import '../tokens/tokens.dart';
 import '../utils/css_paint.dart';
 import '../utils/fill_width.dart';
 import '../utils/keyboard_scroll.dart';
-import '../utils/motion.dart';
 import '../utils/neutral_set.dart';
 import 'virtual_extents.dart';
 import 'virtual_rows.dart';
+import 'virtual_view.dart';
 
 export 'virtual_extents.dart'
     show OhmyuiVirtualListAlign, OhmyuiVirtualListRange;
@@ -197,7 +197,7 @@ class _OhmyuiVirtualListState<T> extends State<OhmyuiVirtualList<T>> {
   /// Key of the row that says that more rows are loading.
   static const Object _loadingKey = _LoadingRow;
 
-  final GlobalKey _rowsKey = GlobalKey();
+  final VirtualScroller _scroller = VirtualScroller();
   late VirtualKeys _keys = VirtualKeys(_listKeys());
 
   /// Rows in view at the last layout.
@@ -217,7 +217,7 @@ class _OhmyuiVirtualListState<T> extends State<OhmyuiVirtualList<T>> {
   @override
   void initState() {
     super.initState();
-    widget.controller?._scrollTo = _scrollTo;
+    widget.controller?._scrollTo = _scroller.scrollTo;
     _scheduleReport();
   }
 
@@ -226,7 +226,7 @@ class _OhmyuiVirtualListState<T> extends State<OhmyuiVirtualList<T>> {
     super.didUpdateWidget(oldWidget);
     if (widget.controller != oldWidget.controller) {
       _leave(oldWidget.controller);
-      widget.controller?._scrollTo = _scrollTo;
+      widget.controller?._scrollTo = _scroller.scrollTo;
     }
     // The application can change the same list, in place of making a new one.
     final List<Object> keys = _listKeys();
@@ -243,7 +243,9 @@ class _OhmyuiVirtualListState<T> extends State<OhmyuiVirtualList<T>> {
 
   /// Not when another list has already taken the [controller].
   void _leave(OhmyuiVirtualListController? controller) {
-    if (controller?._scrollTo == _scrollTo) controller?._scrollTo = null;
+    if (controller?._scrollTo == _scroller.scrollTo) {
+      controller?._scrollTo = null;
+    }
   }
 
   List<Object> _listKeys() => <Object>[
@@ -293,48 +295,6 @@ class _OhmyuiVirtualListState<T> extends State<OhmyuiVirtualList<T>> {
     if (reachesEnd) widget.onEndReached?.call();
   }
 
-  // Scroll to a row.
-
-  RenderVirtualRows? get _rows =>
-      _rowsKey.currentContext?.findRenderObject() as RenderVirtualRows?;
-
-  void _scrollTo(VirtualPlace place, {required bool animated}) {
-    if (!animated || reducesMotionOf(context)) {
-      _jumpTo(place);
-      return;
-    }
-    // After the frame, with the rows that the application has just added.
-    WidgetsBinding.instance
-      ..addPostFrameCallback((_) => _animateTo(place))
-      ..ensureVisualUpdate();
-  }
-
-  void _jumpTo(VirtualPlace place) {
-    final RenderVirtualRows? rows = _rows;
-    if (rows == null) return;
-    // End the scroll under way: it would move the list again.
-    final ScrollPosition position = Scrollable.of(_rowsKey.currentContext!)
-        .position;
-    if (position.hasPixels) position.jumpTo(position.pixels);
-    rows.scrollTo(place);
-  }
-
-  Future<void> _animateTo(VirtualPlace place) async {
-    final double? target = _rows?.positionOf(place);
-    if (target == null) return;
-    final ScrollPosition position = Scrollable.of(_rowsKey.currentContext!)
-        .position;
-    await position.animateTo(
-      target,
-      duration: OhmyuiTokens.transitionDurationSlow,
-      curve: OhmyuiTokens.transitionEasingEaseInOut,
-    );
-    // The rows on the way are measured now, and the place can be another one.
-    // Not when the user has taken the list in the meantime.
-    final double end = math.min(target, position.maxScrollExtent);
-    if ((position.pixels - end).abs() < 1) _jumpTo(place);
-  }
-
   // Look.
 
   @override
@@ -358,7 +318,7 @@ class _OhmyuiVirtualListState<T> extends State<OhmyuiVirtualList<T>> {
                 child: KeyboardScroll(
                   radius: radius,
                   ringColor: _colorOf(theme.colors).focus,
-                  onEdge: ({required bool isEnd}) => _scrollTo(
+                  onEdge: ({required bool isEnd}) => _scroller.scrollTo(
                     isEnd
                         ? const VirtualPlace.end()
                         : const VirtualPlace(0, OhmyuiVirtualListAlign.start),
@@ -409,42 +369,29 @@ class _OhmyuiVirtualListState<T> extends State<OhmyuiVirtualList<T>> {
   );
 
   Widget _list(OhmyuiVirtualListMessages texts, ScrollController scroll) {
-    final List<Object> keys = _keys.list;
     return Semantics(
       container: true,
       explicitChildNodes: true,
       label: widget.semanticLabel != '' ? widget.semanticLabel : texts.label,
       value: widget.loading ? texts.loading : null,
       liveRegion: widget.loading ? true : null,
-      child: CustomScrollView(
+      child: VirtualView(
+        scroller: _scroller,
         controller: scroll,
+        keys: _keys,
+        itemSize: widget.itemSize,
+        sticksToEnd: widget.stickToEnd,
         semanticChildCount: widget.items.length,
-        slivers: <Widget>[
-          VirtualRows(
-            key: _rowsKey,
-            keys: _keys,
-            itemSize: widget.itemSize,
-            sticksToEnd: widget.stickToEnd,
-            onLaidOut: _handleLayout,
-            delegate: SliverChildBuilderDelegate(
-              (BuildContext context, int index) => _KeptRow(
-                key: ValueKey<Object>(keys[index]),
-                child: index < widget.items.length
-                    ? widget.itemBuilder(context, widget.items[index], index)
-                    : _LoadingRow(
-                        text: texts.loading,
-                        variant: OhmyuiSpinnerVariant.values.byName(
-                          widget.variant.name,
-                        ),
-                      ),
+        onLaidOut: _handleLayout,
+        builder: (BuildContext context, int index) =>
+            index < widget.items.length
+            ? widget.itemBuilder(context, widget.items[index], index)
+            : _LoadingRow(
+                text: texts.loading,
+                variant: OhmyuiSpinnerVariant.values.byName(
+                  widget.variant.name,
+                ),
               ),
-              childCount: keys.length,
-              // The rows keep their state when others come before them.
-              findChildIndexCallback: (Key key) =>
-                  _keys.indexes[(key as ValueKey<Object>).value],
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -459,40 +406,6 @@ class _OhmyuiVirtualListState<T> extends State<OhmyuiVirtualList<T>> {
     OhmyuiVirtualListVariant.info => colors.info,
     OhmyuiVirtualListVariant.neutral => neutralSetOf(colors),
   };
-}
-
-/// Row that is not thrown away while a control inside it has the focus, even
-/// when it is no longer in view.
-class _KeptRow extends StatefulWidget {
-  const _KeptRow({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  State<_KeptRow> createState() => _KeptRowState();
-}
-
-class _KeptRowState extends State<_KeptRow>
-    with AutomaticKeepAliveClientMixin<_KeptRow> {
-  bool _hasFocus = false;
-
-  @override
-  bool get wantKeepAlive => _hasFocus;
-
-  @override
-  Widget build(BuildContext context) {
-    super.build(context);
-    return Focus(
-      canRequestFocus: false,
-      skipTraversal: true,
-      includeSemantics: false,
-      onFocusChange: (bool hasFocus) {
-        _hasFocus = hasFocus;
-        updateKeepAlive();
-      },
-      child: widget.child,
-    );
-  }
 }
 
 /// Message after the last row while more rows load. Screen readers read it

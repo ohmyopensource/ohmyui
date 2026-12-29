@@ -65,6 +65,10 @@ class DateLanguage {
   /// Month and year of a [date], such as "December 2026".
   String monthTitle(DateTime date) => '${monthName(date)} ${date.year}';
 
+  /// Name of the day of the week of a [date], such as "Thursday".
+  String weekdayName(DateTime date) =>
+      _capitalized(_weekdays[date.weekday - 1]);
+
   /// Short name of the day of the week of a [date], such as "Thu".
   String shortWeekdayName(DateTime date) =>
       _capitalized(_shortWeekdays[date.weekday - 1]);
@@ -75,9 +79,10 @@ class DateLanguage {
     return '$weekday${_isDayFirst ? '' : ','} ${longLabel(date)}';
   }
 
-  /// Long [date] to read, such as "December 3, 2026" or "3 dicembre 2026".
-  String longLabel(DateTime date) =>
-      _dayOf(date, _months[date.month - 1], hasYear: true);
+  /// Long [date] to read, such as "December 3, 2026" or "3 dicembre 2026", or
+  /// "December 3" without the year.
+  String longLabel(DateTime date, {bool hasYear = true}) =>
+      _dayOf(date, _months[date.month - 1], hasYear: hasYear);
 
   /// Short [date] to read, such as "Dec 3, 2026" or "3 dic 2026", or "Dec 3"
   /// without the year.

@@ -32,6 +32,7 @@ class KeyboardScroll extends StatefulWidget {
     super.key,
     required this.radius,
     required this.ringColor,
+    this.focusNode,
     this.onEdge,
     required this.builder,
   });
@@ -41,6 +42,9 @@ class KeyboardScroll extends StatefulWidget {
 
   /// Color of the ring.
   final Color ringColor;
+
+  /// Focus of the area, always the same one.
+  final FocusNode? focusNode;
 
   /// Goes to the start or to the end with Home and End. When null, the area
   /// scrolls to them as with the other keys: a content that changes height on
@@ -60,7 +64,7 @@ class _KeyboardScrollState extends State<KeyboardScroll> {
 
   final ScrollController _horizontal = ScrollController();
   final ScrollController _vertical = ScrollController();
-  final FocusNode _node = FocusNode();
+  late final FocusNode _node = widget.focusNode ?? FocusNode();
   bool _isFocused = false;
   bool _scrolls = false;
 
@@ -72,7 +76,8 @@ class _KeyboardScrollState extends State<KeyboardScroll> {
 
   @override
   void dispose() {
-    _node.dispose();
+    _node.removeListener(_handleFocus);
+    if (widget.focusNode == null) _node.dispose();
     _horizontal.dispose();
     _vertical.dispose();
     super.dispose();

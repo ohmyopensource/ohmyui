@@ -44,6 +44,8 @@ class VirtualRows extends SliverMultiBoxAdaptorWidget {
     required this.keys,
     required this.itemSize,
     required this.sticksToEnd,
+    this.endSlack = 2,
+    this.initialPlace,
     required this.onLaidOut,
   });
 
@@ -56,6 +58,13 @@ class VirtualRows extends SliverMultiBoxAdaptorWidget {
   /// Whether the list starts at the end, and stays there when it is there.
   final bool sticksToEnd;
 
+  /// Distance from the end within which the list is at the end.
+  final double endSlack;
+
+  /// Row that the list shows first. When null, the first one, or the end with
+  /// [sticksToEnd].
+  final VirtualPlace? initialPlace;
+
   /// Called with the rows in view after each layout.
   final ValueChanged<OhmyuiVirtualListRange> onLaidOut;
 
@@ -66,6 +75,8 @@ class VirtualRows extends SliverMultiBoxAdaptorWidget {
         keys: keys,
         itemSize: itemSize,
         sticksToEnd: sticksToEnd,
+        endSlack: endSlack,
+        place: initialPlace,
         onLaidOut: onLaidOut,
       );
 
@@ -77,6 +88,7 @@ class VirtualRows extends SliverMultiBoxAdaptorWidget {
     renderObject
       ..keys = keys
       ..sticksToEnd = sticksToEnd
+      ..endSlack = endSlack
       ..onLaidOut = onLaidOut;
   }
 }
@@ -89,11 +101,10 @@ class RenderVirtualRows extends RenderSliverMultiBoxAdaptor {
     required this._keys,
     required double itemSize,
     required this.sticksToEnd,
+    required this.endSlack,
+    required this._place,
     required this.onLaidOut,
   }) : _rows = VirtualExtents(itemSize);
-
-  /// Distance from the end within which the list is at the end.
-  static const double _endSlack = 2;
 
   /// Shift too small to be seen, from the rounding of the positions.
   static const double _tolerance = 0.01;
@@ -106,6 +117,9 @@ class RenderVirtualRows extends RenderSliverMultiBoxAdaptor {
 
   /// Whether the list starts at the end, and stays there when it is there.
   bool sticksToEnd;
+
+  /// Distance from the end within which the list is at the end.
+  double endSlack;
 
   /// Called with the rows in view after each layout.
   ValueChanged<OhmyuiVirtualListRange> onLaidOut;
@@ -157,14 +171,28 @@ class RenderVirtualRows extends RenderSliverMultiBoxAdaptor {
     return align == null ? null : () => _rows.topFor(row, align, height);
   }
 
+  /// First row from an [index] on that stays with the new keys, and that can
+  /// keep the list in its place. It is null without any.
+  int? _anchorFrom(int index) {
+    final List<Object> before = _rows.keys.list;
+    if (identical(_rows.keys, _keys)) return before.isEmpty ? null : index;
+    for (int row = index; row < before.length; row++) {
+      if (_keys.indexes.containsKey(before[row]) &&
+          (_keys.isAnchor?.call(before[row]) ?? true)) {
+        return row;
+      }
+    }
+    return null;
+  }
+
   /// Applies the new keys, and gives the scroll position that keeps the list in
   /// its place while the rows are measured.
   double Function() _keepPlace(double top, double height) {
     final VirtualKeys before = _rows.keys;
     final bool hasNewKeys = !identical(before, _keys);
     final double limit = _rows.maxTop(_height ?? height);
-    final int first = _rows.rowAt(top);
-    final double inside = top - _rows.topOf(first);
+    final int? anchor = _anchorFrom(_rows.rowAt(top));
+    final double inside = anchor == null ? 0 : top - _rows.topOf(anchor);
     if (hasNewKeys) _rows.keys = _keys;
     if (_rows.count == 0) return () => 0;
 
@@ -175,16 +203,12 @@ class RenderVirtualRows extends RenderSliverMultiBoxAdaptor {
     // A row that grows at the end stays in sight. New rows, or a new height of
     // the list, move it only with sticksToEnd.
     final bool keepsEnd =
-        top >= limit - _endSlack &&
+        top >= limit - endSlack &&
         (sticksToEnd || (!hasNewKeys && height == _height && top > 0));
     if (keepsEnd) {
       return () => math.max(0, _rows.maxTop(height) + top - limit);
     }
-    final int? row = !hasNewKeys
-        ? first
-        : before.list.isEmpty
-        ? null
-        : _keys.indexes[before.list[first]];
+    final int? row = anchor == null ? null : _keys.indexes[before.list[anchor]];
     // On iOS the finger can pull the list past its end.
     final double pulled = math.max(0, top - limit);
     return () => math.min(

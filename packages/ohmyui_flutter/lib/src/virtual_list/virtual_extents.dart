@@ -58,7 +58,7 @@ class OhmyuiVirtualListRange {
 /// Keys of the rows of a virtual list, in order.
 class VirtualKeys {
   /// Creates the keys of the rows, all different.
-  VirtualKeys(this.list)
+  VirtualKeys(this.list, {this.isAnchor})
     : indexes = <Object, int>{
         for (final (int index, Object key) in list.indexed) key: index,
       } {
@@ -73,6 +73,11 @@ class VirtualKeys {
 
   /// Position of the row of each key.
   final Map<Object, int> indexes;
+
+  /// Tells which rows the list can hold on to, to keep its place when others
+  /// come or go: not a title, which moves above the new rows of its group. When
+  /// null, every row.
+  final bool Function(Object key)? isAnchor;
 }
 
 /// Heights and tops of the rows of a virtual list, in pixels.
@@ -182,7 +187,8 @@ class VirtualExtents {
     final double free = height - (_tops[index + 1] - _tops[index]);
     final double top = switch (align) {
       OhmyuiVirtualListAlign.auto || OhmyuiVirtualListAlign.start => 0,
-      OhmyuiVirtualListAlign.center => free / 2,
+      // A row higher than the view shows its start.
+      OhmyuiVirtualListAlign.center => math.max(0, free / 2),
       OhmyuiVirtualListAlign.end => free,
     };
     return (_tops[index] - top).clamp(0, maxTop(height));

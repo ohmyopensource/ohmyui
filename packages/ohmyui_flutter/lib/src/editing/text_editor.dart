@@ -43,6 +43,7 @@ class TextEditor extends StatefulWidget {
     this.autofocus = false,
     this.obscured = false,
     this.lines = 1,
+    int? maxLines,
     this.maxLength,
     this.keyboardType,
     this.inputAction,
@@ -56,7 +57,7 @@ class TextEditor extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     required this.builder,
-  });
+  }) : maxLines = maxLines ?? lines;
 
   /// Text and selection.
   final TextEditingController controller;
@@ -104,8 +105,13 @@ class TextEditor extends StatefulWidget {
   /// Whether the text is hidden, as a password.
   final bool obscured;
 
-  /// Number of visible lines. With more than one, Enter starts a new line.
+  /// Number of visible lines.
   final int lines;
+
+  /// Highest number of visible lines: the field grows with its text from
+  /// [lines] to it, then scrolls. By default it does not grow. With more than
+  /// one line, Enter starts a new one.
+  final int maxLines;
 
   /// Highest number of characters.
   final int? maxLength;
@@ -281,7 +287,7 @@ class _TextEditorState extends State<TextEditor>
         defaultTargetPlatform == TargetPlatform.macOS;
     final OhmyuiThemeData theme = OhmyuiTheme.of(context);
     final DefaultSelectionStyle selection = DefaultSelectionStyle.of(context);
-    final bool isMultiline = widget.lines > 1;
+    final bool isMultiline = widget.maxLines > 1;
 
     return Stack(
       children: <Widget>[
@@ -310,7 +316,7 @@ class _TextEditorState extends State<TextEditor>
             autofocus: widget.autofocus,
             obscureText: widget.obscured,
             minLines: isMultiline ? widget.lines : null,
-            maxLines: widget.lines,
+            maxLines: widget.maxLines,
             keyboardType: widget.keyboardType,
             textInputAction: widget.inputAction,
             textCapitalization: widget.capitalization,

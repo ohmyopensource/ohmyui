@@ -65,7 +65,11 @@ enum OhmyuiChatMessageStatus {
 @immutable
 class OhmyuiChatReply {
   /// Creates a quote.
-  const OhmyuiChatReply({required this.author, required this.text});
+  const OhmyuiChatReply({this.id, required this.author, required this.text});
+
+  /// Key of the quoted message in its thread. With it, an `OhmyuiChatThread`
+  /// goes to the message when the quote is pressed.
+  final Object? id;
 
   /// Author of the quoted message.
   final String author;
