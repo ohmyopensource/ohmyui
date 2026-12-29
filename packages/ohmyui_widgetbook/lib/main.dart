@@ -26,6 +26,7 @@ import 'src/use_cases/button.dart';
 import 'src/use_cases/calendar.dart';
 import 'src/use_cases/card.dart';
 import 'src/use_cases/carousel.dart';
+import 'src/use_cases/chat_message.dart';
 import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/code_block.dart';
 import 'src/use_cases/color_picker.dart';
@@ -59,6 +60,8 @@ import 'src/use_cases/progress.dart';
 import 'src/use_cases/qr_code.dart';
 import 'src/use_cases/radio_group.dart';
 import 'src/use_cases/rating.dart';
+import 'src/use_cases/reactions.dart';
+import 'src/use_cases/relative_time.dart';
 import 'src/use_cases/select.dart';
 import 'src/use_cases/skeleton.dart';
 import 'src/use_cases/slider.dart';
@@ -76,6 +79,7 @@ import 'src/use_cases/toast.dart';
 import 'src/use_cases/toggle_group.dart';
 import 'src/use_cases/tooltip.dart';
 import 'src/use_cases/tree_view.dart';
+import 'src/use_cases/typing_indicator.dart';
 import 'src/use_cases/virtual_list.dart';
 
 void main() => runApp(const OhmyuiWidgetbook());
@@ -132,6 +136,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             cardStatusComponent,
             cardTeamComponent,
             carouselComponent,
+            chatMessageComponent,
             checkboxComponent,
             checkboxGroupComponent,
             codeBlockComponent,
@@ -166,6 +171,8 @@ class OhmyuiWidgetbook extends StatelessWidget {
             qrCodeComponent,
             radioGroupComponent,
             ratingComponent,
+            reactionsComponent,
+            relativeTimeComponent,
             selectComponent,
             skeletonComponent,
             skeletonPresetsComponent,
@@ -184,6 +191,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             toggleGroupComponent,
             tooltipComponent,
             treeViewComponent,
+            typingIndicatorComponent,
             virtualListComponent,
           ],
         ),

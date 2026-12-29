@@ -30,6 +30,7 @@
 | `OhmyuiCardStatus`         | Card for a state or an outcome                                                          |
 | `OhmyuiCardTeam`           | Card for a member of a team                                                             |
 | `OhmyuiCarousel`           | Slides in a row, changed with a swipe, arrows, dots or the keyboard, or by themselves   |
+| `OhmyuiChatMessage`        | Message of a conversation, with a quote, attachments, its delivery and reactions        |
 | `OhmyuiCheckbox`           | Checkbox with a label, a description and an error message, also indeterminate           |
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
 | `OhmyuiCodeBlock`          | Code with the colors of its language, a copy button, line numbers and highlighted lines |
@@ -62,6 +63,8 @@
 | `OhmyuiQrCode`             | QR code of a text, with a logo, a frame, a caption and buttons for its image            |
 | `OhmyuiRadioGroup`         | Choice of one option, plain or as cards, with descriptions                              |
 | `OhmyuiRating`             | Rating with stars or another icon, also with half values or read only                   |
+| `OhmyuiReactions`          | Reactions with an emoji and their count, with a button that adds one                    |
+| `OhmyuiRelativeTime`       | Time passed since an instant, or left until it, which updates itself                    |
 | `OhmyuiSelect`             | Field that opens a list of options, with a search, groups and one or more choices       |
 | `OhmyuiSkeleton`           | Placeholders in the shape of the content that is loading, or a spinner                  |
 | `OhmyuiSkeletonCard`       | Placeholder in the shape of a simple card                                               |
@@ -82,6 +85,7 @@
 | `OhmyuiToggleGroup`        | Buttons joined together that choose one option, or turn more on and off                 |
 | `OhmyuiTooltip`            | Short text that describes a control, with the mouse, the keyboard or a long press       |
 | `OhmyuiTreeView`           | Nodes inside other nodes that open and close, to choose one or to check more            |
+| `OhmyuiTypingIndicator`    | Dots that move while someone is writing, with a text that says who                      |
 | `OhmyuiVirtualList`        | Long list that draws only the rows in view, loads more of them and scrolls to a row     |
 
 ```dart

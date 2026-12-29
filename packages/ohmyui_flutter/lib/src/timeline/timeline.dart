@@ -23,7 +23,6 @@ import '../i18n/messages.dart';
 import '../stepper/step_header.dart' show paintStepLine;
 import '../theme/theme.dart';
 import '../time_picker/clock.dart';
-import '../time_picker/time.dart';
 import '../tokens/colors.dart';
 import '../tokens/tokens.dart';
 import '../utils/fill_width.dart';
@@ -439,14 +438,7 @@ class OhmyuiTimeline extends StatelessWidget {
     if (date == null) return '';
     final String day = DateLanguage.of(OhmyuiI18n.languageOf(context))
         .shortLabel(date);
-    if (!item.showTime) return day;
-    final String time = formatClock(
-      clockOf(OhmyuiTime.fromDateTime(date)),
-      OhmyuiI18n.of(context).timePicker,
-      hourCycleOf(context, null),
-      hasSeconds: false,
-    );
-    return '$day, $time';
+    return item.showTime ? '$day, ${clockTextOf(context, date)}' : day;
   }
 
   Color _lineColorOf(BuildContext context, OhmyuiTimelineItem item) =>

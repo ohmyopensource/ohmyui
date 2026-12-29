@@ -7,12 +7,28 @@
 // SPDX-License-Identifier: MPL-2.0
 
 // @file dashed_surface.dart
-// @description Box with rounded corners and a border with dashes.
+// @description Box with rounded corners and a border with dashes, and the line
+// with dashes for boxes with another shape.
 
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
 import 'package:flutter/widgets.dart';
+
+/// Draws a closed [line] with dashes, as `border-style: dashed` does.
+void drawDashes(Canvas canvas, Path line, Paint paint) {
+  // A dash, and the space after it.
+  final double length = 6 * paint.strokeWidth;
+  for (final PathMetric metric in line.computeMetrics()) {
+    // Whole dashes all around.
+    final int count = math.max(1, (metric.length / length).round());
+    final double step = metric.length / count;
+    for (int index = 0; index < count; index++) {
+      final double start = index * step;
+      canvas.drawPath(metric.extractPath(start, start + step / 2), paint);
+    }
+  }
+}
 
 /// Paints a background and its border, with dashes or without.
 class DashedSurfacePainter extends CustomPainter {
@@ -52,20 +68,10 @@ class DashedSurfacePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = borderWidth;
     canvas.drawRRect(box, Paint()..color = color);
-    if (!isDashed) {
+    if (isDashed) {
+      drawDashes(canvas, line, paint);
+    } else {
       canvas.drawPath(line, paint);
-      return;
-    }
-    // A dash, and the space after it.
-    final double length = 6 * borderWidth;
-    for (final PathMetric metric in line.computeMetrics()) {
-      // Whole dashes all around.
-      final int count = math.max(1, (metric.length / length).round());
-      final double step = metric.length / count;
-      for (int index = 0; index < count; index++) {
-        final double start = index * step;
-        canvas.drawPath(metric.extractPath(start, start + step / 2), paint);
-      }
     }
   }
 

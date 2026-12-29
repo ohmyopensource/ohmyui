@@ -38,6 +38,16 @@ typedef FileRowMetrics = ({
   double meta,
 });
 
+/// Icon of the kind of a [file].
+IconData fileIconOf(OhmyuiFile file) => switch (fileKind(file)) {
+  FileKind.image => OhmyuiIcons.fileImage,
+  FileKind.video => OhmyuiIcons.filePlay,
+  FileKind.audio => OhmyuiIcons.fileHeadphone,
+  FileKind.text => OhmyuiIcons.fileText,
+  FileKind.archive => OhmyuiIcons.fileArchive,
+  FileKind.other => OhmyuiIcons.file,
+};
+
 /// Icon on a square with a tint of its color, which fades into [background].
 class IconTile extends StatelessWidget {
   /// Creates a square with an icon.
@@ -220,14 +230,7 @@ class FileRow extends StatelessWidget {
   IconData get _icon => switch (item.status) {
     OhmyuiFileUploadStatus.done => OhmyuiIcons.circleCheck,
     OhmyuiFileUploadStatus.error => OhmyuiIcons.circleExclamationPoint,
-    _ => switch (fileKind(item.file)) {
-      FileKind.image => OhmyuiIcons.fileImage,
-      FileKind.video => OhmyuiIcons.filePlay,
-      FileKind.audio => OhmyuiIcons.fileHeadphone,
-      FileKind.text => OhmyuiIcons.fileText,
-      FileKind.archive => OhmyuiIcons.fileArchive,
-      FileKind.other => OhmyuiIcons.file,
-    },
+    _ => fileIconOf(item.file),
   };
 
   Widget _texts(OhmyuiThemeData theme, String size, String status) {

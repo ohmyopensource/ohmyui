@@ -29,6 +29,7 @@ class DateLanguage {
     required this.today,
     required this.firstDayOfWeek,
     required this._isDayFirst,
+    required this._at,
   });
 
   /// Dates in the language of a [code] such as `it`, or in English when the
@@ -48,8 +49,11 @@ class DateLanguage {
   /// Day on which the weeks start, as [DateTime.weekday].
   final int firstDayOfWeek;
 
-  /// Whether the day is before the month in a typed date.
+  /// Whether the day is before the month in a date.
   final bool _isDayFirst;
+
+  /// Word between a date and its time.
+  final String _at;
 
   /// Name of the month of a [date], such as "December".
   String monthName(DateTime date) => _capitalized(_months[date.month - 1]);
@@ -68,18 +72,26 @@ class DateLanguage {
   /// Full [date] for screen readers, such as "Thursday, December 3, 2026".
   String label(DateTime date) {
     final String weekday = _weekdays[date.weekday - 1];
-    final String month = _months[date.month - 1];
-    return _isDayFirst
-        ? '$weekday ${date.day} $month ${date.year}'
-        : '$weekday, $month ${date.day}, ${date.year}';
+    return '$weekday${_isDayFirst ? '' : ','} ${longLabel(date)}';
   }
 
-  /// Short [date] to read, such as "Dec 3, 2026" or "3 dic 2026".
-  String shortLabel(DateTime date) {
-    final String month = _shortMonths[date.month - 1];
-    return _isDayFirst
-        ? '${date.day} $month ${date.year}'
-        : '$month ${date.day}, ${date.year}';
+  /// Long [date] to read, such as "December 3, 2026" or "3 dicembre 2026".
+  String longLabel(DateTime date) =>
+      _dayOf(date, _months[date.month - 1], hasYear: true);
+
+  /// Short [date] to read, such as "Dec 3, 2026" or "3 dic 2026", or "Dec 3"
+  /// without the year.
+  String shortLabel(DateTime date, {bool hasYear = true}) =>
+      _dayOf(date, _shortMonths[date.month - 1], hasYear: hasYear);
+
+  /// A written [day] with its [time], such as "December 3, 2026 at 2:30 PM".
+  String dayAt(String day, String time) => '$day $_at $time';
+
+  String _dayOf(DateTime date, String month, {required bool hasYear}) {
+    if (_isDayFirst) {
+      return '${date.day} $month${hasYear ? ' ${date.year}' : ''}';
+    }
+    return '$month ${date.day}${hasYear ? ', ${date.year}' : ''}';
   }
 
   /// A [date] as the user types it: 12/03/2026 in English, 03/12/2026 in
@@ -164,6 +176,7 @@ class DateLanguage {
     today: 'today',
     firstDayOfWeek: DateTime.sunday,
     isDayFirst: false,
+    at: 'at',
   );
 
   static const DateLanguage _italian = DateLanguage._(
@@ -208,5 +221,6 @@ class DateLanguage {
     today: 'oggi',
     firstDayOfWeek: DateTime.monday,
     isDayFirst: true,
+    at: 'alle ore',
   );
 }

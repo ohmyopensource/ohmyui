@@ -161,6 +161,15 @@ String formatClock(
   };
 }
 
+/// Time of a [date] to read, such as "2:30 PM", with the hours of the phone and
+/// of the language.
+String clockTextOf(BuildContext context, DateTime date) => formatClock(
+  clockOf(OhmyuiTime.fromDateTime(date)),
+  OhmyuiI18n.of(context).timePicker,
+  hourCycleOf(context, null),
+  hasSeconds: false,
+);
+
 /// Hour from 1 to 12 of an hour from 0 to 23.
 int hourOf12(int hour) => hour % 12 == 0 ? 12 : hour % 12;
 
