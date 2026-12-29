@@ -34,6 +34,7 @@
 | `OhmyuiColorPicker`        | Text field for a color, with a button that opens an area, sliders and suggested colors  |
 | `OhmyuiCombobox`           | Text field that filters a list of options, also with free text or from a server         |
 | `OhmyuiContextMenu`        | Area with a menu that opens with a right click, a long press or the keyboard            |
+| `OhmyuiDataTable`          | Table with a search, filters and pages, which filters and sorts the rows by itself      |
 | `OhmyuiDatePicker`         | Text field for a date, or for a range, with a button that opens a calendar              |
 | `OhmyuiDateTimePicker`     | Text field for a date with a time, with a button that opens a calendar and the hours    |
 | `OhmyuiDescriptionList`    | Pairs of a term and its value, side by side, stacked or in columns                      |
@@ -76,6 +77,8 @@
 | `OhmyuiToastContainer`     | Notifications above the application, which `ohmyuiToast` shows and closes               |
 | `OhmyuiToggleGroup`        | Buttons joined together that choose one option, or turn more on and off                 |
 | `OhmyuiTooltip`            | Short text that describes a control, with the mouse, the keyboard or a long press       |
+| `OhmyuiTreeView`           | Nodes inside other nodes that open and close, to choose one or to check more            |
+| `OhmyuiVirtualList`        | Long list that draws only the rows in view, loads more of them and scrolls to a row     |
 
 ```dart
 import 'package:flutter/widgets.dart';

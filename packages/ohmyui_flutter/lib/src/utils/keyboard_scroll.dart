@@ -32,6 +32,7 @@ class KeyboardScroll extends StatefulWidget {
     super.key,
     required this.radius,
     required this.ringColor,
+    this.onEdge,
     required this.builder,
   });
 
@@ -40,6 +41,11 @@ class KeyboardScroll extends StatefulWidget {
 
   /// Color of the ring.
   final Color ringColor;
+
+  /// Goes to the start or to the end with Home and End. When null, the area
+  /// scrolls to them as with the other keys: a content that changes height on
+  /// the way needs its own scroll.
+  final void Function({required bool isEnd})? onEdge;
 
   /// Builds the content.
   final KeyboardScrollBuilder builder;
@@ -106,8 +112,8 @@ class _KeyboardScrollState extends State<KeyboardScroll> {
       LogicalKeyboardKey.arrowDown => _scroll(_vertical, _line),
       LogicalKeyboardKey.pageUp => _scroll(main, -page),
       LogicalKeyboardKey.pageDown => _scroll(main, page),
-      LogicalKeyboardKey.home => _scroll(main, double.negativeInfinity),
-      LogicalKeyboardKey.end => _scroll(main, double.infinity),
+      LogicalKeyboardKey.home => _goToEdge(main, isEnd: false),
+      LogicalKeyboardKey.end => _goToEdge(main, isEnd: true),
       _ => KeyEventResult.ignored,
     };
   }
@@ -115,6 +121,17 @@ class _KeyboardScrollState extends State<KeyboardScroll> {
   /// 1 where the text goes from left to right, or else -1.
   double get _forward =>
       Directionality.of(context) == TextDirection.ltr ? 1 : -1;
+
+  KeyEventResult _goToEdge(ScrollController controller, {required bool isEnd}) {
+    if (widget.onEdge == null || _extentOf(controller) == 0) {
+      return _scroll(
+        controller,
+        isEnd ? double.infinity : double.negativeInfinity,
+      );
+    }
+    widget.onEdge!(isEnd: isEnd);
+    return KeyEventResult.handled;
+  }
 
   KeyEventResult _scroll(ScrollController controller, double by) {
     final double extent = _extentOf(controller);

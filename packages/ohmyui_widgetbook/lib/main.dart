@@ -29,6 +29,7 @@ import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/color_picker.dart';
 import 'src/use_cases/combobox.dart';
 import 'src/use_cases/context_menu.dart';
+import 'src/use_cases/data_table.dart';
 import 'src/use_cases/date_picker.dart';
 import 'src/use_cases/date_time_picker.dart';
 import 'src/use_cases/description_list.dart';
@@ -69,6 +70,8 @@ import 'src/use_cases/timeline.dart';
 import 'src/use_cases/toast.dart';
 import 'src/use_cases/toggle_group.dart';
 import 'src/use_cases/tooltip.dart';
+import 'src/use_cases/tree_view.dart';
+import 'src/use_cases/virtual_list.dart';
 
 void main() => runApp(const OhmyuiWidgetbook());
 
@@ -128,6 +131,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             colorPickerComponent,
             comboboxComponent,
             contextMenuComponent,
+            dataTableComponent,
             datePickerComponent,
             dateTimePickerComponent,
             descriptionListComponent,
@@ -169,6 +173,8 @@ class OhmyuiWidgetbook extends StatelessWidget {
             toastComponent,
             toggleGroupComponent,
             tooltipComponent,
+            treeViewComponent,
+            virtualListComponent,
           ],
         ),
       ],

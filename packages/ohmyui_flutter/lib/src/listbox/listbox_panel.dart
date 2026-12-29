@@ -21,6 +21,7 @@ import '../tokens/tokens.dart';
 import '../utils/css_paint.dart';
 import '../utils/motion.dart';
 import '../utils/pressable.dart';
+import '../utils/reveal_item.dart';
 import '../utils/spinning_loader.dart';
 import '../utils/touch_target.dart';
 import 'listbox.dart';
@@ -40,16 +41,7 @@ class ListboxNodes {
   /// Scrolls the list to an option that is not in sight. It does nothing with a
   /// negative index.
   void reveal(int index) {
-    if (index < 0) return;
-    final BuildContext? option = this[index].context;
-    if (option == null || !option.mounted) return;
-    for (final ScrollPositionAlignmentPolicy policy
-        in const <ScrollPositionAlignmentPolicy>[
-          ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-          ScrollPositionAlignmentPolicy.keepVisibleAtStart,
-        ]) {
-      Scrollable.ensureVisible(option, alignmentPolicy: policy);
-    }
+    if (index >= 0) revealInPage(this[index]);
   }
 
   /// Releases the focus of the options.
