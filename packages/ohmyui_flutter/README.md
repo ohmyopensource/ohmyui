@@ -29,6 +29,7 @@
 | `OhmyuiCardStat`           | Card for one figure, with a label and a trend                                           |
 | `OhmyuiCardStatus`         | Card for a state or an outcome                                                          |
 | `OhmyuiCardTeam`           | Card for a member of a team                                                             |
+| `OhmyuiCarousel`           | Slides in a row, changed with a swipe, arrows, dots or the keyboard, or by themselves   |
 | `OhmyuiCheckbox`           | Checkbox with a label, a description and an error message, also indeterminate           |
 | `OhmyuiCheckboxGroup`      | Related checkboxes under a common label                                                 |
 | `OhmyuiCodeBlock`          | Code with the colors of its language, a copy button, line numbers and highlighted lines |
@@ -146,6 +147,22 @@ final bool? confirmed = await showOhmyuiModal<bool>(
 ```
 
 The backdrop, the Escape key and the back gesture of Android close it, unless it is `persistent`.
+
+`showOhmyuiLightbox` opens images over the whole screen, with swipes, thumbnails and a zoom:
+
+```dart
+showOhmyuiLightbox(
+  context: context,
+  images: <OhmyuiLightboxImage>[
+    for (final Photo photo in photos)
+      OhmyuiLightboxImage(
+        image: NetworkImage(photo.url),
+        semanticLabel: photo.description,
+      ),
+  ],
+  initialIndex: 2,
+);
+```
 
 ## Notifications
 

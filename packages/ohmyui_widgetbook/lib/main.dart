@@ -25,6 +25,7 @@ import 'src/use_cases/breadcrumb.dart';
 import 'src/use_cases/button.dart';
 import 'src/use_cases/calendar.dart';
 import 'src/use_cases/card.dart';
+import 'src/use_cases/carousel.dart';
 import 'src/use_cases/checkbox.dart';
 import 'src/use_cases/code_block.dart';
 import 'src/use_cases/color_picker.dart';
@@ -46,6 +47,7 @@ import 'src/use_cases/filter.dart';
 import 'src/use_cases/image.dart';
 import 'src/use_cases/input.dart';
 import 'src/use_cases/kbd.dart';
+import 'src/use_cases/lightbox.dart';
 import 'src/use_cases/link.dart';
 import 'src/use_cases/list.dart';
 import 'src/use_cases/modal.dart';
@@ -129,6 +131,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             cardStatComponent,
             cardStatusComponent,
             cardTeamComponent,
+            carouselComponent,
             checkboxComponent,
             checkboxGroupComponent,
             codeBlockComponent,
@@ -151,6 +154,7 @@ class OhmyuiWidgetbook extends StatelessWidget {
             imageComponent,
             inputComponent,
             kbdComponent,
+            lightboxComponent,
             linkComponent,
             listComponent,
             modalComponent,

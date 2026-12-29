@@ -10,12 +10,12 @@
 // @description Use cases of OhmyuiImage.
 
 import 'dart:async';
-import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:ohmyui_flutter/ohmyui_flutter.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+import '../landscape.dart';
 import '../showcase.dart';
 
 /// Use cases of the image.
@@ -28,7 +28,7 @@ final WidgetbookComponent imageComponent = WidgetbookComponent(
       child: Showcase(width: 240, <String, Widget>{
         for (final OhmyuiImageShape shape in OhmyuiImageShape.values)
           shape.name: OhmyuiImage(
-            image: const _Landscape(),
+            image: const Landscape(),
             semanticLabel: _label,
             shape: shape,
             ratio: 1,
@@ -51,7 +51,7 @@ final WidgetbookComponent imageComponent = WidgetbookComponent(
       child: Showcase(width: 240, <String, Widget>{
         for (final OhmyuiImageShadow shadow in OhmyuiImageShadow.values)
           shadow.name: OhmyuiImage(
-            image: const _Landscape(),
+            image: const Landscape(),
             semanticLabel: _label,
             shadow: shadow,
           ),
@@ -63,7 +63,7 @@ final WidgetbookComponent imageComponent = WidgetbookComponent(
         'loading': OhmyuiImage(image: _Endless(), semanticLabel: _label),
         'unavailable': OhmyuiImage(image: null, semanticLabel: _label),
         'caption': OhmyuiImage(
-          image: _Landscape(),
+          image: Landscape(),
           semanticLabel: _label,
           caption: 'The hills around the campus',
           bordered: true,
@@ -86,7 +86,7 @@ Widget _buildPlayground(BuildContext context) {
     width: 480,
     child: OhmyuiImage(
       image: context.knobs.boolean(label: 'image', initialValue: true)
-          ? const _Landscape()
+          ? const Landscape()
           : null,
       semanticLabel: _label,
       caption: context.knobs.string(label: 'caption'),
@@ -113,58 +113,11 @@ class _Example extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OhmyuiImage(
-      image: const _Landscape(),
+      image: const Landscape(),
       semanticLabel: _label,
       ratio: ratio,
       fit: fit,
     );
-  }
-}
-
-/// Picture of some hills, drawn here: the catalog needs no network.
-class _Landscape extends ImageProvider<_Landscape> {
-  const _Landscape();
-
-  static const Size _size = Size(900, 600);
-
-  @override
-  Future<_Landscape> obtainKey(ImageConfiguration configuration) =>
-      Future<_Landscape>.value(this);
-
-  @override
-  ImageStreamCompleter loadImage(_Landscape key, ImageDecoderCallback decode) =>
-      OneFrameImageStreamCompleter(_draw());
-
-  Future<ImageInfo> _draw() async {
-    final ui.PictureRecorder recorder = ui.PictureRecorder();
-    final Canvas canvas = Canvas(recorder)
-      ..drawRect(Offset.zero & _size, Paint()..color = const Color(0xFFBDE3F2))
-      ..drawCircle(
-        const Offset(660, 170),
-        70,
-        Paint()..color = const Color(0xFFFFD98A),
-      );
-    for (final (double top, Color color) in <(double, Color)>[
-      (330, const Color(0xFF8FC7A6)),
-      (430, const Color(0xFF5FA583)),
-      (520, const Color(0xFF3D7F66)),
-    ]) {
-      canvas.drawPath(
-        Path()
-          ..moveTo(0, top)
-          ..cubicTo(260, top - 170, 420, top + 90, 640, top - 40)
-          ..cubicTo(760, top - 110, 840, top - 60, 900, top - 30)
-          ..lineTo(900, 600)
-          ..lineTo(0, 600)
-          ..close(),
-        Paint()..color = color,
-      );
-    }
-    final ui.Image image = await recorder.endRecording().toImage(
-      _size.width.round(),
-      _size.height.round(),
-    );
-    return ImageInfo(image: image);
   }
 }
 
