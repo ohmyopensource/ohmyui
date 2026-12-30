@@ -422,7 +422,7 @@ importers:
         specifier: ^1.68.0
         version: 1.96.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@ohmyopensource/ohmyui-core-js':
-        specifier: 0.4.0
+        specifier: 0.5.0
         version: link:../ohmyui-core-js
       tslib:
         specifier: ^2.3.0
@@ -437,7 +437,7 @@ importers:
   packages/ohmyui-react:
     dependencies:
       '@ohmyopensource/ohmyui-core-js':
-        specifier: 0.4.0
+        specifier: 0.5.0
         version: link:../ohmyui-core-js
       lucide-react:
         specifier: ^1.68.0
@@ -447,7 +447,7 @@ importers:
         version: 19.3.1
     devDependencies:
       '@ohmyopensource/ohmyui-tokens':
-        specifier: 0.4.0
+        specifier: 0.5.0
         version: link:../ohmyui-tokens
 
   packages/ohmyui-tokens:

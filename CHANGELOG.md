@@ -6,10 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Versions 0.x are development releases: the public API can change from one minor
 version to the next. `@ohmyopensource/ohmyui-angular`,
+`@ohmyopensource/ohmyui-react`, `ohmyui_flutter`,
 `@ohmyopensource/ohmyui-core-js` and `@ohmyopensource/ohmyui-tokens` are
 released together and share one version number.
 
 ## [Unreleased]
+
+## [0.5.0] - 2026-12-30
+
+Fifth development release. No package is published to a registry yet. React and
+Flutter join the release: both libraries are written again from the Angular
+components, and have all of them. The logic and the texts that the JavaScript
+libraries share move to a package of their own. The Angular library has no new
+components: porting each of them brought to light the errors fixed below.
 
 ### Added
 
@@ -19,7 +28,7 @@ released together and share one version number.
   overlays, scroll lock, relative times, keyboard shortcuts and the
   translations). The Angular library depends on it, so it is installed with
   the library; the public API of the Angular library does not change.
-- `@ohmyopensource/ohmyui-react`, not released yet: the React library starts
+- `@ohmyopensource/ohmyui-react`, now in the release: the React library starts
   again from the Angular components. Its components, listed in its README,
   render the same HTML as in Angular and use its styles, converted into one
   stylesheet; the fields are controlled by the application or keep their own
@@ -27,7 +36,7 @@ released together and share one version number.
   `OhmyuiI18nProvider` sets the language of the texts and
   `OhmyuiRouterProvider` opens internal links with the router of the
   application.
-- `ohmyui_flutter`, not released yet: the Flutter package starts again, for
+- `ohmyui_flutter`, now in the release: the Flutter package starts again, for
   Flutter 3.50 and without Material or Cupertino. It has the design tokens, the
   colors of the light and of the dark theme, the icons of Lucide, the fonts and
   the texts in English and Italian, all generated from the sources of the web
@@ -142,6 +151,15 @@ released together and share one version number.
 - The icons and the buttons of Input sit next to `prefix` and `suffix`, and on
   the side where the text of the page starts or ends: before, they covered
   them.
+
+### Known issues
+
+- Tabs in Angular and React: the line under the active tab of the `line` and
+  `underline` variants does not show, and in the dark theme the number in the
+  badge of the active tab has a low contrast in the `line` and `card` variants.
+- When the dialog of DatePicker, TimePicker, DateTimePicker or ColorPicker is
+  open in Angular and React and Tab moves the focus from its last control out of
+  the page, the dialog stays open.
 
 ## [0.4.0] - 2026-12-08
 
@@ -1166,7 +1184,8 @@ repository, never released, were under the GNU Affero General Public License
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
-[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.5.0
 [0.4.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.4.0
 [0.3.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.3.0
 [0.2.1]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.1

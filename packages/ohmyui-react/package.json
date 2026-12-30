@@ -1,6 +1,6 @@
 {
   "name": "@ohmyopensource/ohmyui-react",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "React components of OhMyUI!, the OhMyOpenSource! design system.",
   "keywords": [
     "react",
@@ -33,15 +33,15 @@
     "./package.json": "./package.json"
   },
   "peerDependencies": {
-    "@ohmyopensource/ohmyui-tokens": "0.4.0",
+    "@ohmyopensource/ohmyui-tokens": "0.5.0",
     "lucide-react": "^1.68.0",
     "react": "^19.0.0"
   },
   "dependencies": {
-    "@ohmyopensource/ohmyui-core-js": "0.4.0"
+    "@ohmyopensource/ohmyui-core-js": "0.5.0"
   },
   "devDependencies": {
-    "@ohmyopensource/ohmyui-tokens": "0.4.0"
+    "@ohmyopensource/ohmyui-tokens": "0.5.0"
   },
   "publishConfig": {
     "access": "public"

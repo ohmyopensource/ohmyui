@@ -174,7 +174,7 @@ packages:
       path: "../ohmyui_flutter"
       relative: true
     source: path
-    version: "0.4.0"
+    version: "0.5.0"
   path:
     dependency: transitive
     description:
