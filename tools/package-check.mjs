@@ -28,10 +28,6 @@
  * - `--versions` chooses the versions to install: `minimum`, `latest` or both.
  * - `--keep` leaves the packages and the applications in the temporary folder.
  *
- * A private package, not published yet, is packed with its workspace
- * dependencies replaced by their versions, as a release writes them, and
- * skips the checks that only a published package must pass.
- *
  * Build the packages first (`pnpm nx run ohmyui-angular:package-check` and
  * `pnpm nx run ohmyui-react:package-check` do it). The applications are
  * installed with npm, from the npm registry.
@@ -40,7 +36,6 @@
 import { spawnSync } from 'node:child_process';
 import {
   copyFileSync,
-  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -437,58 +432,18 @@ const packages = [
     : []),
 ];
 
-/** Versions of the workspace packages, by name. */
-const workspaceVersions = Object.fromEntries(
-  [tokensManifest, coreManifest, angularManifest, reactManifest]
-    .filter(Boolean)
-    .map((manifest) => [manifest.name, manifest.version]),
-);
-
-/**
- * Packs a package. A private one is copied first, with its workspace
- * dependencies replaced by their versions, as a release writes them.
- *
- * @param {{ key: string, dir: string }} item The package.
- * @returns {{ filename: string, files: string[], manifest: object }} The
- *   archive, its files and the manifest that it contains.
- */
-function pack(item) {
-  const manifest = readManifest(item.dir);
-  if (!manifest.private) {
-    return { ...npmPack(item.dir, work), manifest };
-  }
-  const copy = join(work, 'private', basename(item.dir));
-  cpSync(item.dir, copy, { recursive: true });
-  for (const field of [
-    'dependencies',
-    'peerDependencies',
-    'optionalDependencies',
-    'devDependencies',
-  ]) {
-    for (const [name, range] of Object.entries(manifest[field] ?? {})) {
-      if (range.startsWith('workspace:')) {
-        manifest[field][name] = workspaceVersions[name] ?? range;
-      }
-    }
-  }
-  writeFileSync(join(copy, 'package.json'), JSON.stringify(manifest, null, 2));
-  return { ...npmPack(copy, work), manifest };
-}
-
 console.log('Packing the packages');
 const packed = {};
 for (const item of packages) {
-  const result = pack(item);
-  packed[item.key] = result;
-  const { manifest, files } = result;
+  const manifest = readManifest(item.dir);
+  const { filename, files } = npmPack(item.dir, work);
+  packed[item.key] = { filename, files, manifest };
   checkFiles(manifest.name, files, item.expected);
-  if (!manifest.private) {
-    if (JSON.stringify(readManifest(item.dir)).includes('workspace:')) {
-      errors.push(`${manifest.name} refers to a workspace package`);
-    }
-    if (manifest.publishConfig?.access !== 'public') {
-      errors.push(`${manifest.name} has no public access in publishConfig`);
-    }
+  if (JSON.stringify(manifest).includes('workspace:')) {
+    errors.push(`${manifest.name} refers to a workspace package`);
+  }
+  if (manifest.publishConfig?.access !== 'public') {
+    errors.push(`${manifest.name} has no public access in publishConfig`);
   }
   if (readFileSync(join(item.dir, 'README.md')).length < MIN_README_SIZE) {
     errors.push(`${manifest.name} has a placeholder README`);

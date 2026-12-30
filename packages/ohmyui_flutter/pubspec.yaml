@@ -3,7 +3,6 @@ description: >-
   Flutter widgets of OhMyUI!, the OhMyOpenSource! design system: a light and a
   dark theme, accessible, in English and Italian, without Material or Cupertino.
 version: 0.4.0
-publish_to: none
 repository: https://github.com/ohmyopensource/ohmyui/tree/main/packages/ohmyui_flutter
 issue_tracker: https://github.com/ohmyopensource/ohmyui/issues
 topics:

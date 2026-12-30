@@ -2,11 +2,17 @@
 
 `ohmyui_flutter` holds the Flutter widgets of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular and React libraries written for Flutter, with the same look, on every platform. They are built on the widgets layer of Flutter, without Material or Cupertino, so they work in any application.
 
-> **In development.** The package is not published yet. It has a widget for every component of the Angular and React libraries.
+Versions 0.x are development releases: the public API can change from one minor version to the next. The changes of every version are listed in the [changelog](https://github.com/ohmyopensource/ohmyui/blob/main/CHANGELOG.md).
 
 ## Requirements
 
 - Flutter 3.50 or later
+
+## Installation
+
+```bash
+flutter pub add ohmyui_flutter
+```
 
 ## Widgets
 

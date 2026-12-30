@@ -1,8 +1,8 @@
 # OhMyUI! - JavaScript core
 
-`@ohmyopensource/ohmyui-core-js` holds the logic and the texts that the JavaScript component libraries of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system, share. It does not depend on a framework: the Angular library and the React library, still in development, use it.
+`@ohmyopensource/ohmyui-core-js` holds the logic and the texts that the JavaScript component libraries of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system, share. It does not depend on a framework: the Angular library and the React library use it.
 
-> **You do not need to install it.** `@ohmyopensource/ohmyui-angular` depends on it, so your package manager installs it with the library. Applications use it through the components, and the component libraries export the types that applications need. Its functions are internal to OhMyUI!: they can change in any release, so do not import them in your code.
+> **You do not need to install it.** `@ohmyopensource/ohmyui-angular` and `@ohmyopensource/ohmyui-react` depend on it, so your package manager installs it with the library. Applications use it through the components, and the component libraries export the types that applications need. Its functions are internal to OhMyUI!: they can change in any release, so do not import them in your code.
 
 Every OhMyUI! release publishes the core, the tokens and the component libraries together, with one version number, and each library requires the core of its own version.
 

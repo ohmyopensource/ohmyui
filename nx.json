@@ -69,7 +69,12 @@
     }
   ],
   "release": {
-    "projects": ["ohmyui-angular", "ohmyui-core-js", "ohmyui-tokens"],
+    "projects": [
+      "ohmyui-angular",
+      "ohmyui-core-js",
+      "ohmyui-react",
+      "ohmyui-tokens"
+    ],
     "projectsRelationship": "fixed",
     "version": {
       "conventionalCommits": true,

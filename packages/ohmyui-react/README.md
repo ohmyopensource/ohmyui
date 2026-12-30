@@ -2,7 +2,7 @@
 
 `@ohmyopensource/ohmyui-react` holds the React components of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the OhMyOpenSource! design system. They are the components of the Angular library rewritten for React: each one renders the same HTML, with the same tag and the same classes, and uses the same styles, converted from the Angular stylesheets, so the two libraries look and behave the same.
 
-> **In development.** The package is not published yet. It contains every component of the Angular library, listed below.
+Versions 0.x are development releases: the public API can change from one minor version to the next. The changes of every version are listed in the [changelog](https://github.com/ohmyopensource/ohmyui/blob/main/CHANGELOG.md).
 
 ## Requirements
 
@@ -10,7 +10,11 @@
 - `lucide-react` 1.68 or later, for the icons
 - `@ohmyopensource/ohmyui-tokens` of the same version
 
-## Setup
+## Installation
+
+```bash
+npm install @ohmyopensource/ohmyui-react @ohmyopensource/ohmyui-tokens lucide-react
+```
 
 Include the stylesheet of the tokens and the stylesheet of the components once, in the entry point of the application:
 
