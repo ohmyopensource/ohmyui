@@ -23,13 +23,14 @@ import {
   inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {
+  isUrgentToast,
+  toastAnnouncement,
+} from '@ohmyopensource/ohmyui-core-js';
 import { OhmyuiI18n } from '../i18n/i18n';
 import { TOAST_POSITIONS, ToastService } from './toast';
 import type { Toast, ToastPosition } from './toast';
 import { ToastItemComponent } from './toast-item';
-
-/** Variants that screen readers hear at once, interrupting other speech. */
-const URGENT_VARIANTS: ReadonlySet<string> = new Set(['error', 'warning']);
 
 /**
  * Shows the toasts of ToastService. Place it once, in the root template of the
@@ -67,12 +68,12 @@ export class ToastContainerComponent {
 
   /** Toasts that screen readers hear when they are free. */
   readonly politeToasts = computed(() =>
-    this.toastService.toasts().filter((t) => !URGENT_VARIANTS.has(t.variant)),
+    this.toastService.toasts().filter((toast) => !isUrgentToast(toast)),
   );
 
   /** Toasts that screen readers hear at once. */
   readonly urgentToasts = computed(() =>
-    this.toastService.toasts().filter((t) => URGENT_VARIANTS.has(t.variant)),
+    this.toastService.toasts().filter(isUrgentToast),
   );
 
   /** Accessible name of the region of the stacks. */
@@ -88,14 +89,6 @@ export class ToastContainerComponent {
    * @returns The text.
    */
   announcement(toast: Toast): string {
-    const variant = this.i18n.messages().toast[toast.variant];
-    const title = toast.title ? `${asSentence(toast.title)} ` : '';
-    return `${variant}: ${title}${toast.message}`;
+    return toastAnnouncement(toast, this.i18n.messages().toast);
   }
-}
-
-/** Ends a text with a period unless it already ends with punctuation. */
-function asSentence(text: string): string {
-  const trimmed = text.trim();
-  return /[.!?:;…]$/.test(trimmed) ? trimmed : `${trimmed}.`;
 }

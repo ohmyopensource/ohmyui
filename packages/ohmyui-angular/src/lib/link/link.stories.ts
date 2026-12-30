@@ -15,7 +15,7 @@
  * notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { LinkComponent } from './link';
 
 const meta: Meta<LinkComponent> = {

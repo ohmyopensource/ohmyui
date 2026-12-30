@@ -15,7 +15,7 @@
  * accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { AvatarGroupComponent, type AvatarGroupItem } from './avatar-group';
 
 const TEAM: AvatarGroupItem[] = [

@@ -10,8 +10,9 @@
 
 /**
  * @file link.spec.ts
- * @description Unit tests of LinkComponent: the defaults, the external link
- * icon, the rel of links that open a new tab and the accessible label.
+ * @description Unit tests of LinkComponent: the defaults, the router
+ * destination of internal links, the external link icon, the rel of links
+ * that open a new tab and the accessible label.
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
@@ -44,6 +45,22 @@ describe('LinkComponent', () => {
     expect(component.linkClasses['ohmyui-inline-link--primary']).toBe(true);
     expect(component.linkClasses['ohmyui-inline-link--md']).toBe(true);
     expect(component.showExternalIcon).toBe(true);
+  });
+
+  it('should split an internal href into path, query params and fragment', () => {
+    component.href = '/docs?tab=api#install';
+    expect(component.routerTarget).toEqual({
+      path: '/docs',
+      queryParams: { tab: 'api' },
+      fragment: 'install',
+    });
+  });
+
+  it('should keep the query string and the fragment of an internal link', () => {
+    component.href = '/docs?tab=api#install';
+    fixture.detectChanges();
+    const anchor: HTMLAnchorElement = fixture.nativeElement.querySelector('a');
+    expect(anchor.getAttribute('href')).toBe('/docs?tab=api#install');
   });
 
   it('should NOT display the external icon in internal mode, even with showExternalIcon true', () => {

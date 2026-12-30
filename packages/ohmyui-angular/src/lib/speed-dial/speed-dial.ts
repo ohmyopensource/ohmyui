@@ -34,6 +34,11 @@ import {
 import { DOCUMENT, NgClass } from '@angular/common';
 import { LucideDynamicIcon, LucidePlus, LucideX } from '@lucide/angular';
 import type { LucideIconData } from '@lucide/angular';
+import {
+  dialKeyMove,
+  firstDialAction,
+  type DialDirection,
+} from '@ohmyopensource/ohmyui-core-js';
 import { FabComponent } from '../fab/fab';
 import type { FabPlacement, FabSize, FabVariant } from '../fab/fab';
 import { OhmyuiI18n } from '../i18n/i18n';
@@ -54,7 +59,7 @@ export interface SpeedDialAction {
  * Direction in which the actions open from the button: up, down, or toward
  * the side where lines start or end.
  */
-export type SpeedDialDirection = 'up' | 'down' | 'start' | 'end';
+export type SpeedDialDirection = DialDirection;
 
 /**
  * Side of the actions where their labels show, in a speed dial that opens
@@ -63,14 +68,6 @@ export type SpeedDialDirection = 'up' | 'down' | 'start' | 'end';
 export type SpeedDialLabelSide = 'auto' | 'start' | 'end';
 
 let nextSpeedDialId = 0;
-
-/** Keys that move toward and away from the button, by direction. */
-const KEYS: Record<SpeedDialDirection, [string, string]> = {
-  up: ['ArrowUp', 'ArrowDown'],
-  down: ['ArrowDown', 'ArrowUp'],
-  start: ['ArrowLeft', 'ArrowRight'],
-  end: ['ArrowRight', 'ArrowLeft'],
-};
 
 /**
  * Floating action button that opens a few related actions, such as the ways
@@ -219,7 +216,6 @@ export class SpeedDialComponent implements OnChanges {
 
   /** Moves between the button and the actions with the keyboard. */
   onKeydown(event: KeyboardEvent): void {
-    const [toward, back] = this.keys();
     const items = this.items();
     const index = items.indexOf(event.target as HTMLElement);
     if (event.key === 'Escape' && this.expanded) {
@@ -233,21 +229,16 @@ export class SpeedDialComponent implements OnChanges {
       this.close();
       return;
     }
-    if (index === -1) {
-      if (event.key === toward) {
-        event.preventDefault();
-        this.open(true);
-      }
-      return;
-    }
-    let next = -2;
-    if (event.key === toward) next = this.step(items, index, 1);
-    else if (event.key === back) next = this.step(items, index, -1);
-    else if (event.key === 'Home') next = this.step(items, -1, 1);
-    else if (event.key === 'End') next = this.step(items, items.length, -1);
-    if (next === -2) return;
+    const next = dialKeyMove(event.key, {
+      direction: this.direction,
+      rtl: this.isRtl(),
+      disabled: this.disabledActions,
+      current: index,
+    });
+    if (next === null) return;
     event.preventDefault();
-    if (next === -1) this.trigger.focus();
+    if (index === -1) this.open(true);
+    else if (next === -1) this.trigger.focus();
     else items[next].focus();
   }
 
@@ -270,14 +261,17 @@ export class SpeedDialComponent implements OnChanges {
     if (on) this.document.addEventListener('pointerdown', this.onOutside, true);
   }
 
-  private keys(): [string, string] {
-    const [toward, back] = KEYS[this.direction];
-    const vertical = this.direction === 'up' || this.direction === 'down';
+  /** Whether each action is disabled. */
+  private get disabledActions(): boolean[] {
+    return this.actions.map((action) => !!action.disabled);
+  }
+
+  private isRtl(): boolean {
     const view = this.document.defaultView;
-    const rtl =
+    return (
       !!view &&
-      view.getComputedStyle(this.host.nativeElement).direction === 'rtl';
-    return !vertical && rtl ? [back, toward] : [toward, back];
+      view.getComputedStyle(this.host.nativeElement).direction === 'rtl'
+    );
   }
 
   private items(): HTMLElement[] {
@@ -288,20 +282,7 @@ export class SpeedDialComponent implements OnChanges {
     );
   }
 
-  /**
-   * Index of the next enabled action from `from` in the direction `delta`,
-   * -1 for the button before the first one, or `from` at the last one.
-   */
-  private step(items: HTMLElement[], from: number, delta: number): number {
-    for (let i = from + delta; i >= 0 && i < items.length; i += delta) {
-      if (items[i].getAttribute('aria-disabled') !== 'true') return i;
-    }
-    return delta < 0 ? -1 : from;
-  }
-
   private focusFirst(): void {
-    const items = this.items();
-    const first = this.step(items, -1, 1);
-    if (first >= 0 && first < items.length) items[first].focus();
+    this.items()[firstDialAction(this.disabledActions)]?.focus();
   }
 }

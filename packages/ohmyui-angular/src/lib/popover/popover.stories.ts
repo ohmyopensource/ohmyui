@@ -16,8 +16,8 @@
  * and the accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { PopoverComponent } from './popover';
 import { PopoverTriggerDirective } from './popover-trigger';
 import { ButtonComponent } from '../button/button';

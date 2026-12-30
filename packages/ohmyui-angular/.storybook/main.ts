@@ -11,22 +11,31 @@
 /**
  * @file main.ts
  * @description Storybook configuration of the Angular library: the story files,
- * the Accessibility addon, the framework and the token stylesheets served
- * under /tokens.
+ * the Accessibility addon, the Vite framework, the token stylesheets served
+ * under /tokens and the component styles left as they are written.
  */
 
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
-import type { StorybookConfig } from '@storybook/angular';
+
+import type { StorybookConfig } from '@storybook/angular-vite';
+
+import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
-  stories: ['../**/*.@(mdx|stories.@(js|jsx|ts|tsx))'],
+  stories: ['../src/lib/**/*.@(mdx|stories.@(js|jsx|ts|tsx))'],
   addons: [getAbsolutePath('@storybook/addon-a11y')],
   framework: {
-    name: getAbsolutePath('@storybook/angular'),
+    name: getAbsolutePath('@storybook/angular-vite'),
     options: {},
   },
   staticDirs: [{ from: '../../ohmyui-tokens/build/css', to: '/tokens' }],
+  viteFinal: (config) =>
+    mergeConfig(config, {
+      // Do not minify the component styles: for older browsers the minifier
+      // turns `:dir(rtl)` into a list of languages, which ignores `dir`.
+      build: { cssMinify: false },
+    }),
 };
 
 export default config;

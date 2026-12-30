@@ -43,7 +43,8 @@ export type TextVariant =
   | 'caption'
   | 'label'
   | 'overline'
-  | 'code';
+  | 'code'
+  | 'blockquote';
 /** Text color, from the semantic tokens. */
 export type TextColor =
   | 'default'

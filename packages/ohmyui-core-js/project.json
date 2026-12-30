@@ -1,0 +1,23 @@
+{
+  "name": "ohmyui-core-js",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/ohmyui-core-js/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/packages/ohmyui-core-js",
+        "main": "packages/ohmyui-core-js/src/index.ts",
+        "tsConfig": "packages/ohmyui-core-js/tsconfig.lib.json",
+        "rootDir": "packages/ohmyui-core-js/src",
+        "assets": [
+          "packages/ohmyui-core-js/README.md",
+          { "input": ".", "glob": "LICENSE", "output": "." }
+        ]
+      }
+    }
+  }
+}

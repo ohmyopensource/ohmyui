@@ -38,23 +38,26 @@
     [style.height]="height"
     [attr.aria-label]="name"
     [attr.aria-busy]="loading ? 'true' : null"
-    [attr.tabindex]="scrolls() ? 0 : null"
+    [attr.tabindex]="view().scrolls ? 0 : null"
   >
-    <div class="ohmyui-virtual-list__sizer" [style.height.px]="layout().total">
-      @for (index of drawn(); track keyAt(index)) {
+    <div class="ohmyui-virtual-list__sizer" [style.height.px]="view().total">
+      @for (row of view().rows; track row.key) {
       <div
         class="ohmyui-virtual-list__item"
         role="listitem"
-        [ohmyuiVirtualRow]="keyAt(index)"
-        [class.ohmyui-virtual-list__item--last]="index === items.length - 1"
-        [style.transform]="'translateY(' + offsetAt(index) + 'px)'"
-        [attr.data-index]="index"
-        [attr.aria-posinset]="index + 1"
+        [ohmyuiVirtualRow]="row.key"
+        [scroller]="scroller"
+        [class.ohmyui-virtual-list__item--last]="row.index === items.length - 1"
+        [style.transform]="'translateY(' + row.top + 'px)'"
+        [attr.data-index]="row.index"
+        [attr.aria-posinset]="row.index + 1"
         [attr.aria-setsize]="items.length"
       >
         @if (template) {
-        <ng-container *ngTemplateOutlet="template; context: context(index)" />
-        } @else { {{ textOf(index) }} }
+        <ng-container
+          *ngTemplateOutlet="template; context: context(row.index)"
+        />
+        } @else { {{ textOf(row.index) }} }
       </div>
       }
     </div>

@@ -10,11 +10,10 @@
 
 /**
  * @file file-upload.spec.ts
- * @description Unit tests of FileUploadComponent and of its helpers: the
- * drop area and the picker, the chosen and the dropped files, the checks of
- * type, size and number, the list with the state of the uploads, the remove
- * button and the focus, the disabled state, Angular forms and the texts in
- * Italian.
+ * @description Unit tests of FileUploadComponent: the drop area and the
+ * picker, the chosen and the dropped files, the checks of type, size and
+ * number, the list with the state of the uploads, the remove button and the
+ * focus, the disabled state, Angular forms and the texts in Italian.
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -23,7 +22,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FileUploadComponent } from './file-upload';
 import type { FileUploadItem } from './file-upload';
-import { acceptsFile, formatFileSize } from './files';
 import { OhmyuiI18n } from '../i18n/i18n';
 
 @Component({
@@ -46,26 +44,6 @@ class FormHostComponent {
 function file(name: string, type: string, size = 1500): File {
   return new File([new Uint8Array(size)], name, { type });
 }
-
-describe('file helpers', () => {
-  it('should check a file against an accept list', () => {
-    const photo = file('Photo.PNG', 'image/png');
-    expect(acceptsFile(photo, '')).toBe(true);
-    expect(acceptsFile(photo, '.png, .jpg')).toBe(true);
-    expect(acceptsFile(photo, 'image/*')).toBe(true);
-    expect(acceptsFile(photo, 'image/jpeg,.pdf')).toBe(false);
-    expect(
-      acceptsFile(file('a.pdf', 'application/pdf'), 'application/pdf'),
-    ).toBe(true);
-  });
-
-  it('should format the size of a file in each language', () => {
-    expect(formatFileSize(800, 'en')).toBe('800 B');
-    expect(formatFileSize(2_500_000_000_000, 'en')).toBe('2,500 GB');
-    expect(formatFileSize(1500, 'en')).toBe('1.5 kB');
-    expect(formatFileSize(2_400_000, 'it')).toBe('2,4 MB');
-  });
-});
 
 describe('FileUploadComponent', () => {
   let fixture: ComponentFixture<FileUploadComponent>;

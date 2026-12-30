@@ -2,9 +2,9 @@
 
 Design tokens of OhMyUI!, the OhMyOpenSource! design system: CSS custom properties of the light and dark theme, and the fonts.
 
-`@ohmyopensource/ohmyui-tokens` holds the values shared by every OhMyUI! library: colors, spacing, radii, typography, shadows, layers and motion, as CSS custom properties with the `--ohmyui-` prefix. The Angular components of [`@ohmyopensource/ohmyui-angular`](https://www.npmjs.com/package/@ohmyopensource/ohmyui-angular) read them, and any page can use them to match the look of OhMyOpenSource!.
+`@ohmyopensource/ohmyui-tokens` holds the values shared by every OhMyUI! library: colors, spacing, radii, typography, shadows, layers and motion, as CSS custom properties with the `--ohmyui-` prefix. The components of [`@ohmyopensource/ohmyui-angular`](https://www.npmjs.com/package/@ohmyopensource/ohmyui-angular) and [`@ohmyopensource/ohmyui-react`](https://www.npmjs.com/package/@ohmyopensource/ohmyui-react) read them, and any page can use them to match the look of OhMyOpenSource!.
 
-Versions 0.x are development releases: tokens can be renamed from one minor version to the next. This package and `@ohmyopensource/ohmyui-angular` are released together, with the same version number. The changes of every version are listed in the [changelog](https://github.com/ohmyopensource/ohmyui/blob/main/CHANGELOG.md).
+Versions 0.x are development releases: tokens can be renamed from one minor version to the next. This package and the component libraries are released together, with the same version number. The changes of every version are listed in the [changelog](https://github.com/ohmyopensource/ohmyui/blob/main/CHANGELOG.md).
 
 ## Installation
 

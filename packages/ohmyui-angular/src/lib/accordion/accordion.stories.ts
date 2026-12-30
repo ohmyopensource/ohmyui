@@ -15,7 +15,11 @@
  * template and the accessibility notes.
  */
 
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import {
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { AccordionComponent } from './accordion';
 import type { AccordionItem } from './accordion';

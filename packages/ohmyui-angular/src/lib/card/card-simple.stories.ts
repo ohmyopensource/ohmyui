@@ -14,7 +14,11 @@
  * without icon, projected content, stretched height, click and link modes.
  */
 
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import {
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { LucideBell, LucideSettings, LucideStar } from '@lucide/angular';
 import { CardSimpleComponent } from './card-simple';

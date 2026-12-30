@@ -15,7 +15,7 @@
  * accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { CardReviewComponent } from './card-review';
 
 const meta: Meta<CardReviewComponent> = {

@@ -27,6 +27,11 @@ build/Release/
 packages/ohmyui-tokens/build/
 
 # ================================
+# React styles, converted from the Angular styles
+# ================================
+packages/ohmyui-react/build/
+
+# ================================
 # Storybook
 # ================================
 storybook-static/

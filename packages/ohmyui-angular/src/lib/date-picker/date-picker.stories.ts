@@ -15,14 +15,14 @@
  * and disabled days, a reactive form and the accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { fn } from 'storybook/test';
 import { DatePickerComponent } from './date-picker';
 import type { DatePickerValue, DatePickerVariant } from './date-picker';
-import { addDays, todayDate, weekday } from '../calendar/calendar-date';
-import type { CalendarDate } from '../calendar/calendar-date';
+import { addDays, todayDate, weekday } from '@ohmyopensource/ohmyui-core-js';
+import type { CalendarDate } from '@ohmyopensource/ohmyui-core-js';
 
 /** Days counted from today, so that the stories always show the current month. */
 const today = todayDate();

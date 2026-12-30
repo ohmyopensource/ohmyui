@@ -212,6 +212,19 @@ describe('TimePickerComponent', () => {
     expect(document.activeElement).toBe(toggle());
   });
 
+  it('should drop a typed time with Escape while the dialog is open', () => {
+    set({ value: '09:15' });
+    toggle().focus();
+    open();
+    input().focus();
+    type('7:00 am');
+    key(input(), 'Escape');
+    expect(toggle().getAttribute('aria-expanded')).toBe('false');
+    expect(component.value).toBe('09:15');
+    expect(input().value).toBe('9:15 AM');
+    expect(document.activeElement).toBe(input());
+  });
+
   it('should read a typed time', () => {
     const changed = vi.fn();
     component.valueChange.subscribe(changed);

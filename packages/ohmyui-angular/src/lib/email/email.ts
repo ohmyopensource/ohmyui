@@ -23,6 +23,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LucideDynamicIcon, LucideIconData, LucideMail } from '@lucide/angular';
+import { mailtoUrl } from '@ohmyopensource/ohmyui-core-js';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 
 /** Color variant of an email link. */
@@ -83,11 +84,7 @@ export class EmailComponent {
 
   /** `mailto:` URL with the subject and body, if set. */
   get mailtoHref(): string {
-    const params = new URLSearchParams();
-    if (this.subject) params.set('subject', this.subject);
-    if (this.body) params.set('body', this.body);
-    const query = params.toString();
-    return `mailto:${this.email}${query ? '?' + query : ''}`;
+    return mailtoUrl(this.email, { subject: this.subject, body: this.body });
   }
 
   /** CSS classes of the link element. */

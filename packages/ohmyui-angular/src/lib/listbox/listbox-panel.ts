@@ -41,15 +41,15 @@ import {
   LucideIconData,
   LucideLoaderCircle,
 } from '@lucide/angular';
-import { placeOverlay } from '../overlay/position';
 import {
   groupItems,
+  placeOverlay,
   splitMatch,
   type ListboxFilter,
   type ListboxItem,
   type ListboxTextPart,
   type ListboxValue,
-} from './listbox';
+} from '@ohmyopensource/ohmyui-core-js';
 
 /** Space in pixels between the field and the list. */
 const OFFSET = 4;

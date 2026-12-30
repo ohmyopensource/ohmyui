@@ -18,8 +18,8 @@
  */
 
 import { Component, signal } from '@angular/core';
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { LucideReply, LucideFaceSlightlySmilingPlus } from '@lucide/angular';
 import { ButtonComponent } from '../button/button';

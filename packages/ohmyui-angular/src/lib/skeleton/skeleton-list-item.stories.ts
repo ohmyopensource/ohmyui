@@ -14,7 +14,7 @@
  * in three avatar sizes and a loading list.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { SkeletonListItemComponent } from './skeleton-list-item';
 
 const meta: Meta<SkeletonListItemComponent> = {

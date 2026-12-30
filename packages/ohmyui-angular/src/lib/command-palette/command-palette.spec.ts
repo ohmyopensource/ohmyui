@@ -12,9 +12,9 @@
  * @file command-palette.spec.ts
  * @description Unit tests of CommandPaletteComponent and of its trigger: the
  * dialog and the field, the groups and the recent commands, the search and
- * the live region, the keys, the pages of commands, the shortcut, the
- * mouse, the filter done elsewhere, the loading and empty rows, the lock of
- * the page and the texts in Italian.
+ * the live region, the keys, also inside another dialog, the pages of
+ * commands, the shortcut, the mouse, the filter done elsewhere, the loading
+ * and empty rows, the lock of the page and the texts in Italian.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -79,6 +79,7 @@ const commands: CommandPaletteItem[] = [
       [filter]="filter()"
       [loading]="loading()"
       [closeOnSelect]="closeOnSelect()"
+      [visible]="shown()"
       (selected)="selections.push($event)"
       (searchChange)="searches.push($event)"
       (visibleChange)="visible.push($event)"
@@ -93,6 +94,7 @@ class HostComponent {
   readonly filter = signal<CommandPaletteFilter>('contains');
   readonly loading = signal(false);
   readonly closeOnSelect = signal(true);
+  readonly shown = signal(false);
   readonly selections: CommandPaletteSelection[] = [];
   readonly searches: string[] = [];
   readonly visible: boolean[] = [];
@@ -340,6 +342,52 @@ describe('CommandPaletteComponent', () => {
     expect(host.selections).toEqual([]);
   });
 
+  it('should keep the composition and the keys of the dialog to itself', async () => {
+    const outside = vi.fn();
+    await open();
+    document.body.addEventListener('keydown', outside);
+    key('ArrowDown', input(), { isComposing: true });
+    expect(active()).toBe('Dashboard');
+    key('Escape', input(), { isComposing: true });
+    expect(query('dialog').hasAttribute('open')).toBe(true);
+    outside.mockClear();
+    key('Tab');
+    key('Escape');
+    expect(outside).not.toHaveBeenCalled();
+    document.body.removeEventListener('keydown', outside);
+  });
+
+  it('should go back when the browser asks to close', async () => {
+    const cancel = () => {
+      const event = new Event('cancel', { cancelable: true });
+      query('dialog').dispatchEvent(event);
+      fixture.detectChanges();
+      return event.defaultPrevented;
+    };
+    await open();
+    type('change theme');
+    key('Enter');
+    expect(cancel()).toBe(true);
+    expect(names()).toContain('Dashboard');
+    cancel();
+    expect(query('dialog').hasAttribute('open')).toBe(false);
+  });
+
+  it('should tell when it empties the field and follow visible', async () => {
+    host.shown.set(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    type('theme');
+    key('Enter');
+    type('dark');
+    host.shown.set(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(query('dialog').hasAttribute('open')).toBe(false);
+    expect(host.searches).toEqual(['theme', '', 'dark', '']);
+  });
+
   it('should choose a command of a page with its path', async () => {
     await open();
     type('dark');
@@ -368,6 +416,10 @@ describe('CommandPaletteComponent', () => {
     host.hotkey.set('/');
     fixture.detectChanges();
     key('/', document.body);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(input()).not.toBeNull();
+    expect(key('/').defaultPrevented).toBe(false);
     expect(input()).not.toBeNull();
   });
 
@@ -400,9 +452,16 @@ describe('CommandPaletteComponent', () => {
     ]);
     expect(query('dialog').hasAttribute('open')).toBe(true);
     expect(document.activeElement).toBe(input());
+    // The highlight follows its command when the list changes.
+    key('ArrowDown');
+    expect(active()).toBe('Exams');
+    host.recent.set(['dashboard']);
+    fixture.detectChanges();
+    expect(active()).toBe('Exams');
   });
 
   it('should show commands filtered elsewhere, loading and none', async () => {
+    vi.useFakeTimers();
     host.filter.set('none');
     host.commands.set([commands[2], commands[0]]);
     fixture.detectChanges();
@@ -415,11 +474,15 @@ describe('CommandPaletteComponent', () => {
     fixture.detectChanges();
     expect(query('[role="listbox"]').getAttribute('aria-busy')).toBe('true');
     expect(text(query('.ohmyui-command-palette__note'))).toBe('Loading…');
+    vi.advanceTimersByTime(500);
+    fixture.detectChanges();
+    expect(text(query('[role="status"]'))).toBe('Loading…');
     host.loading.set(false);
     fixture.detectChanges();
     expect(text(query('.ohmyui-command-palette__note'))).toBe(
       'No results for “file”',
     );
+    expect(text(query('[role="status"]'))).toBe('No results for “file”');
     type('');
     expect(text(query('.ohmyui-command-palette__note'))).toBe('No commands');
   });

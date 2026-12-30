@@ -16,8 +16,8 @@
  * palette and the accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import {
   LucideBell,
   LucideBookOpen,

@@ -125,7 +125,7 @@
       [attr.placeholder]="placeholder || texts.placeholder"
       [attr.aria-label]="label || texts.label"
       [attr.aria-describedby]="id + '-hint ' + id + '-count'"
-      [attr.aria-invalid]="tooLong ? 'true' : null"
+      [attr.aria-invalid]="count.tooLong ? 'true' : null"
       (input)="onInput($event)"
       (keydown)="onKeydown($event)"
       (blur)="onBlur()"
@@ -135,14 +135,14 @@
       <ng-content select="[ohmyuiChatComposerActions]" />
     </span>
     <span class="ohmyui-chat-composer__count" aria-hidden="true"
-      >{{ countVisible ? remaining : '' }}</span
+      >{{ count.visible ? count.remaining : '' }}</span
     >
     <button
       type="button"
       class="ohmyui-chat-composer__send"
       [attr.aria-label]="sendLabel"
       [disabled]="!canSend"
-      (click)="send()"
+      (click)="onSend()"
     >
       <span class="ohmyui-chat-composer__icon" aria-hidden="true">
         <svg [lucideIcon]="sendIcon"></svg>

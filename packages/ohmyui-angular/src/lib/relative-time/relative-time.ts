@@ -28,16 +28,19 @@ import {
 import { OhmyuiI18n } from '../i18n/i18n';
 import { RelativeTimeClock } from './clock';
 import {
-  DAY_MS,
-  formatAmount,
-  formatDay,
   formatInstant,
   parseTime,
-  relativeAmount,
-} from './relative-format';
-import type { RelativeTimeFormat, RelativeTimeValue } from './relative-format';
+  relativeText,
+} from '@ohmyopensource/ohmyui-core-js';
+import type {
+  RelativeTimeFormat,
+  RelativeTimeValue,
+} from '@ohmyopensource/ohmyui-core-js';
 
-export type { RelativeTimeFormat, RelativeTimeValue } from './relative-format';
+export type {
+  RelativeTimeFormat,
+  RelativeTimeValue,
+} from '@ohmyopensource/ohmyui-core-js';
 
 /**
  * A `time` element with the time passed since `datetime`, or left until it,
@@ -102,13 +105,11 @@ export class RelativeTimeComponent implements OnChanges {
   get text(): string {
     const time = this.time;
     if (time === null) return '';
-    const locale = this.i18n.locale();
-    const now = this.live ? this.clock.now() : this.fixedNow;
-    const diff = time - now;
-    if (this.threshold !== null && Math.abs(diff) > this.threshold * DAY_MS) {
-      return formatDay(time, now, locale);
-    }
-    return formatAmount(relativeAmount(diff), locale, this.format);
+    return relativeText(time, this.live ? this.clock.now() : this.fixedNow, {
+      locale: this.i18n.locale(),
+      format: this.format,
+      threshold: this.threshold,
+    });
   }
 
   /** Full date and time, shown on hover. */

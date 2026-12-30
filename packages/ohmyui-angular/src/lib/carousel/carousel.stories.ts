@@ -15,8 +15,8 @@
  * dots only, the colors and accessibility.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { CarouselComponent } from './carousel';
 import type { CarouselVariant } from './carousel';

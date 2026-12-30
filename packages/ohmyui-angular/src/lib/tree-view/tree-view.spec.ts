@@ -157,6 +157,15 @@ describe('TreeViewComponent', () => {
     expect(items().filter((el) => el.tabIndex === 0)).toHaveLength(1);
   });
 
+  it('should go on with the same letter typed again', () => {
+    set({ expanded: ['src', 'app'] });
+    item('main.ts').focus();
+    key(item('main.ts'), 'r');
+    expect(focused()).toBe('routes.ts');
+    key(item('routes.ts'), 'r');
+    expect(focused()).toBe('README.md');
+  });
+
   it('should open all the nodes of a level with *', () => {
     const load = vi.fn();
     fixture.componentInstance.loadChildren.subscribe(load);

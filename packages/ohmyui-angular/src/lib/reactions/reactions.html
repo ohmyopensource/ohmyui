@@ -50,8 +50,7 @@
       [tabIndex]="index === activeIndex ? 0 : -1"
       [ohmyuiTooltip]="reaction.label ?? ''"
       (click)="toggle(reaction, index)"
-      (focus)="onFocus(index, $event)"
-      (focusout)="onFocusout($event)"
+      (focus)="activate(index)"
       (keydown)="onKeydown($event)"
     >
       <span class="ohmyui-reactions__emoji">{{ reaction.emoji }}</span>&ngsp;
@@ -68,8 +67,7 @@
     [attr.aria-label]="messages.add"
     [tabIndex]="shown.length === activeIndex ? 0 : -1"
     [ohmyuiPopoverTrigger]="picker"
-    (focus)="onFocus(shown.length, $event)"
-    (focusout)="onFocusout($event)"
+    (focus)="activate(shown.length)"
     (keydown)="onKeydown($event)"
   >
     <span class="ohmyui-reactions__icon" aria-hidden="true">

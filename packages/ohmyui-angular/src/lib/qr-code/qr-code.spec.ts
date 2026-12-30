@@ -18,8 +18,12 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OhmyuiI18n } from '../i18n/i18n';
-import { encodeQr, qrByteCapacity } from './qr-encode';
-import { qrLogoMinVersion, qrPaths } from './qr-paths';
+import {
+  encodeQr,
+  qrByteCapacity,
+  qrLogoMinVersion,
+  qrPaths,
+} from '@ohmyopensource/ohmyui-core-js';
 import { QrCodeComponent } from './qr-code';
 
 /** "OhMyUI!" at level M, as written by an independent encoder. */

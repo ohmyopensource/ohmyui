@@ -10,19 +10,17 @@
 
 /**
  * @file chat-thread.spec.ts
- * @description Unit tests of ChatThreadComponent and of its rows: the groups
- * and the separators, the log, the messages, the empty thread, the events
- * of the messages, the quote that goes to its message, the place kept at
- * the end, the button that goes to the end with its count, the older
- * messages asked near the start, the templates and the texts in Italian.
- * The size of the log is simulated.
+ * @description Unit tests of ChatThreadComponent: the log, the separators and
+ * the messages, the empty thread, the events of the messages, the quote that
+ * goes to its message, the place kept at the end, the button that goes to the
+ * end with its count, the older messages asked near the start, the templates
+ * and the texts in Italian. The size of the log is simulated.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OhmyuiI18n } from '../i18n/i18n';
-import { buildRows } from './chat-rows';
 import { ChatThreadComponent } from './chat-thread';
 import type { ChatThreadMessage } from './chat-thread';
 
@@ -68,56 +66,6 @@ class HostComponent {
   ]);
   readonly custom = signal(false);
 }
-
-describe('buildRows', () => {
-  const within = 5 * MINUTE;
-
-  it('should group the messages of an author close in time', () => {
-    const rows = buildRows(
-      [
-        message(1, 30),
-        message(2, 29),
-        message(3, 28),
-        message(4, 10),
-        message(5, 9, { author: 'Luca' }),
-        message(6, 8, { direction: 'outgoing' }),
-        message(7, 7, { direction: 'outgoing' }),
-      ],
-      { unreadFrom: null, groupWithin: within },
-    );
-    const positions = rows
-      .filter((row) => row.kind === 'message')
-      .map((row) => (row.kind === 'message' ? row.position : ''));
-    expect(positions).toEqual([
-      'first',
-      'middle',
-      'last',
-      'single',
-      'single',
-      'first',
-      'last',
-    ]);
-    expect(rows[0]).toMatchObject({ kind: 'day', day: '2026-12-05' });
-  });
-
-  it('should separate the days and the first message not read', () => {
-    const rows = buildRows(
-      [message(1, 26 * 60), message(2, 25 * 60), message(3, 2), message(4, 1)],
-      { unreadFrom: 4, groupWithin: within },
-    );
-    expect(rows.map((row) => row.kind)).toEqual([
-      'day',
-      'message',
-      'message',
-      'day',
-      'message',
-      'unread',
-      'message',
-    ]);
-    const last = rows.at(-1);
-    expect(last?.kind === 'message' && last.position).toBe('single');
-  });
-});
 
 describe('ChatThreadComponent', () => {
   let fixture: ComponentFixture<ChatThreadComponent>;

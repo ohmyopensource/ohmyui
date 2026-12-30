@@ -61,11 +61,20 @@
         "cwd": "workspaceRoot",
         "targetName": "lint"
       },
-      "include": ["packages/ohmyui-angular/**/*"]
+      "include": [
+        "packages/ohmyui-angular/**/*",
+        "packages/ohmyui-core-js/**/*",
+        "packages/ohmyui-react/**/*"
+      ]
     }
   ],
   "release": {
-    "projects": ["ohmyui-angular", "ohmyui-tokens"],
+    "projects": [
+      "ohmyui-angular",
+      "ohmyui-core-js",
+      "ohmyui-react",
+      "ohmyui-tokens"
+    ],
     "projectsRelationship": "fixed",
     "version": {
       "conventionalCommits": true,

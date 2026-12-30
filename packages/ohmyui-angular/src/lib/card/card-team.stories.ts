@@ -14,7 +14,11 @@
  * without description, projected content and a team grid.
  */
 
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import {
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
 import { CardTeamComponent } from './card-team';
 import { BadgeComponent } from '../badge/badge';
 

@@ -145,6 +145,18 @@ export class CheckboxComponent implements ControlValueAccessor, AfterViewInit {
     this.syncIndeterminate();
   }
 
+  /**
+   * Ids of the description and the error message, for `aria-describedby`, or
+   * null without them.
+   */
+  get describedBy(): string | null {
+    const ids = [
+      this.description ? `${this.inputId}-description` : '',
+      this.error && this.errorMessage ? `${this.inputId}-error` : '',
+    ].filter(Boolean);
+    return ids.length > 0 ? ids.join(' ') : null;
+  }
+
   /** CSS classes of the checkbox element. */
   get classes(): Record<string, boolean> {
     return {

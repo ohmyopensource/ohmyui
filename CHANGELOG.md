@@ -5,11 +5,161 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Versions 0.x are development releases: the public API can change from one minor
-version to the next. `@ohmyopensource/ohmyui-angular` and
-`@ohmyopensource/ohmyui-tokens` are released together and share one version
-number.
+version to the next. `@ohmyopensource/ohmyui-angular`,
+`@ohmyopensource/ohmyui-react`, `ohmyui_flutter`,
+`@ohmyopensource/ohmyui-core-js` and `@ohmyopensource/ohmyui-tokens` are
+released together and share one version number.
 
 ## [Unreleased]
+
+## [0.5.0] - 2026-12-30
+
+Fifth development release. No package is published to a registry yet. React and
+Flutter join the release: both libraries are written again from the Angular
+components, and have all of them. The logic and the texts that the JavaScript
+libraries share move to a package of their own. The Angular library has no new
+components: porting each of them brought to light the errors fixed below.
+
+### Added
+
+- `@ohmyopensource/ohmyui-core-js`: a new package with the logic and the
+  texts that the JavaScript libraries share, without a framework (dates,
+  times, colors, QR codes, code tokens, lists of options, placement of
+  overlays, scroll lock, relative times, keyboard shortcuts and the
+  translations). The Angular library depends on it, so it is installed with
+  the library; the public API of the Angular library does not change.
+- `@ohmyopensource/ohmyui-react`, now in the release: the React library starts
+  again from the Angular components. Its components, listed in its README,
+  render the same HTML as in Angular and use its styles, converted into one
+  stylesheet; the fields are controlled by the application or keep their own
+  value, and send it with their form through `name`;
+  `OhmyuiI18nProvider` sets the language of the texts and
+  `OhmyuiRouterProvider` opens internal links with the router of the
+  application.
+- `ohmyui_flutter`, now in the release: the Flutter package starts again, for
+  Flutter 3.50 and without Material or Cupertino. It has the design tokens, the
+  colors of the light and of the dark theme, the icons of Lucide, the fonts and
+  the texts in English and Italian, all generated from the sources of the web
+  libraries. `OhmyuiTheme` follows the theme of the device and changes the
+  colors and the fonts; `OhmyuiI18n` sets the language and replaces the texts.
+  Its widgets, listed in its README, have the look of the Angular components,
+  follow the habits of Android and iOS and take at least their touch area.
+
+### Fixed
+
+- NumberInput checks a typed number in linear time: a long run of digits
+  followed by a character that is not part of a number no longer slows the
+  page down.
+- Button as a link (`mode` `link-internal` or `link-external`) emits
+  `clicked` once when Enter activates it, instead of twice, and Space opens
+  the link, as it activates a button, without scrolling the page; a held Space
+  opens it once. Before, Space only emitted `clicked`.
+- Email writes the spaces of the subject and the body as `%20` and their line
+  breaks as `%0D%0A`, as RFC 6068 asks: some mail clients showed the `+` used
+  before instead of the spaces.
+- Link with `mode` `internal` keeps the query string and the fragment of
+  `href`, as Button and Breadcrumb do: before, `?` and `#` became part of the
+  path.
+- `TextVariant` includes `blockquote`, which Text already styled: a template
+  with `variant="blockquote"` no longer fails the strict type check.
+- Checkbox and CheckboxGroup with both a description and an error message
+  link both to the field through `aria-describedby`: before, screen readers
+  read only the description and skipped the error.
+- The clear button of Input emits `inputChange` with an empty value and moves
+  the focus back to the field, as in Select and Combobox: before, a listener
+  of `inputChange` missed the change and the focus went to the page.
+- Pagination goes to whole pages only: a page with decimals typed in the
+  jump-to-page field goes to the whole page below it, instead of being
+  emitted with `pageChange` as it was.
+- Pagination no longer sets `aria-disabled` on its `<nav>`, a role that does
+  not support it: when `disabled`, every control inside is disabled.
+- The range summary and the page indicator of a disabled Pagination keep their
+  contrast: only the controls fade, not the whole bar as before.
+- Button and Card with `mode` `link-internal` keep the fragment of `href`:
+  before, `#` became part of the path.
+- Avatar no longer breaks the initials of a name that starts with an emoji or
+  another character of two code units.
+- Slider reaches a `max` on a decimal step, such as 0.3 with `step` 0.1, and
+  keeps the decimals of `min`: before, it stopped one step earlier, or rounded
+  its values to whole numbers.
+- TagInput keeps its list closed when Escape clears a text without matching
+  suggestions: before, the list opened again with all the suggestions.
+- TimePicker, DateTimePicker and ColorPicker drop the typed text when Escape
+  closes their dialog from the field, and leave the focus there: before, the
+  text became the value when the focus went back to the button.
+- List goes on to the next row that starts with a letter when the same letter
+  is typed again, as the menus and Select do: before, only the first press
+  moved the focus.
+- The text and the time of a chosen or current row of List, and the labels of a
+  selected row of Table shown as a card, keep their contrast on the tint of the
+  row: before, many colors were below 4.5:1, above all in the dark theme.
+- TreeView goes on to the next node that starts with a letter when the same
+  letter is typed again, as List does.
+- VirtualList keeps drawn the row with the focus also when the row holds rows
+  of its own, such as the ones of a TreeView: before, the row left the page
+  with the focus when it went out of view.
+- The comments on the highlighted lines of CodeBlock keep their contrast on the
+  tint of the line: before, it was below 4.5:1 in both themes.
+- Carousel emits `indexChange` also when fewer positions remain, as when a wider
+  page shows more slides: before, the position changed without the event.
+- Alt with Left or Right goes back and forward in the history of the browser
+  also from the row of a Carousel and from the emoji of Reactions, instead of
+  moving the slides or the focus.
+- Escape closes a Lightbox inside a Modal without closing the Modal, and Tab
+  stays inside the Lightbox.
+- Lightbox zooms with the keys and with two fingers only once the image has
+  loaded, as with its buttons, and stays at the same image when the browser
+  cancels a swipe.
+- Tab goes back to the last item of Reactions that had the focus also when
+  another reaction comes or goes before it, and a reaction that goes away
+  moves the focus only when the focus was on it.
+- RelativeTime and the chat components write no time for a number outside the
+  range of dates, instead of failing.
+- ChatThread keeps its place when older messages of the day in view load above:
+  before, it went to the first of them. It also keeps it when an image above the
+  view loads, and in a hidden tab.
+- ChatThread opens at the new messages or at the end when its messages become
+  the ones of another conversation, and a scroll to the end reaches it also when
+  messages arrive on the way. A new message no longer emits `startReached` again
+  near the start.
+- The send button of ChatComposer gives the focus back to the field: before, the
+  focus was lost, as the button turns off.
+- The field of ChatComposer fits its text again when its width changes: before,
+  the last lines were hidden until the next key.
+- The cells of a spreadsheet pasted in ChatComposer are pasted as text, and not
+  as the picture that comes with them.
+- ChatComposer says "1 character left", and no longer "1 characters left".
+- CommandPalette with a `hotkey` such as `/` leaves the character to the fields
+  where the user writes, its own field included, and opens also with the
+  keyboards that need Shift for it. A `hotkey` with a letter no longer answers
+  to the letter that another keyboard has in its place.
+- CommandPalette keeps the same command highlighted when its list changes, as
+  when `recent` changes while it is open, and an open page follows the changes
+  of its commands.
+- CommandPalette emits `searchChange` also when it empties the field itself, on
+  another page and when it closes: before, commands filtered elsewhere stayed
+  filtered.
+- Escape and Tab in a CommandPalette inside a Modal stay in the palette, the
+  keys that compose a character no longer move or choose, and the back gesture
+  of a phone goes back a page.
+- CommandPalette says how many commands there are once they have loaded, and the
+  description and the shortcut of the highlighted command keep their contrast on
+  its tint.
+- Badge, and Button as a link, have the size of their `size` also in a page
+  without a CSS reset: before, their padding was added to it, and a link was
+  taller than a button and wider than its container.
+- The icons and the buttons of Input sit next to `prefix` and `suffix`, and on
+  the side where the text of the page starts or ends: before, they covered
+  them.
+
+### Known issues
+
+- Tabs in Angular and React: the line under the active tab of the `line` and
+  `underline` variants does not show, and in the dark theme the number in the
+  badge of the active tab has a low contrast in the `line` and `card` variants.
+- When the dialog of DatePicker, TimePicker, DateTimePicker or ColorPicker is
+  open in Angular and React and Tab moves the focus from its last control out of
+  the page, the dialog stays open.
 
 ## [0.4.0] - 2026-12-08
 
@@ -1034,7 +1184,8 @@ repository, never released, were under the GNU Affero General Public License
   of the release. The Flutter tokens are written by hand with an earlier
   palette, not generated from the token sources.
 
-[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/ohmyopensource/ohmyui/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.5.0
 [0.4.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.4.0
 [0.3.0]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.3.0
 [0.2.1]: https://github.com/ohmyopensource/ohmyui/releases/tag/v0.2.1

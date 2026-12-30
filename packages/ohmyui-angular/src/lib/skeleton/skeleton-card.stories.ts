@@ -14,7 +14,11 @@
  * with and without the icon tile, and next to the card it stands for.
  */
 
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import {
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
 import { LucideBell } from '@lucide/angular';
 import { SkeletonCardComponent } from './skeleton-card';
 import { CardSimpleComponent } from '../card/card-simple';

@@ -16,7 +16,7 @@
  * from the moment the story opens.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { RelativeTimeComponent } from './relative-time';
 import type { RelativeTimeFormat } from './relative-time';
 

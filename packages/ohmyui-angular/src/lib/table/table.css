@@ -417,6 +417,10 @@
 .ohmyui-table--stacked .ohmyui-table__row--selected > td:first-child {
   box-shadow: none;
 }
+/* The labels keep their contrast on the tint of a selected row. */
+.ohmyui-table--stacked .ohmyui-table__row--selected .ohmyui-table__label {
+  color: var(--ohmyui-color-text-default);
+}
 .ohmyui-table__sort:disabled {
   cursor: default;
 }

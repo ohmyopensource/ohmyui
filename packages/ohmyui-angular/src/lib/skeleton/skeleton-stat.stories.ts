@@ -14,7 +14,11 @@
  * a loading row of statistics next to a loaded one.
  */
 
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import {
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
 import { LucideUser } from '@lucide/angular';
 import { SkeletonStatComponent } from './skeleton-stat';
 import { CardStatComponent } from '../card/card-stat';

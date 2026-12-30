@@ -14,7 +14,7 @@
  * extended button, the corners of the viewport and accessibility.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import {
   LucideMessageSquarePlus,

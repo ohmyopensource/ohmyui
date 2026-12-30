@@ -28,6 +28,11 @@ import {
   LucideIconData,
   LucideStar,
 } from '@lucide/angular';
+import {
+  clampReviewRating,
+  reviewStars,
+  type CardReviewStar,
+} from '@ohmyopensource/ohmyui-core-js';
 import { CardComponent } from './card';
 import type { CardPadding, CardShadow } from './card';
 import { AvatarComponent } from '../avatar/avatar';
@@ -43,8 +48,7 @@ export interface CardReviewer {
   avatarSrc?: string;
 }
 
-/** Fill of one star of the rating. */
-export type CardReviewStar = 'full' | 'half' | 'empty';
+export type { CardReviewStar } from '@ohmyopensource/ohmyui-core-js';
 
 /** Card for a review, with a star rating, the text and the reviewer. */
 @Component({
@@ -85,17 +89,12 @@ export class CardReviewComponent {
 
   /** Rating limited to the range from 0 to 5. */
   get clampedRating(): number {
-    return Math.min(5, Math.max(0, this.rating));
+    return clampReviewRating(this.rating);
   }
 
   /** Fill of the five stars for the rating. */
   get stars(): CardReviewStar[] {
-    const rating = this.clampedRating;
-    return Array.from({ length: 5 }, (_, index) => {
-      if (index + 1 <= Math.floor(rating)) return 'full';
-      if (index < rating) return 'half';
-      return 'empty';
-    });
+    return reviewStars(this.rating);
   }
 
   /** Accessible label of the rating, in the current language. */

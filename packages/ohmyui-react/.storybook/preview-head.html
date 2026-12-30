@@ -10,8 +10,27 @@
 
 <!--
   @file preview-head.html
-  @description Loads the design tokens in the Storybook preview of the React
-  library.
+  @description Loads the design tokens and the stylesheet of the components in
+  the Storybook preview of the React library, and gives the page the fonts and
+  colors of OhMyUI!.
 -->
 
 <link rel="stylesheet" href="/tokens/variables.css" />
+<link rel="stylesheet" href="/tokens/theme-dark.css" />
+<link rel="stylesheet" href="/tokens/fonts/fonts.css" />
+<link rel="stylesheet" href="/ohmyui/styles.css" />
+<style>
+  body {
+    font-family: var(--ohmyui-font-family-body);
+    color: var(--ohmyui-color-text-default);
+    background-color: var(--ohmyui-color-surface-subtle);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--ohmyui-font-family-heading);
+  }
+</style>

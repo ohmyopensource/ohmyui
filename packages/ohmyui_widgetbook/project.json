@@ -1,0 +1,21 @@
+{
+  "name": "ohmyui_widgetbook",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "root": "packages/ohmyui_widgetbook",
+  "implicitDependencies": ["ohmyui_flutter"],
+  "targets": {
+    "check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "flutter pub get",
+          "dart format --output=none --set-exit-if-changed lib",
+          "flutter analyze"
+        ],
+        "cwd": "{projectRoot}",
+        "parallel": false
+      }
+    }
+  }
+}

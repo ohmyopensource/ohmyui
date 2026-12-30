@@ -15,11 +15,7 @@
   jump-to-page field and the range summary.
 -->
 
-<nav
-  [ngClass]="hostClasses"
-  [attr.aria-label]="ariaLabel || texts.label"
-  [attr.aria-disabled]="disabled ? 'true' : null"
->
+<nav [ngClass]="hostClasses" [attr.aria-label]="ariaLabel || texts.label">
   <!-- Page size selector -->
   @if (showPageSizeSelector) {
   <label class="ohmyui-pagination__size-label">

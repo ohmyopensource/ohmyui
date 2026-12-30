@@ -14,7 +14,11 @@
  * their default icons, a custom icon, projected content and a clickable card.
  */
 
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import {
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { LucideBell } from '@lucide/angular';
 import { CardStatusComponent } from './card-status';

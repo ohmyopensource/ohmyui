@@ -15,7 +15,12 @@
 -->
 
 @if (mode === 'internal') {
-<a [routerLink]="href" [ngClass]="linkClasses">
+<a
+  [routerLink]="routerTarget.path"
+  [queryParams]="routerTarget.queryParams"
+  [fragment]="routerTarget.fragment"
+  [ngClass]="linkClasses"
+>
   <span class="ohmyui-inline-link__text">{{ label }}</span>
 </a>
 } @if (mode === 'external') {

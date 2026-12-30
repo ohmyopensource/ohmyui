@@ -19,7 +19,7 @@ import {
   applicationConfig,
   type Meta,
   type StoryObj,
-} from '@storybook/angular';
+} from '@storybook/angular-vite';
 import { provideRouter, withDisabledInitialNavigation } from '@angular/router';
 import { fn } from 'storybook/test';
 import {

@@ -14,7 +14,7 @@
  * without icon, a dense list and the click and link modes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import { LucideDownload, LucideMail, LucideUser } from '@lucide/angular';
 import { CardMinimalComponent } from './card-minimal';

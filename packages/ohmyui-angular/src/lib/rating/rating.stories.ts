@@ -16,8 +16,8 @@
  * notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideHeart, LucideThumbsUp } from '@lucide/angular';
 import { fn } from 'storybook/test';

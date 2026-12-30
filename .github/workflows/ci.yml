@@ -33,7 +33,7 @@ jobs:
 
       - run: pnpm nx format:check --all
 
-      - run: pnpm nx run-many -t lint test build --output-style=static
+      - run: pnpm nx run-many -t lint typecheck test build --output-style=static
 
   storybook:
     name: Storybook (build)
@@ -60,6 +60,13 @@ jobs:
         with:
           name: storybook-angular
           path: dist/storybook/ohmyui-angular
+          if-no-files-found: error
+          retention-days: 1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storybook-react
+          path: packages/ohmyui-react/storybook-static
           if-no-files-found: error
           retention-days: 1
 
@@ -91,7 +98,12 @@ jobs:
           name: storybook-angular
           path: dist/storybook/ohmyui-angular
 
-      - run: node tools/storybook-a11y.mjs dist/storybook/ohmyui-angular --shard "$SHARD/$SHARDS"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: storybook-react
+          path: packages/ohmyui-react/storybook-static
+
+      - run: node tools/storybook-a11y.mjs dist/storybook/ohmyui-angular packages/ohmyui-react/storybook-static --shard "$SHARD/$SHARDS"
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}
@@ -124,7 +136,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm nx run ohmyui-angular:package-check --output-style=static
+      - run: pnpm nx run-many -t package-check --parallel=1 --output-style=static
 
   flutter:
     name: Flutter (analyze, test)
@@ -137,14 +149,41 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
-          flutter-version: 3.44.1
+          flutter-version: 3.50.4
           cache: true
 
       - run: flutter pub get
 
+      - run: dart format --output=none --set-exit-if-changed lib test
+
       - run: flutter analyze
 
       - run: flutter test
+
+  widgetbook:
+    name: Widgetbook (analyze, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/ohmyui_widgetbook
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      - run: dart format --output=none --set-exit-if-changed lib
+
+      - run: flutter analyze
+
+      - run: flutter build web

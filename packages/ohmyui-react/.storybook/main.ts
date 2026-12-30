@@ -11,8 +11,10 @@
 /**
  * @file main.ts
  * @description Storybook configuration of the React library: the story files,
- * the Vite framework with the React plugin and the TypeScript paths, and the
- * token stylesheets served under /tokens.
+ * the Accessibility addon, the Vite framework with the React plugin and the
+ * TypeScript paths, the token stylesheets served under /tokens and the
+ * stylesheet of the components, converted from the Angular styles, under
+ * /ohmyui.
  */
 
 import { fileURLToPath } from 'node:url';
@@ -25,12 +27,15 @@ import react from '@vitejs/plugin-react';
 
 const config: StorybookConfig = {
   stories: ['../src/lib/**/*.@(mdx|stories.@(js|jsx|ts|tsx))'],
-  addons: [],
+  addons: [getAbsolutePath('@storybook/addon-a11y')],
   framework: {
     name: getAbsolutePath('@storybook/react-vite'),
     options: {},
   },
-  staticDirs: [{ from: '../../ohmyui-tokens/build/css', to: '/tokens' }],
+  staticDirs: [
+    { from: '../../ohmyui-tokens/build/css', to: '/tokens' },
+    { from: '../build', to: '/ohmyui' },
+  ],
   viteFinal: async (config) =>
     mergeConfig(config, {
       resolve: { tsconfigPaths: true },

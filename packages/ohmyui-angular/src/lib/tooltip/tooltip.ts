@@ -29,7 +29,7 @@ import {
   ViewContainerRef,
   inject,
 } from '@angular/core';
-import { placeOverlay, type OverlaySide } from '../overlay/position';
+import { placeOverlay, type OverlaySide } from '@ohmyopensource/ohmyui-core-js';
 import { TooltipPanelComponent, type TooltipVariant } from './tooltip-panel';
 
 export type { TooltipVariant } from './tooltip-panel';

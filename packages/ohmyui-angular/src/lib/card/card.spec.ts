@@ -173,18 +173,16 @@ describe('CardComponent', () => {
     );
   });
 
-  it('should render an internal link with the query string as params', () => {
+  it('should keep the query string and the fragment of an internal href', () => {
     fixture.componentRef.setInput('mode', 'link-internal');
-    fixture.componentRef.setInput('href', '/reports?month=11&year=2026');
+    fixture.componentRef.setInput(
+      'href',
+      '/reports?month=11&year=2026#summary',
+    );
     fixture.detectChanges();
     expect(card().tagName).toBe('A');
-    expect(card().getAttribute('href')).toBe('/reports?month=11&year=2026');
-    expect(component.routerPath).toBe('/reports');
-    expect(component.routerQueryParams).toEqual({ month: '11', year: '2026' });
-  });
-
-  it('should have no query params when href has no query string', () => {
-    component.href = '/reports';
-    expect(component.routerQueryParams).toBeNull();
+    expect(card().getAttribute('href')).toBe(
+      '/reports?month=11&year=2026#summary',
+    );
   });
 });

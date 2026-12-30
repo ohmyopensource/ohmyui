@@ -33,8 +33,9 @@
 <!-- Internal router link -->
 @if (mode === 'link-internal') {
 <a
-  [routerLink]="routerPath"
-  [queryParams]="routerQueryParams"
+  [routerLink]="routerTarget.path"
+  [queryParams]="routerTarget.queryParams"
+  [fragment]="routerTarget.fragment"
   [ngClass]="classes"
   [attr.aria-label]="ariaLabel || null"
 >

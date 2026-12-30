@@ -40,8 +40,13 @@ import type {
   FilterVariant,
 } from '../filter/filter';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
-import type { OhmyuiMessages } from '../i18n/messages';
-import { normalizeText } from '../listbox/listbox';
+import type { OhmyuiMessages } from '@ohmyopensource/ohmyui-core-js';
+import {
+  clampPage,
+  filterRows,
+  pageCount,
+  sortRows,
+} from '@ohmyopensource/ohmyui-core-js';
 import { PaginationComponent } from '../pagination/pagination';
 import type { PaginationSize } from '../pagination/pagination';
 import { TableComponent } from '../table/table';
@@ -52,7 +57,6 @@ import type {
   TableVariant,
 } from '../table/table';
 import { TableCellDirective } from '../table/table-cell';
-import { cellValue, sortRows } from '../table/table-sort';
 
 /** Color of the table, of the filters and of the pages. */
 export type DataTableVariant = TableVariant;
@@ -290,51 +294,16 @@ export class DataTableComponent<T extends object = Record<string, unknown>>
 
   /** Filters, sorts and splits the rows. */
   private update(): void {
-    const matching = this.rows.filter((row) => this.matches(row));
     this.filtered = sortRows(
-      matching,
+      filterRows(this.rows, this.columns, this.filters, this.searchKeys),
       this.columns,
       this.currentSort,
       this.i18n.locale(),
     );
-    const pages = Math.max(
-      Math.ceil(this.filtered.length / this.currentPageSize),
-      1,
-    );
-    this.page = Math.min(Math.max(this.page, 1), pages);
-    const start = (this.page - 1) * this.currentPageSize;
-    this.pageRows = this.filtered.slice(start, start + this.currentPageSize);
+    const size = this.currentPageSize;
+    this.page = clampPage(this.page, pageCount(this.filtered.length, size));
+    const start = (this.page - 1) * size;
+    this.pageRows = this.filtered.slice(start, start + size);
     this.cdr.markForCheck();
-  }
-
-  /** Whether a row passes the search and the filters. */
-  private matches(row: T): boolean {
-    const { search, selects, chips } = this.filters;
-    for (const [key, value] of Object.entries(selects)) {
-      if (value !== null && String(cellValue(row, key)) !== String(value)) {
-        return false;
-      }
-    }
-    for (const [key, values] of Object.entries(chips)) {
-      const value = String(cellValue(row, key));
-      if (values.length > 0 && !values.some((v) => String(v) === value)) {
-        return false;
-      }
-    }
-    if (!search) return true;
-    const term = normalizeText(search);
-    const keys = this.searchKeys.length
-      ? this.searchKeys
-      : this.columns.map((c) => c.key);
-    return keys.some((key) => {
-      const column = this.columns.find((c) => c.key === key);
-      const value = cellValue(row, key);
-      const text = column?.format
-        ? column.format(value, row)
-        : value === null || value === undefined
-          ? ''
-          : String(value);
-      return normalizeText(text).includes(term);
-    });
   }
 }

@@ -14,7 +14,7 @@
  * modifiers and the accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { TextComponent } from './text';
 
 const meta: Meta<TextComponent> = {
@@ -38,6 +38,7 @@ const meta: Meta<TextComponent> = {
         'label',
         'overline',
         'code',
+        'blockquote',
       ],
     },
     color: {

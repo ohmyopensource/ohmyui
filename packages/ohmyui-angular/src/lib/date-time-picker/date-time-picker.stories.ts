@@ -16,8 +16,8 @@
  * The days are counted from today.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { fn } from 'storybook/test';
 import { DateTimePickerComponent } from './date-time-picker';
@@ -25,8 +25,8 @@ import type {
   DateTimePickerValue,
   DateTimePickerVariant,
 } from './date-time-picker';
-import { addDays, todayDate, weekday } from '../calendar/calendar-date';
-import type { CalendarDate } from '../calendar/calendar-date';
+import { addDays, todayDate, weekday } from '@ohmyopensource/ohmyui-core-js';
+import type { CalendarDate } from '@ohmyopensource/ohmyui-core-js';
 
 /** Days counted from today, so that the stories always show the current month. */
 const today = todayDate();

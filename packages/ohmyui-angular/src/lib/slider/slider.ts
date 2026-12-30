@@ -30,10 +30,19 @@ import {
   inject,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  moveSliderThumb,
+  nearestSliderThumb,
+  sliderPercent,
+  sliderThumbs,
+  sliderValue,
+  topSliderThumb,
+  type SliderLimits,
+  type SliderValue,
+} from '@ohmyopensource/ohmyui-core-js';
 import { OhmyuiI18n } from '../i18n/i18n';
 
-/** Value of a slider: one number, or the start and the end of a range. */
-export type SliderValue = number | [number, number];
+export type { SliderValue } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the filled part of the track and of the thumbs. */
 export type SliderVariant =
@@ -195,12 +204,9 @@ export class SliderComponent implements ControlValueAccessor, OnChanges {
 
   /** Index of the thumb drawn above the other one. */
   get topThumb(): number {
-    const [start, end] = this.thumbs;
-    if (this.range && start === end) {
-      // Let the thumb that can still move come first.
-      return start >= (this.min + this.max) / 2 ? 0 : 1;
-    }
-    return this.lastThumb;
+    return this.range
+      ? topSliderThumb(this.thumbs, this.lastThumb, this.limits)
+      : this.lastThumb;
   }
 
   /** Marks inside the limits, with their position. */
@@ -268,7 +274,7 @@ export class SliderComponent implements ControlValueAccessor, OnChanges {
 
   /** Emits the value when the user releases a thumb. */
   onThumbChange(): void {
-    this.committed.emit(this.currentValue);
+    this.committed.emit(sliderValue(this.thumbs));
   }
 
   /** Brings the thumb that the user is using above the other one. */
@@ -297,10 +303,7 @@ export class SliderComponent implements ControlValueAccessor, OnChanges {
     }
     event.preventDefault();
     const value = this.valueAt(event.clientX);
-    const [start, end] = this.thumbs;
-    let index = value - start <= end - value ? 0 : 1;
-    if (value < start) index = 0;
-    if (value > end) index = 1;
+    const index = nearestSliderThumb(this.thumbs, value);
     this.dragging = index;
     this.lastThumb = index;
     (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
@@ -321,7 +324,7 @@ export class SliderComponent implements ControlValueAccessor, OnChanges {
   onTrackPointerUp(): void {
     if (this.dragging === null) return;
     this.dragging = null;
-    this.committed.emit(this.currentValue);
+    this.committed.emit(sliderValue(this.thumbs));
   }
 
   /** Implemented as part of ControlValueAccessor. */
@@ -347,9 +350,9 @@ export class SliderComponent implements ControlValueAccessor, OnChanges {
     this.cdr.markForCheck();
   }
 
-  /** Value of the slider for the thumbs as they are now. */
-  private get currentValue(): SliderValue {
-    return this.range ? [this.thumbs[0], this.thumbs[1]] : this.thumbs[0];
+  /** Limits of the slider. */
+  private get limits(): SliderLimits {
+    return { min: this.min, max: this.max, step: this.step };
   }
 
   /**
@@ -357,56 +360,26 @@ export class SliderComponent implements ControlValueAccessor, OnChanges {
    * side of the other thumb, and emits the new value when it changes.
    */
   private setThumb(index: number, raw: number): number {
-    let value = this.snap(raw);
-    if (this.range) {
-      value =
-        index === 0
-          ? Math.min(value, this.thumbs[1])
-          : Math.max(value, this.thumbs[0]);
-    }
-    if (value !== this.thumbs[index]) {
-      const thumbs = [...this.thumbs];
-      thumbs[index] = value;
+    const thumbs = moveSliderThumb(this.thumbs, index, raw, this.limits);
+    if (thumbs[index] !== this.thumbs[index]) {
       this.thumbs = thumbs;
-      this.value = this.currentValue;
+      this.value = sliderValue(thumbs);
       this.onChange(this.value);
       this.valueChange.emit(this.value);
       this.cdr.markForCheck();
     }
-    return value;
+    return thumbs[index];
   }
 
   /** Thumbs for a value, kept on a step and inside the limits. */
   private normalize(value: SliderValue | null): number[] {
-    if (this.range) {
-      const pair = Array.isArray(value) ? value : [this.min, value ?? this.max];
-      const start = this.snap(pair[0]);
-      const end = this.snap(pair[1]);
-      return start <= end ? [start, end] : [end, start];
-    }
-    const single = Array.isArray(value) ? value[1] : value;
-    return [this.snap(single ?? this.min)];
-  }
-
-  /** Nearest value on a step, inside the limits. */
-  private snap(value: number): number {
-    const max = Math.max(this.min, this.max);
-    const step = this.step > 0 ? this.step : 1;
-    const steps = Math.round((value - this.min) / step);
-    const decimals = (String(step).split('.')[1] ?? '').length;
-    const snapped = Number((this.min + steps * step).toFixed(decimals));
-    // As in native sliders, a max that is not on a step is out of reach.
-    const last = this.min + Math.floor((max - this.min) / step) * step;
-    return Math.min(
-      Math.max(snapped, this.min),
-      Number(last.toFixed(decimals)),
-    );
+    const empty = this.range ? this.max : this.min;
+    return sliderThumbs(value ?? empty, this.range, this.limits);
   }
 
   /** Position of a value along the track, from 0 to 100. */
   private percent(value: number): number {
-    const span = this.max - this.min;
-    return span > 0 ? ((value - this.min) / span) * 100 : 0;
+    return sliderPercent(value, this.limits);
   }
 
   /** Value under a horizontal position of the pointer. */

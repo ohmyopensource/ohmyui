@@ -14,7 +14,7 @@
  * icons, the count, removable and dot states, and the accessibility notes.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { LucideHeart, LucideStar } from '@lucide/angular';
 import { BadgeComponent } from './badge';
 

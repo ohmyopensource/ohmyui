@@ -15,8 +15,8 @@
  * right-to-left page and accessibility.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular';
-import { applicationConfig } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { applicationConfig } from '@storybook/angular-vite';
 import {
   provideRouter,
   withDisabledInitialNavigation,

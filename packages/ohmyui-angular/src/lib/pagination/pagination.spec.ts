@@ -160,6 +160,12 @@ describe('PaginationComponent', () => {
       expect(emitSpy).toHaveBeenCalledWith(1);
     });
 
+    it('should go to the whole page of a page with decimals', () => {
+      const emitSpy = vi.spyOn(component.pageChange, 'emit');
+      component.goTo(7.5);
+      expect(emitSpy).toHaveBeenCalledWith(7);
+    });
+
     it('should not emit when the target equals the current page', () => {
       const emitSpy = vi.spyOn(component.pageChange, 'emit');
       component.goTo(5);
@@ -199,6 +205,17 @@ describe('PaginationComponent', () => {
     fixture.componentRef.setInput('ariaLabel', 'Pages of the exams');
     fixture.detectChanges();
     expect(nav.getAttribute('aria-label')).toBe('Pages of the exams');
+  });
+
+  it('should disable every control when disabled', () => {
+    component.totalItems = 200;
+    component.disabled = true;
+    fixture.detectChanges();
+    const nav: HTMLElement = fixture.nativeElement.querySelector('nav');
+    expect(nav.hasAttribute('aria-disabled')).toBe(false);
+    expect(
+      nav.querySelectorAll('button:not([disabled]), select:not([disabled])'),
+    ).toHaveLength(0);
   });
 
   it('should navigate first/prev/next/last correctly', () => {

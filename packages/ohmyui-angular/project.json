@@ -9,6 +9,7 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
+      "dependsOn": ["^build"],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
         "project": "packages/ohmyui-angular/ng-package.json"
@@ -24,13 +25,12 @@
       "defaultConfiguration": "production"
     },
     "storybook": {
-      "executor": "@storybook/angular:start-storybook",
+      "executor": "@storybook/angular-vite:start-storybook",
       "continuous": true,
       "options": {
         "port": 4400,
         "configDir": "packages/ohmyui-angular/.storybook",
-        "browserTarget": "ohmyui-angular:build-storybook",
-        "compodoc": false
+        "browserTarget": "ohmyui-angular:build-storybook"
       },
       "configurations": {
         "ci": {
@@ -43,13 +43,12 @@
       }
     },
     "build-storybook": {
-      "executor": "@storybook/angular:build-storybook",
+      "executor": "@storybook/angular-vite:build-storybook",
       "outputs": ["{options.outputDir}"],
       "options": {
         "outputDir": "dist/storybook/ohmyui-angular",
         "configDir": "packages/ohmyui-angular/.storybook",
-        "browserTarget": "ohmyui-angular:build-storybook",
-        "compodoc": false
+        "browserTarget": "ohmyui-angular:build-storybook"
       },
       "configurations": {
         "ci": {
@@ -71,7 +70,7 @@
         { "projects": ["ohmyui-tokens"], "target": "build" }
       ],
       "options": {
-        "command": "node tools/package-check.mjs"
+        "command": "node tools/package-check.mjs --apps angular"
       }
     },
     "test-storybook": {

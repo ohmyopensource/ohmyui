@@ -28,7 +28,7 @@
       [name]="name"
       [value]="value"
       [attr.aria-label]="ariaLabel || null"
-      [attr.aria-describedby]="description ? inputId + '-description' : (error && errorMessage ? inputId + '-error' : null)"
+      [attr.aria-describedby]="describedBy"
       [attr.aria-invalid]="error ? 'true' : null"
       (change)="onNativeChange($event)"
       (blur)="onNativeBlur()"

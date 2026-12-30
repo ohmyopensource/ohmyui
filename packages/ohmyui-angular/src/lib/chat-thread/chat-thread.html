@@ -74,7 +74,7 @@
             [reply]="row.message.reply ?? null"
             [attachments]="row.message.attachments ?? []"
             [groupPosition]="row.position"
-            [highlighted]="highlighted() === row.message.id"
+            [highlighted]="view().highlighted === row.message.id"
             [variant]="variant"
             [size]="size"
             (retried)="retried.emit(row.message)"
@@ -122,7 +122,7 @@
         }
       </div>
     </div>
-    @if (!atEnd()) {
+    @if (!view().atEnd) {
     <button
       type="button"
       class="ohmyui-chat-thread__end"
@@ -133,7 +133,7 @@
         <svg [lucideIcon]="endIcon"></svg>
       </span>
       <span class="ohmyui-chat-thread__count" aria-hidden="true"
-        >{{ unseen() > 0 ? unseenText : '' }}</span
+        >{{ unseenText }}</span
       >
     </button>
     }

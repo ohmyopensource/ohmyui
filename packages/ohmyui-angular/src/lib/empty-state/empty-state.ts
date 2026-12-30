@@ -23,6 +23,7 @@ import {
   LucideIconData,
   LucideInbox,
 } from '@lucide/angular';
+import { clampHeadingLevel } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the icon tile. */
 export type EmptyStateVariant =
@@ -84,6 +85,6 @@ export class EmptyStateComponent {
 
   /** Level of the heading, within 1 and 6. */
   get level(): number {
-    return Math.min(Math.max(Math.round(this.headingLevel) || 3, 1), 6);
+    return clampHeadingLevel(this.headingLevel);
   }
 }

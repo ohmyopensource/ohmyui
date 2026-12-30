@@ -32,6 +32,7 @@ import {
   LucideIconData,
   LucideUserRound,
 } from '@lucide/angular';
+import { initialsOf } from '@ohmyopensource/ohmyui-core-js';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 
 /** Size of an avatar. */
@@ -119,11 +120,7 @@ export class AvatarComponent implements OnChanges {
 
   /** First letters of the first and last word of the name, uppercase. */
   get initials(): string {
-    const words = this.name.trim().split(/\s+/).filter(Boolean);
-    if (words.length === 0) return '';
-    const first = words[0].charAt(0);
-    const last = words.length > 1 ? words[words.length - 1].charAt(0) : '';
-    return (first + last).toUpperCase();
+    return initialsOf(this.name);
   }
 
   /** Accessible label: the label, followed by the presence when shown. */
