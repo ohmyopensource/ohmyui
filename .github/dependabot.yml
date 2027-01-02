@@ -26,7 +26,6 @@ updates:
           - '@angular-devkit/*'
           - '@schematics/angular'
           - 'angular-eslint'
-          - 'ng-packagr'
       storybook:
         patterns:
           - 'storybook'
@@ -56,8 +55,6 @@ updates:
       - dependency-name: '@schematics/angular'
         update-types: ['version-update:semver-major']
       - dependency-name: 'angular-eslint'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'ng-packagr'
         update-types: ['version-update:semver-major']
       - dependency-name: 'typescript'
         update-types:

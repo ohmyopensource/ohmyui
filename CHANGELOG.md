@@ -24,6 +24,9 @@ released together and share one version number.
   `REACTION_OPTIONS` is `OHMYUI_REACTION_OPTIONS`. `OhmyuiToast` is now the
   type of a toast; the type of `ohmyuiToast` is `OhmyuiToastController`. Props,
   HTML, classes and styles do not change.
+- `@ohmyopensource/ohmyui-angular` is built with `@angular/build:library`, the
+  builder that takes the place of ng-packagr in Angular. The format of the
+  package does not change.
 
 ### Fixed
 
