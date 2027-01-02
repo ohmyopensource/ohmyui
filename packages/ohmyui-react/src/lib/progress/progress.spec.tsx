@@ -18,13 +18,16 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Progress, type ProgressProps } from './progress.js';
+import { OhmyuiProgress, type OhmyuiProgressProps } from './progress.js';
 
 /** Renders a progress indicator and returns its parts. */
-function renderProgress(props: ProgressProps = {}, locale: 'en' | 'it' = 'en') {
+function renderProgress(
+  props: OhmyuiProgressProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
   const { container } = render(
     <OhmyuiI18nProvider locale={locale}>
-      <Progress {...props} />
+      <OhmyuiProgress {...props} />
     </OhmyuiI18nProvider>,
   );
   const query = <T extends Element = HTMLElement>(selector: string) =>

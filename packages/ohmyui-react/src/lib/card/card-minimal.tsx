@@ -16,15 +16,15 @@
  */
 
 import { createElement, type ReactNode } from 'react';
-import { Card, type CardProps } from './card.js';
+import { OhmyuiCard, type OhmyuiCardProps } from './card.js';
 import { CardIcon } from './card-icon.js';
 
 /**
  * Props of CardMinimal: the ones of Card, without `radius` and `accentBar`,
  * and the texts.
  */
-export interface CardMinimalProps extends Omit<
-  CardProps,
+export interface OhmyuiCardMinimalProps extends Omit<
+  OhmyuiCardProps,
   'radius' | 'accentBar'
 > {
   /** Icon shown in the tile before the text, such as `<Mail />`. */
@@ -36,18 +36,18 @@ export interface CardMinimalProps extends Omit<
 }
 
 /** Compact card with an icon tile next to a title and a subtitle. */
-export function CardMinimal({
+export function OhmyuiCardMinimal({
   icon = null,
   title = '',
   subtitle = '',
   variant = 'default',
   children,
   ...card
-}: CardMinimalProps) {
+}: OhmyuiCardMinimalProps) {
   return createElement(
     'ohmyui-card-minimal',
     null,
-    <Card {...card} variant={variant}>
+    <OhmyuiCard {...card} variant={variant}>
       <div className="ohmyui-card-minimal">
         {icon ? <CardIcon icon={icon} variant={variant} /> : null}
         <div className="ohmyui-card-minimal__text">
@@ -60,6 +60,6 @@ export function CardMinimal({
           {children}
         </div>
       </div>
-    </Card>,
+    </OhmyuiCard>,
   );
 }

@@ -33,14 +33,14 @@ import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Value of a radio option. */
-export type RadioValue = string | number;
+export type OhmyuiRadioValue = string | number;
 
 /** Option of a radio group. */
-export interface RadioOption {
+export interface OhmyuiRadioOption {
   /** Text of the option. */
   label: string;
   /** Value of the option, passed to `onValueChange` with its type. */
-  value: RadioValue;
+  value: OhmyuiRadioValue;
   /** Help text below the label of the option. */
   description?: string;
   /** Whether the option cannot be chosen. */
@@ -48,7 +48,7 @@ export interface RadioOption {
 }
 
 /** Color of the chosen option. */
-export type RadioVariant =
+export type OhmyuiRadioVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -58,29 +58,29 @@ export type RadioVariant =
   | 'info'
   | 'neutral';
 /** Size of the radio buttons and of their labels. */
-export type RadioSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiRadioSize = 'xs' | 'sm' | 'md' | 'lg';
 /** Direction of the options. */
-export type RadioOrientation = 'vertical' | 'horizontal';
+export type OhmyuiRadioOrientation = 'vertical' | 'horizontal';
 /** Look of the options: plain, or cards with a border. */
-export type RadioAppearance = 'default' | 'card';
+export type OhmyuiRadioAppearance = 'default' | 'card';
 /** Side of the radio button where the label sits. */
-export type RadioLabelPosition = 'left' | 'right';
+export type OhmyuiRadioLabelPosition = 'left' | 'right';
 
 /** Props of RadioGroup. */
-export interface RadioGroupProps {
+export interface OhmyuiRadioGroupProps {
   /** Options, in order. */
-  options?: RadioOption[];
+  options?: OhmyuiRadioOption[];
   /**
    * Chosen value, or `null` when nothing is chosen, set by the application
    * together with `onValueChange`. Leave it out to let the group keep its
    * value.
    */
-  value?: RadioValue | null;
+  value?: OhmyuiRadioValue | null;
   /**
    * Value chosen at the start when `value` is left out. The reset of the form
    * brings the group back to it.
    */
-  defaultValue?: RadioValue | null;
+  defaultValue?: OhmyuiRadioValue | null;
   /** Name of the group, shown in the legend. */
   label?: string;
   /** Accessible name of the group when it has no label. */
@@ -92,15 +92,15 @@ export interface RadioGroupProps {
   /** Success message below the options; it sets the success state. */
   successMessage?: string;
   /** Color of the chosen option. */
-  variant?: RadioVariant;
+  variant?: OhmyuiRadioVariant;
   /** Size of the radio buttons and of their labels. */
-  size?: RadioSize;
+  size?: OhmyuiRadioSize;
   /** Direction of the options. */
-  orientation?: RadioOrientation;
+  orientation?: OhmyuiRadioOrientation;
   /** Look of the options. */
-  appearance?: RadioAppearance;
+  appearance?: OhmyuiRadioAppearance;
   /** Side of the radio button where the label sits. */
-  labelPosition?: RadioLabelPosition;
+  labelPosition?: OhmyuiRadioLabelPosition;
   /** Whether a choice is required; it adds a mark to the legend. */
   required?: boolean;
   /** Whether every option is disabled. */
@@ -111,7 +111,7 @@ export interface RadioGroupProps {
    */
   name?: string;
   /** Called with the value when the user chooses an option. */
-  onValueChange?: (value: RadioValue) => void;
+  onValueChange?: (value: OhmyuiRadioValue) => void;
   /** Native fieldset. */
   ref?: Ref<HTMLFieldSetElement>;
 }
@@ -121,7 +121,7 @@ export interface RadioGroupProps {
  * `<fieldset>`, so the arrow keys, screen readers and form submission work
  * natively. Values keep their type and nothing chosen is `null`.
  */
-export function RadioGroup({
+export function OhmyuiRadioGroup({
   options = [],
   value,
   defaultValue = null,
@@ -140,7 +140,7 @@ export function RadioGroup({
   name = '',
   onValueChange,
   ref,
-}: RadioGroupProps) {
+}: OhmyuiRadioGroupProps) {
   const groupId = `ohmyui-radio-group-${useId()}`;
   const labelId = `${groupId}-label`;
   const hintId = `${groupId}-hint`;
@@ -158,7 +158,7 @@ export function RadioGroup({
   });
 
   /** Chooses an option when the user checks its input. */
-  function choose(option: RadioOption): void {
+  function choose(option: OhmyuiRadioOption): void {
     setOwnValue(option.value);
     onValueChange?.(option.value);
   }

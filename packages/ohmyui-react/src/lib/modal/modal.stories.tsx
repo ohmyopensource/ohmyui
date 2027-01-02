@@ -21,9 +21,13 @@ import { useState, type ReactElement, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { useArgs } from 'storybook/preview-api';
-import { Button } from '../button/button.js';
-import { Input } from '../input/input.js';
-import { Modal, type ModalProps, type ModalSize } from './modal.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiInput } from '../input/input.js';
+import {
+  OhmyuiModal,
+  type OhmyuiModalProps,
+  type OhmyuiModalSize,
+} from './modal.js';
 
 const visibleChange = action('onVisibleChange');
 
@@ -35,18 +39,18 @@ const visibleChange = action('onVisibleChange');
  */
 function withTrigger(
   footer?: (close: () => void) => ReactNode,
-): (args: ModalProps) => ReactElement {
+): (args: OhmyuiModalProps) => ReactElement {
   return function Render(args) {
-    const [, updateArgs] = useArgs<ModalProps>();
+    const [, updateArgs] = useArgs<OhmyuiModalProps>();
     return (
       <>
         <div style={{ display: 'inline-flex' }}>
-          <Button
+          <OhmyuiButton
             label="Open the modal"
             onClicked={() => updateArgs({ visible: true })}
           />
         </div>
-        <Modal
+        <OhmyuiModal
           {...args}
           footer={footer?.(() => updateArgs({ visible: false }))}
           onVisibleChange={(visible) => {
@@ -70,13 +74,13 @@ function DiscardChanges({ onDiscarded }: { onDiscarded: () => void }) {
   return (
     <>
       <span>
-        <Button
+        <OhmyuiButton
           variant="outline-error"
           label="Discard changes"
           onClicked={() => setAsking(true)}
         />
       </span>
-      <Modal
+      <OhmyuiModal
         size="xs"
         title="Discard the changes?"
         confirmLabel="Discard"
@@ -86,19 +90,19 @@ function DiscardChanges({ onDiscarded }: { onDiscarded: () => void }) {
         onConfirmed={onDiscarded}
       >
         <Paragraph>The edits made since the last save are lost.</Paragraph>
-      </Modal>
+      </OhmyuiModal>
     </>
   );
 }
 
-const sizes: ModalSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: OhmyuiModalSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 const preview =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'><rect width='320' height='180' fill='%23cfe3ef'/><circle cx='240' cy='54' r='22' fill='%23f2c14e'/><path d='M0 180 L110 70 L190 150 L240 110 L320 180 Z' fill='%235ba8d4'/></svg>";
 
-const meta: Meta<typeof Modal> = {
+const meta: Meta<typeof OhmyuiModal> = {
   title: 'Components/Modal',
-  component: Modal,
+  component: OhmyuiModal,
   parameters: {
     docs: { story: { inline: false, iframeHeight: 560 } },
   },
@@ -161,8 +165,8 @@ const meta: Meta<typeof Modal> = {
     onConfirmed: action('onConfirmed'),
     children: (
       <div style={{ display: 'grid', gap: 16 }}>
-        <Input label="Name" placeholder="Ada Lovelace" />
-        <Input label="Role" placeholder="Engineer" />
+        <OhmyuiInput label="Name" placeholder="Ada Lovelace" />
+        <OhmyuiInput label="Role" placeholder="Engineer" />
       </div>
     ),
   },
@@ -207,13 +211,13 @@ export const CustomFooter: Story = {
   render: withTrigger((close) => (
     <>
       <span style={{ marginRight: 'auto' }}>
-        <Button variant="ghost" label="Back" />
+        <OhmyuiButton variant="ghost" label="Back" />
       </span>
       <span>
-        <Button variant="outline" label="Save draft" onClicked={close} />
+        <OhmyuiButton variant="outline" label="Save draft" onClicked={close} />
       </span>
       <span>
-        <Button label="Publish" onClicked={close} />
+        <OhmyuiButton label="Publish" onClicked={close} />
       </span>
     </>
   )),
@@ -247,8 +251,8 @@ export const DrawerRight: Story = {
     cancelLabel: 'Reset',
     children: (
       <div style={{ display: 'grid', gap: 16 }}>
-        <Input label="Author" placeholder="Any author" />
-        <Input label="Tag" placeholder="Any tag" />
+        <OhmyuiInput label="Author" placeholder="Any author" />
+        <OhmyuiInput label="Tag" placeholder="Any tag" />
       </div>
     ),
   },
@@ -324,13 +328,13 @@ export const Sizes: Story = {
     ),
   },
   render: function Render(args) {
-    const [, updateArgs] = useArgs<ModalProps>();
+    const [, updateArgs] = useArgs<OhmyuiModalProps>();
     return (
       <>
         <div style={{ display: 'flex', gap: 8 }}>
           {sizes.map((size) => (
             <span key={size}>
-              <Button
+              <OhmyuiButton
                 variant="outline"
                 label={size}
                 onClicked={() =>
@@ -340,7 +344,7 @@ export const Sizes: Story = {
             </span>
           ))}
         </div>
-        <Modal
+        <OhmyuiModal
           {...args}
           onVisibleChange={(visible) => {
             visibleChange(visible);

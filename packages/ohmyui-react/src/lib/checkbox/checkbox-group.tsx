@@ -20,16 +20,16 @@ import { createElement, useId, type ReactNode, type Ref } from 'react';
 import { classNames } from '../utils/class-names.js';
 
 /** Direction of the checkboxes in a group. */
-export type CheckboxGroupOrientation = 'vertical' | 'horizontal';
+export type OhmyuiCheckboxGroupOrientation = 'vertical' | 'horizontal';
 
 /** Props of CheckboxGroup. */
-export interface CheckboxGroupProps {
+export interface OhmyuiCheckboxGroupProps {
   /** Name of the group, shown in the `<legend>`. */
   label?: string;
   /** Help text below the name of the group. */
   description?: string;
   /** Direction of the checkboxes. */
-  orientation?: CheckboxGroupOrientation;
+  orientation?: OhmyuiCheckboxGroupOrientation;
   /** Whether the group is required in its form. */
   required?: boolean;
   /** Whether every checkbox in the group is disabled. */
@@ -48,7 +48,7 @@ export interface CheckboxGroupProps {
  * Group of related checkboxes. `disabled` disables every checkbox inside it
  * through the native `<fieldset>`.
  */
-export function CheckboxGroup({
+export function OhmyuiCheckboxGroup({
   label = '',
   description = '',
   orientation = 'vertical',
@@ -58,7 +58,7 @@ export function CheckboxGroup({
   errorMessage = '',
   children,
   ref,
-}: CheckboxGroupProps) {
+}: OhmyuiCheckboxGroupProps) {
   const groupId = `ohmyui-checkbox-group-${useId()}`;
 
   const classes = classNames({

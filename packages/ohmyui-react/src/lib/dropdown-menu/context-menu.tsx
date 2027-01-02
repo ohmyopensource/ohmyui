@@ -40,10 +40,10 @@ import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 import { useOutsideClick } from '../utils/outside-click.js';
 import type {
-  DropdownMenuItem,
-  DropdownMenuSelectEvent,
-  DropdownMenuSize,
-  DropdownMenuVariant,
+  OhmyuiDropdownMenuItem,
+  OhmyuiDropdownMenuSelectEvent,
+  OhmyuiDropdownMenuSize,
+  OhmyuiDropdownMenuVariant,
 } from './dropdown-menu.js';
 import {
   DropdownMenuPanel,
@@ -53,24 +53,24 @@ import {
 import { useMenuChoices } from './menu-choices.js';
 
 /** Props of ContextMenu. */
-export interface ContextMenuProps {
+export interface OhmyuiContextMenuProps {
   /**
    * Area that opens the menu. It should hold an element that takes the focus,
    * for the keyboard.
    */
   children?: ReactNode;
   /** Entries of the menu. */
-  items?: readonly DropdownMenuItem[];
+  items?: readonly OhmyuiDropdownMenuItem[];
   /** Accessible name of the menu, which has no button to name it. */
   ariaLabel: string;
   /** Color of the highlighted item, the check marks and the focus ring. */
-  variant?: DropdownMenuVariant;
+  variant?: OhmyuiDropdownMenuVariant;
   /** Size of the text of the items. */
-  size?: DropdownMenuSize;
+  size?: OhmyuiDropdownMenuSize;
   /** Whether the area keeps the menu of the browser. */
   disabled?: boolean;
   /** Called when an item is chosen. */
-  onSelected?: (event: DropdownMenuSelectEvent) => void;
+  onSelected?: (event: OhmyuiDropdownMenuSelectEvent) => void;
   /**
    * Called when the menu opens, with the element under the pointer, or the one
    * that has the focus: around a table, it tells the row of the menu.
@@ -118,7 +118,7 @@ function isInMenu(target: EventTarget): boolean {
  * the finger. A right click with Shift keeps the menu of the browser. An area
  * inside another one opens its own menu.
  */
-export function ContextMenu({
+export function OhmyuiContextMenu({
   children,
   items = [],
   ariaLabel,
@@ -129,7 +129,7 @@ export function ContextMenu({
   onOpened,
   onClosed,
   ref,
-}: ContextMenuProps) {
+}: OhmyuiContextMenuProps) {
   const id = `ohmyui-context-menu-${useId()}`;
   const root = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDivElement>(null);

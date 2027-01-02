@@ -15,12 +15,12 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge } from '../badge/badge.js';
-import { CardTeam } from './card-team.js';
+import { OhmyuiBadge } from '../badge/badge.js';
+import { OhmyuiCardTeam } from './card-team.js';
 
-const meta: Meta<typeof CardTeam> = {
+const meta: Meta<typeof OhmyuiCardTeam> = {
   title: 'Components/CardTeam',
-  component: CardTeam,
+  component: OhmyuiCardTeam,
   argTypes: {
     padding: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
     shadow: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
@@ -37,7 +37,7 @@ const meta: Meta<typeof CardTeam> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 320 }}>
-      <CardTeam {...args} />
+      <OhmyuiCardTeam {...args} />
     </div>
   ),
 };
@@ -57,8 +57,8 @@ export const ProjectedContent: Story = {
   args: {
     children: (
       <div style={{ display: 'flex', gap: 6 }}>
-        <Badge label="Design" variant="secondary" size="sm" />
-        <Badge label="Tokens" variant="info" size="sm" />
+        <OhmyuiBadge label="Design" variant="secondary" size="sm" />
+        <OhmyuiBadge label="Tokens" variant="info" size="sm" />
       </div>
     ),
   },
@@ -75,17 +75,17 @@ export const TeamGrid: Story = {
         gap: 16,
       }}
     >
-      <CardTeam
+      <OhmyuiCardTeam
         member={{ name: 'Ada Lovelace', role: 'Lead engineer' }}
         description="Builds the Angular components."
         stretchHeight
       />
-      <CardTeam
+      <OhmyuiCardTeam
         member={{ name: 'Grace Hopper', role: 'Product designer' }}
         description="Designs the components and keeps the tokens consistent across platforms."
         stretchHeight
       />
-      <CardTeam
+      <OhmyuiCardTeam
         member={{ name: 'Alan Turing', role: 'Research' }}
         stretchHeight
       />

@@ -17,15 +17,15 @@
 
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  TypingIndicator,
-  type TypingIndicatorAppearance,
-  type TypingIndicatorSize,
-  type TypingIndicatorVariant,
+  OhmyuiTypingIndicator,
+  type OhmyuiTypingIndicatorAppearance,
+  type OhmyuiTypingIndicatorSize,
+  type OhmyuiTypingIndicatorVariant,
 } from './typing-indicator.js';
 
-const variants: TypingIndicatorVariant[] = [
+const variants: OhmyuiTypingIndicatorVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -35,8 +35,8 @@ const variants: TypingIndicatorVariant[] = [
   'info',
   'neutral',
 ];
-const appearances: TypingIndicatorAppearance[] = ['bubble', 'plain'];
-const sizes: TypingIndicatorSize[] = ['sm', 'md', 'lg'];
+const appearances: OhmyuiTypingIndicatorAppearance[] = ['bubble', 'plain'];
+const sizes: OhmyuiTypingIndicatorSize[] = ['sm', 'md', 'lg'];
 const groups = [[], ['Luca'], ['Luca', 'Anna'], ['Luca', 'Anna', 'Marco']];
 
 const column: CSSProperties = { display: 'grid', gap: 12 };
@@ -46,20 +46,20 @@ function StartAndStop() {
   const [active, setActive] = useState(false);
   return (
     <div style={{ ...column, justifyItems: 'start' }}>
-      <Button
+      <OhmyuiButton
         size="sm"
         variant="outline"
         label={active ? 'Anna stops writing' : 'Anna starts writing'}
         onClicked={() => setActive(!active)}
       />
-      <TypingIndicator active={active} names={['Anna']} />
+      <OhmyuiTypingIndicator active={active} names={['Anna']} />
     </div>
   );
 }
 
-const meta: Meta<typeof TypingIndicator> = {
+const meta: Meta<typeof OhmyuiTypingIndicator> = {
   title: 'Components/TypingIndicator',
-  component: TypingIndicator,
+  component: OhmyuiTypingIndicator,
   argTypes: {
     appearance: { control: 'select', options: appearances },
     variant: { control: 'select', options: variants },
@@ -95,7 +95,7 @@ export const WhoIsWriting: Story = {
   render: () => (
     <div style={column}>
       {groups.map((names) => (
-        <TypingIndicator key={names.length} names={names} />
+        <OhmyuiTypingIndicator key={names.length} names={names} />
       ))}
     </div>
   ),
@@ -114,9 +114,13 @@ export const Appearances: Story = {
   },
   render: () => (
     <div style={column}>
-      <TypingIndicator appearance="bubble" names={['Luca']} />
-      <TypingIndicator appearance="bubble" names={['Luca']} showText={false} />
-      <TypingIndicator appearance="plain" names={['Luca', 'Anna']} />
+      <OhmyuiTypingIndicator appearance="bubble" names={['Luca']} />
+      <OhmyuiTypingIndicator
+        appearance="bubble"
+        names={['Luca']}
+        showText={false}
+      />
+      <OhmyuiTypingIndicator appearance="plain" names={['Luca', 'Anna']} />
     </div>
   ),
 };
@@ -127,7 +131,11 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <TypingIndicator key={variant} variant={variant} names={[variant]} />
+        <OhmyuiTypingIndicator
+          key={variant}
+          variant={variant}
+          names={[variant]}
+        />
       ))}
     </div>
   ),
@@ -139,7 +147,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <TypingIndicator key={size} size={size} names={['Luca']} />
+        <OhmyuiTypingIndicator key={size} size={size} names={['Luca']} />
       ))}
     </div>
   ),

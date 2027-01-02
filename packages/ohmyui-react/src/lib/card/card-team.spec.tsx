@@ -17,12 +17,12 @@
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { CardTeam, type CardTeamProps } from './card-team.js';
+import { OhmyuiCardTeam, type OhmyuiCardTeamProps } from './card-team.js';
 
 /** Renders a card and returns a query inside its host element. */
-function renderCard(props: Partial<CardTeamProps> = {}) {
+function renderCard(props: Partial<OhmyuiCardTeamProps> = {}) {
   const { container } = render(
-    <CardTeam
+    <OhmyuiCardTeam
       member={{ name: 'Grace Hopper', role: 'Product designer' }}
       {...props}
     />,

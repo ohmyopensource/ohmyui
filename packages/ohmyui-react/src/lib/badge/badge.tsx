@@ -30,7 +30,7 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Color variant of a badge. */
-export type BadgeVariant =
+export type OhmyuiBadgeVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -43,14 +43,14 @@ export type BadgeVariant =
   | 'flat'
   | 'neutral';
 /** Size of a badge. */
-export type BadgeSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiBadgeSize = 'xs' | 'sm' | 'md' | 'lg';
 /** Shape of a badge. */
-export type BadgeShape = 'pill' | 'rounded' | 'square';
+export type OhmyuiBadgeShape = 'pill' | 'rounded' | 'square';
 /** Side of the text where the icon sits. */
-export type BadgeIconPosition = 'left' | 'right';
+export type OhmyuiBadgeIconPosition = 'left' | 'right';
 
 /** Props of Badge. */
-export interface BadgeProps {
+export interface OhmyuiBadgeProps {
   /** Text of the badge. */
   label?: string;
   /** Counter shown instead of the label when greater than 0. */
@@ -58,15 +58,15 @@ export interface BadgeProps {
   /** Highest counter shown: a higher one is shown as `maxCount+`. */
   maxCount?: number;
   /** Color variant. */
-  variant?: BadgeVariant;
+  variant?: OhmyuiBadgeVariant;
   /** Size of the badge. */
-  size?: BadgeSize;
+  size?: OhmyuiBadgeSize;
   /** Shape of the badge. */
-  shape?: BadgeShape;
+  shape?: OhmyuiBadgeShape;
   /** Icon shown next to the label: a lucide-react icon, such as `<Star />`. */
   icon?: ReactNode;
   /** Side of the label where the icon sits. */
-  iconPosition?: BadgeIconPosition;
+  iconPosition?: OhmyuiBadgeIconPosition;
   /**
    * Whether the badge shows a status dot. Without a label and a counter the
    * badge is only the dot: set `ariaLabel` too.
@@ -86,7 +86,7 @@ export interface BadgeProps {
 }
 
 /** Short label, counter or status dot. */
-export function Badge({
+export function OhmyuiBadge({
   label = '',
   count = 0,
   maxCount = 99,
@@ -100,7 +100,7 @@ export function Badge({
   ariaLabel = '',
   onRemoved,
   ref,
-}: BadgeProps) {
+}: OhmyuiBadgeProps) {
   const texts = useOhmyuiI18n().messages.badge;
 
   const isCountMode = count > 0;

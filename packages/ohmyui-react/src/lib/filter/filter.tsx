@@ -32,14 +32,14 @@ import {
 } from 'react';
 import { ChevronDown, Funnel, RotateCcw, Search, X } from 'lucide-react';
 import { interpolate } from '@ohmyopensource/ohmyui-core-js';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Option of a select or chip filter. */
-export interface FilterSelectOption {
+export interface OhmyuiFilterSelectOption {
   /** Text of the option. */
   label: string;
   /** Value of the option, kept with its type. */
@@ -49,7 +49,7 @@ export interface FilterSelectOption {
 }
 
 /** A select filter. */
-export interface FilterSelectConfig {
+export interface OhmyuiFilterSelectConfig {
   /** Key of the filter in the state. */
   key: string;
   /** Label above the select. */
@@ -57,23 +57,23 @@ export interface FilterSelectConfig {
   /** Text of the option that clears the filter. "All" when not set. */
   placeholder?: string;
   /** Options. */
-  options: FilterSelectOption[];
+  options: OhmyuiFilterSelectOption[];
 }
 
 /** A group of chip filters. */
-export interface FilterChipConfig {
+export interface OhmyuiFilterChipConfig {
   /** Key of the group in the state. */
   key: string;
   /** Label above the chips. */
   label: string;
   /** Options, one chip each. */
-  options: FilterSelectOption[];
+  options: OhmyuiFilterSelectOption[];
   /** Whether more than one chip can be on. */
   multiple?: boolean;
 }
 
 /** State of the filters. */
-export interface FilterState {
+export interface OhmyuiFilterState {
   /** Search text, trimmed. */
   search: string;
   /** Value of each select filter; `null` when it is not set. */
@@ -83,7 +83,7 @@ export interface FilterState {
 }
 
 /** Color of the search action, the chips that are on and the focus. */
-export type FilterVariant =
+export type OhmyuiFilterVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -92,14 +92,14 @@ export type FilterVariant =
   | 'error'
   | 'info';
 /** Size of the fields, the actions and the chips. */
-export type FilterSize = 'sm' | 'md' | 'lg';
+export type OhmyuiFilterSize = 'sm' | 'md' | 'lg';
 
 /** Props of Filter. */
-export interface FilterProps {
+export interface OhmyuiFilterProps {
   /** Select filters. */
-  selects?: FilterSelectConfig[];
+  selects?: OhmyuiFilterSelectConfig[];
   /** Chip filter groups. */
-  chips?: FilterChipConfig[];
+  chips?: OhmyuiFilterChipConfig[];
   /** Whether the search field is shown. */
   searchable?: boolean;
   /** Placeholder of the search field. "Search…" when empty. */
@@ -116,14 +116,14 @@ export interface FilterProps {
   /** Whether the number of active filters is shown. */
   showActiveCount?: boolean;
   /** Color of the search action, the chips that are on and the focus. */
-  variant?: FilterVariant;
+  variant?: OhmyuiFilterVariant;
   /** Size of the fields, the actions and the chips. */
-  size?: FilterSize;
+  size?: OhmyuiFilterSize;
   /**
    * State at the start. To apply another one later, give the filter another
    * `key`.
    */
-  initialState?: Partial<FilterState> | null;
+  initialState?: Partial<OhmyuiFilterState> | null;
   /** Whether every change calls `onFilterChange`, without the search action. */
   live?: boolean;
   /** Pause in milliseconds after typing before a live search. */
@@ -131,9 +131,9 @@ export interface FilterProps {
   /**
    * Called with the state when the user searches, or at every change if live.
    */
-  onFilterChange?: (state: FilterState) => void;
+  onFilterChange?: (state: OhmyuiFilterState) => void;
   /** Called with the empty state after a reset. */
-  onFilterReset?: (state: FilterState) => void;
+  onFilterReset?: (state: OhmyuiFilterState) => void;
   /** Native form. */
   ref?: Ref<HTMLFormElement>;
 }
@@ -146,7 +146,7 @@ export interface FilterProps {
  * `onFilterChange`. Select and chip values keep their type: numbers stay
  * numbers and an empty select is `null`. It fills the width of its container.
  */
-export function Filter({
+export function OhmyuiFilter({
   selects = [],
   chips = [],
   searchable = true,
@@ -163,7 +163,7 @@ export function Filter({
   onFilterChange,
   onFilterReset,
   ref,
-}: FilterProps) {
+}: OhmyuiFilterProps) {
   const texts = useOhmyuiI18n().messages.filter;
   const id = `ohmyui-filter-${useId()}`;
   const form = useRef<HTMLFormElement>(null);
@@ -171,14 +171,14 @@ export function Filter({
   const searchInput = useRef<HTMLInputElement>(null);
 
   /** What the user typed and chose, with the search text as it is. */
-  const [values, setValues] = useState<FilterState>(() => ({
+  const [values, setValues] = useState<OhmyuiFilterState>(() => ({
     search: initialState?.search ?? '',
     selects: initialState?.selects ?? {},
     chips: initialState?.chips ?? {},
   }));
 
   /** State for the application: one entry for each filter of the props. */
-  function toState(from: FilterState): FilterState {
+  function toState(from: OhmyuiFilterState): OhmyuiFilterState {
     return {
       search: from.search.trim(),
       selects: Object.fromEntries(
@@ -201,7 +201,7 @@ export function Filter({
   useEffect(() => () => clearTimeout(searchTimer.current), []);
 
   /** Updates the values and returns the new state for the application. */
-  function update(changes: Partial<FilterState>): FilterState {
+  function update(changes: Partial<OhmyuiFilterState>): OhmyuiFilterState {
     const next = { ...values, ...changes };
     setValues(next);
     return toState(next);
@@ -232,7 +232,7 @@ export function Filter({
   }
 
   /** Sets a select filter from the index of the chosen option. */
-  function chooseOption(select: FilterSelectConfig, index: string): void {
+  function chooseOption(select: OhmyuiFilterSelectConfig, index: string): void {
     const option = index === '' ? undefined : select.options[Number(index)];
     const next = update({
       selects: { ...values.selects, [select.key]: option?.value ?? null },
@@ -244,8 +244,8 @@ export function Filter({
    * Turns a chip on or off. In a single choice group the other chips go off.
    */
   function toggleChip(
-    group: FilterChipConfig,
-    value: FilterSelectOption['value'],
+    group: OhmyuiFilterChipConfig,
+    value: OhmyuiFilterSelectOption['value'],
   ): void {
     const current = state.chips[group.key];
     const others = group.multiple
@@ -325,7 +325,7 @@ export function Filter({
         ) : null}
         {searchable && !live ? (
           <span className="ohmyui-filter__action ohmyui-filter__action--search">
-            <Button
+            <OhmyuiButton
               type="submit"
               variant={variant}
               size={size}
@@ -336,7 +336,7 @@ export function Filter({
         ) : null}
         {state.search || activeCount > 0 ? (
           <span className="ohmyui-filter__action">
-            <Button
+            <OhmyuiButton
               variant="ghost"
               size={size}
               icon={<RotateCcw />}

@@ -47,7 +47,7 @@ import {
 import {
   CalendarPanel,
   focusCalendar,
-  type CalendarSize,
+  type OhmyuiCalendarSize,
 } from '../calendar/calendar-panel.js';
 import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
@@ -65,37 +65,37 @@ import {
   scrollTimeColumns,
   type TimeColumnsSize,
 } from '../time-picker/time-columns.js';
-import type { TimePickerHourCycle } from '../time-picker/time-picker.js';
+import type { OhmyuiTimePickerHourCycle } from '../time-picker/time-picker.js';
 
 /**
  * Value of a date time picker: a day and a time of the device as
  * `YYYY-MM-DDTHH:mm`, or `YYYY-MM-DDTHH:mm:ss` with seconds, as the value of
  * an `<input type="datetime-local">`; or null.
  */
-export type DateTimePickerValue = string | null;
+export type OhmyuiDateTimePickerValue = string | null;
 /** Color of the focused field, of the chosen day and of the chosen time. */
-export type DateTimePickerVariant = PickerVariant;
+export type OhmyuiDateTimePickerVariant = PickerVariant;
 /** Look of the field: a border, a filled background, or neither until hover. */
-export type DateTimePickerAppearance = PickerAppearance;
+export type OhmyuiDateTimePickerAppearance = PickerAppearance;
 /** Size of a date time picker. */
-export type DateTimePickerSize = PickerSize;
+export type OhmyuiDateTimePickerSize = PickerSize;
 /** Validation state of a date time picker, set by its messages. */
-export type DateTimePickerStatus = PickerStatus;
+export type OhmyuiDateTimePickerStatus = PickerStatus;
 
 /** Props of DateTimePicker. */
-export interface DateTimePickerProps extends PickerProps {
+export interface OhmyuiDateTimePickerProps extends PickerProps {
   /**
    * Chosen day and time as `YYYY-MM-DDTHH:mm`, or `YYYY-MM-DDTHH:mm:ss` with
    * `showSeconds`; `null` when none is chosen. The application sets it
    * together with `onValueChange`. Leave it out to let the date time picker
    * keep its value.
    */
-  value?: DateTimePickerValue;
+  value?: OhmyuiDateTimePickerValue;
   /**
    * Day and time chosen at the start when `value` is left out. The reset of
    * the form brings the date time picker back to them.
    */
-  defaultValue?: DateTimePickerValue;
+  defaultValue?: OhmyuiDateTimePickerValue;
   /** Earliest day and time that can be chosen. */
   min?: string | null;
   /** Latest day and time that can be chosen. */
@@ -118,7 +118,7 @@ export interface DateTimePickerProps extends PickerProps {
   /** Whether the time has seconds. */
   showSeconds?: boolean;
   /** Hours of the clock; those of the current language when left out. */
-  hourCycle?: TimePickerHourCycle | null;
+  hourCycle?: OhmyuiTimePickerHourCycle | null;
   /**
    * Time given to a day chosen before any time, as `HH:mm`; the current time
    * when left out.
@@ -130,18 +130,20 @@ export interface DateTimePickerProps extends PickerProps {
    */
   name?: string;
   /** Called with the day and the time when the user changes them, or `null`. */
-  onValueChange?: (value: DateTimePickerValue) => void;
+  onValueChange?: (value: OhmyuiDateTimePickerValue) => void;
 }
 
 /** Size of the calendar and of the columns for each size of the field. */
-const PANEL_SIZES: Record<DateTimePickerSize, CalendarSize & TimeColumnsSize> =
-  {
-    xs: 'sm',
-    sm: 'sm',
-    md: 'md',
-    lg: 'md',
-    xl: 'lg',
-  };
+const PANEL_SIZES: Record<
+  OhmyuiDateTimePickerSize,
+  OhmyuiCalendarSize & TimeColumnsSize
+> = {
+  xs: 'sm',
+  sm: 'sm',
+  md: 'md',
+  lg: 'md',
+  xl: 'lg',
+};
 
 /**
  * Text field for a day and a time with a button that opens a dialog with a
@@ -157,7 +159,7 @@ const PANEL_SIZES: Record<DateTimePickerSize, CalendarSize & TimeColumnsSize> =
  * zone. An empty date time picker is `null`. It fills the width of its
  * container.
  */
-export function DateTimePicker({
+export function OhmyuiDateTimePicker({
   value,
   defaultValue = null,
   min = null,
@@ -174,16 +176,16 @@ export function DateTimePicker({
   name = '',
   onValueChange,
   ...field
-}: DateTimePickerProps) {
+}: OhmyuiDateTimePickerProps) {
   const { variant, size = 'md', disabled = false } = field;
   const { locale, messages } = useOhmyuiI18n();
   const timeTexts = messages.timePicker;
-  const [current, setOwnValue] = useFieldValue<DateTimePickerValue>(
+  const [current, setOwnValue] = useFieldValue<OhmyuiDateTimePickerValue>(
     value,
     defaultValue,
   );
   /** Value that the picker had when the dialog opened. */
-  const openedWith = useRef<DateTimePickerValue>(null);
+  const openedWith = useRef<OhmyuiDateTimePickerValue>(null);
 
   const rules: DateTimeRules = {
     min: splitDateTime(min),
@@ -201,7 +203,7 @@ export function DateTimePicker({
   };
 
   /** Sets the value and passes it to the application when it changes. */
-  function change(next: DateTimePickerValue): void {
+  function change(next: OhmyuiDateTimePickerValue): void {
     if (next === current) return;
     setOwnValue(next);
     onValueChange?.(next);
@@ -261,7 +263,7 @@ export function DateTimePicker({
         const options = dateTimeOptions(day, rules);
         const start = startClock(defaultTime, options);
         const now = currentDateTime(rules);
-        const choose = (next: DateTimePickerValue) => {
+        const choose = (next: OhmyuiDateTimePickerValue) => {
           if (next === null) return;
           dropDraft();
           change(next);

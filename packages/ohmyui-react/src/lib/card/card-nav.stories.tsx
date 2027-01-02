@@ -20,14 +20,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { House, Mail, Settings, User } from 'lucide-react';
 import { action } from 'storybook/actions';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { CardNav } from './card-nav.js';
+import { OhmyuiCardNav } from './card-nav.js';
 
 /** Router of the stories: it logs the path instead of opening it. */
 const navigate = action('navigate');
 
-const meta: Meta<typeof CardNav> = {
+const meta: Meta<typeof OhmyuiCardNav> = {
   title: 'Components/CardNav',
-  component: CardNav,
+  component: OhmyuiCardNav,
   argTypes: {
     variant: {
       control: 'select',
@@ -67,7 +67,7 @@ const meta: Meta<typeof CardNav> = {
   render: (args) => (
     <OhmyuiRouterProvider navigate={navigate}>
       <div style={{ maxWidth: 360 }}>
-        <CardNav {...args} />
+        <OhmyuiCardNav {...args} />
       </div>
     </OhmyuiRouterProvider>
   ),
@@ -103,14 +103,14 @@ export const NavigationList: Story = {
   render: () => (
     <OhmyuiRouterProvider navigate={navigate}>
       <div style={{ display: 'grid', gap: 8, maxWidth: 360 }}>
-        <CardNav
+        <OhmyuiCardNav
           icon={<House />}
           title="Home"
           mode="link-internal"
           href="/"
           shadow="sm"
         />
-        <CardNav
+        <OhmyuiCardNav
           icon={<User />}
           title="Profile"
           subtitle="Your details"
@@ -119,7 +119,7 @@ export const NavigationList: Story = {
           variant="secondary"
           shadow="sm"
         />
-        <CardNav
+        <OhmyuiCardNav
           icon={<Mail />}
           title="Messages"
           subtitle="3 unread"

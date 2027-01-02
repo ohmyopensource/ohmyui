@@ -19,13 +19,13 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Avatar } from '../avatar/avatar.js';
-import { Button } from '../button/button.js';
-import { Text } from '../text/text.js';
+import { OhmyuiAvatar } from '../avatar/avatar.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiText } from '../text/text.js';
 import {
-  VirtualList,
-  type VirtualListHandle,
-  type VirtualListVariant,
+  OhmyuiVirtualList,
+  type OhmyuiVirtualListHandle,
+  type OhmyuiVirtualListVariant,
 } from './virtual-list.js';
 
 interface Student {
@@ -41,7 +41,7 @@ interface Message {
   mine: boolean;
 }
 
-const variants: VirtualListVariant[] = [
+const variants: OhmyuiVirtualListVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -148,7 +148,7 @@ function renderMessage({ author, text, mine }: Message) {
 
 /** A chat that stays at the end and loads older messages. */
 function ChatExample() {
-  const list = useRef<VirtualListHandle>(null);
+  const list = useRef<OhmyuiVirtualListHandle>(null);
   const [items, setItems] = useState(() => messages(40));
   const [loadsOlder, setLoadsOlder] = useState(false);
 
@@ -173,7 +173,7 @@ function ChatExample() {
 
   return (
     <div style={{ display: 'grid', gap: 12, maxWidth: 520 }}>
-      <VirtualList
+      <OhmyuiVirtualList
         handleRef={list}
         ariaLabel="Messages"
         height="360px"
@@ -185,19 +185,19 @@ function ChatExample() {
         onStartReached={loadOlder}
       />
       <div style={{ display: 'flex', gap: 8 }}>
-        <Button size="sm" label="Send a message" onClicked={send} />
-        <Button
+        <OhmyuiButton size="sm" label="Send a message" onClicked={send} />
+        <OhmyuiButton
           size="sm"
           variant="outline"
           label="Back to the end"
           onClicked={() => list.current?.scrollToEnd('smooth')}
         />
       </div>
-      <Text as="p" variant="body-sm" color="muted">
+      <OhmyuiText as="p" variant="body-sm" color="muted">
         {loadsOlder
           ? 'Loading older messages…'
           : `${items.length} messages. Scroll up to load older ones.`}
-      </Text>
+      </OhmyuiText>
     </div>
   );
 }
@@ -219,7 +219,7 @@ function InfiniteExample() {
 
   return (
     <div style={{ maxWidth: 520 }}>
-      <VirtualList
+      <OhmyuiVirtualList
         ariaLabel="Students"
         height="360px"
         items={items}
@@ -234,30 +234,30 @@ function InfiniteExample() {
 
 /** Buttons that scroll to a row. */
 function ScrollToExample() {
-  const list = useRef<VirtualListHandle>(null);
+  const list = useRef<OhmyuiVirtualListHandle>(null);
   return (
     <div style={{ display: 'grid', gap: 12, maxWidth: 520 }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        <Button
+        <OhmyuiButton
           size="sm"
           variant="outline"
           label="Row 1"
           onClicked={() => list.current?.scrollToIndex(0, 'start')}
         />
-        <Button
+        <OhmyuiButton
           size="sm"
           variant="outline"
           label="Row 5,000 in the middle"
           onClicked={() => list.current?.scrollToIndex(4999, 'center')}
         />
-        <Button
+        <OhmyuiButton
           size="sm"
           variant="outline"
           label="Last row"
           onClicked={() => list.current?.scrollToEnd()}
         />
       </div>
-      <VirtualList
+      <OhmyuiVirtualList
         handleRef={list}
         ariaLabel="Students"
         height="320px"
@@ -269,9 +269,9 @@ function ScrollToExample() {
   );
 }
 
-const meta: Meta<typeof VirtualList<Student>> = {
+const meta: Meta<typeof OhmyuiVirtualList<Student>> = {
   title: 'Components/VirtualList',
-  component: VirtualList,
+  component: OhmyuiVirtualList,
   argTypes: {
     items: { control: false },
     itemKey: { control: false },
@@ -296,7 +296,7 @@ const meta: Meta<typeof VirtualList<Student>> = {
     ariaLabel: 'Students',
     renderItem: ({ name, course }, index) => (
       <div style={rowStyle}>
-        <Avatar size="sm" name={name} />
+        <OhmyuiAvatar size="sm" name={name} />
         <span style={{ flex: 1, minWidth: 0 }}>
           <strong style={{ display: 'block' }}>{name}</strong>
           <span style={{ fontSize: 13 }}>{course}</span>
@@ -310,7 +310,7 @@ const meta: Meta<typeof VirtualList<Student>> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 520 }}>
-      <VirtualList {...args} />
+      <OhmyuiVirtualList {...args} />
     </div>
   ),
 };
@@ -334,7 +334,7 @@ export const Heights: Story = {
   },
   render: () => (
     <div style={{ maxWidth: 520 }}>
-      <VirtualList
+      <OhmyuiVirtualList
         ariaLabel="Messages"
         height="360px"
         items={manyMessages}
@@ -405,7 +405,7 @@ export const Empty: Story = {
     items: [],
     emptyTitle: 'No students',
     emptyDescription: 'Students appear here after they enroll.',
-    emptyActions: <Button size="sm" label="Enroll a student" />,
+    emptyActions: <OhmyuiButton size="sm" label="Enroll a student" />,
   },
 };
 export const RightToLeft: Story = {
@@ -413,7 +413,7 @@ export const RightToLeft: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div dir="rtl" style={{ maxWidth: 520 }}>
-      <VirtualList
+      <OhmyuiVirtualList
         ariaLabel="Students"
         height="280px"
         items={manyStudents}
@@ -444,7 +444,7 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <VirtualList
+        <OhmyuiVirtualList
           key={variant}
           height="220px"
           ariaLabel={variant}

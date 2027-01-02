@@ -21,15 +21,15 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Embed, type EmbedProps } from './embed.js';
+import { OhmyuiEmbed, type OhmyuiEmbedProps } from './embed.js';
 
 const MAP = 'https://maps.example.com/embed?city=rome';
 
 /** Renders an embed and returns queries inside its host element. */
-function renderEmbed(props: EmbedProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (changes: EmbedProps) => (
+function renderEmbed(props: OhmyuiEmbedProps = {}, locale: 'en' | 'it' = 'en') {
+  const ui = (changes: OhmyuiEmbedProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Embed src={MAP} title="Map of Rome" {...props} {...changes} />
+      <OhmyuiEmbed src={MAP} title="Map of Rome" {...props} {...changes} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui({}));
@@ -39,7 +39,7 @@ function renderEmbed(props: EmbedProps = {}, locale: 'en' | 'it' = 'en') {
     query,
     frame: () => query<HTMLIFrameElement>('iframe'),
     frames: () => container.querySelectorAll('iframe').length,
-    update: (changes: EmbedProps) => rerender(ui(changes)),
+    update: (changes: OhmyuiEmbedProps) => rerender(ui(changes)),
   };
 }
 
@@ -136,7 +136,7 @@ describe('Embed', () => {
   });
 
   it('should not render the iframe on the server', () => {
-    const html = renderToString(<Embed src={MAP} title="Map of Rome" />);
+    const html = renderToString(<OhmyuiEmbed src={MAP} title="Map of Rome" />);
     expect(html).toContain('ohmyui-embed--loading');
     expect(html).not.toContain('<iframe');
   });

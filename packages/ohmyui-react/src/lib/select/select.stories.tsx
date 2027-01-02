@@ -18,17 +18,17 @@
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  Select,
-  type SelectAppearance,
-  type SelectOption,
-  type SelectSize,
-  type SelectValue,
-  type SelectVariant,
+  OhmyuiSelect,
+  type OhmyuiSelectAppearance,
+  type OhmyuiSelectOption,
+  type OhmyuiSelectSize,
+  type OhmyuiSelectValue,
+  type OhmyuiSelectVariant,
 } from './select.js';
 
-const languages: SelectOption[] = [
+const languages: OhmyuiSelectOption[] = [
   { label: 'TypeScript', value: 'ts' },
   { label: 'Dart', value: 'dart' },
   { label: 'Java', value: 'java' },
@@ -38,7 +38,7 @@ const languages: SelectOption[] = [
   { label: 'Rust', value: 'rust' },
 ];
 
-const cities: SelectOption[] = [
+const cities: OhmyuiSelectOption[] = [
   'Ancona',
   'Bari',
   'Bologna',
@@ -61,7 +61,7 @@ const cities: SelectOption[] = [
   'Venezia',
 ].map((city) => ({ label: city, value: city.toLowerCase() }));
 
-const stack: SelectOption[] = [
+const stack: OhmyuiSelectOption[] = [
   {
     label: 'Angular',
     value: 'angular',
@@ -106,7 +106,7 @@ const stack: SelectOption[] = [
   },
 ];
 
-const variants: SelectVariant[] = [
+const variants: OhmyuiSelectVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -115,19 +115,19 @@ const variants: SelectVariant[] = [
   'error',
   'info',
 ];
-const appearances: SelectAppearance[] = ['outline', 'filled', 'ghost'];
-const sizes: SelectSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const appearances: OhmyuiSelectAppearance[] = ['outline', 'filled', 'ghost'];
+const sizes: OhmyuiSelectSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /** Column of fields. */
 const column: CSSProperties = { display: 'grid', gap: 16, maxWidth: 360 };
 
 /** Form that shows an error message until a language is chosen. */
 function LanguageForm() {
-  const [language, setLanguage] = useState<SelectValue | null>(null);
+  const [language, setLanguage] = useState<OhmyuiSelectValue | null>(null);
   const [sent, setSent] = useState(false);
   return (
     <form noValidate style={column} action={() => setSent(true)}>
-      <Select
+      <OhmyuiSelect
         label="Language"
         name="language"
         required
@@ -137,16 +137,16 @@ function LanguageForm() {
         onValueChange={setLanguage}
       />
       <span>
-        <Button type="submit" label="Continue" size="sm" />
+        <OhmyuiButton type="submit" label="Continue" size="sm" />
       </span>
       <code>value: {language ?? 'null'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof Select> = {
+const meta: Meta<typeof OhmyuiSelect> = {
   title: 'Components/Select',
-  component: Select,
+  component: OhmyuiSelect,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: appearances },
@@ -189,7 +189,7 @@ const meta: Meta<typeof Select> = {
   },
 };
 export default meta;
-type Story = StoryObj<typeof Select>;
+type Story = StoryObj<typeof OhmyuiSelect>;
 
 /* Playground */
 export const Playground: Story = {};
@@ -200,7 +200,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <Select
+        <OhmyuiSelect
           key={appearance}
           label={appearance}
           appearance={appearance}
@@ -226,7 +226,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <Select
+        <OhmyuiSelect
           key={variant}
           size="sm"
           label={variant}
@@ -245,7 +245,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <Select
+        <OhmyuiSelect
           key={size}
           size={size}
           ariaLabel={size}
@@ -263,25 +263,30 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <Select
+      <OhmyuiSelect
         label="Hint"
         hint="Main language of the project."
         options={languages}
       />
-      <Select
+      <OhmyuiSelect
         label="Error"
         errorMessage="Choose a language."
         options={languages}
         required
       />
-      <Select
+      <OhmyuiSelect
         label="Success"
         successMessage="Supported language."
         options={languages}
         defaultValue="dart"
       />
-      <Select label="Disabled" options={languages} defaultValue="ts" disabled />
-      <Select label="Loading" loading />
+      <OhmyuiSelect
+        label="Disabled"
+        options={languages}
+        defaultValue="ts"
+        disabled
+      />
+      <OhmyuiSelect label="Loading" loading />
     </div>
   ),
 };
@@ -316,7 +321,7 @@ export const Multiple: Story = {
     },
   },
   render: () => (
-    <Select
+    <OhmyuiSelect
       label="Stack"
       multiple
       clearable

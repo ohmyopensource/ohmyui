@@ -20,11 +20,11 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { Card, type CardProps } from './card.js';
+import { OhmyuiCard, type OhmyuiCardProps } from './card.js';
 
 /** Renders a card and returns its element. */
-function renderCard(props: CardProps = {}): HTMLElement {
-  const { container } = render(<Card {...props} />);
+function renderCard(props: OhmyuiCardProps = {}): HTMLElement {
+  const { container } = render(<OhmyuiCard {...props} />);
   return container.querySelector('ohmyui-card > .ohmyui-card') as HTMLElement;
 }
 
@@ -129,9 +129,9 @@ describe('Card', () => {
     const navigate = vi.fn();
     const { container } = render(
       <OhmyuiRouterProvider navigate={navigate}>
-        <Card mode="link-internal" href="/reports?month=11#summary">
+        <OhmyuiCard mode="link-internal" href="/reports?month=11#summary">
           Report
-        </Card>
+        </OhmyuiCard>
       </OhmyuiRouterProvider>,
     );
     const card = container.querySelector('.ohmyui-card') as HTMLElement;

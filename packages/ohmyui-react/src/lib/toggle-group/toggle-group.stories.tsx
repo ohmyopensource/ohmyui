@@ -29,17 +29,17 @@ import {
   Underline,
 } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  ToggleGroup,
-  type ToggleGroupAppearance,
-  type ToggleGroupOption,
-  type ToggleGroupSize,
-  type ToggleGroupValue,
-  type ToggleGroupVariant,
+  OhmyuiToggleGroup,
+  type OhmyuiToggleGroupAppearance,
+  type OhmyuiToggleGroupOption,
+  type OhmyuiToggleGroupSize,
+  type OhmyuiToggleGroupValue,
+  type OhmyuiToggleGroupVariant,
 } from './toggle-group.js';
 
-const variants: ToggleGroupVariant[] = [
+const variants: OhmyuiToggleGroupVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -49,25 +49,29 @@ const variants: ToggleGroupVariant[] = [
   'info',
   'neutral',
 ];
-const appearances: ToggleGroupAppearance[] = ['filled', 'outline', 'ghost'];
-const sizes: ToggleGroupSize[] = ['xs', 'sm', 'md', 'lg'];
+const appearances: OhmyuiToggleGroupAppearance[] = [
+  'filled',
+  'outline',
+  'ghost',
+];
+const sizes: OhmyuiToggleGroupSize[] = ['xs', 'sm', 'md', 'lg'];
 
-const periods: ToggleGroupOption[] = [
+const periods: OhmyuiToggleGroupOption[] = [
   { label: 'Day', value: 'day' },
   { label: 'Week', value: 'week' },
   { label: 'Month', value: 'month' },
   { label: 'Year', value: 'year' },
 ];
-const views: ToggleGroupOption[] = [
+const views: OhmyuiToggleGroupOption[] = [
   { label: 'List', value: 'list', icon: <List /> },
   { label: 'Grid', value: 'grid', icon: <LayoutGrid /> },
 ];
-const textStyles: ToggleGroupOption[] = [
+const textStyles: OhmyuiToggleGroupOption[] = [
   { label: 'Bold', value: 'bold', icon: <LetterB /> },
   { label: 'Italic', value: 'italic', icon: <Italic /> },
   { label: 'Underline', value: 'underline', icon: <Underline /> },
 ];
-const alignments: ToggleGroupOption[] = [
+const alignments: OhmyuiToggleGroupOption[] = [
   { label: 'Align left', value: 'left', icon: <TextAlignStart /> },
   { label: 'Align center', value: 'center', icon: <TextAlignCenter /> },
   { label: 'Align right', value: 'right', icon: <TextAlignEnd /> },
@@ -79,7 +83,7 @@ const column: CSSProperties = { display: 'grid', gap: 20 };
 
 /** Form with a required period and the styles that the group keeps. */
 function ChartForm() {
-  const [period, setPeriod] = useState<ToggleGroupValue | null>(null);
+  const [period, setPeriod] = useState<OhmyuiToggleGroupValue | null>(null);
   const [sent, setSent] = useState('');
   return (
     <form
@@ -91,7 +95,7 @@ function ChartForm() {
         );
       }}
     >
-      <ToggleGroup
+      <OhmyuiToggleGroup
         label="Period"
         name="period"
         required
@@ -100,7 +104,7 @@ function ChartForm() {
         errorMessage={sent && period === null ? 'Choose a period.' : ''}
         onValueChange={setPeriod}
       />
-      <ToggleGroup
+      <OhmyuiToggleGroup
         label="Text style"
         name="style"
         multiple
@@ -108,16 +112,16 @@ function ChartForm() {
         defaultValue={['italic']}
       />
       <span>
-        <Button type="submit" label="Save" size="sm" />
+        <OhmyuiButton type="submit" label="Save" size="sm" />
       </span>
       <code>sent: {sent || 'nothing yet'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof ToggleGroup> = {
+const meta: Meta<typeof OhmyuiToggleGroup> = {
   title: 'Components/ToggleGroup',
-  component: ToggleGroup,
+  component: OhmyuiToggleGroup,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: appearances },
@@ -153,7 +157,7 @@ const meta: Meta<typeof ToggleGroup> = {
   },
 };
 export default meta;
-type Story = StoryObj<typeof ToggleGroup>;
+type Story = StoryObj<typeof OhmyuiToggleGroup>;
 
 /* Playground */
 export const Playground: Story = {};
@@ -172,7 +176,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <ToggleGroup
+        <OhmyuiToggleGroup
           key={appearance}
           label={appearance}
           appearance={appearance}
@@ -203,7 +207,7 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <ToggleGroup
+        <OhmyuiToggleGroup
           key={variant}
           label={variant}
           variant={variant}
@@ -221,7 +225,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <ToggleGroup
+        <OhmyuiToggleGroup
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -238,25 +242,25 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <ToggleGroup
+      <OhmyuiToggleGroup
         label="Error"
         errorMessage="Choose a period."
         required
         options={periods}
       />
-      <ToggleGroup
+      <OhmyuiToggleGroup
         label="Success"
         successMessage="The chart shows this period."
         options={periods}
         defaultValue="month"
       />
-      <ToggleGroup
+      <OhmyuiToggleGroup
         label="Disabled option"
         hint="Monthly data is not ready yet."
         options={[periods[0], periods[1], { ...periods[2], disabled: true }]}
         defaultValue="day"
       />
-      <ToggleGroup
+      <OhmyuiToggleGroup
         label="Disabled"
         disabled
         options={periods}
@@ -279,7 +283,7 @@ export const Multiple: Story = {
     },
   },
   render: () => (
-    <ToggleGroup
+    <OhmyuiToggleGroup
       label="Text style"
       multiple
       appearance="outline"

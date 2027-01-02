@@ -50,22 +50,22 @@ import {
   type ChatMessageStatus,
   type RelativeTimeValue,
 } from '@ohmyopensource/ohmyui-core-js';
-import { Avatar, type AvatarSize } from '../avatar/avatar.js';
+import { OhmyuiAvatar, type OhmyuiAvatarSize } from '../avatar/avatar.js';
 import { FileTypeIcon } from '../file-upload/file-type-icon.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 import { useInBrowser } from '../utils/in-browser.js';
 
 export type {
-  ChatAttachment,
-  ChatMessageDirection,
-  ChatMessageGroupPosition,
-  ChatMessageReply,
-  ChatMessageStatus,
+  ChatAttachment as OhmyuiChatAttachment,
+  ChatMessageDirection as OhmyuiChatMessageDirection,
+  ChatMessageGroupPosition as OhmyuiChatMessageGroupPosition,
+  ChatMessageReply as OhmyuiChatMessageReply,
+  ChatMessageStatus as OhmyuiChatMessageStatus,
 } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the outgoing bubbles, of the quotes and of the focus. */
-export type ChatMessageVariant =
+export type OhmyuiChatMessageVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -75,10 +75,10 @@ export type ChatMessageVariant =
   | 'info'
   | 'neutral';
 /** Size of the text and of the bubble. */
-export type ChatMessageSize = 'sm' | 'md' | 'lg';
+export type OhmyuiChatMessageSize = 'sm' | 'md' | 'lg';
 
 /** A click on an attachment. */
-export interface ChatAttachmentEvent {
+export interface OhmyuiChatAttachmentEvent {
   /** The attachment. */
   attachment: ChatAttachment;
   /** Index of the attachment in the message. */
@@ -88,7 +88,7 @@ export interface ChatAttachmentEvent {
 }
 
 /** Props of ChatMessage. */
-export interface ChatMessageProps {
+export interface OhmyuiChatMessageProps {
   /** Text of the message; its line breaks are kept. */
   text?: string;
   /** Who wrote the message. */
@@ -116,9 +116,9 @@ export interface ChatMessageProps {
   /** Whether the message is highlighted, as after a jump to it. */
   highlighted?: boolean;
   /** Color of the outgoing bubbles, of the quotes and of the focus. */
-  variant?: ChatMessageVariant;
+  variant?: OhmyuiChatMessageVariant;
   /** Size of the text and of the bubble. */
-  size?: ChatMessageSize;
+  size?: OhmyuiChatMessageSize;
   /** Reactions under the bubble, such as Reactions. */
   reactions?: ReactNode;
   /** Buttons beside the bubble, shown on hover and focus. */
@@ -128,7 +128,7 @@ export interface ChatMessageProps {
   /** Called with the key of the quoted message when the quote is clicked. */
   onReplyClicked?: (id: string | number) => void;
   /** Called when an attachment is clicked. */
-  onAttachmentClicked?: (click: ChatAttachmentEvent) => void;
+  onAttachmentClicked?: (click: OhmyuiChatAttachmentEvent) => void;
   /** Other content of the bubble, after the text. */
   children?: ReactNode;
   /** Element that holds the message. */
@@ -144,7 +144,7 @@ const STATUS_ICONS: Record<Exclude<ChatMessageStatus, 'failed'>, LucideIcon> = {
 };
 
 /** Size of the avatar for each size of the message. */
-const AVATAR_SIZES: Record<ChatMessageSize, AvatarSize> = {
+const AVATAR_SIZES: Record<OhmyuiChatMessageSize, OhmyuiAvatarSize> = {
   sm: 'xs',
   md: 'sm',
   lg: 'md',
@@ -187,7 +187,7 @@ function FileContent({
  * `onAttachmentClicked` tell the application what the user did. A server writes
  * only the instant of the time: its text comes in the browser.
  */
-export function ChatMessage({
+export function OhmyuiChatMessage({
   text = '',
   direction = 'incoming',
   author = '',
@@ -210,7 +210,7 @@ export function ChatMessage({
   onAttachmentClicked,
   children,
   ref,
-}: ChatMessageProps) {
+}: OhmyuiChatMessageProps) {
   const { locale, messages } = useOhmyuiI18n();
   const texts = messages.chatMessage;
   const inBrowser = useInBrowser();
@@ -321,7 +321,11 @@ export function ChatMessage({
       {hasAvatarColumn ? (
         <span className="ohmyui-chat-message__avatar" aria-hidden="true">
           {endsChatGroup(groupPosition) ? (
-            <Avatar src={avatar} name={author} size={AVATAR_SIZES[size]} />
+            <OhmyuiAvatar
+              src={avatar}
+              name={author}
+              size={AVATAR_SIZES[size]}
+            />
           ) : null}
         </span>
       ) : null}

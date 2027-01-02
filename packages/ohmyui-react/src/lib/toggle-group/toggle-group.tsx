@@ -33,14 +33,14 @@ import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Value of an option of a toggle group. */
-export type ToggleGroupValue = string | number;
+export type OhmyuiToggleGroupValue = string | number;
 
 /** Option of a toggle group. */
-export interface ToggleGroupOption {
+export interface OhmyuiToggleGroupOption {
   /** Text of the option; with `iconOnly`, read only by screen readers. */
   label: string;
   /** Value of the option, passed to `onValueChange` with its type. */
-  value: ToggleGroupValue;
+  value: OhmyuiToggleGroupValue;
   /** Icon before the text, such as `<List />`. */
   icon?: ReactNode;
   /** Whether the option cannot be chosen. */
@@ -48,7 +48,7 @@ export interface ToggleGroupOption {
 }
 
 /** Color of the chosen options. */
-export type ToggleGroupVariant =
+export type OhmyuiToggleGroupVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -61,16 +61,16 @@ export type ToggleGroupVariant =
  * Look of the group: the options on a track, joined inside a border, or apart
  * without a border.
  */
-export type ToggleGroupAppearance = 'filled' | 'outline' | 'ghost';
+export type OhmyuiToggleGroupAppearance = 'filled' | 'outline' | 'ghost';
 /** Size of the options. */
-export type ToggleGroupSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiToggleGroupSize = 'xs' | 'sm' | 'md' | 'lg';
 /** Validation state of a toggle group, set by its messages. */
-export type ToggleGroupStatus = 'default' | 'success' | 'error';
+export type OhmyuiToggleGroupStatus = 'default' | 'success' | 'error';
 
 /** Props of every toggle group. */
 interface ToggleGroupBaseProps {
   /** Options, in order. */
-  options?: ToggleGroupOption[];
+  options?: OhmyuiToggleGroupOption[];
   /**
    * Whether the options show only their icons; screen readers still read their
    * text.
@@ -89,11 +89,11 @@ interface ToggleGroupBaseProps {
   /** Success message below the options; it sets the success state. */
   successMessage?: string;
   /** Color of the chosen options. */
-  variant?: ToggleGroupVariant;
+  variant?: OhmyuiToggleGroupVariant;
   /** Look of the group. */
-  appearance?: ToggleGroupAppearance;
+  appearance?: OhmyuiToggleGroupAppearance;
   /** Size of the options. */
-  size?: ToggleGroupSize;
+  size?: OhmyuiToggleGroupSize;
   /** Whether a choice is required; it adds a mark to the label. */
   required?: boolean;
   /** Whether every option is disabled. */
@@ -116,14 +116,14 @@ interface ToggleGroupSingleProps {
    * together with `onValueChange`. Leave it out to let the group keep its
    * value.
    */
-  value?: ToggleGroupValue | null;
+  value?: OhmyuiToggleGroupValue | null;
   /**
    * Value chosen at the start when `value` is left out. The reset of the form
    * brings the group back to it.
    */
-  defaultValue?: ToggleGroupValue | null;
+  defaultValue?: OhmyuiToggleGroupValue | null;
   /** Called with the value when the user chooses an option. */
-  onValueChange?: (value: ToggleGroupValue) => void;
+  onValueChange?: (value: OhmyuiToggleGroupValue) => void;
 }
 
 /** Value and callback of a toggle group with `multiple`. */
@@ -134,21 +134,21 @@ interface ToggleGroupMultipleProps {
    * Chosen values, set by the application together with `onValueChange`. Leave
    * them out to let the group keep its values.
    */
-  value?: ToggleGroupValue[];
+  value?: OhmyuiToggleGroupValue[];
   /**
    * Values chosen at the start when `value` is left out. The reset of the form
    * brings the group back to them.
    */
-  defaultValue?: ToggleGroupValue[];
+  defaultValue?: OhmyuiToggleGroupValue[];
   /**
    * Called with the chosen values, in the order of the options, when the user
    * turns an option on or off.
    */
-  onValueChange?: (values: ToggleGroupValue[]) => void;
+  onValueChange?: (values: OhmyuiToggleGroupValue[]) => void;
 }
 
 /** Props of ToggleGroup. With `multiple` the value is an array. */
-export type ToggleGroupProps = ToggleGroupBaseProps &
+export type OhmyuiToggleGroupProps = ToggleGroupBaseProps &
   (ToggleGroupSingleProps | ToggleGroupMultipleProps);
 
 /**
@@ -159,7 +159,7 @@ export type ToggleGroupProps = ToggleGroupBaseProps &
  * its button, so Tab, the arrow keys, Space, screen readers and form
  * submission work natively.
  */
-export function ToggleGroup(props: ToggleGroupProps) {
+export function OhmyuiToggleGroup(props: OhmyuiToggleGroupProps) {
   const {
     options = [],
     multiple = false,
@@ -187,12 +187,12 @@ export function ToggleGroup(props: ToggleGroupProps) {
   const groupRef = useMemo(() => mergeRefs(group, ref), [ref]);
 
   const [current, setOwnValue] = useFieldValue<
-    ToggleGroupValue | ToggleGroupValue[] | null
+    OhmyuiToggleGroupValue | OhmyuiToggleGroupValue[] | null
   >(value, defaultValue);
   useFormReset(group, () => setOwnValue(defaultValue));
 
   /** Whether an option is chosen. */
-  const isChosen = (option: ToggleGroupOption) =>
+  const isChosen = (option: OhmyuiToggleGroupOption) =>
     Array.isArray(current)
       ? current.includes(option.value)
       : current === option.value;
@@ -203,7 +203,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   });
 
   /** Chooses an option, or turns it on or off with `multiple`. */
-  function toggle(option: ToggleGroupOption): void {
+  function toggle(option: OhmyuiToggleGroupOption): void {
     if (!props.multiple) {
       setOwnValue(option.value);
       props.onValueChange?.(option.value);
@@ -216,7 +216,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
     props.onValueChange?.(next);
   }
 
-  let status: ToggleGroupStatus = 'default';
+  let status: OhmyuiToggleGroupStatus = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const classes = classNames({

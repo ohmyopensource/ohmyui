@@ -21,7 +21,10 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { RelativeTime, type RelativeTimeProps } from './relative-time.js';
+import {
+  OhmyuiRelativeTime,
+  type OhmyuiRelativeTimeProps,
+} from './relative-time.js';
 
 const NOW = Date.parse('2026-12-05T12:00:00Z');
 const SECOND = 1000;
@@ -31,10 +34,13 @@ const DAY = 24 * 60 * MINUTE;
 const TICK = 15 * SECOND;
 
 /** Renders a time and returns functions that read and change it. */
-function renderTime(props: RelativeTimeProps, locale: 'en' | 'it' = 'en') {
-  const ui = (next: RelativeTimeProps) => (
+function renderTime(
+  props: OhmyuiRelativeTimeProps,
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiRelativeTimeProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <RelativeTime {...next} />
+      <OhmyuiRelativeTime {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -42,7 +48,7 @@ function renderTime(props: RelativeTimeProps, locale: 'en' | 'it' = 'en') {
   return {
     time,
     text: () => time().textContent,
-    update: (next: RelativeTimeProps) => rerender(ui(next)),
+    update: (next: OhmyuiRelativeTimeProps) => rerender(ui(next)),
   };
 }
 
@@ -124,8 +130,8 @@ describe('RelativeTime', () => {
     const onRender = vi.fn();
     const { unmount } = render(
       <Profiler id="times" onRender={onRender}>
-        <RelativeTime datetime={NOW - 5 * MINUTE} />
-        <RelativeTime datetime={NOW - 8 * MINUTE} />
+        <OhmyuiRelativeTime datetime={NOW - 5 * MINUTE} />
+        <OhmyuiRelativeTime datetime={NOW - 8 * MINUTE} />
       </Profiler>,
     );
     expect(start).toHaveBeenCalledOnce();
@@ -140,7 +146,7 @@ describe('RelativeTime', () => {
   });
 
   it('should write only the instant on a server', () => {
-    const ui = <RelativeTime datetime={NOW - 5 * MINUTE} />;
+    const ui = <OhmyuiRelativeTime datetime={NOW - 5 * MINUTE} />;
     const container = document.createElement('div');
     container.innerHTML = renderToString(ui);
     expect(container.querySelector('time')?.outerHTML).toBe(

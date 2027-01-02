@@ -17,10 +17,13 @@
 
 import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AvatarGroup, type AvatarGroupItem } from './avatar-group.js';
-import type { AvatarShape, AvatarSize } from './avatar.js';
+import {
+  OhmyuiAvatarGroup,
+  type OhmyuiAvatarGroupItem,
+} from './avatar-group.js';
+import type { OhmyuiAvatarShape, OhmyuiAvatarSize } from './avatar.js';
 
-const TEAM: AvatarGroupItem[] = [
+const TEAM: OhmyuiAvatarGroupItem[] = [
   { name: 'Ada Lovelace' },
   { name: 'Alan Turing', variant: 'secondary' },
   { name: 'Grace Hopper', variant: 'tertiary' },
@@ -30,8 +33,8 @@ const TEAM: AvatarGroupItem[] = [
   { name: 'Barbara Liskov', variant: 'error' },
   { name: 'Dennis Ritchie', variant: 'neutral' },
 ];
-const sizes: AvatarSize[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'];
-const shapes: AvatarShape[] = ['circle', 'rounded', 'square'];
+const sizes: OhmyuiAvatarSize[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'];
+const shapes: OhmyuiAvatarShape[] = ['circle', 'rounded', 'square'];
 
 /** Column of groups. */
 const column: CSSProperties = {
@@ -40,9 +43,9 @@ const column: CSSProperties = {
   justifyItems: 'start',
 };
 
-const meta: Meta<typeof AvatarGroup> = {
+const meta: Meta<typeof OhmyuiAvatarGroup> = {
   title: 'Components/AvatarGroup',
-  component: AvatarGroup,
+  component: OhmyuiAvatarGroup,
   argTypes: {
     avatars: { control: 'object' },
     max: { control: { type: 'number', min: 0 } },
@@ -76,7 +79,12 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <AvatarGroup key={size} size={size} ariaLabel={size} avatars={TEAM} />
+        <OhmyuiAvatarGroup
+          key={size}
+          size={size}
+          ariaLabel={size}
+          avatars={TEAM}
+        />
       ))}
     </div>
   ),
@@ -88,7 +96,7 @@ export const Shapes: Story = {
   render: () => (
     <div style={column}>
       {shapes.map((shape) => (
-        <AvatarGroup
+        <OhmyuiAvatarGroup
           key={shape}
           shape={shape}
           size="lg"
@@ -125,7 +133,12 @@ export const InARow: Story = {
           8 contributors
         </span>
       </span>
-      <AvatarGroup size="sm" ariaLabel="Contributors" avatars={TEAM} max={5} />
+      <OhmyuiAvatarGroup
+        size="sm"
+        ariaLabel="Contributors"
+        avatars={TEAM}
+        max={5}
+      />
     </div>
   ),
 };

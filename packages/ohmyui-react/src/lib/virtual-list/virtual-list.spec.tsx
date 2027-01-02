@@ -23,9 +23,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  VirtualList,
-  type VirtualListHandle,
-  type VirtualListProps,
+  OhmyuiVirtualList,
+  type OhmyuiVirtualListHandle,
+  type OhmyuiVirtualListProps,
 } from './virtual-list.js';
 
 interface Item {
@@ -83,12 +83,12 @@ function measure(height: (index: number) => number): void {
 
 /** Renders a list and returns functions that read its parts. */
 function renderList(
-  props: VirtualListProps<Item> = {},
+  props: OhmyuiVirtualListProps<Item> = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: VirtualListProps<Item>) => (
+  const ui = (next: OhmyuiVirtualListProps<Item>) => (
     <OhmyuiI18nProvider locale={locale}>
-      <VirtualList items={thousand} itemSize={50} {...next} />
+      <OhmyuiVirtualList items={thousand} itemSize={50} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -109,7 +109,7 @@ function renderList(
       viewport().scrollTop = top;
       fireEvent.scroll(viewport());
     },
-    update: (next: VirtualListProps<Item>) => rerender(ui(next)),
+    update: (next: OhmyuiVirtualListProps<Item>) => rerender(ui(next)),
   };
 }
 
@@ -164,7 +164,7 @@ describe('VirtualList', () => {
   it('should work in the strict mode of React', () => {
     const { container } = render(
       <StrictMode>
-        <VirtualList items={items(0, 100)} itemSize={50} stickToEnd />
+        <OhmyuiVirtualList items={items(0, 100)} itemSize={50} stickToEnd />
       </StrictMode>,
     );
     const rows = container.querySelectorAll('[role="listitem"]');
@@ -226,7 +226,7 @@ describe('VirtualList', () => {
   });
 
   it('should give the functions that scroll', () => {
-    const handle = createRef<VirtualListHandle>();
+    const handle = createRef<OhmyuiVirtualListHandle>();
     const { viewport, drawn } = renderList({ handleRef: handle });
     act(() => handle.current?.scrollToIndex(100, 'start'));
     expect(viewport().scrollTop).toBe(5000);

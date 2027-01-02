@@ -16,11 +16,11 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Euro, Heart, User } from 'lucide-react';
-import { CardStat } from './card-stat.js';
+import { OhmyuiCardStat } from './card-stat.js';
 
-const meta: Meta<typeof CardStat> = {
+const meta: Meta<typeof OhmyuiCardStat> = {
   title: 'Components/CardStat',
-  component: CardStat,
+  component: OhmyuiCardStat,
   argTypes: {
     variant: {
       control: 'select',
@@ -56,7 +56,7 @@ const meta: Meta<typeof CardStat> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 260 }}>
-      <CardStat {...args} />
+      <OhmyuiCardStat {...args} />
     </div>
   ),
 };
@@ -119,14 +119,14 @@ export const DashboardRow: Story = {
         gap: 16,
       }}
     >
-      <CardStat
+      <OhmyuiCardStat
         icon={<User />}
         value="1,284"
         label="Active users"
         trend={{ direction: 'up', value: '+12%' }}
         stretchHeight
       />
-      <CardStat
+      <OhmyuiCardStat
         icon={<Euro />}
         prefix="€"
         value="48.2"
@@ -135,7 +135,7 @@ export const DashboardRow: Story = {
         variant="success"
         stretchHeight
       />
-      <CardStat
+      <OhmyuiCardStat
         icon={<Heart />}
         value="312"
         label="Favorites"

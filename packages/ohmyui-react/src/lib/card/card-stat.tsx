@@ -20,11 +20,11 @@
 import { createElement, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, ArrowUp } from 'lucide-react';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Card, type CardProps } from './card.js';
+import { OhmyuiCard, type OhmyuiCardProps } from './card.js';
 import { CardIcon } from './card-icon.js';
 
 /** Change of a figure: its direction and the text that describes it. */
-export interface CardStatTrend {
+export interface OhmyuiCardStatTrend {
   /** Direction of the change. */
   direction: 'up' | 'down' | 'neutral';
   /** Text of the change, for example `+12%`. */
@@ -32,8 +32,8 @@ export interface CardStatTrend {
 }
 
 /** Props of CardStat: the ones of Card for its look, and the figure. */
-export interface CardStatProps extends Pick<
-  CardProps,
+export interface OhmyuiCardStatProps extends Pick<
+  OhmyuiCardProps,
   | 'variant'
   | 'padding'
   | 'shadow'
@@ -53,18 +53,18 @@ export interface CardStatProps extends Pick<
   /** Icon shown in the tile above the figure, such as `<User />`. */
   icon?: ReactNode;
   /** Change of the figure, shown below the label. */
-  trend?: CardStatTrend | null;
+  trend?: OhmyuiCardStatTrend | null;
 }
 
 /** Icons of the trend directions. */
-const TREND_ICONS: Record<CardStatTrend['direction'], ReactNode> = {
+const TREND_ICONS: Record<OhmyuiCardStatTrend['direction'], ReactNode> = {
   up: <ArrowUp aria-hidden="true" />,
   down: <ArrowDown aria-hidden="true" />,
   neutral: <ArrowRight aria-hidden="true" />,
 };
 
 /** Card for a single figure with a label and an optional trend. */
-export function CardStat({
+export function OhmyuiCardStat({
   value = '0',
   label = '',
   prefix = '',
@@ -73,10 +73,10 @@ export function CardStat({
   trend = null,
   variant = 'default',
   ...card
-}: CardStatProps) {
+}: OhmyuiCardStatProps) {
   const texts = useOhmyuiI18n().messages.cardStat;
   /** Directions of the trend for screen readers. */
-  const trendLabels: Record<CardStatTrend['direction'], string> = {
+  const trendLabels: Record<OhmyuiCardStatTrend['direction'], string> = {
     up: texts.trendUp,
     down: texts.trendDown,
     neutral: texts.trendNeutral,
@@ -85,7 +85,7 @@ export function CardStat({
   return createElement(
     'ohmyui-card-stat',
     null,
-    <Card {...card} variant={variant}>
+    <OhmyuiCard {...card} variant={variant}>
       <div className="ohmyui-card-stat">
         {icon ? (
           <CardIcon
@@ -118,6 +118,6 @@ export function CardStat({
           </span>
         ) : null}
       </div>
-    </Card>,
+    </OhmyuiCard>,
   );
 }

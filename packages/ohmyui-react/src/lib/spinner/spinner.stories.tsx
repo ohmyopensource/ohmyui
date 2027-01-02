@@ -16,9 +16,13 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Spinner, type SpinnerSize, type SpinnerVariant } from './spinner.js';
+import {
+  OhmyuiSpinner,
+  type OhmyuiSpinnerSize,
+  type OhmyuiSpinnerVariant,
+} from './spinner.js';
 
-const colors: SpinnerVariant[] = [
+const colors: OhmyuiSpinnerVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -28,11 +32,11 @@ const colors: SpinnerVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: SpinnerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: OhmyuiSpinnerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
-const meta: Meta<typeof Spinner> = {
+const meta: Meta<typeof OhmyuiSpinner> = {
   title: 'Components/Spinner',
-  component: Spinner,
+  component: OhmyuiSpinner,
   argTypes: {
     variant: { control: 'select', options: [...colors, 'current'] },
     size: { control: 'select', options: sizes },
@@ -69,7 +73,7 @@ export const Variants: Story = {
       }}
     >
       {colors.map((variant) => (
-        <Spinner
+        <OhmyuiSpinner
           key={variant}
           variant={variant}
           ariaLabel={`Loading, ${variant}`}
@@ -84,7 +88,11 @@ export const CurrentColor: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16, justifyItems: 'start' }}>
       <p style={{ margin: 0, color: 'var(--ohmyui-color-success-strong)' }}>
-        <Spinner variant="current" size="sm" label="Publishing the release" />
+        <OhmyuiSpinner
+          variant="current"
+          size="sm"
+          label="Publishing the release"
+        />
       </p>
       <p
         style={{
@@ -95,7 +103,7 @@ export const CurrentColor: Story = {
           color: 'var(--ohmyui-color-primary-on-strong)',
         }}
       >
-        <Spinner variant="current" size="sm" label="Syncing" />
+        <OhmyuiSpinner variant="current" size="sm" label="Syncing" />
       </p>
     </div>
   ),
@@ -107,7 +115,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
       {sizes.map((size) => (
-        <Spinner key={size} size={size} ariaLabel={`Loading, ${size}`} />
+        <OhmyuiSpinner key={size} size={size} ariaLabel={`Loading, ${size}`} />
       ))}
     </div>
   ),
@@ -128,9 +136,10 @@ export const Accessibility: Story = {
   name: 'Accessibility / Loading message',
   render: () => (
     <div style={{ display: 'grid', gap: 16, justifyItems: 'start' }}>
-      <Spinner ariaLabel="Loading the comments" />
+      <OhmyuiSpinner ariaLabel="Loading the comments" />
       <p style={{ margin: 0 }} role="status">
-        <Spinner size="xs" variant="current" decorative /> Uploading 3 files
+        <OhmyuiSpinner size="xs" variant="current" decorative /> Uploading 3
+        files
       </p>
     </div>
   ),

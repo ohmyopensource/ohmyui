@@ -21,9 +21,13 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Select, type SelectOption, type SelectProps } from './select.js';
+import {
+  OhmyuiSelect,
+  type OhmyuiSelectOption,
+  type OhmyuiSelectProps,
+} from './select.js';
 
-const options: SelectOption[] = [
+const options: OhmyuiSelectOption[] = [
   { label: 'Ancona', value: 1 },
   { label: 'Bari', value: 2, disabled: true },
   { label: 'Cantù', value: 3 },
@@ -31,7 +35,7 @@ const options: SelectOption[] = [
   { label: 'Roma', value: 'rm' },
 ];
 
-const grouped: SelectOption[] = [
+const grouped: OhmyuiSelectOption[] = [
   { label: 'Angular', value: 'angular', group: 'Frontend' },
   { label: 'Spring', value: 'spring', group: 'Backend' },
   { label: 'React', value: 'react', group: 'Frontend' },
@@ -39,11 +43,14 @@ const grouped: SelectOption[] = [
 ];
 
 /** Renders a select in a form and returns its parts. */
-function renderSelect(props: SelectProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: SelectProps) => (
+function renderSelect(
+  props: OhmyuiSelectProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiSelectProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <Select options={options} label="City" {...next} />
+        <OhmyuiSelect options={options} label="City" {...next} />
       </form>
     </OhmyuiI18nProvider>
   );
@@ -72,7 +79,7 @@ function renderSelect(props: SelectProps = {}, locale: 'en' | 'it' = 'en') {
       const id = from.getAttribute('aria-activedescendant');
       return id ? document.getElementById(id)?.textContent : undefined;
     },
-    update: (next: SelectProps) => rerender(ui(next)),
+    update: (next: OhmyuiSelectProps) => rerender(ui(next)),
   };
 }
 

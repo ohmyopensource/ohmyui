@@ -33,7 +33,7 @@ import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Color of the markers and of the lines. */
-export type TimelineVariant =
+export type OhmyuiTimelineVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -43,19 +43,19 @@ export type TimelineVariant =
   | 'info'
   | 'neutral';
 /** Size of the markers and of the text. */
-export type TimelineSize = 'sm' | 'md' | 'lg';
+export type OhmyuiTimelineSize = 'sm' | 'md' | 'lg';
 /** Direction of the line: a column or a row. */
-export type TimelineOrientation = 'vertical' | 'horizontal';
+export type OhmyuiTimelineOrientation = 'vertical' | 'horizontal';
 /**
  * Side of the events in a vertical timeline: all after the line (`start`), or
  * one on each side in turn, with the date on the other side (`alternate`).
  */
-export type TimelineAlign = 'start' | 'alternate';
+export type OhmyuiTimelineAlign = 'start' | 'alternate';
 /** State of an event in a process: done, in progress or to come. */
-export type TimelineStatus = 'done' | 'current' | 'upcoming';
+export type OhmyuiTimelineStatus = 'done' | 'current' | 'upcoming';
 
 /** An event of the timeline. */
-export interface TimelineItem {
+export interface OhmyuiTimelineItem {
   /** Title of the event. */
   title: string;
   /** Text under the title. */
@@ -73,25 +73,25 @@ export interface TimelineItem {
    */
   icon?: ReactNode;
   /** State of the event, for a process. */
-  status?: TimelineStatus;
+  status?: OhmyuiTimelineStatus;
   /** Color of this event, in place of the color of the timeline. */
-  variant?: TimelineVariant;
+  variant?: OhmyuiTimelineVariant;
 }
 
 /** Props of Timeline. */
-export interface TimelineProps {
+export interface OhmyuiTimelineProps {
   /** Events, from the first. */
-  items?: readonly TimelineItem[];
+  items?: readonly OhmyuiTimelineItem[];
   /** Direction of the line. */
-  orientation?: TimelineOrientation;
+  orientation?: OhmyuiTimelineOrientation;
   /** Side of the events in a vertical timeline. */
-  align?: TimelineAlign;
+  align?: OhmyuiTimelineAlign;
   /** Color of the markers and of the lines. */
-  variant?: TimelineVariant;
+  variant?: OhmyuiTimelineVariant;
   /** Size of the markers and of the text. */
-  size?: TimelineSize;
+  size?: OhmyuiTimelineSize;
   /** Content of an event, in place of its title, date and text. */
-  renderItem?: (item: TimelineItem, index: number) => ReactNode;
+  renderItem?: (item: OhmyuiTimelineItem, index: number) => ReactNode;
   /**
    * Accessible name of the list, in place of the text of the current
    * language.
@@ -126,7 +126,7 @@ function fitTimeline(
 }
 
 /** Date of an event, if it has one. */
-function EventDate({ item }: { item: TimelineItem }) {
+function EventDate({ item }: { item: OhmyuiTimelineItem }) {
   const { locale } = useOhmyuiI18n();
   if (!item.date && !item.dateLabel) return null;
   return (
@@ -146,7 +146,7 @@ function EventDate({ item }: { item: TimelineItem }) {
  * in turn, and keeps one side when it is narrow; a horizontal one scrolls when
  * the events do not fit, and then takes the focus to scroll with the keyboard.
  */
-export function Timeline({
+export function OhmyuiTimeline({
   items = [],
   orientation = 'vertical',
   align = 'start',
@@ -155,7 +155,7 @@ export function Timeline({
   renderItem,
   ariaLabel = '',
   ref,
-}: TimelineProps) {
+}: OhmyuiTimelineProps) {
   const texts = useOhmyuiI18n().messages.timeline;
   const list = useRef<HTMLOListElement>(null);
   const listRef = useMemo(() => mergeRefs(list, ref), [ref]);
@@ -175,7 +175,7 @@ export function Timeline({
   }, [alternate, horizontal]);
 
   /** Title, date and text of an event. */
-  function renderContent(item: TimelineItem): ReactNode {
+  function renderContent(item: OhmyuiTimelineItem): ReactNode {
     return (
       <>
         <p className="ohmyui-timeline__title">{item.title}</p>

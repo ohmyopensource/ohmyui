@@ -18,19 +18,19 @@
 import { useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  QrCode,
-  type QrCodeColored,
-  type QrCodeEyeShape,
-  type QrCodeFormat,
-  type QrCodeHandle,
-  type QrCodeModuleShape,
-  type QrCodeSize,
-  type QrCodeVariant,
+  OhmyuiQrCode,
+  type OhmyuiQrCodeColored,
+  type OhmyuiQrCodeEyeShape,
+  type OhmyuiQrCodeFormat,
+  type OhmyuiQrCodeHandle,
+  type OhmyuiQrCodeModuleShape,
+  type OhmyuiQrCodeSize,
+  type OhmyuiQrCodeVariant,
 } from './qr-code.js';
 
-const variants: QrCodeVariant[] = [
+const variants: OhmyuiQrCodeVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -40,12 +40,12 @@ const variants: QrCodeVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: QrCodeSize[] = ['sm', 'md', 'lg'];
-const modes: QrCodeColored[] = ['none', 'eyes', 'all'];
-const moduleShapes: QrCodeModuleShape[] = ['square', 'rounded', 'dots'];
-const eyeShapes: QrCodeEyeShape[] = ['square', 'rounded', 'circle'];
-const formats: QrCodeFormat[] = ['png', 'svg'];
-const shapes: [QrCodeModuleShape, QrCodeEyeShape][] = [
+const sizes: OhmyuiQrCodeSize[] = ['sm', 'md', 'lg'];
+const modes: OhmyuiQrCodeColored[] = ['none', 'eyes', 'all'];
+const moduleShapes: OhmyuiQrCodeModuleShape[] = ['square', 'rounded', 'dots'];
+const eyeShapes: OhmyuiQrCodeEyeShape[] = ['square', 'rounded', 'circle'];
+const formats: OhmyuiQrCodeFormat[] = ['png', 'svg'];
+const shapes: [OhmyuiQrCodeModuleShape, OhmyuiQrCodeEyeShape][] = [
   ['square', 'square'],
   ['square', 'rounded'],
   ['rounded', 'rounded'],
@@ -72,7 +72,7 @@ const logo =
 
 /** A code with the buttons of the page beside it. */
 function HandleExample() {
-  const code = useRef<QrCodeHandle>(null);
+  const code = useRef<OhmyuiQrCodeHandle>(null);
   return (
     <div
       style={{
@@ -82,7 +82,7 @@ function HandleExample() {
         gap: 20,
       }}
     >
-      <QrCode
+      <OhmyuiQrCode
         handleRef={code}
         value={website}
         downloadName="ohmyopensource"
@@ -90,16 +90,16 @@ function HandleExample() {
         onCopied={action('onCopied')}
       />
       <div style={{ display: 'grid', gap: 12 }}>
-        <Button
+        <OhmyuiButton
           label="Download the PNG"
           onClicked={() => void code.current?.download('png')}
         />
-        <Button
+        <OhmyuiButton
           variant="outline"
           label="Download the SVG"
           onClicked={() => void code.current?.download('svg')}
         />
-        <Button
+        <OhmyuiButton
           variant="ghost"
           label="Copy the image"
           onClicked={() => void code.current?.copy()}
@@ -111,9 +111,9 @@ function HandleExample() {
 
 const row = { display: 'flex', flexWrap: 'wrap', gap: 20 } as const;
 
-const meta: Meta<typeof QrCode> = {
+const meta: Meta<typeof OhmyuiQrCode> = {
   title: 'Components/QRCode',
-  component: QrCode,
+  component: OhmyuiQrCode,
   argTypes: {
     errorCorrection: { control: 'select', options: ['L', 'M', 'Q', 'H'] },
     variant: { control: 'select', options: variants },
@@ -166,7 +166,7 @@ export const Shapes: Story = {
   render: () => (
     <div style={row}>
       {shapes.map(([moduleShape, eyeShape]) => (
-        <QrCode
+        <OhmyuiQrCode
           key={`${moduleShape}-${eyeShape}`}
           size="sm"
           value={website}
@@ -194,7 +194,7 @@ export const Colored: Story = {
   render: () => (
     <div style={row}>
       {modes.map((colored) => (
-        <QrCode
+        <OhmyuiQrCode
           key={colored}
           size="sm"
           variant="tertiary"
@@ -250,7 +250,7 @@ export const Unframed: Story = {
 export const TooLong: Story = {
   name: 'Content / Text too long',
   parameters: { controls: { disable: true } },
-  render: () => <QrCode value={tooLong} />,
+  render: () => <OhmyuiQrCode value={tooLong} />,
 };
 
 /* Variants */
@@ -259,7 +259,7 @@ export const Variants: Story = {
   render: () => (
     <div style={row}>
       {variants.map((variant) => (
-        <QrCode
+        <OhmyuiQrCode
           key={variant}
           size="sm"
           value={website}
@@ -277,7 +277,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ ...row, alignItems: 'flex-start' }}>
       {sizes.map((size) => (
-        <QrCode
+        <OhmyuiQrCode
           key={size}
           value={website}
           size={size}

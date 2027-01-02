@@ -17,7 +17,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { CodeBlock } from './code-block.js';
+import { OhmyuiCodeBlock } from './code-block.js';
 
 const component = `import type { Student } from './student';
 
@@ -150,9 +150,9 @@ jobs:
   },
 ];
 
-const meta: Meta<typeof CodeBlock> = {
+const meta: Meta<typeof OhmyuiCodeBlock> = {
   title: 'Components/CodeBlock',
-  component: CodeBlock,
+  component: OhmyuiCodeBlock,
   decorators: [
     (Story) => (
       <div style={{ maxWidth: 720 }}>
@@ -194,7 +194,7 @@ export const Languages: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
       {samples.map((sample) => (
-        <CodeBlock key={sample.language} {...sample} />
+        <OhmyuiCodeBlock key={sample.language} {...sample} />
       ))}
     </div>
   ),

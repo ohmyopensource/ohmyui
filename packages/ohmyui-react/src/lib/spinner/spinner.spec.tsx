@@ -18,13 +18,16 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Spinner, type SpinnerProps } from './spinner.js';
+import { OhmyuiSpinner, type OhmyuiSpinnerProps } from './spinner.js';
 
 /** Renders a spinner and returns its parts. */
-function renderSpinner(props: SpinnerProps = {}, locale: 'en' | 'it' = 'en') {
+function renderSpinner(
+  props: OhmyuiSpinnerProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
   const { container } = render(
     <OhmyuiI18nProvider locale={locale}>
-      <Spinner {...props} />
+      <OhmyuiSpinner {...props} />
     </OhmyuiI18nProvider>,
   );
   const query = (selector: string) => container.querySelector(selector);

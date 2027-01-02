@@ -22,16 +22,19 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { TagInput, type TagInputProps } from './tag-input.js';
+import { OhmyuiTagInput, type OhmyuiTagInputProps } from './tag-input.js';
 
 const suggestions = ['Angular', 'React', 'Spring Boot', 'Svelte', 'Vue'];
 
 /** Renders a tag input in a form, with a button after it. */
-function renderTags(props: TagInputProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: TagInputProps) => (
+function renderTags(
+  props: OhmyuiTagInputProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiTagInputProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <TagInput
+        <OhmyuiTagInput
           label="Skills"
           placeholder="Add a skill"
           debounce={0}
@@ -63,7 +66,7 @@ function renderTags(props: TagInputProps = {}, locale: 'en' | 'it' = 'en') {
       fireEvent.change(field, { target: { value: text } }),
     key: (key: string, target: HTMLElement = field) =>
       fireEvent.keyDown(target, { key }),
-    update: (next: TagInputProps) => rerender(ui(next)),
+    update: (next: OhmyuiTagInputProps) => rerender(ui(next)),
   };
 }
 

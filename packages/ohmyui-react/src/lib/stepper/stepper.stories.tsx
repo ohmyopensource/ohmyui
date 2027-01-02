@@ -20,18 +20,18 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { CreditCard, Package, ShoppingCart, Truck } from 'lucide-react';
-import { Button } from '../button/button.js';
-import { Input } from '../input/input.js';
-import { Text } from '../text/text.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiInput } from '../input/input.js';
+import { OhmyuiText } from '../text/text.js';
 import {
-  Stepper,
-  type StepItem,
-  type StepperLabelPosition,
-  type StepperSize,
-  type StepperVariant,
+  OhmyuiStepper,
+  type OhmyuiStepItem,
+  type OhmyuiStepperLabelPosition,
+  type OhmyuiStepperSize,
+  type OhmyuiStepperVariant,
 } from './stepper.js';
 
-const variants: StepperVariant[] = [
+const variants: OhmyuiStepperVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -41,8 +41,8 @@ const variants: StepperVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: StepperSize[] = ['xs', 'sm', 'md', 'lg'];
-const labelPositions: StepperLabelPosition[] = ['end', 'bottom'];
+const sizes: OhmyuiStepperSize[] = ['xs', 'sm', 'md', 'lg'];
+const labelPositions: OhmyuiStepperLabelPosition[] = ['end', 'bottom'];
 
 /** Column of the steppers of a story. */
 const column: CSSProperties = { display: 'grid', gap: 40 };
@@ -50,14 +50,14 @@ const column: CSSProperties = { display: 'grid', gap: 40 };
 /** Text of the content of a step. */
 function note(text: string): ReactNode {
   return (
-    <Text as="p" color="muted">
+    <OhmyuiText as="p" color="muted">
       {text}
-    </Text>
+    </OhmyuiText>
   );
 }
 
 /** Steps with only a label, which is also their content. */
-function plainSteps(...labels: string[]): StepItem[] {
+function plainSteps(...labels: string[]): OhmyuiStepItem[] {
   return labels.map((label) => ({ label, content: note(label) }));
 }
 
@@ -69,14 +69,18 @@ const enrollment = plainSteps(
   'Payment',
   'Confirmation',
 );
-const account: StepItem[] = [
+const account: OhmyuiStepItem[] = [
   {
     label: 'Account',
     description: 'Email and password',
     content: (
       <div style={{ display: 'grid', gap: 12, maxWidth: 420 }}>
-        <Input label="Email" type="email" placeholder="name@example.com" />
-        <Input label="Password" type="password" />
+        <OhmyuiInput
+          label="Email"
+          type="email"
+          placeholder="name@example.com"
+        />
+        <OhmyuiInput label="Password" type="password" />
       </div>
     ),
   },
@@ -85,8 +89,8 @@ const account: StepItem[] = [
     description: 'Name and course',
     content: (
       <div style={{ display: 'grid', gap: 12, maxWidth: 420 }}>
-        <Input label="Full name" />
-        <Input label="Course" />
+        <OhmyuiInput label="Full name" />
+        <OhmyuiInput label="Course" />
       </div>
     ),
   },
@@ -114,7 +118,7 @@ function LinearForm() {
   const emailError = blocked.includes(0) && !validEmail;
   const nameError = blocked.includes(1) && !validName;
   return (
-    <Stepper
+    <OhmyuiStepper
       linear
       onBlocked={(index) => setBlocked([...blocked, index])}
       onFinished={() => setDone(true)}
@@ -125,7 +129,7 @@ function LinearForm() {
           errorMessage: emailError ? 'Enter a valid email' : '',
           content: (
             <div style={{ maxWidth: 420 }}>
-              <Input
+              <OhmyuiInput
                 label="Email"
                 type="email"
                 placeholder="name@example.com"
@@ -144,7 +148,7 @@ function LinearForm() {
           errorMessage: nameError ? 'Enter your name' : '',
           content: (
             <div style={{ maxWidth: 420 }}>
-              <Input
+              <OhmyuiInput
                 label="Full name"
                 value={name}
                 onInputChange={setName}
@@ -172,7 +176,7 @@ function LinearForm() {
 function OwnButtonsStepper() {
   const [active, setActive] = useState(0);
   const [attempt, setAttempt] = useState(0);
-  const steps: StepItem[] = [
+  const steps: OhmyuiStepItem[] = [
     { label: 'Upload', content: note('Upload the thesis as a PDF.') },
     { label: 'Check', content: note('The office checks the file.') },
     {
@@ -182,7 +186,7 @@ function OwnButtonsStepper() {
   ];
   return (
     <>
-      <Stepper
+      <OhmyuiStepper
         key={attempt}
         steps={steps}
         variant="secondary"
@@ -191,12 +195,12 @@ function OwnButtonsStepper() {
         onActiveIndexChange={setActive}
       />
       <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
-        <Button
+        <OhmyuiButton
           variant="ghost"
           label="Previous"
           onClicked={() => setActive(Math.max(active - 1, 0))}
         />
-        <Button
+        <OhmyuiButton
           variant="ghost"
           label="Start again"
           onClicked={() => {
@@ -204,7 +208,7 @@ function OwnButtonsStepper() {
             setAttempt(attempt + 1);
           }}
         />
-        <Button
+        <OhmyuiButton
           variant="secondary"
           label="Next"
           onClicked={() => setActive(Math.min(active + 1, steps.length - 1))}
@@ -214,9 +218,9 @@ function OwnButtonsStepper() {
   );
 }
 
-const meta: Meta<typeof Stepper> = {
+const meta: Meta<typeof OhmyuiStepper> = {
   title: 'Components/Stepper',
-  component: Stepper,
+  component: OhmyuiStepper,
   argTypes: {
     steps: { control: false },
     activeIndex: { control: false },
@@ -283,7 +287,7 @@ export const LabelPositions: Story = {
   render: () => (
     <div style={column}>
       {labelPositions.map((position) => (
-        <Stepper
+        <OhmyuiStepper
           key={position}
           ariaLabel={`Steps, labels at the ${position}`}
           steps={order}
@@ -316,7 +320,7 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <Stepper
+        <OhmyuiStepper
           key={variant}
           ariaLabel={`Steps, ${variant}`}
           steps={order}
@@ -336,7 +340,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <Stepper
+        <OhmyuiStepper
           key={size}
           ariaLabel={`Steps, size ${size}`}
           steps={order}
@@ -361,7 +365,7 @@ export const Icons: Story = {
     },
   },
   render: () => (
-    <Stepper
+    <OhmyuiStepper
       labelPosition="bottom"
       variant="tertiary"
       defaultActiveIndex={1}
@@ -406,7 +410,7 @@ export const States: Story = {
     },
   },
   render: () => (
-    <Stepper
+    <OhmyuiStepper
       defaultActiveIndex={3}
       showNavigation={false}
       steps={[
@@ -458,7 +462,7 @@ export const Narrow: Story = {
   render: () => (
     <div style={{ ...column, maxWidth: 360 }}>
       {labelPositions.map((position) => (
-        <Stepper
+        <OhmyuiStepper
           key={position}
           ariaLabel={`Enrollment, labels at the ${position}`}
           steps={enrollment}
@@ -495,12 +499,12 @@ export const RightToLeft: Story = {
   },
   render: () => (
     <div dir="rtl" style={column}>
-      <Stepper
+      <OhmyuiStepper
         ariaLabel="Horizontal steps"
         steps={order}
         defaultActiveIndex={1}
       />
-      <Stepper
+      <OhmyuiStepper
         ariaLabel="Vertical steps"
         steps={order}
         orientation="vertical"

@@ -68,7 +68,7 @@ import {
 } from '@ohmyopensource/ohmyui-core-js';
 import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Kbd, type KbdSize } from '../kbd/kbd.js';
+import { OhmyuiKbd, type OhmyuiKbdSize } from '../kbd/kbd.js';
 import { anchorControl } from '../utils/anchor.js';
 import { classNames } from '../utils/class-names.js';
 import { useLatest } from '../utils/latest.js';
@@ -76,7 +76,7 @@ import { mergeRefs } from '../utils/merge-refs.js';
 import { restoreFocus } from '../utils/restore-focus.js';
 
 /** A command of the palette. */
-export interface CommandPaletteItem {
+export interface OhmyuiCommandPaletteItem {
   /** Key of the command, for `recent` and the callbacks; the label without it. */
   id?: string;
   /** Text of the command. */
@@ -97,17 +97,17 @@ export interface CommandPaletteItem {
   /** Whether the command cannot be chosen. */
   disabled?: boolean;
   /** Commands of the page that the command opens. */
-  children?: readonly CommandPaletteItem[];
+  children?: readonly OhmyuiCommandPaletteItem[];
   /** Text of the empty field on the page of the command. */
   placeholder?: string;
 }
 
 /** A command chosen in the palette. */
-export interface CommandPaletteSelection {
+export interface OhmyuiCommandPaletteSelection {
   /** The chosen command. */
-  item: CommandPaletteItem;
+  item: OhmyuiCommandPaletteItem;
   /** Commands with children that lead to it, from the first page. */
-  path: CommandPaletteItem[];
+  path: OhmyuiCommandPaletteItem[];
 }
 
 /**
@@ -115,9 +115,9 @@ export interface CommandPaletteSelection {
  * or the application gives them already filtered, for example from a server,
  * with `onSearchChange`.
  */
-export type CommandPaletteFilter = CommandFilter;
+export type OhmyuiCommandPaletteFilter = CommandFilter;
 /** Color of the highlighted command and of the focus. */
-export type CommandPaletteVariant =
+export type OhmyuiCommandPaletteVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -127,17 +127,17 @@ export type CommandPaletteVariant =
   | 'info'
   | 'neutral';
 /** Size of the palette: 480, 640 or 800 pixels wide at most. */
-export type CommandPaletteSize = 'sm' | 'md' | 'lg';
+export type OhmyuiCommandPaletteSize = 'sm' | 'md' | 'lg';
 
 /** Props of CommandPalette. */
-export interface CommandPaletteProps {
+export interface OhmyuiCommandPaletteProps {
   /**
    * Button that opens the palette, such as a Button. Leave it out to open the
    * palette only with `hotkey` or with `visible`.
    */
   trigger?: ReactElement;
   /** Commands of the first page. */
-  commands?: readonly CommandPaletteItem[];
+  commands?: readonly OhmyuiCommandPaletteItem[];
   /**
    * Keys of the recent commands, the most recent first, shown before the others
    * when the field is empty. The application keeps them.
@@ -146,7 +146,7 @@ export interface CommandPaletteProps {
   /** Most recent commands shown. */
   recentLimit?: number;
   /** How the typed text filters the commands. */
-  filter?: CommandPaletteFilter;
+  filter?: OhmyuiCommandPaletteFilter;
   /** Whether more commands are loading. */
   loading?: boolean;
   /**
@@ -170,11 +170,11 @@ export interface CommandPaletteProps {
   /** Whether the keys to move, choose and close are shown at the bottom. */
   showHints?: boolean;
   /** Color of the highlighted command and of the focus. */
-  variant?: CommandPaletteVariant;
+  variant?: OhmyuiCommandPaletteVariant;
   /** Size of the palette. */
-  size?: CommandPaletteSize;
+  size?: OhmyuiCommandPaletteSize;
   /** Called with the command that the user chooses, once the palette closes. */
-  onSelected?: (selection: CommandPaletteSelection) => void;
+  onSelected?: (selection: OhmyuiCommandPaletteSelection) => void;
   /**
    * Called with the typed text, for commands filtered elsewhere, and with an
    * empty text when the palette empties the field: on another page and when it
@@ -195,15 +195,15 @@ export interface CommandPaletteProps {
 type Announced = 'nothing' | 'soon' | 'results' | 'page';
 
 /** Lists of a palette without them, the same at every render. */
-const NO_COMMANDS: readonly CommandPaletteItem[] = [];
+const NO_COMMANDS: readonly OhmyuiCommandPaletteItem[] = [];
 const NO_KEYS: readonly string[] = [];
-const NO_GROUPS: CommandGroup<CommandPaletteItem>[] = [];
+const NO_GROUPS: CommandGroup<OhmyuiCommandPaletteItem>[] = [];
 
 /** Time in milliseconds after the last key before the count is said. */
 const ANNOUNCE_MS = 500;
 
 /** Size of the key caps for each size of the palette. */
-const KBD_SIZES: Record<CommandPaletteSize, KbdSize> = {
+const KBD_SIZES: Record<OhmyuiCommandPaletteSize, OhmyuiKbdSize> = {
   sm: 'xs',
   md: 'xs',
   lg: 'sm',
@@ -223,7 +223,7 @@ const KBD_SIZES: Record<CommandPaletteSize, KbdSize> = {
  * it. It is a native modal dialog, so the rest of the page cannot be used while
  * it is open, and the focus goes back where it was when it closes.
  */
-export function CommandPalette({
+export function OhmyuiCommandPalette({
   trigger,
   commands = NO_COMMANDS,
   recent = NO_KEYS,
@@ -245,7 +245,7 @@ export function CommandPalette({
   onOpened,
   onClosed,
   ref,
-}: CommandPaletteProps) {
+}: OhmyuiCommandPaletteProps) {
   const texts = useOhmyuiI18n().messages.commandPalette;
   const id = `ohmyui-command-palette-${useId()}`;
   const root = useRef<HTMLElement>(null);
@@ -270,7 +270,7 @@ export function CommandPalette({
   const [highlight, setHighlight] = useState<CommandHighlight | null>(null);
   const [announced, setAnnounced] = useState<Announced>('nothing');
   /** Command to pass to the application once the palette has closed. */
-  const chosen = useRef<CommandPaletteSelection>(null);
+  const chosen = useRef<OhmyuiCommandPaletteSelection>(null);
   /** Number of commands chosen: each one runs the effect that passes it. */
   const [choices, setChoices] = useState(0);
 
@@ -413,7 +413,7 @@ export function CommandPalette({
   }
 
   /** Shows a page, with an empty field, and says it. */
-  function showPages(next: readonly CommandPaletteItem[]): void {
+  function showPages(next: readonly OhmyuiCommandPaletteItem[]): void {
     setOpenedPages(next);
     search('');
     setAnnounced('page');
@@ -601,7 +601,9 @@ export function CommandPalette({
   }
 
   /** A command of the list. */
-  function renderOption(option: CommandOption<CommandPaletteItem>): ReactNode {
+  function renderOption(
+    option: CommandOption<OhmyuiCommandPaletteItem>,
+  ): ReactNode {
     const { index, item, trail, parts, keys } = option;
     let end: ReactNode = null;
     if (item.children) {
@@ -612,7 +614,7 @@ export function CommandPalette({
         />
       );
     } else if (keys.length > 0) {
-      end = <Kbd keys={keys} size={KBD_SIZES[size]} />;
+      end = <OhmyuiKbd keys={keys} size={KBD_SIZES[size]} />;
     }
     return (
       <div
@@ -745,14 +747,15 @@ export function CommandPalette({
         hidden={!showHints}
       >
         <span className="ohmyui-command-palette__hint">
-          <Kbd size="xs">↑</Kbd>
-          <Kbd size="xs">↓</Kbd> {texts.hintMove}
+          <OhmyuiKbd size="xs">↑</OhmyuiKbd>
+          <OhmyuiKbd size="xs">↓</OhmyuiKbd> {texts.hintMove}
         </span>{' '}
         <span className="ohmyui-command-palette__hint">
-          <Kbd size="xs">{texts.enterKey}</Kbd> {texts.hintChoose}
+          <OhmyuiKbd size="xs">{texts.enterKey}</OhmyuiKbd> {texts.hintChoose}
         </span>{' '}
         <span className="ohmyui-command-palette__hint">
-          <Kbd size="xs">Esc</Kbd> {page ? texts.back : texts.hintClose}
+          <OhmyuiKbd size="xs">Esc</OhmyuiKbd>{' '}
+          {page ? texts.back : texts.hintClose}
         </span>
       </div>
     );

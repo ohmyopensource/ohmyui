@@ -20,27 +20,27 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  AvatarProfilePanel,
-  type AvatarProfilePanelProps,
-  type ProfileAccount,
-  type ProfilePanelAction,
+  OhmyuiAvatarProfilePanel,
+  type OhmyuiAvatarProfilePanelProps,
+  type OhmyuiProfileAccount,
+  type OhmyuiProfilePanelAction,
 } from './avatar-profile-panel.js';
 
-const accounts: ProfileAccount[] = [
+const accounts: OhmyuiProfileAccount[] = [
   { id: 'a', name: 'Ada Lovelace', email: 'ada@example.com', current: true },
   { id: 'b', name: 'Grace Hopper', email: 'grace@example.com' },
   { id: 'c', name: 'Alan Turing', badge: 'Admin' },
 ];
 
-const actions: ProfilePanelAction[] = [
+const actions: OhmyuiProfilePanelAction[] = [
   { id: 'billing', label: 'Billing' },
   { id: 'export', label: 'Export data', disabled: true },
 ];
 
 /** Renders a panel and returns its parts. */
-function renderPanel(props: AvatarProfilePanelProps = {}) {
+function renderPanel(props: OhmyuiAvatarProfilePanelProps = {}) {
   const all = { accounts, actions, showAddAccount: true, ...props };
-  const { container, rerender } = render(<AvatarProfilePanel {...all} />);
+  const { container, rerender } = render(<OhmyuiAvatarProfilePanel {...all} />);
   const host = container.querySelector(
     'ohmyui-avatar-profile-panel',
   ) as HTMLElement;
@@ -62,8 +62,8 @@ function renderPanel(props: AvatarProfilePanelProps = {}) {
       query('panel').classList.contains('ohmyui-profile-panel__panel--open'),
     texts: (selector: string) =>
       queryAll(selector).map((element) => element.textContent),
-    update: (next: AvatarProfilePanelProps) =>
-      rerender(<AvatarProfilePanel {...all} {...next} />),
+    update: (next: OhmyuiAvatarProfilePanelProps) =>
+      rerender(<OhmyuiAvatarProfilePanel {...all} {...next} />),
   };
 }
 
@@ -168,7 +168,7 @@ describe('AvatarProfilePanel', () => {
 
   it('should reverse the content when the panel grows upward', () => {
     const { queryAll, texts, update } = renderPanel();
-    const placements: AvatarProfilePanelProps[] = [
+    const placements: OhmyuiAvatarProfilePanelProps[] = [
       { side: 'top', align: 'start' },
       { side: 'right', align: 'end' },
       { side: 'left', align: 'end' },
@@ -192,7 +192,7 @@ describe('AvatarProfilePanel', () => {
 
   it('should align the content toward the avatar', () => {
     const { panel, update } = renderPanel();
-    const cases: [AvatarProfilePanelProps, string][] = [
+    const cases: [OhmyuiAvatarProfilePanelProps, string][] = [
       [{ side: 'bottom', align: 'start' }, 'start'],
       [{ side: 'bottom', align: 'end' }, 'end'],
       [{ side: 'top', align: 'center' }, 'center'],
@@ -217,7 +217,7 @@ describe('AvatarProfilePanel', () => {
 
   describe('in a corner of the page', () => {
     /** Renders a panel with an avatar near the bottom right corner. */
-    function renderInCorner(props: AvatarProfilePanelProps = {}) {
+    function renderInCorner(props: OhmyuiAvatarProfilePanelProps = {}) {
       const view = renderPanel(props);
       const root = view.host.querySelector(
         '.ohmyui-profile-panel',
@@ -384,7 +384,7 @@ describe('AvatarProfilePanel', () => {
   it('should use the texts of the current language', () => {
     const { container } = render(
       <OhmyuiI18nProvider locale="it">
-        <AvatarProfilePanel accounts={accounts} />
+        <OhmyuiAvatarProfilePanel accounts={accounts} />
       </OhmyuiI18nProvider>,
     );
     expect(

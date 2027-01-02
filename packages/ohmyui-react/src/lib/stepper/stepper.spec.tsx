@@ -20,10 +20,14 @@ import { createRef, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Stepper, type StepItem, type StepperProps } from './stepper.js';
+import {
+  OhmyuiStepper,
+  type OhmyuiStepItem,
+  type OhmyuiStepperProps,
+} from './stepper.js';
 
 /** Three steps, with other fields for the first one. */
-function stepsWith(first: Partial<StepItem> = {}): StepItem[] {
+function stepsWith(first: Partial<OhmyuiStepItem> = {}): OhmyuiStepItem[] {
   return [
     {
       label: 'Account',
@@ -37,10 +41,13 @@ function stepsWith(first: Partial<StepItem> = {}): StepItem[] {
 }
 
 /** Renders a stepper and returns functions that read its parts. */
-function renderStepper(props: StepperProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: StepperProps) => (
+function renderStepper(
+  props: OhmyuiStepperProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiStepperProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Stepper steps={stepsWith()} {...next} />
+      <OhmyuiStepper steps={stepsWith()} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -63,7 +70,7 @@ function renderStepper(props: StepperProps = {}, locale: 'en' | 'it' = 'en') {
       act(() => button.focus());
       fireEvent.click(button);
     },
-    update: (next: StepperProps) => rerender(ui(next)),
+    update: (next: OhmyuiStepperProps) => rerender(ui(next)),
   };
 }
 
@@ -249,7 +256,7 @@ describe('Stepper', () => {
   it('should block the end of a linear stepper on any step', () => {
     const onBlocked = vi.fn();
     const onFinished = vi.fn();
-    const props: StepperProps = {
+    const props: OhmyuiStepperProps = {
       defaultActiveIndex: 2,
       steps: stepsWith({ completed: false }),
       onBlocked,
@@ -308,7 +315,7 @@ describe('Stepper', () => {
       const [active, setActive] = useState(0);
       return (
         <>
-          <Stepper
+          <OhmyuiStepper
             steps={stepsWith()}
             showNavigation={false}
             activeIndex={active}

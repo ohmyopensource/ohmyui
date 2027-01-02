@@ -19,15 +19,18 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { CodeBlock, type CodeBlockProps } from './code-block.js';
+import { OhmyuiCodeBlock, type OhmyuiCodeBlockProps } from './code-block.js';
 
 const text = 'const a = 1;\nlet b = "x";';
 
 /** Renders a block of code and returns functions that read its parts. */
-function renderBlock(props: CodeBlockProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: CodeBlockProps) => (
+function renderBlock(
+  props: OhmyuiCodeBlockProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiCodeBlockProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <CodeBlock
+      <OhmyuiCodeBlock
         code={'const a = 1;\r\nlet b = "x";\n'}
         language="ts"
         {...next}
@@ -42,7 +45,7 @@ function renderBlock(props: CodeBlockProps = {}, locale: 'en' | 'it' = 'en') {
     queryAll: (selector: string) =>
       Array.from(container.querySelectorAll<HTMLElement>(selector)),
     frame: query('.ohmyui-code-block__scroll'),
-    update: (next: CodeBlockProps) => rerender(ui(next)),
+    update: (next: OhmyuiCodeBlockProps) => rerender(ui(next)),
   };
 }
 

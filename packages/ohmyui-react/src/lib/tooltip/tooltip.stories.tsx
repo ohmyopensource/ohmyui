@@ -18,11 +18,15 @@
 import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Copy } from 'lucide-react';
-import { Button } from '../button/button.js';
-import { Tooltip, type TooltipSide, type TooltipVariant } from './tooltip.js';
+import { OhmyuiButton } from '../button/button.js';
+import {
+  OhmyuiTooltip,
+  type OhmyuiTooltipSide,
+  type OhmyuiTooltipVariant,
+} from './tooltip.js';
 
-const sides: TooltipSide[] = ['top', 'bottom', 'left', 'right'];
-const variants: TooltipVariant[] = [
+const sides: OhmyuiTooltipSide[] = ['top', 'bottom', 'left', 'right'];
+const variants: OhmyuiTooltipVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -42,9 +46,9 @@ const row: CSSProperties = {
   padding: '80px 16px',
 };
 
-const meta: Meta<typeof Tooltip> = {
+const meta: Meta<typeof OhmyuiTooltip> = {
   title: 'Components/Tooltip',
-  component: Tooltip,
+  component: OhmyuiTooltip,
   argTypes: {
     text: { control: 'text' },
     side: { control: 'select', options: sides },
@@ -61,11 +65,11 @@ const meta: Meta<typeof Tooltip> = {
     disabled: false,
     showDelay: 300,
     hideDelay: 100,
-    children: <Button label="Publish" />,
+    children: <OhmyuiButton label="Publish" />,
   },
   render: (args) => (
     <div style={row}>
-      <Tooltip {...args} />
+      <OhmyuiTooltip {...args} />
     </div>
   ),
 };
@@ -81,9 +85,9 @@ export const Sides: Story = {
   render: () => (
     <div style={row}>
       {sides.map((side) => (
-        <Tooltip key={side} text={`Opens on the ${side}`} side={side}>
-          <Button label={side} variant="outline" />
-        </Tooltip>
+        <OhmyuiTooltip key={side} text={`Opens on the ${side}`} side={side}>
+          <OhmyuiButton label={side} variant="outline" />
+        </OhmyuiTooltip>
       ))}
     </div>
   ),
@@ -95,9 +99,13 @@ export const Variants: Story = {
   render: () => (
     <div style={row}>
       {variants.map((variant) => (
-        <Tooltip key={variant} text={`Color ${variant}`} variant={variant}>
-          <Button label={variant} variant="outline" />
-        </Tooltip>
+        <OhmyuiTooltip
+          key={variant}
+          text={`Color ${variant}`}
+          variant={variant}
+        >
+          <OhmyuiButton label={variant} variant="outline" />
+        </OhmyuiTooltip>
       ))}
     </div>
   ),
@@ -108,7 +116,9 @@ export const IconButton: Story = {
   name: 'Content / Icon button',
   args: {
     text: 'Copy the link to the clipboard',
-    children: <Button icon={<Copy />} iconOnly ariaLabel="Copy the link" />,
+    children: (
+      <OhmyuiButton icon={<Copy />} iconOnly ariaLabel="Copy the link" />
+    ),
   },
 };
 export const LongText: Story = {

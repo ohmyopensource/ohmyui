@@ -37,14 +37,14 @@ import {
   stepBlocker,
   type StepProgress,
 } from '@ohmyopensource/ohmyui-core-js';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Color of the active and completed steps, of the lines and the buttons. */
-export type StepperVariant =
+export type OhmyuiStepperVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -54,18 +54,18 @@ export type StepperVariant =
   | 'info'
   | 'neutral';
 /** Size of the text and of the circles of the steps. */
-export type StepperSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiStepperSize = 'xs' | 'sm' | 'md' | 'lg';
 /**
  * Direction of the steps: in a row with the content below them
  * (`horizontal`), or in a column with the content under the active step
  * (`vertical`).
  */
-export type StepperOrientation = 'horizontal' | 'vertical';
+export type OhmyuiStepperOrientation = 'horizontal' | 'vertical';
 /** Place of the label in a horizontal stepper: beside the circle or below. */
-export type StepperLabelPosition = 'end' | 'bottom';
+export type OhmyuiStepperLabelPosition = 'end' | 'bottom';
 
 /** Step of a stepper, with its content. */
-export interface StepItem {
+export interface OhmyuiStepItem {
   /** Name of the step. */
   label: string;
   /** Second line under the label. */
@@ -96,9 +96,9 @@ export interface StepItem {
 }
 
 /** Props of Stepper. */
-export interface StepperProps {
+export interface OhmyuiStepperProps {
   /** Steps, in order. */
-  steps?: readonly StepItem[];
+  steps?: readonly OhmyuiStepItem[];
   /**
    * Index of the active step, set by the application together with
    * `onActiveIndexChange`. Leave it out to let the stepper keep it.
@@ -112,13 +112,13 @@ export interface StepperProps {
    */
   linear?: boolean;
   /** Direction of the steps. */
-  orientation?: StepperOrientation;
+  orientation?: OhmyuiStepperOrientation;
   /** Place of the label in a horizontal stepper. */
-  labelPosition?: StepperLabelPosition;
+  labelPosition?: OhmyuiStepperLabelPosition;
   /** Color of the active and completed steps, of the lines and the buttons. */
-  variant?: StepperVariant;
+  variant?: OhmyuiStepperVariant;
   /** Size of the text and of the circles. */
-  size?: StepperSize;
+  size?: OhmyuiStepperSize;
   /**
    * Whether the content of the active step ends with the buttons to go back
    * and forward, and to finish on the last step.
@@ -178,7 +178,7 @@ function fitSteps(stepper: HTMLElement | null): void {
  * step. A horizontal stepper without room for the labels shows only the
  * circles, with the label of the active step under them.
  */
-export function Stepper({
+export function OhmyuiStepper({
   steps = [],
   activeIndex,
   defaultActiveIndex = 0,
@@ -196,7 +196,7 @@ export function Stepper({
   onFinished,
   onBlocked,
   ref,
-}: StepperProps) {
+}: OhmyuiStepperProps) {
   const texts = useOhmyuiI18n().messages.stepper;
   const id = `ohmyui-stepper-${useId()}`;
   const stepper = useRef<HTMLDivElement>(null);
@@ -271,7 +271,7 @@ export function Stepper({
   }
 
   /** Circle, label and state of a step. */
-  function renderHeader(step: StepItem, position: number): ReactNode {
+  function renderHeader(step: OhmyuiStepItem, position: number): ReactNode {
     const completed = isStepCompleted(progress, position);
     let indicator: ReactNode = (
       <span className="ohmyui-stepper__number">{position + 1}</span>
@@ -303,7 +303,7 @@ export function Stepper({
   }
 
   /** Content of a step, with the buttons on the active one. */
-  function renderPanel(step: StepItem, position: number): ReactNode {
+  function renderPanel(step: OhmyuiStepItem, position: number): ReactNode {
     const forwardLabel = isLast
       ? finishLabel || texts.finish
       : nextLabel || texts.next;
@@ -329,7 +329,7 @@ export function Stepper({
           <div className="ohmyui-stepper__footer">
             {position > 0 ? (
               <span className="ohmyui-stepper__action">
-                <Button
+                <OhmyuiButton
                   variant="ghost"
                   size={size}
                   label={backLabel || texts.back}
@@ -338,7 +338,7 @@ export function Stepper({
               </span>
             ) : null}
             <span className="ohmyui-stepper__action ohmyui-stepper__action--forward">
-              <Button
+              <OhmyuiButton
                 variant={variant === 'neutral' ? 'outline' : variant}
                 size={size}
                 label={forwardLabel}
@@ -352,7 +352,7 @@ export function Stepper({
   }
 
   /** A step of the list, with its content in a vertical stepper. */
-  function renderStep(step: StepItem, position: number): ReactNode {
+  function renderStep(step: OhmyuiStepItem, position: number): ReactNode {
     const active = position === current;
     const completed = isStepCompleted(progress, position);
     const opens = !active && stepBlocker(progress, position) === -1;

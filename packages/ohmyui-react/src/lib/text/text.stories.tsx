@@ -15,11 +15,11 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from './text.js';
+import { OhmyuiText } from './text.js';
 
-const meta: Meta<typeof Text> = {
+const meta: Meta<typeof OhmyuiText> = {
   title: 'Components/Text',
-  component: Text,
+  component: OhmyuiText,
   argTypes: {
     as: {
       control: 'select',
@@ -111,88 +111,88 @@ export const Playground: Story = {
 /* Variants */
 export const Display: Story = {
   render: () => (
-    <Text as="div" variant="display">
+    <OhmyuiText as="div" variant="display">
       Display
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const H1: Story = {
   render: () => (
-    <Text as="h1" variant="h1">
+    <OhmyuiText as="h1" variant="h1">
       Heading 1
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const H2: Story = {
   render: () => (
-    <Text as="h2" variant="h2">
+    <OhmyuiText as="h2" variant="h2">
       Heading 2
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const H3: Story = {
   render: () => (
-    <Text as="h3" variant="h3">
+    <OhmyuiText as="h3" variant="h3">
       Heading 3
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const BodyLg: Story = {
   name: 'Body / Large',
   render: () => (
-    <Text as="p" variant="body-lg">
+    <OhmyuiText as="p" variant="body-lg">
       Larger body text, for introductions.
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const Body: Story = {
   render: () => (
-    <Text as="p" variant="body">
+    <OhmyuiText as="p" variant="body">
       Standard body text, for the main content.
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const BodySm: Story = {
   name: 'Body / Small',
   render: () => (
-    <Text as="p" variant="body-sm">
+    <OhmyuiText as="p" variant="body-sm">
       Smaller body text, for secondary details.
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const Caption: Story = {
   render: () => (
-    <Text as="span" variant="caption">
+    <OhmyuiText as="span" variant="caption">
       Image caption
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const Label: Story = {
   render: () => (
-    <Text as="label" variant="label">
+    <OhmyuiText as="label" variant="label">
       Username
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const Overline: Story = {
   render: () => (
-    <Text as="span" variant="overline">
+    <OhmyuiText as="span" variant="overline">
       New
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const Code: Story = {
   render: () => (
-    <Text as="span" variant="code">
+    <OhmyuiText as="span" variant="code">
       npm install @ohmyopensource/ohmyui-react
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const Blockquote: Story = {
   render: () => (
-    <Text as="blockquote" variant="blockquote">
+    <OhmyuiText as="blockquote" variant="blockquote">
       {'"A good design system goes unnoticed."'}
-    </Text>
+    </OhmyuiText>
   ),
 };
 
@@ -200,70 +200,70 @@ export const Blockquote: Story = {
 export const ColorPrimary: Story = {
   name: 'Color / Primary',
   render: () => (
-    <Text as="p" variant="h3" color="primary">
+    <OhmyuiText as="p" variant="h3" color="primary">
       Primary text
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const ColorError: Story = {
   name: 'Color / Error',
   render: () => (
-    <Text as="p" variant="body" color="error">
+    <OhmyuiText as="p" variant="body" color="error">
       This field is required.
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const ColorMuted: Story = {
   name: 'Color / Muted',
   render: () => (
-    <Text as="p" variant="body" color="muted">
+    <OhmyuiText as="p" variant="body" color="muted">
       Secondary, less prominent text.
-    </Text>
+    </OhmyuiText>
   ),
 };
 
 /* Modifiers */
 export const Gradient: Story = {
   render: () => (
-    <Text as="h1" variant="display" gradient>
+    <OhmyuiText as="h1" variant="display" gradient>
       Gradient text
-    </Text>
+    </OhmyuiText>
   ),
 };
 export const GradientColors: Story = {
   name: 'Gradient / Colors',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <Text as="p" variant="h3" gradient>
+      <OhmyuiText as="p" variant="h3" gradient>
         Primary
-      </Text>
-      <Text as="p" variant="h3" gradient color="secondary">
+      </OhmyuiText>
+      <OhmyuiText as="p" variant="h3" gradient color="secondary">
         Secondary
-      </Text>
-      <Text as="p" variant="h3" gradient color="tertiary">
+      </OhmyuiText>
+      <OhmyuiText as="p" variant="h3" gradient color="tertiary">
         Tertiary
-      </Text>
-      <Text as="p" variant="h3" gradient color="success">
+      </OhmyuiText>
+      <OhmyuiText as="p" variant="h3" gradient color="success">
         Success
-      </Text>
-      <Text as="p" variant="h3" gradient color="warning">
+      </OhmyuiText>
+      <OhmyuiText as="p" variant="h3" gradient color="warning">
         Warning
-      </Text>
-      <Text as="p" variant="h3" gradient color="error">
+      </OhmyuiText>
+      <OhmyuiText as="p" variant="h3" gradient color="error">
         Error
-      </Text>
-      <Text as="p" variant="h3" gradient color="info">
+      </OhmyuiText>
+      <OhmyuiText as="p" variant="h3" gradient color="info">
         Info
-      </Text>
+      </OhmyuiText>
     </div>
   ),
 };
 export const Truncate: Story = {
   render: () => (
     <div style={{ width: 200 }}>
-      <Text as="p" variant="body" truncate>
+      <OhmyuiText as="p" variant="body" truncate>
         This is a very long text that is truncated with an ellipsis.
-      </Text>
+      </OhmyuiText>
     </div>
   ),
 };
@@ -271,12 +271,12 @@ export const LineClamp: Story = {
   name: 'Line clamp (3 lines)',
   render: () => (
     <div style={{ width: 300 }}>
-      <Text as="p" variant="body" lineClamp={3}>
+      <OhmyuiText as="p" variant="body" lineClamp={3}>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
         tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
         veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
         commodo consequat.
-      </Text>
+      </OhmyuiText>
     </div>
   ),
 };
@@ -286,14 +286,14 @@ export const AccessibleSemanticTags: Story = {
   name: 'Accessibility / Real semantic tags, not divs everywhere',
   render: () => (
     <>
-      <Text as="h2" variant="h2">
+      <OhmyuiText as="h2" variant="h2">
         Section title
-      </Text>
-      <Text as="p" variant="body">
+      </OhmyuiText>
+      <OhmyuiText as="p" variant="body">
         {
           'The component styles the HTML tag you choose: it stays a real <h2>, not a <div> with CSS that looks like a heading.'
         }
-      </Text>
+      </OhmyuiText>
     </>
   ),
   parameters: {

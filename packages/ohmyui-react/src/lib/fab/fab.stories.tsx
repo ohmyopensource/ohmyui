@@ -18,15 +18,15 @@ import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { MessageSquarePlus, Pencil, Upload } from 'lucide-react';
-import { Text } from '../text/text.js';
+import { OhmyuiText } from '../text/text.js';
 import {
-  Fab,
-  type FabPlacement,
-  type FabSize,
-  type FabVariant,
+  OhmyuiFab,
+  type OhmyuiFabPlacement,
+  type OhmyuiFabSize,
+  type OhmyuiFabVariant,
 } from './fab.js';
 
-const variants: FabVariant[] = [
+const variants: OhmyuiFabVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -36,8 +36,8 @@ const variants: FabVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: FabSize[] = ['sm', 'md', 'lg'];
-const placements: FabPlacement[] = [
+const sizes: OhmyuiFabSize[] = ['sm', 'md', 'lg'];
+const placements: OhmyuiFabPlacement[] = [
   'inline',
   'bottom-end',
   'bottom-start',
@@ -54,9 +54,9 @@ const row: CSSProperties = {
   padding: 8,
 };
 
-const meta: Meta<typeof Fab> = {
+const meta: Meta<typeof OhmyuiFab> = {
   title: 'Components/FloatingActionButton',
-  component: Fab,
+  component: OhmyuiFab,
   argTypes: {
     icon: { control: false },
     label: { control: 'text' },
@@ -97,7 +97,7 @@ export const Variants: Story = {
   render: () => (
     <div style={row}>
       {variants.map((variant) => (
-        <Fab key={variant} variant={variant} label={`Add, ${variant}`} />
+        <OhmyuiFab key={variant} variant={variant} label={`Add, ${variant}`} />
       ))}
     </div>
   ),
@@ -110,7 +110,7 @@ export const Sizes: Story = {
     <div style={row}>
       {[false, true].flatMap((extended) =>
         sizes.map((size) => (
-          <Fab
+          <OhmyuiFab
             key={`${size} ${extended}`}
             size={size}
             icon={<Upload />}
@@ -154,13 +154,17 @@ export const Placements: Story = {
   },
   render: () => (
     <div style={{ height: 320, padding: '104px 24px' }}>
-      <Text as="p" color="muted">
+      <OhmyuiText as="p" color="muted">
         The four buttons are fixed to the corners of the viewport.
-      </Text>
-      <Fab placement="top-start" variant="secondary" label="Top start" />
-      <Fab placement="top-end" variant="tertiary" label="Top end" />
-      <Fab placement="bottom-start" variant="neutral" label="Bottom start" />
-      <Fab placement="bottom-end" label="New item" extended />
+      </OhmyuiText>
+      <OhmyuiFab placement="top-start" variant="secondary" label="Top start" />
+      <OhmyuiFab placement="top-end" variant="tertiary" label="Top end" />
+      <OhmyuiFab
+        placement="bottom-start"
+        variant="neutral"
+        label="Bottom start"
+      />
+      <OhmyuiFab placement="bottom-end" label="New item" extended />
     </div>
   ),
 };

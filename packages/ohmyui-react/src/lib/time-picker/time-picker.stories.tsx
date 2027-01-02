@@ -18,16 +18,16 @@
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  TimePicker,
-  type TimePickerAppearance,
-  type TimePickerSize,
-  type TimePickerValue,
-  type TimePickerVariant,
+  OhmyuiTimePicker,
+  type OhmyuiTimePickerAppearance,
+  type OhmyuiTimePickerSize,
+  type OhmyuiTimePickerValue,
+  type OhmyuiTimePickerVariant,
 } from './time-picker.js';
 
-const variants: TimePickerVariant[] = [
+const variants: OhmyuiTimePickerVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -36,19 +36,23 @@ const variants: TimePickerVariant[] = [
   'error',
   'info',
 ];
-const appearances: TimePickerAppearance[] = ['outline', 'filled', 'ghost'];
-const sizes: TimePickerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const appearances: OhmyuiTimePickerAppearance[] = [
+  'outline',
+  'filled',
+  'ghost',
+];
+const sizes: OhmyuiTimePickerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /** Column of fields. */
 const column: CSSProperties = { display: 'grid', gap: 20, maxWidth: 320 };
 
 /** Form that shows an error message until a time is chosen. */
 function ReminderForm() {
-  const [time, setTime] = useState<TimePickerValue>(null);
+  const [time, setTime] = useState<OhmyuiTimePickerValue>(null);
   const [sent, setSent] = useState(false);
   return (
     <form noValidate style={column} action={() => setSent(true)}>
-      <TimePicker
+      <OhmyuiTimePicker
         label="Reminder"
         name="reminder"
         required
@@ -57,16 +61,16 @@ function ReminderForm() {
         onValueChange={setTime}
       />
       <span>
-        <Button type="submit" label="Save" size="sm" />
+        <OhmyuiButton type="submit" label="Save" size="sm" />
       </span>
       <code>value: {time ?? 'null'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof TimePicker> = {
+const meta: Meta<typeof OhmyuiTimePicker> = {
   title: 'Components/TimePicker',
-  component: TimePicker,
+  component: OhmyuiTimePicker,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: appearances },
@@ -115,7 +119,7 @@ const meta: Meta<typeof TimePicker> = {
   },
   render: (args) => (
     <div style={column}>
-      <TimePicker {...args} />
+      <OhmyuiTimePicker {...args} />
     </div>
   ),
 };
@@ -131,7 +135,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <TimePicker
+        <OhmyuiTimePicker
           key={appearance}
           label={appearance}
           appearance={appearance}
@@ -156,7 +160,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <TimePicker
+        <OhmyuiTimePicker
           key={variant}
           label={variant}
           variant={variant}
@@ -181,7 +185,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <TimePicker
+        <OhmyuiTimePicker
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -198,19 +202,19 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <TimePicker label="Hint" hint="Type the time or open the dialog." />
-      <TimePicker
+      <OhmyuiTimePicker label="Hint" hint="Type the time or open the dialog." />
+      <OhmyuiTimePicker
         label="Error"
         errorMessage="The office opens at 9:00 AM."
         defaultValue="07:30"
       />
-      <TimePicker
+      <OhmyuiTimePicker
         label="Success"
         successMessage="The slot is free."
         defaultValue="10:00"
       />
-      <TimePicker label="Required" required />
-      <TimePicker label="Disabled" disabled defaultValue="10:00" />
+      <OhmyuiTimePicker label="Required" required />
+      <OhmyuiTimePicker label="Disabled" disabled defaultValue="10:00" />
     </div>
   ),
 };
@@ -229,9 +233,9 @@ export const Clocks: Story = {
   },
   render: () => (
     <div style={column}>
-      <TimePicker label="12 hours" hourCycle={12} defaultValue="18:20" />
-      <TimePicker label="24 hours" hourCycle={24} defaultValue="18:20" />
-      <TimePicker
+      <OhmyuiTimePicker label="12 hours" hourCycle={12} defaultValue="18:20" />
+      <OhmyuiTimePicker label="24 hours" hourCycle={24} defaultValue="18:20" />
+      <OhmyuiTimePicker
         label="With seconds"
         hourCycle={24}
         showSeconds

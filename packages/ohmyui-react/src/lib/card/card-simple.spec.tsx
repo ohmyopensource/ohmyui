@@ -17,11 +17,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { Bell } from 'lucide-react';
-import { CardSimple, type CardSimpleProps } from './card-simple.js';
+import { OhmyuiCardSimple, type OhmyuiCardSimpleProps } from './card-simple.js';
 
 /** Renders a card and returns a query inside its host element. */
-function renderCard(props: CardSimpleProps = {}) {
-  const { container } = render(<CardSimple {...props} />);
+function renderCard(props: OhmyuiCardSimpleProps = {}) {
+  const { container } = render(<OhmyuiCardSimple {...props} />);
   const host = container.querySelector('ohmyui-card-simple') as HTMLElement;
   return {
     host,

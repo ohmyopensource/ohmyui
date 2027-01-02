@@ -20,15 +20,15 @@
 
 import { createElement, type Ref } from 'react';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Skeleton } from './skeleton.js';
+import { OhmyuiSkeleton } from './skeleton.js';
 
 /** Size of the avatar circle of a list item placeholder. */
-export type SkeletonListItemAvatarSize = 'sm' | 'md' | 'lg';
+export type OhmyuiSkeletonListItemAvatarSize = 'sm' | 'md' | 'lg';
 
 /** Props of SkeletonListItem. */
-export interface SkeletonListItemProps {
+export interface OhmyuiSkeletonListItemProps {
   /** Size of the avatar circle. */
-  avatarSize?: SkeletonListItemAvatarSize;
+  avatarSize?: OhmyuiSkeletonListItemAvatarSize;
   /** Loading message for screen readers, in place of the default one. */
   ariaLabel?: string;
   /** Row inside the host element. */
@@ -36,11 +36,11 @@ export interface SkeletonListItemProps {
 }
 
 /** Loading placeholder in the shape of a row of a list with an avatar. */
-export function SkeletonListItem({
+export function OhmyuiSkeletonListItem({
   avatarSize = 'md',
   ariaLabel = '',
   ref,
-}: SkeletonListItemProps) {
+}: OhmyuiSkeletonListItemProps) {
   const texts = useOhmyuiI18n().messages.skeleton;
   return createElement(
     'ohmyui-skeleton-list-item',
@@ -49,10 +49,10 @@ export function SkeletonListItem({
       <span className="ohmyui-skeleton-list-item__label">
         {ariaLabel || texts.label}
       </span>
-      <Skeleton variant="circle" size={avatarSize} ariaHidden />
+      <OhmyuiSkeleton variant="circle" size={avatarSize} ariaHidden />
       <div className="ohmyui-skeleton-list-item__text">
-        <Skeleton variant="text" width="45%" ariaHidden />
-        <Skeleton variant="text" size="sm" width="70%" ariaHidden />
+        <OhmyuiSkeleton variant="text" width="45%" ariaHidden />
+        <OhmyuiSkeleton variant="text" size="sm" width="70%" ariaHidden />
       </div>
     </div>,
   );

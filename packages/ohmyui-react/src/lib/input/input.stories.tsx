@@ -17,11 +17,11 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Euro, Mail, Search as SearchIcon } from 'lucide-react';
-import { Input } from './input.js';
+import { OhmyuiInput } from './input.js';
 
-const meta: Meta<typeof Input> = {
+const meta: Meta<typeof OhmyuiInput> = {
   title: 'Components/Input',
-  component: Input,
+  component: OhmyuiInput,
   argTypes: {
     type: {
       control: 'select',

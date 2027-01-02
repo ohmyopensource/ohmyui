@@ -21,28 +21,28 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { List, LayoutGrid } from 'lucide-react';
 import {
-  ToggleGroup,
-  type ToggleGroupOption,
-  type ToggleGroupProps,
+  OhmyuiToggleGroup,
+  type OhmyuiToggleGroupOption,
+  type OhmyuiToggleGroupProps,
 } from './toggle-group.js';
 
-const periods: ToggleGroupOption[] = [
+const periods: OhmyuiToggleGroupOption[] = [
   { label: 'Day', value: 'day' },
   { label: 'Week', value: 'week' },
   { label: 'Month', value: 'month' },
 ];
 
-const styles: ToggleGroupOption[] = [
+const styles: OhmyuiToggleGroupOption[] = [
   { label: 'Bold', value: 'bold' },
   { label: 'Italic', value: 'italic' },
   { label: 'Underline', value: 'underline' },
 ];
 
 /** Renders a toggle group in a form and returns its parts. */
-function renderGroup(props: ToggleGroupProps = {}) {
-  const ui = (next: ToggleGroupProps) => (
+function renderGroup(props: OhmyuiToggleGroupProps = {}) {
+  const ui = (next: OhmyuiToggleGroupProps) => (
     <form>
-      <ToggleGroup label="Period" options={periods} {...next} />
+      <OhmyuiToggleGroup label="Period" options={periods} {...next} />
     </form>
   );
   const { container, rerender } = render(ui(props));
@@ -63,7 +63,7 @@ function renderGroup(props: ToggleGroupProps = {}) {
     form: query<HTMLFormElement>('form'),
     checked: () => inputs().map((input) => input.checked),
     click: (index: number) => fireEvent.click(labels()[index]),
-    update: (next: ToggleGroupProps) => rerender(ui(next)),
+    update: (next: OhmyuiToggleGroupProps) => rerender(ui(next)),
   };
 }
 

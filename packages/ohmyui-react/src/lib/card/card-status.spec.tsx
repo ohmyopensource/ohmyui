@@ -19,14 +19,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { Bell } from 'lucide-react';
 import {
-  CardStatus,
-  type CardStatusProps,
-  type CardStatusVariant,
+  OhmyuiCardStatus,
+  type OhmyuiCardStatusProps,
+  type OhmyuiCardStatusVariant,
 } from './card-status.js';
 
 /** Renders a card and returns a query inside its host element. */
-function renderCard(props: CardStatusProps = {}) {
-  const { container } = render(<CardStatus {...props} />);
+function renderCard(props: OhmyuiCardStatusProps = {}) {
+  const { container } = render(<OhmyuiCardStatus {...props} />);
   const host = container.querySelector('ohmyui-card-status') as HTMLElement;
   return {
     host,
@@ -48,7 +48,7 @@ describe('CardStatus', () => {
   });
 
   it('should use the icon of the state when no icon is set', () => {
-    const icons: Record<CardStatusVariant, string> = {
+    const icons: Record<OhmyuiCardStatusVariant, string> = {
       success: 'lucide-circle-check',
       warning: 'lucide-triangle-exclamation-point',
       error: 'lucide-circle-x',
@@ -56,7 +56,9 @@ describe('CardStatus', () => {
       neutral: 'lucide-info',
     };
     for (const [variant, icon] of Object.entries(icons)) {
-      const { query } = renderCard({ variant: variant as CardStatusVariant });
+      const { query } = renderCard({
+        variant: variant as OhmyuiCardStatusVariant,
+      });
       expect(query('svg')?.classList.contains(icon)).toBe(true);
     }
   });

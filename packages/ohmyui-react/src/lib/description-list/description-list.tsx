@@ -43,10 +43,10 @@ import { classNames } from '../utils/class-names.js';
 import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
-export type { DescriptionValue } from '@ohmyopensource/ohmyui-core-js';
+export type { DescriptionValue as OhmyuiDescriptionValue } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the icon tiles. */
-export type DescriptionListVariant =
+export type OhmyuiDescriptionListVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -56,21 +56,21 @@ export type DescriptionListVariant =
   | 'info'
   | 'neutral';
 /** Size of the text and of the space between the pairs. */
-export type DescriptionListSize = 'sm' | 'md' | 'lg';
+export type OhmyuiDescriptionListSize = 'sm' | 'md' | 'lg';
 /**
  * Place of the values: beside their term (`inline`), under it (`stacked`) or
  * under it in columns (`grid`).
  */
-export type DescriptionListLayout = 'inline' | 'stacked' | 'grid';
+export type OhmyuiDescriptionListLayout = 'inline' | 'stacked' | 'grid';
 /**
  * Look of the pairs: nothing between them (`plain`), a line between them
  * (`divided`), or a tinted background on every other pair, on every pair in a
  * grid (`striped`).
  */
-export type DescriptionListAppearance = 'plain' | 'divided' | 'striped';
+export type OhmyuiDescriptionListAppearance = 'plain' | 'divided' | 'striped';
 
 /** A pair of a term and its value. */
-export interface DescriptionItem {
+export interface OhmyuiDescriptionItem {
   /** Term, as "Email". */
   term: string;
   /**
@@ -87,19 +87,19 @@ export interface DescriptionItem {
 }
 
 /** Props of DescriptionList. */
-export interface DescriptionListProps {
+export interface OhmyuiDescriptionListProps {
   /** Pairs, in order. */
-  items?: readonly DescriptionItem[];
+  items?: readonly OhmyuiDescriptionItem[];
   /** Place of the values. */
-  layout?: DescriptionListLayout;
+  layout?: OhmyuiDescriptionListLayout;
   /** Columns of a grid, from 1 to 6. */
   columns?: number;
   /** Look of the pairs. */
-  appearance?: DescriptionListAppearance;
+  appearance?: OhmyuiDescriptionListAppearance;
   /** Color of the icon tiles. */
-  variant?: DescriptionListVariant;
+  variant?: OhmyuiDescriptionListVariant;
   /** Size of the text and of the space between the pairs. */
-  size?: DescriptionListSize;
+  size?: OhmyuiDescriptionListSize;
   /** Title above the list. */
   title?: string;
   /** Text under the title. */
@@ -134,7 +134,7 @@ const COLUMNS = '--ohmyui-description-list-columns';
  * of `content`; without a value the pair says so. `title` and `subtitle` go
  * above the list, with the `actions`, and `framed` draws a frame like a card.
  */
-export function DescriptionList({
+export function OhmyuiDescriptionList({
   items = [],
   layout = 'inline',
   columns = 2,
@@ -149,7 +149,7 @@ export function DescriptionList({
   emptyText = '',
   stackBelow = 480,
   ref,
-}: DescriptionListProps) {
+}: OhmyuiDescriptionListProps) {
   const texts = useOhmyuiI18n().messages.descriptionList;
   const root = useRef<HTMLDivElement>(null);
   const rootRef = useMemo(() => mergeRefs(root, ref), [ref]);
@@ -197,7 +197,7 @@ export function DescriptionList({
   }, [fit]);
 
   /** Values of a pair: its elements, its texts, or the text without them. */
-  function renderValues(item: DescriptionItem): ReactNode {
+  function renderValues(item: OhmyuiDescriptionItem): ReactNode {
     if (item.content !== undefined && item.content !== null) {
       return <dd className="ohmyui-description-list__value">{item.content}</dd>;
     }

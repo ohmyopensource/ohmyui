@@ -17,12 +17,12 @@
 import { createRef } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { EmptyState, type EmptyStateProps } from './empty-state.js';
+import { OhmyuiEmptyState, type OhmyuiEmptyStateProps } from './empty-state.js';
 
 /** Renders an empty state and returns a function that finds its parts. */
-function renderEmptyState(props: EmptyStateProps = {}) {
+function renderEmptyState(props: OhmyuiEmptyStateProps = {}) {
   const { container } = render(
-    <EmptyState
+    <OhmyuiEmptyState
       title="No messages"
       description="Your inbox is empty."
       {...props}

@@ -18,7 +18,7 @@
 import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Avatar } from './avatar.js';
+import { OhmyuiAvatar } from './avatar.js';
 
 const portrait =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' fill='%23cfe3ef'/><circle cx='40' cy='32' r='14' fill='%235ba8d4'/><path d='M14 80c2-16 13-26 26-26s24 10 26 26z' fill='%235ba8d4'/></svg>";
@@ -26,9 +26,9 @@ const portrait =
 /** Row of avatars. */
 const row: CSSProperties = { display: 'flex', alignItems: 'center', gap: 16 };
 
-const meta: Meta<typeof Avatar> = {
+const meta: Meta<typeof OhmyuiAvatar> = {
   title: 'Components/Avatar',
-  component: Avatar,
+  component: OhmyuiAvatar,
   argTypes: {
     size: {
       control: 'select',
@@ -93,12 +93,12 @@ export const ImageFallback: Story = {
 export const Sizes: Story = {
   render: ({ name }) => (
     <div style={row}>
-      <Avatar name={name} size="xs" />
-      <Avatar name={name} size="sm" />
-      <Avatar name={name} size="md" />
-      <Avatar name={name} size="lg" />
-      <Avatar name={name} size="xl" />
-      <Avatar name={name} size="2xl" />
+      <OhmyuiAvatar name={name} size="xs" />
+      <OhmyuiAvatar name={name} size="sm" />
+      <OhmyuiAvatar name={name} size="md" />
+      <OhmyuiAvatar name={name} size="lg" />
+      <OhmyuiAvatar name={name} size="xl" />
+      <OhmyuiAvatar name={name} size="2xl" />
     </div>
   ),
 };
@@ -107,9 +107,9 @@ export const Sizes: Story = {
 export const Shapes: Story = {
   render: ({ name }) => (
     <div style={row}>
-      <Avatar name={name} size="lg" shape="circle" />
-      <Avatar name={name} size="lg" shape="rounded" />
-      <Avatar name={name} size="lg" shape="square" />
+      <OhmyuiAvatar name={name} size="lg" shape="circle" />
+      <OhmyuiAvatar name={name} size="lg" shape="rounded" />
+      <OhmyuiAvatar name={name} size="lg" shape="square" />
     </div>
   ),
 };
@@ -118,14 +118,14 @@ export const Shapes: Story = {
 export const Variants: Story = {
   render: ({ name }) => (
     <div style={{ ...row, gap: 12 }}>
-      <Avatar name={name} variant="primary" />
-      <Avatar name={name} variant="secondary" />
-      <Avatar name={name} variant="tertiary" />
-      <Avatar name={name} variant="success" />
-      <Avatar name={name} variant="warning" />
-      <Avatar name={name} variant="error" />
-      <Avatar name={name} variant="info" />
-      <Avatar name={name} variant="neutral" />
+      <OhmyuiAvatar name={name} variant="primary" />
+      <OhmyuiAvatar name={name} variant="secondary" />
+      <OhmyuiAvatar name={name} variant="tertiary" />
+      <OhmyuiAvatar name={name} variant="success" />
+      <OhmyuiAvatar name={name} variant="warning" />
+      <OhmyuiAvatar name={name} variant="error" />
+      <OhmyuiAvatar name={name} variant="info" />
+      <OhmyuiAvatar name={name} variant="neutral" />
     </div>
   ),
 };
@@ -135,10 +135,10 @@ export const RingSizes: Story = {
   name: 'Ring / Sizes',
   render: ({ name }) => (
     <div style={row}>
-      <Avatar name={name} size="lg" showRing ringSize="sm" />
-      <Avatar name={name} size="lg" showRing ringSize="md" />
-      <Avatar name={name} size="lg" showRing ringSize="lg" />
-      <Avatar name={name} size="lg" shape="rounded" showRing />
+      <OhmyuiAvatar name={name} size="lg" showRing ringSize="sm" />
+      <OhmyuiAvatar name={name} size="lg" showRing ringSize="md" />
+      <OhmyuiAvatar name={name} size="lg" showRing ringSize="lg" />
+      <OhmyuiAvatar name={name} size="lg" shape="rounded" showRing />
     </div>
   ),
 };
@@ -155,10 +155,10 @@ export const RingWithoutGap: Story = {
 export const Presence: Story = {
   render: ({ name }) => (
     <div style={row}>
-      <Avatar name={name} size="lg" dotStatus="online" />
-      <Avatar name={name} size="lg" dotStatus="away" />
-      <Avatar name={name} size="lg" dotStatus="busy" />
-      <Avatar name={name} size="lg" dotStatus="offline" />
+      <OhmyuiAvatar name={name} size="lg" dotStatus="online" />
+      <OhmyuiAvatar name={name} size="lg" dotStatus="away" />
+      <OhmyuiAvatar name={name} size="lg" dotStatus="busy" />
+      <OhmyuiAvatar name={name} size="lg" dotStatus="offline" />
     </div>
   ),
 };

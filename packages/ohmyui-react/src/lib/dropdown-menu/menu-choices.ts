@@ -22,8 +22,8 @@ import {
 } from '@ohmyopensource/ohmyui-core-js';
 import type { MenuEntry } from './dropdown-menu-panel.js';
 import type {
-  DropdownMenuItem,
-  DropdownMenuSelectEvent,
+  OhmyuiDropdownMenuItem,
+  OhmyuiDropdownMenuSelectEvent,
 } from './dropdown-menu.js';
 
 /** State of the checkbox and radio items after a choice of the user. */
@@ -46,8 +46,8 @@ interface ChangedState {
  * item.
  */
 export function useMenuChoices(
-  items: readonly DropdownMenuItem[],
-  onSelected?: (event: DropdownMenuSelectEvent) => void,
+  items: readonly OhmyuiDropdownMenuItem[],
+  onSelected?: (event: OhmyuiDropdownMenuSelectEvent) => void,
 ): [MenuState, (entry: MenuEntry) => void] {
   const startState = menuState(items);
   const start = JSON.stringify([...startState]);

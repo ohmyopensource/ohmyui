@@ -18,13 +18,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import {
-  Filter,
-  type FilterChipConfig,
-  type FilterSelectConfig,
-  type FilterVariant,
+  OhmyuiFilter,
+  type OhmyuiFilterChipConfig,
+  type OhmyuiFilterSelectConfig,
+  type OhmyuiFilterVariant,
 } from './filter.js';
 
-const selects: FilterSelectConfig[] = [
+const selects: OhmyuiFilterSelectConfig[] = [
   {
     key: 'language',
     label: 'Language',
@@ -46,7 +46,7 @@ const selects: FilterSelectConfig[] = [
   },
 ];
 
-const chips: FilterChipConfig[] = [
+const chips: OhmyuiFilterChipConfig[] = [
   {
     key: 'license',
     label: 'License',
@@ -69,7 +69,7 @@ const chips: FilterChipConfig[] = [
   },
 ];
 
-const variants: FilterVariant[] = [
+const variants: OhmyuiFilterVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -79,9 +79,9 @@ const variants: FilterVariant[] = [
   'info',
 ];
 
-const meta: Meta<typeof Filter> = {
+const meta: Meta<typeof OhmyuiFilter> = {
   title: 'Components/Filter',
-  component: Filter,
+  component: OhmyuiFilter,
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: ['sm', 'md', 'lg'] },
@@ -127,7 +127,7 @@ export const Variants: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       {variants.map((variant) => (
-        <Filter
+        <OhmyuiFilter
           key={variant}
           size="sm"
           variant={variant}
@@ -149,7 +149,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <Filter
+        <OhmyuiFilter
           key={size}
           size={size}
           selects={[selects[0]]}

@@ -23,18 +23,18 @@ import { House } from 'lucide-react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import { OhmyuiRouterProvider } from '../router/router.js';
 import {
-  Breadcrumb,
-  type BreadcrumbItem,
-  type BreadcrumbProps,
+  OhmyuiBreadcrumb,
+  type OhmyuiBreadcrumbItem,
+  type OhmyuiBreadcrumbProps,
 } from './breadcrumb.js';
 
-const path: BreadcrumbItem[] = [
+const path: OhmyuiBreadcrumbItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Projects', href: '/projects' },
   { label: 'OhMyUI!', href: '/projects/ohmyui?tab=2#docs' },
   { label: 'Settings' },
 ];
-const long: BreadcrumbItem[] = [
+const long: OhmyuiBreadcrumbItem[] = [
   { label: 'Home', href: '/' },
   { label: 'University', href: '/university' },
   { label: 'Courses', href: '/courses' },
@@ -45,12 +45,12 @@ const long: BreadcrumbItem[] = [
 
 /** Renders a breadcrumb and returns functions that read its parts. */
 function renderBreadcrumb(
-  props: BreadcrumbProps = {},
+  props: OhmyuiBreadcrumbProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: BreadcrumbProps) => (
+  const ui = (next: OhmyuiBreadcrumbProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Breadcrumb items={path} {...next} />
+      <OhmyuiBreadcrumb items={path} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -64,7 +64,7 @@ function renderBreadcrumb(
     nav: query('ohmyui-breadcrumb > nav'),
     labels: () =>
       queryAll('.ohmyui-breadcrumb__item').map((item) => item.textContent),
-    update: (next: BreadcrumbProps) => rerender(ui(next)),
+    update: (next: OhmyuiBreadcrumbProps) => rerender(ui(next)),
   };
 }
 
@@ -218,7 +218,7 @@ describe('Breadcrumb', () => {
     const navigate = vi.fn();
     const { container } = render(
       <OhmyuiRouterProvider navigate={navigate}>
-        <Breadcrumb
+        <OhmyuiBreadcrumb
           items={[
             { label: 'GitHub', href: 'https://github.com', external: true },
             ...path,

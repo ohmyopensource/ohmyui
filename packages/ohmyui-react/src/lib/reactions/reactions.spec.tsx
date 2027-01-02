@@ -20,9 +20,13 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Reactions, type Reaction, type ReactionsProps } from './reactions.js';
+import {
+  OhmyuiReactions,
+  type OhmyuiReaction,
+  type OhmyuiReactionsProps,
+} from './reactions.js';
 
-const reactions: Reaction[] = [
+const reactions: OhmyuiReaction[] = [
   { emoji: '👍', count: 3, reacted: true, label: 'Luca, Anna and you' },
   { emoji: '🎉', count: 1 },
   { emoji: '😂', count: 0 },
@@ -30,13 +34,13 @@ const reactions: Reaction[] = [
 
 /** Renders reactions and returns functions that read and change them. */
 function renderReactions(
-  props: ReactionsProps = {},
+  props: OhmyuiReactionsProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
   const onToggled = vi.fn();
-  const ui = (next: ReactionsProps) => (
+  const ui = (next: OhmyuiReactionsProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Reactions reactions={reactions} onToggled={onToggled} {...next} />
+      <OhmyuiReactions reactions={reactions} onToggled={onToggled} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -52,7 +56,7 @@ function renderReactions(
     add: () => queryAll('.ohmyui-reactions__add')[0],
     options: () => queryAll('.ohmyui-reactions__option'),
     tabbable: () => items().filter((item) => item.tabIndex === 0),
-    update: (next: ReactionsProps) => rerender(ui(next)),
+    update: (next: OhmyuiReactionsProps) => rerender(ui(next)),
   };
 }
 

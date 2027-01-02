@@ -42,7 +42,7 @@ import { classNames } from '../utils/class-names.js';
 import { toastStore } from './toast-store.js';
 
 /** Props of ToastItem. */
-export interface ToastItemProps {
+export interface OhmyuiToastItemProps {
   /** The toast to show. */
   toast: Toast;
 }
@@ -69,11 +69,11 @@ interface Drag {
 }
 
 /**
- * One toast. ToastContainer renders it for each toast of `toast`; it can also
- * show a toast object on its own, for example in documentation. It fills the
- * width of its container.
+ * One toast. ToastContainer renders it for each toast of `ohmyuiToast`; it can
+ * also show a toast object on its own, for example in documentation. It fills
+ * the width of its container.
  */
-export function ToastItem({ toast }: ToastItemProps) {
+export function OhmyuiToastItem({ toast }: OhmyuiToastItemProps) {
   const texts = useOhmyuiI18n().messages.toast;
   const { id, dismissible, leaving } = toast;
   const [hovered, setHovered] = useState(false);

@@ -59,14 +59,14 @@ import { mergeRefs } from '../utils/merge-refs.js';
 import { useOutsideClick } from '../utils/outside-click.js';
 
 /** Value of a combobox: the value of an option, or the typed text. */
-export type ComboboxValue = string | number;
+export type OhmyuiComboboxValue = string | number;
 
 /** Option of a combobox. */
-export interface ComboboxOption {
+export interface OhmyuiComboboxOption {
   /** Text of the option, shown in the field once chosen. */
   label: string;
   /** Value of the option, passed to `onValueChange` with its type. */
-  value: ComboboxValue;
+  value: OhmyuiComboboxValue;
   /** Second line of the option, in a smaller and lighter text. */
   description?: string;
   /** Whether the option cannot be chosen. */
@@ -80,9 +80,9 @@ export interface ComboboxOption {
  * that start with it, or no filter, when the options come already filtered,
  * for example from a server through `onSearchChange`.
  */
-export type ComboboxFilter = 'contains' | 'startsWith' | 'none';
+export type OhmyuiComboboxFilter = 'contains' | 'startsWith' | 'none';
 /** Color of the focused field and of the check of the chosen option. */
-export type ComboboxVariant =
+export type OhmyuiComboboxVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -91,30 +91,30 @@ export type ComboboxVariant =
   | 'error'
   | 'info';
 /** Look of the field: a border, a filled background, or neither until hover. */
-export type ComboboxAppearance = 'outline' | 'filled' | 'ghost';
+export type OhmyuiComboboxAppearance = 'outline' | 'filled' | 'ghost';
 /** Size of a combobox. */
-export type ComboboxSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OhmyuiComboboxSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** Validation state of a combobox, set by its messages. */
-export type ComboboxStatus = 'default' | 'success' | 'error';
+export type OhmyuiComboboxStatus = 'default' | 'success' | 'error';
 
 /** Props of Combobox. */
-export interface ComboboxProps {
+export interface OhmyuiComboboxProps {
   /** Options, in the order of the list; grouped options gather in groups. */
-  options?: ComboboxOption[];
+  options?: OhmyuiComboboxOption[];
   /**
    * Chosen value, the value of an option or the typed text with
    * `allowCustom`, or `null` when nothing is chosen, set by the application
    * together with `onValueChange`. Leave it out to let the combobox keep its
    * value.
    */
-  value?: ComboboxValue | null;
+  value?: OhmyuiComboboxValue | null;
   /**
    * Value chosen at the start when `value` is left out. The reset of the form
    * brings the combobox back to it.
    */
-  defaultValue?: ComboboxValue | null;
+  defaultValue?: OhmyuiComboboxValue | null;
   /** How the typed text filters the options. */
-  filter?: ComboboxFilter;
+  filter?: OhmyuiComboboxFilter;
   /** Label above the field. */
   label?: string;
   /** Accessible name of the field when it has no label. */
@@ -128,11 +128,11 @@ export interface ComboboxProps {
   /** Success message below the field; it sets the success state. */
   successMessage?: string;
   /** Color of the focused field and of the check of the chosen option. */
-  variant?: ComboboxVariant;
+  variant?: OhmyuiComboboxVariant;
   /** Look of the field. */
-  appearance?: ComboboxAppearance;
+  appearance?: OhmyuiComboboxAppearance;
   /** Size of the field and of the list. */
-  size?: ComboboxSize;
+  size?: OhmyuiComboboxSize;
   /** Whether a text that matches no option becomes the value. */
   allowCustom?: boolean;
   /** Whether a button clears the value and the text. */
@@ -154,9 +154,9 @@ export interface ComboboxProps {
   /** Key of the value in the form data, left out when nothing is chosen. */
   name?: string;
   /** Called with the value when the user changes it. */
-  onValueChange?: (value: ComboboxValue | null) => void;
+  onValueChange?: (value: OhmyuiComboboxValue | null) => void;
   /** Called with the chosen option, or null for free text or no value. */
-  onOptionChange?: (option: ComboboxOption | null) => void;
+  onOptionChange?: (option: OhmyuiComboboxOption | null) => void;
   /**
    * Called with the typed text after a pause, to load the options from a
    * server.
@@ -173,7 +173,7 @@ export interface ComboboxProps {
 }
 
 /** Options of a combobox without any, the same array at every render. */
-const NO_OPTIONS: ComboboxOption[] = [];
+const NO_OPTIONS: OhmyuiComboboxOption[] = [];
 
 /**
  * Text field with a list of options that the typed text filters. It follows
@@ -185,7 +185,7 @@ const NO_OPTIONS: ComboboxOption[] = [];
  * text becomes the value, otherwise the field goes back to the chosen option.
  * An empty combobox is `null`. It fills the width of its container.
  */
-export function Combobox({
+export function OhmyuiCombobox({
   options = NO_OPTIONS,
   value,
   defaultValue = null,
@@ -216,7 +216,7 @@ export function Combobox({
   onOpened,
   onClosed,
   ref,
-}: ComboboxProps) {
+}: OhmyuiComboboxProps) {
   const texts = useOhmyuiI18n().messages.combobox;
   const generatedId = `ohmyui-combobox-${useId()}`;
   const id = comboboxId || generatedId;
@@ -243,7 +243,7 @@ export function Combobox({
   });
 
   /** Option with a value, or null for free text or no value. */
-  const optionOf = (item: ComboboxValue | null) =>
+  const optionOf = (item: OhmyuiComboboxValue | null) =>
     options.find((option) => option.value === item) ?? null;
   const valueText =
     current === null ? '' : (optionOf(current)?.label ?? String(current));
@@ -323,7 +323,7 @@ export function Combobox({
    * Sets the value, which the field shows in place of the typed text, and
    * passes it to the application when it changes.
    */
-  function change(next: ComboboxValue | null): void {
+  function change(next: OhmyuiComboboxValue | null): void {
     setTyped(null);
     if (next === current) return;
     setOwnValue(next);
@@ -460,7 +460,7 @@ export function Combobox({
     leave();
   }
 
-  let status: ComboboxStatus = 'default';
+  let status: OhmyuiComboboxStatus = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const showClear = clearable && !disabled && (current !== null || text !== '');

@@ -19,14 +19,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { useArgs } from 'storybook/preview-api';
-import { Pagination, type PaginationProps } from './pagination.js';
+import { OhmyuiPagination, type OhmyuiPaginationProps } from './pagination.js';
 
 const pageChange = action('onPageChange');
 const pageSizeChange = action('onPageSizeChange');
 
-const meta: Meta<typeof Pagination> = {
+const meta: Meta<typeof OhmyuiPagination> = {
   title: 'Components/Pagination',
-  component: Pagination,
+  component: OhmyuiPagination,
   argTypes: {
     variant: {
       control: 'select',
@@ -54,9 +54,9 @@ const meta: Meta<typeof Pagination> = {
     showFirstLastOnMobile: { control: 'boolean' },
   },
   render: function Render(args) {
-    const [, updateArgs] = useArgs<PaginationProps>();
+    const [, updateArgs] = useArgs<OhmyuiPaginationProps>();
     return (
-      <Pagination
+      <OhmyuiPagination
         {...args}
         onPageChange={(page) => {
           pageChange(page);

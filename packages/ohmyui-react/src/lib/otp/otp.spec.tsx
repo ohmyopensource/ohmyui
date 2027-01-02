@@ -21,14 +21,14 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Otp, type OtpProps } from './otp.js';
+import { OhmyuiOtp, type OhmyuiOtpProps } from './otp.js';
 
 /** Renders a code field in a form and returns its parts. */
-function renderOtp(props: OtpProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: OtpProps) => (
+function renderOtp(props: OhmyuiOtpProps = {}, locale: 'en' | 'it' = 'en') {
+  const ui = (next: OhmyuiOtpProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <Otp label="Verification code" {...next} />
+        <OhmyuiOtp label="Verification code" {...next} />
       </form>
     </OhmyuiI18nProvider>
   );
@@ -82,7 +82,7 @@ function renderOtp(props: OtpProps = {}, locale: 'en' | 'it' = 'en') {
       queryAll('.ohmyui-otp__char')
         .map((char) => char.textContent || '_')
         .join(''),
-    update: (next: OtpProps) => rerender(ui(next)),
+    update: (next: OhmyuiOtpProps) => rerender(ui(next)),
   };
 }
 

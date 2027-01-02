@@ -18,9 +18,9 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import {
-  Lightbox,
-  type LightboxImage,
-  type LightboxProps,
+  OhmyuiLightbox,
+  type OhmyuiLightboxImage,
+  type OhmyuiLightboxProps,
 } from './lightbox.js';
 
 /** A drawn landscape as an SVG data address, so the stories work offline. */
@@ -30,7 +30,7 @@ function landscape(sky: string, hill: string, sun: string, tall = false) {
   return `data:image/svg+xml;utf8,${svg.replace(/#/g, '%23')}`;
 }
 
-const photos: LightboxImage[] = [
+const photos: OhmyuiLightboxImage[] = [
   {
     src: landscape('#cfe3ef', '#5ba8d4', '#f2c14e'),
     alt: 'Blue hills under a yellow sun',
@@ -68,7 +68,7 @@ function Gallery({
   defaultIndex = 0,
   onVisibleChange,
   ...props
-}: LightboxProps) {
+}: OhmyuiLightboxProps) {
   const [open, setOpen] = useState(visible);
   const [chosen, setChosen] = useState(defaultIndex);
   return (
@@ -112,7 +112,7 @@ function Gallery({
           </button>
         ))}
       </div>
-      <Lightbox
+      <OhmyuiLightbox
         {...props}
         images={images}
         visible={open}
@@ -126,9 +126,9 @@ function Gallery({
   );
 }
 
-const meta: Meta<typeof Lightbox> = {
+const meta: Meta<typeof OhmyuiLightbox> = {
   title: 'Components/Lightbox',
-  component: Lightbox,
+  component: OhmyuiLightbox,
   parameters: {
     docs: { story: { inline: false, iframeHeight: 560 } },
   },

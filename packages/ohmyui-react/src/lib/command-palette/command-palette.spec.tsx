@@ -10,12 +10,12 @@
 
 /**
  * @file command-palette.spec.tsx
- * @description Unit tests of CommandPalette and of useHotkeyKeys: the dialog
- * with its trigger and its field, the groups and the recent commands, the
- * search and the live region, the keys, also inside another dialog, the pages
- * of commands, the shortcut, the mouse, the state left to the application, the
- * filter done elsewhere, the loading and empty rows, the texts in Italian and
- * the ref.
+ * @description Unit tests of CommandPalette and of useOhmyuiHotkeyKeys: the
+ * dialog with its trigger and its field, the groups and the recent commands,
+ * the search and the live region, the keys, also inside another dialog, the
+ * pages of commands, the shortcut, the mouse, the state left to the
+ * application, the filter done elsewhere, the loading and empty rows, the texts
+ * in Italian and the ref.
  */
 
 import { StrictMode, createRef, type ReactNode } from 'react';
@@ -24,28 +24,28 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  CommandPalette,
-  type CommandPaletteItem,
-  type CommandPaletteProps,
+  OhmyuiCommandPalette,
+  type OhmyuiCommandPaletteItem,
+  type OhmyuiCommandPaletteProps,
 } from './command-palette.js';
-import { useHotkeyKeys } from './hotkey-keys.js';
+import { useOhmyuiHotkeyKeys } from './hotkey-keys.js';
 
-const light: CommandPaletteItem = { id: 'light', label: 'Light' };
-const dark: CommandPaletteItem = { id: 'dark', label: 'Dark' };
-const theme: CommandPaletteItem = {
+const light: OhmyuiCommandPaletteItem = { id: 'light', label: 'Light' };
+const dark: OhmyuiCommandPaletteItem = { id: 'dark', label: 'Dark' };
+const theme: OhmyuiCommandPaletteItem = {
   id: 'theme',
   label: 'Change theme',
   group: 'Settings',
   placeholder: 'Choose a theme…',
   children: [light, dark],
 };
-const upload: CommandPaletteItem = {
+const upload: OhmyuiCommandPaletteItem = {
   id: 'upload',
   label: 'Upload a file',
   group: 'Actions',
   description: 'Share a file with the class',
 };
-const commands: CommandPaletteItem[] = [
+const commands: OhmyuiCommandPaletteItem[] = [
   {
     id: 'dashboard',
     label: 'Dashboard',
@@ -72,16 +72,16 @@ const text = (element: Element | null | undefined) =>
 
 /** Renders a palette with a button and returns functions that use it. */
 function renderPalette(
-  props: CommandPaletteProps = {},
+  props: OhmyuiCommandPaletteProps = {},
   {
     locale = 'en' as 'en' | 'it',
     around = (palette: ReactNode): ReactNode => palette,
   } = {},
 ) {
-  const ui = (next: CommandPaletteProps) => (
+  const ui = (next: OhmyuiCommandPaletteProps) => (
     <OhmyuiI18nProvider locale={locale}>
       {around(
-        <CommandPalette
+        <OhmyuiCommandPalette
           trigger={<button type="button">Search</button>}
           commands={commands}
           {...next}
@@ -122,7 +122,7 @@ function renderPalette(
     /** Presses a key in the field; false when the palette handles it. */
     key: (key: string, init: KeyboardEventInit = {}) =>
       fireEvent.keyDown(input(), { key, ...init }),
-    update: (next: CommandPaletteProps) => rerender(ui(next)),
+    update: (next: OhmyuiCommandPaletteProps) => rerender(ui(next)),
   };
 }
 
@@ -464,7 +464,7 @@ describe('CommandPalette', () => {
   it('should set the classes and give the native dialog to ref', () => {
     const ref = createRef<HTMLDialogElement>();
     const { container } = render(
-      <CommandPalette
+      <OhmyuiCommandPalette
         ref={ref}
         commands={commands}
         defaultVisible
@@ -485,10 +485,10 @@ describe('CommandPalette', () => {
   });
 });
 
-describe('useHotkeyKeys', () => {
+describe('useOhmyuiHotkeyKeys', () => {
   /** Shows the keys of a shortcut. */
   function Keys({ hotkey }: { hotkey?: string | null }) {
-    return <p>{useHotkeyKeys(hotkey).join(' ')}</p>;
+    return <p>{useOhmyuiHotkeyKeys(hotkey).join(' ')}</p>;
   }
 
   afterEach(() => {

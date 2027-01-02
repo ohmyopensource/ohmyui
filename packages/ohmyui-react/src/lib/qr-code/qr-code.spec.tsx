@@ -20,15 +20,19 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { QrCode, type QrCodeHandle, type QrCodeProps } from './qr-code.js';
+import {
+  OhmyuiQrCode,
+  type OhmyuiQrCodeHandle,
+  type OhmyuiQrCodeProps,
+} from './qr-code.js';
 
 const website = 'https://ohmyopensource.org';
 
 /** Renders a code and returns functions that read its parts. */
-function renderCode(props: QrCodeProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: QrCodeProps) => (
+function renderCode(props: OhmyuiQrCodeProps = {}, locale: 'en' | 'it' = 'en') {
+  const ui = (next: OhmyuiQrCodeProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <QrCode value={website} {...next} />
+      <OhmyuiQrCode value={website} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -45,7 +49,7 @@ function renderCode(props: QrCodeProps = {}, locale: 'en' | 'it' = 'en') {
       act(async () => {
         fireEvent.click(buttons()[index]);
       }),
-    update: (next: QrCodeProps) => rerender(ui(next)),
+    update: (next: OhmyuiQrCodeProps) => rerender(ui(next)),
   };
 }
 
@@ -203,7 +207,7 @@ describe('QrCode', () => {
 
   it('should give the functions that export the code', async () => {
     const files = stubDownload();
-    const handle = createRef<QrCodeHandle>();
+    const handle = createRef<OhmyuiQrCodeHandle>();
     const { update } = renderCode({ handleRef: handle });
     const first = handle.current;
     expect(first?.toSvg()).toMatch(/^<svg xmlns="http:\/\/www.w3.org/);

@@ -19,15 +19,15 @@ import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import {
-  Reactions,
-  type Reaction,
-  type ReactionToggle,
-  type ReactionsProps,
-  type ReactionsSize,
-  type ReactionsVariant,
+  OhmyuiReactions,
+  type OhmyuiReaction,
+  type OhmyuiReactionToggle,
+  type OhmyuiReactionsProps,
+  type OhmyuiReactionsSize,
+  type OhmyuiReactionsVariant,
 } from './reactions.js';
 
-const variants: ReactionsVariant[] = [
+const variants: OhmyuiReactionsVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -37,9 +37,9 @@ const variants: ReactionsVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: ReactionsSize[] = ['sm', 'md', 'lg'];
+const sizes: OhmyuiReactionsSize[] = ['sm', 'md', 'lg'];
 
-const reactions: Reaction[] = [
+const reactions: OhmyuiReaction[] = [
   { emoji: '👍', count: 4, reacted: true, label: 'Luca, Anna, Marco and you' },
   { emoji: '🎉', count: 2, label: 'Anna and Giulia' },
   { emoji: '❤️', count: 1, label: 'Marco' },
@@ -52,9 +52,9 @@ const column: CSSProperties = { display: 'grid', gap: 12 };
  * and the emoji removed when nobody reacts with it.
  */
 function applyToggle(
-  list: readonly Reaction[],
-  { emoji, reacted }: ReactionToggle,
-): Reaction[] {
+  list: readonly OhmyuiReaction[],
+  { emoji, reacted }: OhmyuiReactionToggle,
+): OhmyuiReaction[] {
   const next = list.some((reaction) => reaction.emoji === emoji)
     ? list.map((reaction) =>
         reaction.emoji === emoji
@@ -74,10 +74,10 @@ function LiveReactions({
   reactions: initial = [],
   onToggled,
   ...props
-}: ReactionsProps) {
+}: OhmyuiReactionsProps) {
   const [list, setList] = useState(initial);
   return (
-    <Reactions
+    <OhmyuiReactions
       {...props}
       reactions={list}
       onToggled={(toggle) => {
@@ -88,9 +88,9 @@ function LiveReactions({
   );
 }
 
-const meta: Meta<typeof Reactions> = {
+const meta: Meta<typeof OhmyuiReactions> = {
   title: 'Components/Reactions',
-  component: Reactions,
+  component: OhmyuiReactions,
   argTypes: {
     reactions: { control: false },
     variant: { control: 'select', options: variants },

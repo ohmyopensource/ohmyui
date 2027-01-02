@@ -24,10 +24,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  ChatThread,
-  type ChatThreadHandle,
-  type ChatThreadMessage,
-  type ChatThreadProps,
+  OhmyuiChatThread,
+  type OhmyuiChatThreadHandle,
+  type OhmyuiChatThreadMessage,
+  type OhmyuiChatThreadProps,
 } from './chat-thread.js';
 
 const NOW = new Date(2026, 11, 5, 12, 0).getTime();
@@ -40,8 +40,8 @@ const VIEW = 300;
 function message(
   id: number,
   minutes: number,
-  extra: Partial<ChatThreadMessage> = {},
-): ChatThreadMessage {
+  extra: Partial<OhmyuiChatThreadMessage> = {},
+): OhmyuiChatThreadMessage {
   return {
     id,
     time: NOW - minutes * MINUTE,
@@ -67,10 +67,13 @@ const heightOf = (log: Element) =>
   log.querySelectorAll('.ohmyui-chat-thread__row').length * 100;
 
 /** Renders a thread and returns functions that read and change it. */
-function renderThread(props: ChatThreadProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: ChatThreadProps) => (
+function renderThread(
+  props: OhmyuiChatThreadProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiChatThreadProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <ChatThread messages={messages} {...next} />
+      <OhmyuiChatThread messages={messages} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -89,7 +92,7 @@ function renderThread(props: ChatThreadProps = {}, locale: 'en' | 'it' = 'en') {
       log.scrollTop = top;
       fireEvent.scroll(log);
     },
-    update: (next: ChatThreadProps) => rerender(ui(next)),
+    update: (next: OhmyuiChatThreadProps) => rerender(ui(next)),
   };
 }
 
@@ -325,7 +328,7 @@ describe('ChatThread', () => {
   });
 
   it('should leave the days to the browser on a server', () => {
-    const ui = <ChatThread messages={messages} />;
+    const ui = <OhmyuiChatThread messages={messages} />;
     const container = document.createElement('div');
     container.innerHTML = renderToString(ui);
     expect(
@@ -351,10 +354,10 @@ describe('ChatThread', () => {
 
   it('should give the log to ref and its functions to handleRef', () => {
     const ref = createRef<HTMLDivElement>();
-    const handleRef = createRef<ChatThreadHandle>();
+    const handleRef = createRef<OhmyuiChatThreadHandle>();
     render(
       <StrictMode>
-        <ChatThread messages={messages} ref={ref} handleRef={handleRef} />
+        <OhmyuiChatThread messages={messages} ref={ref} handleRef={handleRef} />
       </StrictMode>,
     );
     const log = ref.current as HTMLDivElement;

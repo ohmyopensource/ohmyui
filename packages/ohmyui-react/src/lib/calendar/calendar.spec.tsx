@@ -21,14 +21,17 @@ import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Calendar, type CalendarProps } from './calendar.js';
+import { OhmyuiCalendar, type OhmyuiCalendarProps } from './calendar.js';
 
 /** Renders a calendar in a form and returns its parts. */
-function renderCalendar(props: CalendarProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: CalendarProps) => (
+function renderCalendar(
+  props: OhmyuiCalendarProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiCalendarProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <Calendar {...next} />
+        <OhmyuiCalendar {...next} />
       </form>
     </OhmyuiI18nProvider>
   );
@@ -52,7 +55,7 @@ function renderCalendar(props: CalendarProps = {}, locale: 'en' | 'it' = 'en') {
     key: (key: string, init = {}) =>
       fireEvent.keyDown(document.activeElement as Element, { key, ...init }),
     focused: () => document.activeElement?.getAttribute('data-date'),
-    update: (next: CalendarProps) => rerender(ui(next)),
+    update: (next: OhmyuiCalendarProps) => rerender(ui(next)),
   };
 }
 

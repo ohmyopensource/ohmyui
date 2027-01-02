@@ -17,11 +17,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Download, Mail, User } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { CardMinimal } from './card-minimal.js';
+import { OhmyuiCardMinimal } from './card-minimal.js';
 
-const meta: Meta<typeof CardMinimal> = {
+const meta: Meta<typeof OhmyuiCardMinimal> = {
   title: 'Components/CardMinimal',
-  component: CardMinimal,
+  component: OhmyuiCardMinimal,
   argTypes: {
     variant: {
       control: 'select',
@@ -63,7 +63,7 @@ const meta: Meta<typeof CardMinimal> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 320 }}>
-      <CardMinimal {...args} />
+      <OhmyuiCardMinimal {...args} />
     </div>
   ),
 };
@@ -93,14 +93,14 @@ export const DenseList: Story = {
   name: 'Content / Dense list',
   render: () => (
     <div style={{ display: 'grid', gap: 8, maxWidth: 320 }}>
-      <CardMinimal
+      <OhmyuiCardMinimal
         icon={<Mail />}
         title="Messages"
         subtitle="3 unread"
         padding="sm"
         shadow="sm"
       />
-      <CardMinimal
+      <OhmyuiCardMinimal
         icon={<User />}
         title="Profile"
         subtitle="Complete your details"
@@ -108,7 +108,7 @@ export const DenseList: Story = {
         padding="sm"
         shadow="sm"
       />
-      <CardMinimal
+      <OhmyuiCardMinimal
         icon={<Download />}
         title="Exports"
         subtitle="Ready to download"

@@ -21,17 +21,20 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { ColorPicker, type ColorPickerProps } from './color-picker.js';
+import {
+  OhmyuiColorPicker,
+  type OhmyuiColorPickerProps,
+} from './color-picker.js';
 
 /** Renders a color picker in a form. */
 function renderPicker(
-  props: ColorPickerProps = {},
+  props: OhmyuiColorPickerProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: ColorPickerProps) => (
+  const ui = (next: OhmyuiColorPickerProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <ColorPicker label="Accent" {...next} />
+        <OhmyuiColorPicker label="Accent" {...next} />
       </form>
     </OhmyuiI18nProvider>
   );
@@ -77,7 +80,7 @@ function renderPicker(
     /** Presses a key on the element with the focus. */
     press: (key: string, init = {}) =>
       fireEvent.keyDown(document.activeElement as Element, { key, ...init }),
-    update: (next: ColorPickerProps) => rerender(ui(next)),
+    update: (next: OhmyuiColorPickerProps) => rerender(ui(next)),
   };
 }
 
@@ -158,7 +161,7 @@ describe('ColorPicker', () => {
   });
 
   it('should change the hue and the opacity with the sliders', () => {
-    const props: ColorPickerProps = { ...blue, format: 'rgb' };
+    const props: OhmyuiColorPickerProps = { ...blue, format: 'rgb' };
     const picker = renderPicker({ ...props, alpha: true });
     const { field, slider, open, slide, update } = picker;
     open();

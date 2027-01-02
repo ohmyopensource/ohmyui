@@ -18,23 +18,23 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import type { AvatarDotStatus } from '../avatar/avatar.js';
+import type { OhmyuiAvatarDotStatus } from '../avatar/avatar.js';
 import {
-  ChatComposer,
-  type ChatComposerMessage,
+  OhmyuiChatComposer,
+  type OhmyuiChatComposerMessage,
 } from '../chat-composer/chat-composer.js';
 import {
-  ChatThread,
-  type ChatThreadMessage,
+  OhmyuiChatThread,
+  type OhmyuiChatThreadMessage,
 } from '../chat-thread/chat-thread.js';
 import {
-  ConversationItem,
-  type ConversationItemProps,
-  type ConversationItemSize,
-  type ConversationItemVariant,
+  OhmyuiConversationItem,
+  type OhmyuiConversationItemProps,
+  type OhmyuiConversationItemSize,
+  type OhmyuiConversationItemVariant,
 } from './conversation-item.js';
 
-const variants: ConversationItemVariant[] = [
+const variants: OhmyuiConversationItemVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -44,8 +44,8 @@ const variants: ConversationItemVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: ConversationItemSize[] = ['sm', 'md', 'lg'];
-const presences: AvatarDotStatus[] = [
+const sizes: OhmyuiConversationItemSize[] = ['sm', 'md', 'lg'];
+const presences: OhmyuiAvatarDotStatus[] = [
   'none',
   'online',
   'offline',
@@ -58,7 +58,7 @@ const DAY = 24 * 60 * MINUTE;
 const now = Date.now();
 
 /** A conversation of the list. */
-interface Chat extends ConversationItemProps {
+interface Chat extends OhmyuiConversationItemProps {
   id: string;
   name: string;
   preview: string;
@@ -120,7 +120,7 @@ const list: CSSProperties = {
 };
 
 /** The last message of a conversation when the story opens. */
-function lastMessage(chat: Chat): ChatThreadMessage {
+function lastMessage(chat: Chat): OhmyuiChatThreadMessage {
   return {
     id: `${chat.id}-0`,
     author: chat.outgoing ? undefined : (chat.previewAuthor ?? chat.name),
@@ -135,9 +135,10 @@ function lastMessage(chat: Chat): ChatThreadMessage {
 function InboxExample() {
   const [items, setItems] = useState(chats);
   const [open, setOpen] = useState('anna');
-  const [threads, setThreads] = useState<Record<string, ChatThreadMessage[]>>(
-    () =>
-      Object.fromEntries(chats.map((chat) => [chat.id, [lastMessage(chat)]])),
+  const [threads, setThreads] = useState<
+    Record<string, OhmyuiChatThreadMessage[]>
+  >(() =>
+    Object.fromEntries(chats.map((chat) => [chat.id, [lastMessage(chat)]])),
   );
   const nextId = useRef(1);
   const title = items.find(({ id }) => id === open)?.name ?? '';
@@ -151,7 +152,7 @@ function InboxExample() {
   }
 
   /** Adds the message to the thread and moves the conversation to the top. */
-  function send({ text }: ChatComposerMessage): void {
+  function send({ text }: OhmyuiChatComposerMessage): void {
     const time = Date.now();
     const id = `${open}-${nextId.current}`;
     nextId.current += 1;
@@ -188,7 +189,7 @@ function InboxExample() {
         <ul style={list}>
           {items.map(({ id, ...item }) => (
             <li key={id}>
-              <ConversationItem
+              <OhmyuiConversationItem
                 {...item}
                 active={id === open}
                 onClicked={() => choose(id)}
@@ -205,20 +206,24 @@ function InboxExample() {
           minWidth: 0,
         }}
       >
-        <ChatThread
+        <OhmyuiChatThread
           height="320px"
           ariaLabel={`Chat with ${title}`}
           messages={threads[open]}
         />
-        <ChatComposer key={open} label={`Message to ${title}`} onSent={send} />
+        <OhmyuiChatComposer
+          key={open}
+          label={`Message to ${title}`}
+          onSent={send}
+        />
       </section>
     </div>
   );
 }
 
-const meta: Meta<typeof ConversationItem> = {
+const meta: Meta<typeof OhmyuiConversationItem> = {
   title: 'Components/ConversationItem',
-  component: ConversationItem,
+  component: OhmyuiConversationItem,
   argTypes: {
     presence: { control: 'select', options: presences },
     time: { control: 'date' },
@@ -246,7 +251,7 @@ const meta: Meta<typeof ConversationItem> = {
   render: (args) => (
     <ul style={list}>
       <li>
-        <ConversationItem {...args} />
+        <OhmyuiConversationItem {...args} />
       </li>
     </ul>
   ),
@@ -273,7 +278,7 @@ export const ListOfChats: Story = {
     <ul style={list}>
       {chats.map(({ id, ...chat }, index) => (
         <li key={id}>
-          <ConversationItem {...chat} active={index === 0} />
+          <OhmyuiConversationItem {...chat} active={index === 0} />
         </li>
       ))}
     </ul>
@@ -300,7 +305,7 @@ export const Variants: Story = {
     <ul style={list}>
       {variants.map((variant, index) => (
         <li key={variant}>
-          <ConversationItem
+          <OhmyuiConversationItem
             variant={variant}
             name={`Anna, ${variant}`}
             preview="See you at 3!"
@@ -321,7 +326,7 @@ export const Sizes: Story = {
     <ul style={list}>
       {sizes.map((size) => (
         <li key={size}>
-          <ConversationItem
+          <OhmyuiConversationItem
             size={size}
             name={`Anna, ${size}`}
             presence="online"

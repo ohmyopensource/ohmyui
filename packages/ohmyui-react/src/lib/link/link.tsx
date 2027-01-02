@@ -29,14 +29,14 @@ import { classNames } from '../utils/class-names.js';
  * Kind of link: a link to a path of the application (`internal`) or to
  * another site (`external`).
  */
-export type LinkMode = 'internal' | 'external';
+export type OhmyuiLinkMode = 'internal' | 'external';
 /** Color variant of a link. */
-export type LinkVariant = 'primary' | 'secondary' | 'neutral' | 'ghost';
+export type OhmyuiLinkVariant = 'primary' | 'secondary' | 'neutral' | 'ghost';
 /** Size of a link. */
-export type LinkSize = 'sm' | 'md' | 'lg';
+export type OhmyuiLinkSize = 'sm' | 'md' | 'lg';
 
 /** Props of Link. */
-export interface LinkProps {
+export interface OhmyuiLinkProps {
   /**
    * Destination of the link: the path of the application, with an optional
    * query string and fragment, when `mode` is `internal`, or the URL when
@@ -47,13 +47,13 @@ export interface LinkProps {
   /** Text of the link. */
   label?: string;
   /** Kind of link. */
-  mode?: LinkMode;
+  mode?: OhmyuiLinkMode;
   /** Browsing context of an external link. */
   target?: '_self' | '_blank';
   /** Color variant. */
-  variant?: LinkVariant;
+  variant?: OhmyuiLinkVariant;
   /** Size of the text and the icon. */
-  size?: LinkSize;
+  size?: OhmyuiLinkSize;
   /**
    * Whether an external link shows the trailing icon. Internal links never
    * show it.
@@ -69,7 +69,7 @@ export interface LinkProps {
  * Internal links open with the router of OhmyuiRouterProvider, or load the
  * page as plain links do when there is no provider.
  */
-export function Link({
+export function OhmyuiLink({
   href,
   label = '',
   mode = 'internal',
@@ -78,7 +78,7 @@ export function Link({
   size = 'md',
   showExternalIcon = true,
   ref,
-}: LinkProps) {
+}: OhmyuiLinkProps) {
   const router = useOhmyuiRouter();
   const texts = useOhmyuiI18n().messages.link;
 

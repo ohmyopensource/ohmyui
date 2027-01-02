@@ -31,9 +31,9 @@ import {
   type RelativeTimeValue,
 } from '@ohmyopensource/ohmyui-core-js';
 import {
-  Avatar,
-  type AvatarDotStatus,
-  type AvatarSize,
+  OhmyuiAvatar,
+  type OhmyuiAvatarDotStatus,
+  type OhmyuiAvatarSize,
 } from '../avatar/avatar.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { isRouterClick, useOhmyuiRouter } from '../router/router.js';
@@ -41,7 +41,7 @@ import { classNames } from '../utils/class-names.js';
 import { useInBrowser } from '../utils/in-browser.js';
 
 /** Color of the count, of the conversation open and of the focus. */
-export type ConversationItemVariant =
+export type OhmyuiConversationItemVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -51,16 +51,16 @@ export type ConversationItemVariant =
   | 'info'
   | 'neutral';
 /** Size of the row. */
-export type ConversationItemSize = 'sm' | 'md' | 'lg';
+export type OhmyuiConversationItemSize = 'sm' | 'md' | 'lg';
 
 /** Props of ConversationItem. */
-export interface ConversationItemProps {
+export interface OhmyuiConversationItemProps {
   /** Name of the person or of the group. */
   name?: string;
   /** Address of the picture; the initials of the name without it. */
   avatar?: string;
   /** Presence of the person, shown on the avatar. */
-  presence?: AvatarDotStatus;
+  presence?: OhmyuiAvatarDotStatus;
   /** Text of the last message. */
   preview?: string;
   /** Author of the last message, written before it in a group. */
@@ -85,9 +85,9 @@ export interface ConversationItemProps {
   /** Whether `href` is an address outside the application. */
   external?: boolean;
   /** Color of the count, of the open conversation and of the focus. */
-  variant?: ConversationItemVariant;
+  variant?: OhmyuiConversationItemVariant;
   /** Size of the row. */
-  size?: ConversationItemSize;
+  size?: OhmyuiConversationItemSize;
   /** Called when the row is clicked. */
   onClicked?: (event: MouseEvent<HTMLElement>) => void;
   /** Native button, or link with `href`. */
@@ -95,7 +95,7 @@ export interface ConversationItemProps {
 }
 
 /** Size of the avatar for each size of the row. */
-const AVATAR_SIZES: Record<ConversationItemSize, AvatarSize> = {
+const AVATAR_SIZES: Record<OhmyuiConversationItemSize, OhmyuiAvatarSize> = {
   sm: 'sm',
   md: 'md',
   lg: 'lg',
@@ -113,7 +113,7 @@ const AVATAR_SIZES: Record<ConversationItemSize, AvatarSize> = {
  * message and the count. Put the rows in a list. A server writes only the
  * instant of the time: its text comes in the browser.
  */
-export function ConversationItem({
+export function OhmyuiConversationItem({
   name = '',
   avatar = '',
   presence = 'none',
@@ -131,7 +131,7 @@ export function ConversationItem({
   size = 'md',
   onClicked,
   ref,
-}: ConversationItemProps) {
+}: OhmyuiConversationItemProps) {
   const router = useOhmyuiRouter();
   const { locale, messages } = useOhmyuiI18n();
   const texts = messages.conversationItem;
@@ -154,7 +154,7 @@ export function ConversationItem({
   const content = (
     <>
       <span className="ohmyui-conversation-item__avatar" aria-hidden="true">
-        <Avatar
+        <OhmyuiAvatar
           src={avatar}
           name={name}
           size={AVATAR_SIZES[size]}

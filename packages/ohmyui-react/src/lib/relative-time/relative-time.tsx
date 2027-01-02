@@ -32,12 +32,12 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { noChanges } from '../utils/in-browser.js';
 
 export type {
-  RelativeTimeFormat,
-  RelativeTimeValue,
+  RelativeTimeFormat as OhmyuiRelativeTimeFormat,
+  RelativeTimeValue as OhmyuiRelativeTimeValue,
 } from '@ohmyopensource/ohmyui-core-js';
 
 /** Props of RelativeTime. */
-export interface RelativeTimeProps {
+export interface OhmyuiRelativeTimeProps {
   /** The instant: an ISO 8601 text, milliseconds or a `Date`. */
   datetime?: RelativeTimeValue | null;
   /** Length of the text: "5 minutes ago", "5 min. ago" or "5m ago". */
@@ -67,13 +67,13 @@ const noText = () => '';
  * `datetime` is the instant in ISO 8601. A server writes only the instant: the
  * text comes in the browser.
  */
-export function RelativeTime({
+export function OhmyuiRelativeTime({
   datetime = null,
   format = 'long',
   threshold = 30,
   live = true,
   ref,
-}: RelativeTimeProps) {
+}: OhmyuiRelativeTimeProps) {
   const { locale } = useOhmyuiI18n();
   const time = parseTime(datetime);
   // The text of a time that is not live, kept until its props change.

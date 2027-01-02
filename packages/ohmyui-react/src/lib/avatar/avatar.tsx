@@ -36,11 +36,11 @@ import { classNames } from '../utils/class-names.js';
 import { useMissedImageEvents } from '../utils/image-events.js';
 
 /** Size of an avatar. */
-export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type OhmyuiAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 /** Shape of an avatar. */
-export type AvatarShape = 'circle' | 'rounded' | 'square';
+export type OhmyuiAvatarShape = 'circle' | 'rounded' | 'square';
 /** Color of the initials and icon fallback, and of the ring. */
-export type AvatarVariant =
+export type OhmyuiAvatarVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -50,12 +50,13 @@ export type AvatarVariant =
   | 'info'
   | 'neutral';
 /** Presence shown by the dot. */
-export type AvatarDotStatus = 'online' | 'offline' | 'busy' | 'away' | 'none';
+export type OhmyuiAvatarDotStatus =
+  'online' | 'offline' | 'busy' | 'away' | 'none';
 /** Thickness of the ring. */
-export type AvatarRingSize = 'sm' | 'md' | 'lg';
+export type OhmyuiAvatarRingSize = 'sm' | 'md' | 'lg';
 
 /** Props of Avatar. */
-export interface AvatarProps {
+export interface OhmyuiAvatarProps {
   /** URL of the image. */
   src?: string;
   /** Text alternative of the image. `ariaLabel` wins when both are set. */
@@ -63,21 +64,21 @@ export interface AvatarProps {
   /** Name of the person or entity: the source of the initials and the label. */
   name?: string;
   /** Size. */
-  size?: AvatarSize;
+  size?: OhmyuiAvatarSize;
   /** Shape. */
-  shape?: AvatarShape;
+  shape?: OhmyuiAvatarShape;
   /** Color of the initials and icon fallback, and of the ring. */
-  variant?: AvatarVariant;
+  variant?: OhmyuiAvatarVariant;
   /** Whether the avatar has a ring around it. */
   showRing?: boolean;
   /** Thickness of the ring. */
-  ringSize?: AvatarRingSize;
+  ringSize?: OhmyuiAvatarRingSize;
   /** CSS color of the ring, in place of the color of the variant. */
   ringColor?: string;
   /** Whether a gap in the color of the surface separates the ring. */
   ringGap?: boolean;
   /** Presence shown by the dot and added to the accessible label. */
-  dotStatus?: AvatarDotStatus;
+  dotStatus?: OhmyuiAvatarDotStatus;
   /** Whether the avatar acts as a button and calls `onClicked`. */
   clickable?: boolean;
   /** Accessible label, in place of `alt` and `name`. */
@@ -97,7 +98,7 @@ export interface AvatarProps {
  * Image of a person or an entity, with the initials or a user icon when there
  * is no image or it fails to load.
  */
-export function Avatar({
+export function OhmyuiAvatar({
   src = '',
   alt = '',
   name = '',
@@ -114,7 +115,7 @@ export function Avatar({
   ariaHidden = false,
   onClicked,
   ref,
-}: AvatarProps) {
+}: OhmyuiAvatarProps) {
   const texts = useOhmyuiI18n().messages.avatar;
   const image = useRef<HTMLImageElement>(null);
   useMissedImageEvents(image);

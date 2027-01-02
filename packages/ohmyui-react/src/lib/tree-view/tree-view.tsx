@@ -46,12 +46,12 @@ import {
 } from '@ohmyopensource/ohmyui-core-js';
 import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Spinner } from '../spinner/spinner.js';
+import { OhmyuiSpinner } from '../spinner/spinner.js';
 import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** A node of the tree. */
-export interface TreeNode extends TreeNodeData<TreeNode> {
+export interface OhmyuiTreeNode extends TreeNodeData<OhmyuiTreeNode> {
   /** Key of the node, unique in the tree. */
   id: string;
   /** Text of the node. */
@@ -63,7 +63,7 @@ export interface TreeNode extends TreeNodeData<TreeNode> {
   /** Icon before the text while the node is open; `icon` without it. */
   openIcon?: ReactNode;
   /** Children of the node; `undefined` with `hasChildren` loads them. */
-  children?: readonly TreeNode[];
+  children?: readonly OhmyuiTreeNode[];
   /**
    * Whether the node has children not given yet: opening it calls
    * `onLoadChildren` and shows a spinner until `children` is set.
@@ -74,9 +74,9 @@ export interface TreeNode extends TreeNodeData<TreeNode> {
 }
 
 /** How many nodes can be chosen: none, one, or more with checkboxes. */
-export type TreeViewSelection = 'none' | 'single' | 'multiple';
+export type OhmyuiTreeViewSelection = 'none' | 'single' | 'multiple';
 /** Color of the chosen nodes, of the checkboxes and of the focus. */
-export type TreeViewVariant =
+export type OhmyuiTreeViewVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -86,12 +86,12 @@ export type TreeViewVariant =
   | 'info'
   | 'neutral';
 /** Height of the rows and size of the text. */
-export type TreeViewSize = 'sm' | 'md' | 'lg';
+export type OhmyuiTreeViewSize = 'sm' | 'md' | 'lg';
 
 /** Props of TreeView. */
-export interface TreeViewProps {
+export interface OhmyuiTreeViewProps {
   /** Nodes at the top of the tree. */
-  nodes?: readonly TreeNode[];
+  nodes?: readonly OhmyuiTreeNode[];
   /** Name of the tree for screen readers. */
   label?: string;
   /**
@@ -102,7 +102,7 @@ export interface TreeViewProps {
   /** Keys of the nodes open at the start when `expanded` is left out. */
   defaultExpanded?: readonly string[];
   /** How many nodes can be chosen. */
-  selection?: TreeViewSelection;
+  selection?: OhmyuiTreeViewSelection;
   /**
    * Keys of the chosen nodes, set by the application together with
    * `onSelectedChange`. Leave it out to let the tree keep them.
@@ -115,17 +115,17 @@ export interface TreeViewProps {
   /** Whether lines join the nodes of each level. */
   guides?: boolean;
   /** Color of the chosen nodes, of the checkboxes and of the focus. */
-  variant?: TreeViewVariant;
+  variant?: OhmyuiTreeViewVariant;
   /** Height of the rows and size of the text. */
-  size?: TreeViewSize;
+  size?: OhmyuiTreeViewSize;
   /** Called with the keys of the open nodes. */
   onExpandedChange?: (keys: string[]) => void;
   /** Called with the keys of the chosen nodes. */
   onSelectedChange?: (keys: string[]) => void;
   /** Called with a node clicked or activated with Enter. */
-  onActivated?: (node: TreeNode) => void;
+  onActivated?: (node: OhmyuiTreeNode) => void;
   /** Called with a node opened whose children are not given yet. */
-  onLoadChildren?: (node: TreeNode) => void;
+  onLoadChildren?: (node: OhmyuiTreeNode) => void;
   /** List of the nodes, there when the tree is not empty. */
   ref?: Ref<HTMLUListElement>;
 }
@@ -143,7 +143,7 @@ const TYPEAHEAD_RESET = 500;
  * is mixed. A click and Enter call `onActivated`. A node with `hasChildren` and
  * no `children` calls `onLoadChildren` when opened.
  */
-export function TreeView({
+export function OhmyuiTreeView({
   nodes = [],
   label = '',
   expanded,
@@ -160,7 +160,7 @@ export function TreeView({
   onActivated,
   onLoadChildren,
   ref,
-}: TreeViewProps) {
+}: OhmyuiTreeViewProps) {
   const texts = useOhmyuiI18n().messages.treeView;
   const tree = useRef<HTMLUListElement>(null);
   const treeRef = useMemo(() => mergeRefs(tree, ref), [ref]);
@@ -200,7 +200,7 @@ export function TreeView({
   }
 
   /** Opens or closes a node, and asks for its children if not given yet. */
-  function toggle({ node, expandable }: TreeRow<TreeNode>): void {
+  function toggle({ node, expandable }: TreeRow<OhmyuiTreeNode>): void {
     if (!expandable) return;
     updateExpanded(toggleKey([...open], node.id));
     if (open.has(node.id) || !awaitsChildren(node)) return;
@@ -209,7 +209,7 @@ export function TreeView({
   }
 
   /** Opens the nodes with the same parent as a row. */
-  function expandSiblings({ node }: TreeRow<TreeNode>): void {
+  function expandSiblings({ node }: TreeRow<OhmyuiTreeNode>): void {
     const closed = closedSiblings(nodes, node, open);
     if (closed.length === 0) return;
     updateExpanded([...open, ...closed.map(({ id }) => id)]);
@@ -219,7 +219,7 @@ export function TreeView({
   }
 
   /** Chooses a node, or checks or unchecks it with its children. */
-  function choose(node: TreeNode): void {
+  function choose(node: OhmyuiTreeNode): void {
     if (node.disabled) return;
     if (selection === 'multiple') {
       updateSelected([...toggleTreeCheck(nodes, node, chosen)]);
@@ -232,7 +232,7 @@ export function TreeView({
    * Chooses a row, opens or closes it and calls `onActivated`, after a click or
    * Enter.
    */
-  function activate(row: TreeRow<TreeNode>): void {
+  function activate(row: TreeRow<OhmyuiTreeNode>): void {
     choose(row.node);
     if (expandOnClick && selection !== 'multiple') toggle(row);
     if (!row.node.disabled) onActivated?.(row.node);
@@ -275,7 +275,7 @@ export function TreeView({
   }
 
   /** Checkbox of a node, which follows its children. */
-  function renderCheck(node: TreeNode): ReactNode {
+  function renderCheck(node: OhmyuiTreeNode): ReactNode {
     const check = treeCheck(node, chosen);
     return (
       <span
@@ -292,14 +292,14 @@ export function TreeView({
   }
 
   /** State of the checkbox of a node for screen readers. */
-  function ariaChecked(node: TreeNode): boolean | 'mixed' | undefined {
+  function ariaChecked(node: OhmyuiTreeNode): boolean | 'mixed' | undefined {
     if (selection !== 'multiple') return undefined;
     const check = treeCheck(node, chosen);
     return check === 'mixed' ? 'mixed' : check === 'checked';
   }
 
   /** A row of the tree. */
-  function renderRow(row: TreeRow<TreeNode>, index: number): ReactNode {
+  function renderRow(row: TreeRow<OhmyuiTreeNode>, index: number): ReactNode {
     const { node } = row;
     const isSelected = selection === 'single' && chosen.has(node.id);
     const icon = (row.expanded && node.openIcon) || node.icon;
@@ -345,7 +345,7 @@ export function TreeView({
           }}
         >
           {row.loading ? (
-            <Spinner size="xs" variant={variant} decorative />
+            <OhmyuiSpinner size="xs" variant={variant} decorative />
           ) : null}
           {row.expandable && !row.loading ? <ChevronRight /> : null}
         </span>

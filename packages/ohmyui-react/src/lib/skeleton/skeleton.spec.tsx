@@ -19,13 +19,16 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Skeleton, type SkeletonProps } from './skeleton.js';
+import { OhmyuiSkeleton, type OhmyuiSkeletonProps } from './skeleton.js';
 
 /** Renders a skeleton and returns its host, its group and its placeholders. */
-function renderSkeleton(props: SkeletonProps = {}, locale: 'en' | 'it' = 'en') {
+function renderSkeleton(
+  props: OhmyuiSkeletonProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
   const { container } = render(
     <OhmyuiI18nProvider locale={locale}>
-      <Skeleton {...props} />
+      <OhmyuiSkeleton {...props} />
     </OhmyuiI18nProvider>,
   );
   const host = container.querySelector('ohmyui-skeleton') as HTMLElement;

@@ -40,14 +40,14 @@ import {
   lockPageScroll,
   unlockPageScroll,
 } from '@ohmyopensource/ohmyui-core-js';
-import { Button, type ButtonVariant } from '../button/button.js';
+import { OhmyuiButton, type OhmyuiButtonVariant } from '../button/button.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 import { restoreFocus } from '../utils/restore-focus.js';
 
 /** Layout of a modal: centered, as a drawer on one side, or fullscreen. */
-export type ModalType =
+export type OhmyuiModalType =
   | 'center'
   | 'drawer-right'
   | 'drawer-left'
@@ -55,22 +55,22 @@ export type ModalType =
   | 'drawer-top'
   | 'fullscreen';
 /** Maximum width of a centered modal. */
-export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OhmyuiModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** What closed a modal. */
-export type ModalCloseReason =
+export type OhmyuiModalCloseReason =
   'backdrop' | 'esc' | 'button' | 'cancel' | 'confirm' | 'programmatic';
 
 /** Props of Modal. */
-export interface ModalProps {
+export interface OhmyuiModalProps {
   /**
    * Whether the modal is open, set by the application together with
    * `onVisibleChange`.
    */
   visible?: boolean;
   /** Layout. */
-  type?: ModalType;
+  type?: OhmyuiModalType;
   /** Maximum width of the centered layout. */
-  size?: ModalSize;
+  size?: OhmyuiModalSize;
   /** Width of the side drawers: pixels or a CSS length. */
   drawerSize?: number | string;
   /** Height of the top and bottom drawers: pixels, a CSS length or `auto`. */
@@ -104,7 +104,7 @@ export interface ModalProps {
   /** Text of the cancel button. "Cancel" in the current language when empty. */
   cancelLabel?: string;
   /** Variant of the confirm button. */
-  confirmVariant?: ButtonVariant;
+  confirmVariant?: OhmyuiButtonVariant;
   /** Whether the confirm button closes the modal after `onConfirmed`. */
   closeOnConfirm?: boolean;
   /** Content of the footer, in a row aligned to the end. */
@@ -117,7 +117,7 @@ export interface ModalProps {
   /** Called once the modal is open. */
   onOpened?: () => void;
   /** Called with what closed the modal, once it is closed. */
-  onClosed?: (reason: ModalCloseReason) => void;
+  onClosed?: (reason: OhmyuiModalCloseReason) => void;
   /** Called when the confirm button is pressed. */
   onConfirmed?: () => void;
   /** Content of the body. */
@@ -149,7 +149,7 @@ function reducesMotion(): boolean {
  * viewport: elements with a `transform`, `filter` or `contain` property around
  * it change that, so it belongs outside of them.
  */
-export function Modal({
+export function OhmyuiModal({
   visible = false,
   type = 'center',
   size = 'md',
@@ -175,7 +175,7 @@ export function Modal({
   onConfirmed,
   children,
   ref,
-}: ModalProps) {
+}: OhmyuiModalProps) {
   const texts = useOhmyuiI18n().messages.modal;
   const id = `ohmyui-modal-${useId()}`;
   const titleId = `${id}-title`;
@@ -194,7 +194,7 @@ export function Modal({
   /** Element that had the focus before the modal. */
   const previousFocus = useRef<HTMLElement>(null);
   /** Last way the user asked to close the modal. */
-  const closeReason = useRef<ModalCloseReason>('programmatic');
+  const closeReason = useRef<OhmyuiModalCloseReason>('programmatic');
 
   // The effects below call the callbacks of the last render.
   const callbacks = useRef({ onOpened, onClosed });
@@ -284,7 +284,7 @@ export function Modal({
    * Asks the application to close the modal. A persistent modal stays open
    * when the reason is the backdrop or the Escape key, and shakes instead.
    */
-  function requestClose(reason: ModalCloseReason): void {
+  function requestClose(reason: OhmyuiModalCloseReason): void {
     if (!visible) return;
     if (persistent && (reason === 'backdrop' || reason === 'esc')) {
       shake();
@@ -405,14 +405,14 @@ export function Modal({
             {confirmLabel ? (
               <div className="ohmyui-modal__actions">
                 <span className="ohmyui-modal__action">
-                  <Button
+                  <OhmyuiButton
                     variant="ghost"
                     label={cancelLabel || texts.cancel}
                     onClicked={() => requestClose('cancel')}
                   />
                 </span>
                 <span className="ohmyui-modal__action">
-                  <Button
+                  <OhmyuiButton
                     variant={confirmVariant}
                     label={confirmLabel}
                     onClicked={handleConfirm}

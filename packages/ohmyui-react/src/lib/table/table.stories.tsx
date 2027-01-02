@@ -17,13 +17,13 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Badge, type BadgeVariant } from '../badge/badge.js';
-import { Button } from '../button/button.js';
+import { OhmyuiBadge, type OhmyuiBadgeVariant } from '../badge/badge.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  Table,
-  type TableColumn,
-  type TableSize,
-  type TableVariant,
+  OhmyuiTable,
+  type OhmyuiTableColumn,
+  type OhmyuiTableSize,
+  type OhmyuiTableVariant,
 } from './table.js';
 
 interface Student {
@@ -35,7 +35,7 @@ interface Student {
   status: 'active' | 'graduated' | 'suspended';
 }
 
-const variants: TableVariant[] = [
+const variants: OhmyuiTableVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -45,7 +45,7 @@ const variants: TableVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: TableSize[] = ['sm', 'md', 'lg'];
+const sizes: OhmyuiTableSize[] = ['sm', 'md', 'lg'];
 
 const students: Student[] = [
   {
@@ -95,7 +95,7 @@ const manyStudents: Student[] = Array.from({ length: 24 }, (_, index) => {
   return { ...student, id: index + 1, name: `${student.name} ${group}` };
 });
 
-const columns: TableColumn<Student>[] = [
+const columns: OhmyuiTableColumn<Student>[] = [
   { key: 'name', label: 'Name', sortable: true },
   { key: 'course', label: 'Course', sortable: true },
   { key: 'year', label: 'Year', sortable: true, align: 'end' },
@@ -108,18 +108,18 @@ const columns: TableColumn<Student>[] = [
   },
   { key: 'status', label: 'Status' },
 ];
-const statusVariants: Record<Student['status'], BadgeVariant> = {
+const statusVariants: Record<Student['status'], OhmyuiBadgeVariant> = {
   active: 'success',
   graduated: 'info',
   suspended: 'warning',
 };
-const customColumns: TableColumn<Student>[] = [
+const customColumns: OhmyuiTableColumn<Student>[] = [
   ...columns.slice(0, 4),
   {
     key: 'status',
     label: 'Status',
     render: (_value, { status }) => (
-      <Badge size="sm" variant={statusVariants[status]} label={status} />
+      <OhmyuiBadge size="sm" variant={statusVariants[status]} label={status} />
     ),
   },
   {
@@ -128,14 +128,14 @@ const customColumns: TableColumn<Student>[] = [
     labelHidden: true,
     align: 'end',
     render: (_value, { name }) => (
-      <Button size="xs" variant="ghost" label={`Open ${name}`} />
+      <OhmyuiButton size="xs" variant="ghost" label={`Open ${name}`} />
     ),
   },
 ];
 
-const meta: Meta<typeof Table<Student>> = {
+const meta: Meta<typeof OhmyuiTable<Student>> = {
   title: 'Components/Table',
-  component: Table,
+  component: OhmyuiTable,
   argTypes: {
     columns: { control: false },
     rows: { control: false },
@@ -219,7 +219,7 @@ export const Empty: Story = {
     rows: [],
     emptyTitle: 'No students yet',
     emptyDescription: 'Students appear here after they enroll.',
-    emptyActions: <Button size="sm" label="Enroll a student" />,
+    emptyActions: <OhmyuiButton size="sm" label="Enroll a student" />,
   },
 };
 export const Scrolling: Story = {
@@ -247,7 +247,7 @@ export const Stacked: Story = {
   },
   render: () => (
     <div style={{ maxWidth: 420 }}>
-      <Table
+      <OhmyuiTable
         caption="Students"
         columns={columns}
         rows={students}
@@ -262,7 +262,7 @@ export const RightToLeft: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div dir="rtl">
-      <Table
+      <OhmyuiTable
         caption="Students"
         columns={columns}
         rows={students}
@@ -286,7 +286,7 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <Table
+        <OhmyuiTable
           key={variant}
           size="sm"
           stackBelow={0}
@@ -309,7 +309,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24 }}>
       {sizes.map((size) => (
-        <Table
+        <OhmyuiTable
           key={size}
           caption={`Density ${size}`}
           size={size}

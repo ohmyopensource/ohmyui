@@ -18,14 +18,14 @@
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  Carousel,
-  type CarouselSlide,
-  type CarouselVariant,
+  OhmyuiCarousel,
+  type OhmyuiCarouselSlide,
+  type OhmyuiCarouselVariant,
 } from './carousel.js';
 
-const variants: CarouselVariant[] = [
+const variants: OhmyuiCarouselVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -83,7 +83,7 @@ const subtle: CSSProperties = {
   color: 'var(--ohmyui-color-text-subtle)',
 };
 
-const photoSlides: CarouselSlide[] = places.map((place) => ({
+const photoSlides: OhmyuiCarouselSlide[] = places.map((place) => ({
   id: place.seed,
   label: place.title,
   content: (
@@ -115,7 +115,7 @@ const photoSlides: CarouselSlide[] = places.map((place) => ({
   ),
 }));
 
-const courseSlides: CarouselSlide[] = courses.map((course) => ({
+const courseSlides: OhmyuiCarouselSlide[] = courses.map((course) => ({
   id: course.code,
   content: (
     <article
@@ -140,14 +140,14 @@ function PositionExample() {
   const [index, setIndex] = useState(0);
   return (
     <div style={{ display: 'grid', gap: 16 }}>
-      <Carousel
+      <OhmyuiCarousel
         label="Campus places"
         slides={photoSlides}
         index={index}
         onIndexChange={setIndex}
       />
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <Button
+        <OhmyuiButton
           size="sm"
           variant="outline"
           label="Show the garden"
@@ -159,9 +159,9 @@ function PositionExample() {
   );
 }
 
-const meta: Meta<typeof Carousel> = {
+const meta: Meta<typeof OhmyuiCarousel> = {
   title: 'Components/Carousel',
-  component: Carousel,
+  component: OhmyuiCarousel,
   decorators: [
     (Story) => (
       <div style={{ maxWidth: 640 }}>
@@ -217,7 +217,7 @@ export const SeveralInView: Story = {
       <style>
         {'.story-courses ohmyui-carousel { --ohmyui-carousel-peek: 48px; }'}
       </style>
-      <Carousel {...args} />
+      <OhmyuiCarousel {...args} />
     </div>
   ),
 };
@@ -265,7 +265,7 @@ export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24 }}>
       {variants.map((variant) => (
-        <Carousel
+        <OhmyuiCarousel
           key={variant}
           slides={courseSlides}
           arrowPlacement="below"

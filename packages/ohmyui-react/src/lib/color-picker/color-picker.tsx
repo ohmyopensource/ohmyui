@@ -51,39 +51,39 @@ import { classNames } from '../utils/class-names.js';
 import { ColorPanel, focusColorArea } from './color-panel.js';
 
 /** Form of the written color: `#3b82f6`, `rgb(59, 130, 246)` or `hsl(…)`. */
-export type ColorPickerFormat = ColorFormat;
+export type OhmyuiColorPickerFormat = ColorFormat;
 /** Value of a color picker: a CSS color in the chosen form, or null. */
-export type ColorPickerValue = string | null;
+export type OhmyuiColorPickerValue = string | null;
 /** A suggested color: a CSS color, or a color with a name. */
-export type ColorPickerSwatch = ColorSwatch;
+export type OhmyuiColorPickerSwatch = ColorSwatch;
 /** Color of the focused field and of the focus rings. */
-export type ColorPickerVariant = PickerVariant;
+export type OhmyuiColorPickerVariant = PickerVariant;
 /** Look of the field: a border, a filled background, or neither until hover. */
-export type ColorPickerAppearance = PickerAppearance;
+export type OhmyuiColorPickerAppearance = PickerAppearance;
 /** Size of a color picker. */
-export type ColorPickerSize = PickerSize;
+export type OhmyuiColorPickerSize = PickerSize;
 /** Validation state of a color picker, set by its messages. */
-export type ColorPickerStatus = PickerStatus;
+export type OhmyuiColorPickerStatus = PickerStatus;
 
 /** Props of ColorPicker. */
-export interface ColorPickerProps extends PickerProps {
+export interface OhmyuiColorPickerProps extends PickerProps {
   /**
    * Chosen color as a CSS color, or `null` when none is chosen, set by the
    * application together with `onValueChange`. Leave it out to let the color
    * picker keep its value.
    */
-  value?: ColorPickerValue;
+  value?: OhmyuiColorPickerValue;
   /**
    * Color chosen at the start when `value` is left out. The reset of the form
    * brings the color picker back to it.
    */
-  defaultValue?: ColorPickerValue;
+  defaultValue?: OhmyuiColorPickerValue;
   /** Form of the written color and of the value. */
-  format?: ColorPickerFormat;
+  format?: OhmyuiColorPickerFormat;
   /** Whether the color has an opacity, with its slider. */
   alpha?: boolean;
   /** Suggested colors, shown below the sliders. */
-  swatches?: readonly ColorPickerSwatch[];
+  swatches?: readonly OhmyuiColorPickerSwatch[];
   /** Whether a button picks a color from the screen, where it can. */
   eyeDropper?: boolean;
   /**
@@ -92,11 +92,11 @@ export interface ColorPickerProps extends PickerProps {
    */
   name?: string;
   /** Called with the color when the user changes it, or `null`. */
-  onValueChange?: (value: ColorPickerValue) => void;
+  onValueChange?: (value: OhmyuiColorPickerValue) => void;
 }
 
 /** Suggested colors of a color picker without them. */
-const NO_SWATCHES: readonly ColorPickerSwatch[] = [];
+const NO_SWATCHES: readonly OhmyuiColorPickerSwatch[] = [];
 
 /**
  * Text field for a color with a swatch of it and a button that opens a dialog
@@ -109,7 +109,7 @@ const NO_SWATCHES: readonly ColorPickerSwatch[] = [];
  * Enter or leaving the field reads it, and the value is written in `format`.
  * An empty color picker is `null`. It fills the width of its container.
  */
-export function ColorPicker({
+export function OhmyuiColorPicker({
   value,
   defaultValue = null,
   format = 'hex',
@@ -119,19 +119,19 @@ export function ColorPicker({
   name = '',
   onValueChange,
   ...field
-}: ColorPickerProps) {
+}: OhmyuiColorPickerProps) {
   const { placeholder, disabled = false } = field;
   const texts = useOhmyuiI18n().messages.colorPicker;
-  const [current, setOwnValue] = useFieldValue<ColorPickerValue>(
+  const [current, setOwnValue] = useFieldValue<OhmyuiColorPickerValue>(
     value,
     defaultValue,
   );
   /** Value that the picker had when the dialog opened. */
-  const openedWith = useRef<ColorPickerValue>(null);
+  const openedWith = useRef<OhmyuiColorPickerValue>(null);
   /** Last color of the dialog, with the value written from it. */
   const [last, setLast] = useState<{
     color: HsvaColor;
-    value: ColorPickerValue;
+    value: OhmyuiColorPickerValue;
   }>({ color: EMPTY_COLOR, value: null });
 
   const chosen = chosenColor(current, alpha);
@@ -143,7 +143,7 @@ export function ColorPicker({
   const formatted = chosen ? formatColor(chosen, format, alpha, shown.h) : '';
 
   /** Sets the value and passes it to the application when it changes. */
-  function change(next: ColorPickerValue): void {
+  function change(next: OhmyuiColorPickerValue): void {
     if (next === current) return;
     setOwnValue(next);
     onValueChange?.(next);

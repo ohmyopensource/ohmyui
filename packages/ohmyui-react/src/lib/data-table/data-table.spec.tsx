@@ -18,10 +18,13 @@
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import type { FilterChipConfig, FilterSelectConfig } from '../filter/filter.js';
+import type {
+  OhmyuiFilterChipConfig,
+  OhmyuiFilterSelectConfig,
+} from '../filter/filter.js';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import type { TableColumn } from '../table/table.js';
-import { DataTable, type DataTableProps } from './data-table.js';
+import type { OhmyuiTableColumn } from '../table/table.js';
+import { OhmyuiDataTable, type OhmyuiDataTableProps } from './data-table.js';
 
 interface Book {
   id: number;
@@ -40,19 +43,19 @@ const books: Book[] = Array.from({ length: 12 }, (_, i) => ({
   genre: i % 3 === 0 ? 'essay' : 'novel',
 }));
 
-const columns: TableColumn<Book>[] = [
+const columns: OhmyuiTableColumn<Book>[] = [
   { key: 'title', label: 'Title', sortable: true },
   { key: 'author', label: 'Author' },
   { key: 'year', label: 'Year', sortable: true, align: 'end' },
 ];
-const selects: FilterSelectConfig[] = [
+const selects: OhmyuiFilterSelectConfig[] = [
   {
     key: 'author',
     label: 'Author',
     options: authors.map((author) => ({ label: author, value: author })),
   },
 ];
-const chips: FilterChipConfig[] = [
+const chips: OhmyuiFilterChipConfig[] = [
   {
     key: 'genre',
     label: 'Genre',
@@ -65,12 +68,12 @@ const chips: FilterChipConfig[] = [
 
 /** Renders a table of books and returns functions that read its parts. */
 function renderTable(
-  props: DataTableProps<Book> = {},
+  props: OhmyuiDataTableProps<Book> = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: DataTableProps<Book>) => (
+  const ui = (next: OhmyuiDataTableProps<Book>) => (
     <OhmyuiI18nProvider locale={locale}>
-      <DataTable
+      <OhmyuiDataTable
         caption="Books"
         columns={columns}
         rows={books}
@@ -108,7 +111,7 @@ function renderTable(
       });
     },
     status: () => query('.ohmyui-data-table__status').textContent,
-    update: (next: DataTableProps<Book>) => rerender(ui(next)),
+    update: (next: OhmyuiDataTableProps<Book>) => rerender(ui(next)),
   };
 }
 

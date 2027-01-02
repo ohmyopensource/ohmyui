@@ -23,16 +23,16 @@ import {
   Info,
   TriangleExclamationPoint,
 } from 'lucide-react';
-import { Card, type CardProps } from './card.js';
+import { OhmyuiCard, type OhmyuiCardProps } from './card.js';
 import { CardIcon } from './card-icon.js';
 
 /** State shown by a status card. */
-export type CardStatusVariant =
+export type OhmyuiCardStatusVariant =
   'success' | 'warning' | 'error' | 'info' | 'neutral';
 
 /** Props of CardStatus: the ones of Card that apply to it, and the texts. */
-export interface CardStatusProps extends Pick<
-  CardProps,
+export interface OhmyuiCardStatusProps extends Pick<
+  OhmyuiCardProps,
   | 'padding'
   | 'shadow'
   | 'bordered'
@@ -45,7 +45,7 @@ export interface CardStatusProps extends Pick<
   | 'ref'
 > {
   /** State: the colors of the card, of the accent bar and of the icon. */
-  variant?: CardStatusVariant;
+  variant?: OhmyuiCardStatusVariant;
   /** Icon of the tile, such as `<Bell />`. Without it, the one of the state. */
   icon?: ReactNode;
   /** Title of the card. */
@@ -55,7 +55,7 @@ export interface CardStatusProps extends Pick<
 }
 
 /** Icons shown when no icon is set, one for each state. */
-const DEFAULT_ICONS: Record<CardStatusVariant, ReactNode> = {
+const DEFAULT_ICONS: Record<OhmyuiCardStatusVariant, ReactNode> = {
   success: <CircleCheck />,
   warning: <TriangleExclamationPoint />,
   error: <CircleX />,
@@ -64,18 +64,18 @@ const DEFAULT_ICONS: Record<CardStatusVariant, ReactNode> = {
 };
 
 /** Card for a state or an outcome, with an accent bar and an icon tile. */
-export function CardStatus({
+export function OhmyuiCardStatus({
   variant = 'success',
   icon = null,
   title = '',
   description = '',
   children,
   ...card
-}: CardStatusProps) {
+}: OhmyuiCardStatusProps) {
   return createElement(
     'ohmyui-card-status',
     null,
-    <Card {...card} variant={variant} accentBar>
+    <OhmyuiCard {...card} variant={variant} accentBar>
       <div className="ohmyui-card-status">
         <CardIcon
           className="ohmyui-card-status__icon"
@@ -94,6 +94,6 @@ export function CardStatus({
           {children}
         </div>
       </div>
-    </Card>,
+    </OhmyuiCard>,
   );
 }

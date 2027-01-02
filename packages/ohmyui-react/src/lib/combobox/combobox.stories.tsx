@@ -18,17 +18,17 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  Combobox,
-  type ComboboxAppearance,
-  type ComboboxOption,
-  type ComboboxSize,
-  type ComboboxValue,
-  type ComboboxVariant,
+  OhmyuiCombobox,
+  type OhmyuiComboboxAppearance,
+  type OhmyuiComboboxOption,
+  type OhmyuiComboboxSize,
+  type OhmyuiComboboxValue,
+  type OhmyuiComboboxVariant,
 } from './combobox.js';
 
-const cities: ComboboxOption[] = [
+const cities: OhmyuiComboboxOption[] = [
   'Ancona',
   'Bari',
   'Bologna',
@@ -53,7 +53,7 @@ const cities: ComboboxOption[] = [
   'Venezia',
 ].map((city) => ({ label: city, value: city.toLowerCase() }));
 
-const stack: ComboboxOption[] = [
+const stack: OhmyuiComboboxOption[] = [
   {
     label: 'Angular',
     value: 'angular',
@@ -99,7 +99,7 @@ const stack: ComboboxOption[] = [
   },
 ];
 
-const departments: ComboboxOption[] = [
+const departments: OhmyuiComboboxOption[] = [
   'Engineering',
   'Design',
   'Marketing',
@@ -107,7 +107,7 @@ const departments: ComboboxOption[] = [
   'Customer support',
 ].map((name) => ({ label: name, value: name }));
 
-const variants: ComboboxVariant[] = [
+const variants: OhmyuiComboboxVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -116,17 +116,17 @@ const variants: ComboboxVariant[] = [
   'error',
   'info',
 ];
-const appearances: ComboboxAppearance[] = ['outline', 'filled', 'ghost'];
-const sizes: ComboboxSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const appearances: OhmyuiComboboxAppearance[] = ['outline', 'filled', 'ghost'];
+const sizes: OhmyuiComboboxSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /** Column of fields. */
 const column: CSSProperties = { display: 'grid', gap: 20, maxWidth: 320 };
 
 /** Loads the cities that match the typed text after a short wait. */
 function ServerCombobox() {
-  const [options, setOptions] = useState<ComboboxOption[]>([]);
+  const [options, setOptions] = useState<OhmyuiComboboxOption[]>([]);
   const [loading, setLoading] = useState(false);
-  const [city, setCity] = useState<ComboboxValue | null>(null);
+  const [city, setCity] = useState<OhmyuiComboboxValue | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -149,7 +149,7 @@ function ServerCombobox() {
 
   return (
     <div style={column}>
-      <Combobox
+      <OhmyuiCombobox
         label="City"
         placeholder="Type at least two letters"
         filter="none"
@@ -168,11 +168,11 @@ function ServerCombobox() {
 
 /** Form that shows an error message until a city is chosen. */
 function CityForm() {
-  const [city, setCity] = useState<ComboboxValue | null>(null);
+  const [city, setCity] = useState<OhmyuiComboboxValue | null>(null);
   const [sent, setSent] = useState(false);
   return (
     <form noValidate style={column} action={() => setSent(true)}>
-      <Combobox
+      <OhmyuiCombobox
         label="City of birth"
         name="city"
         placeholder="Search a city"
@@ -183,16 +183,16 @@ function CityForm() {
         onValueChange={setCity}
       />
       <span>
-        <Button type="submit" label="Continue" size="sm" />
+        <OhmyuiButton type="submit" label="Continue" size="sm" />
       </span>
       <code>value: {city ?? 'null'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof Combobox> = {
+const meta: Meta<typeof OhmyuiCombobox> = {
   title: 'Components/Combobox',
-  component: Combobox,
+  component: OhmyuiCombobox,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: appearances },
@@ -244,7 +244,7 @@ const meta: Meta<typeof Combobox> = {
   },
   render: (args) => (
     <div style={column}>
-      <Combobox {...args} />
+      <OhmyuiCombobox {...args} />
     </div>
   ),
 };
@@ -260,7 +260,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <Combobox
+        <OhmyuiCombobox
           key={appearance}
           label={appearance}
           appearance={appearance}
@@ -286,7 +286,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <Combobox
+        <OhmyuiCombobox
           key={variant}
           label={variant}
           variant={variant}
@@ -304,7 +304,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <Combobox
+        <OhmyuiCombobox
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -322,26 +322,26 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <Combobox
+      <OhmyuiCombobox
         label="Hint"
         hint="Start typing to filter the cities."
         placeholder="Search a city"
         options={cities}
       />
-      <Combobox
+      <OhmyuiCombobox
         label="Error"
         errorMessage="Choose a city of the list."
         options={cities}
         defaultValue="bari"
       />
-      <Combobox
+      <OhmyuiCombobox
         label="Success"
         successMessage="Delivery available."
         options={cities}
         defaultValue="torino"
       />
-      <Combobox label="Loading" loading placeholder="Loading cities" />
-      <Combobox
+      <OhmyuiCombobox label="Loading" loading placeholder="Loading cities" />
+      <OhmyuiCombobox
         label="Disabled"
         disabled
         options={cities}

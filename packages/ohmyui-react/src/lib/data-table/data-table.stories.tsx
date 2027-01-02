@@ -17,14 +17,17 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Badge, type BadgeVariant } from '../badge/badge.js';
-import { Button } from '../button/button.js';
-import type { FilterChipConfig, FilterSelectConfig } from '../filter/filter.js';
-import type { TableColumn } from '../table/table.js';
+import { OhmyuiBadge, type OhmyuiBadgeVariant } from '../badge/badge.js';
+import { OhmyuiButton } from '../button/button.js';
+import type {
+  OhmyuiFilterChipConfig,
+  OhmyuiFilterSelectConfig,
+} from '../filter/filter.js';
+import type { OhmyuiTableColumn } from '../table/table.js';
 import {
-  DataTable,
-  type DataTableSize,
-  type DataTableVariant,
+  OhmyuiDataTable,
+  type OhmyuiDataTableSize,
+  type OhmyuiDataTableVariant,
 } from './data-table.js';
 
 interface Exam {
@@ -36,7 +39,7 @@ interface Exam {
   outcome: 'passed' | 'failed' | 'withdrawn';
 }
 
-const variants: DataTableVariant[] = [
+const variants: OhmyuiDataTableVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -46,7 +49,7 @@ const variants: DataTableVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: DataTableSize[] = ['sm', 'md', 'lg'];
+const sizes: OhmyuiDataTableSize[] = ['sm', 'md', 'lg'];
 
 const studentNames = [
   'Ada Lovelace',
@@ -75,7 +78,7 @@ const exams: Exam[] = Array.from({ length: 42 }, (_, i) => {
   };
 });
 
-const columns: TableColumn<Exam>[] = [
+const columns: OhmyuiTableColumn<Exam>[] = [
   { key: 'student', label: 'Student', sortable: true },
   { key: 'course', label: 'Course', sortable: true },
   { key: 'date', label: 'Date', sortable: true },
@@ -88,23 +91,27 @@ const columns: TableColumn<Exam>[] = [
   },
   { key: 'outcome', label: 'Outcome' },
 ];
-const outcomeVariants: Record<Exam['outcome'], BadgeVariant> = {
+const outcomeVariants: Record<Exam['outcome'], OhmyuiBadgeVariant> = {
   passed: 'success',
   failed: 'error',
   withdrawn: 'warning',
 };
-const customColumns: TableColumn<Exam>[] = [
+const customColumns: OhmyuiTableColumn<Exam>[] = [
   ...columns.slice(0, 4),
   {
     key: 'outcome',
     label: 'Outcome',
     render: (_value, { outcome }) => (
-      <Badge size="sm" variant={outcomeVariants[outcome]} label={outcome} />
+      <OhmyuiBadge
+        size="sm"
+        variant={outcomeVariants[outcome]}
+        label={outcome}
+      />
     ),
   },
 ];
 
-const selects: FilterSelectConfig[] = [
+const selects: OhmyuiFilterSelectConfig[] = [
   {
     key: 'course',
     label: 'Course',
@@ -112,7 +119,7 @@ const selects: FilterSelectConfig[] = [
     options: courses.map((course) => ({ label: course, value: course })),
   },
 ];
-const chips: FilterChipConfig[] = [
+const chips: OhmyuiFilterChipConfig[] = [
   {
     key: 'outcome',
     label: 'Outcome',
@@ -125,9 +132,9 @@ const chips: FilterChipConfig[] = [
   },
 ];
 
-const meta: Meta<typeof DataTable<Exam>> = {
+const meta: Meta<typeof OhmyuiDataTable<Exam>> = {
   title: 'Components/DataTable',
-  component: DataTable,
+  component: OhmyuiDataTable,
   argTypes: {
     columns: { control: false },
     rows: { control: false },
@@ -223,7 +230,7 @@ export const Empty: Story = {
     chips: [],
     emptyTitle: 'No exams yet',
     emptyDescription: 'Exams appear here after the first session.',
-    emptyActions: <Button size="sm" label="Plan a session" />,
+    emptyActions: <OhmyuiButton size="sm" label="Plan a session" />,
   },
 };
 export const Narrow: Story = {
@@ -231,7 +238,7 @@ export const Narrow: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ maxWidth: 420 }}>
-      <DataTable
+      <OhmyuiDataTable
         caption="Exams"
         size="sm"
         columns={columns}

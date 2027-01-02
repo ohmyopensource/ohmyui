@@ -22,9 +22,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  FileUpload,
-  type FileUploadItem,
-  type FileUploadProps,
+  OhmyuiFileUpload,
+  type OhmyuiFileUploadItem,
+  type OhmyuiFileUploadProps,
 } from './file-upload.js';
 
 /** A file of a name, a type and a size in bytes. */
@@ -33,11 +33,14 @@ function file(name: string, type = 'text/plain', size = 1500): File {
 }
 
 /** Renders a file upload in a form and returns its parts. */
-function renderUpload(props: FileUploadProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: FileUploadProps) => (
+function renderUpload(
+  props: OhmyuiFileUploadProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiFileUploadProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <FileUpload label="Attachment" {...next} />
+        <OhmyuiFileUpload label="Attachment" {...next} />
       </form>
     </OhmyuiI18nProvider>
   );
@@ -82,7 +85,7 @@ function renderUpload(props: FileUploadProps = {}, locale: 'en' | 'it' = 'en') {
       fireEvent(form, Object.assign(new Event('formdata'), { formData }));
       return formData;
     },
-    update: (next: FileUploadProps) => rerender(ui(next)),
+    update: (next: OhmyuiFileUploadProps) => rerender(ui(next)),
   };
 }
 
@@ -232,7 +235,7 @@ describe('FileUpload', () => {
 
   it('should show the state of each upload', () => {
     const photo = file('a.png', 'image/png');
-    const value: FileUploadItem[] = [
+    const value: OhmyuiFileUploadItem[] = [
       { file: photo, status: 'uploading', progress: 40 },
       { file: file('b.png', 'image/png'), status: 'done' },
       { file: file('c.png', 'image/png'), status: 'error', error: 'Busy.' },

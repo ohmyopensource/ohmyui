@@ -12,6 +12,19 @@ released together and share one version number.
 
 ## [Unreleased]
 
+### Changed
+
+- Every name that `@ohmyopensource/ohmyui-react` exports now starts with
+  `Ohmyui`, as the tags of the Angular library and the Flutter widgets do, so
+  that it does not clash with the names of the application, of other libraries
+  or of the browser, such as `Image` and `Text`. `Button` is now
+  `OhmyuiButton`, and its types follow: `OhmyuiButtonProps`,
+  `OhmyuiButtonVariant`. `toast` is now `ohmyuiToast`, `useHotkeyKeys` is
+  `useOhmyuiHotkeyKeys`, `TOAST_POSITIONS` is `OHMYUI_TOAST_POSITIONS` and
+  `REACTION_OPTIONS` is `OHMYUI_REACTION_OPTIONS`. `OhmyuiToast` is now the
+  type of a toast; the type of `ohmyuiToast` is `OhmyuiToastController`. Props,
+  HTML, classes and styles do not change.
+
 ## [0.5.0] - 2026-12-30
 
 Fifth development release. No package is published to a registry yet. React and

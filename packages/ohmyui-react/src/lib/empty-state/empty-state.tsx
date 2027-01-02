@@ -22,7 +22,7 @@ import { Inbox } from 'lucide-react';
 import { clampHeadingLevel } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the icon tile. */
-export type EmptyStateVariant =
+export type OhmyuiEmptyStateVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -32,12 +32,12 @@ export type EmptyStateVariant =
   | 'info'
   | 'neutral';
 /** Size of the tile and of the text. */
-export type EmptyStateSize = 'sm' | 'md' | 'lg';
+export type OhmyuiEmptyStateSize = 'sm' | 'md' | 'lg';
 /** Look of the area: on the page (`plain`) or inside a dashed border. */
-export type EmptyStateAppearance = 'plain' | 'dashed';
+export type OhmyuiEmptyStateAppearance = 'plain' | 'dashed';
 
 /** Props of EmptyState. */
-export interface EmptyStateProps {
+export interface OhmyuiEmptyStateProps {
   /**
    * Icon in the tile, such as `<SearchX />` from lucide-react, an inbox by
    * default. `null` leaves the tile out.
@@ -48,11 +48,11 @@ export interface EmptyStateProps {
   /** Text under the title. */
   description?: string;
   /** Color of the icon tile. */
-  variant?: EmptyStateVariant;
+  variant?: OhmyuiEmptyStateVariant;
   /** Size of the tile and of the text. */
-  size?: EmptyStateSize;
+  size?: OhmyuiEmptyStateSize;
   /** Look of the area. */
-  appearance?: EmptyStateAppearance;
+  appearance?: OhmyuiEmptyStateAppearance;
   /** Level of the heading of the title, from 1 to 6. */
   headingLevel?: number;
   /** Actions in a row at the end, such as a Button. */
@@ -69,7 +69,7 @@ export interface EmptyStateProps {
  * title, a description, more content and actions, centered in the width of
  * its container. The title is a heading of `headingLevel`.
  */
-export function EmptyState({
+export function OhmyuiEmptyState({
   icon = <Inbox />,
   title = '',
   description = '',
@@ -80,7 +80,7 @@ export function EmptyState({
   actions,
   children,
   ref,
-}: EmptyStateProps) {
+}: OhmyuiEmptyStateProps) {
   return createElement(
     'ohmyui-empty-state',
     null,

@@ -21,14 +21,17 @@ import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { DatePicker, type DatePickerProps } from './date-picker.js';
+import { OhmyuiDatePicker, type OhmyuiDatePickerProps } from './date-picker.js';
 
 /** Renders a date picker in a form, with a button after it. */
-function renderPicker(props: DatePickerProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: DatePickerProps) => (
+function renderPicker(
+  props: OhmyuiDatePickerProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiDatePickerProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <DatePicker label="Delivery" {...next} />
+        <OhmyuiDatePicker label="Delivery" {...next} />
       </form>
       <button className="outside" type="button">
         Outside
@@ -68,7 +71,7 @@ function renderPicker(props: DatePickerProps = {}, locale: 'en' | 'it' = 'en') {
     key: (target: Element, key: string, init = {}) =>
       fireEvent.keyDown(target, { key, ...init }),
     focused: () => document.activeElement?.getAttribute('data-date'),
-    update: (next: DatePickerProps) => rerender(ui(next)),
+    update: (next: OhmyuiDatePickerProps) => rerender(ui(next)),
   };
 }
 

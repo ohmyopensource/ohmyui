@@ -19,11 +19,15 @@ import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Rocket } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import { Alert, type AlertAppearance, type AlertVariant } from './alert.js';
+import { OhmyuiButton } from '../button/button.js';
+import {
+  OhmyuiAlert,
+  type OhmyuiAlertAppearance,
+  type OhmyuiAlertVariant,
+} from './alert.js';
 
 /** Message shown for each color. */
-const messages: Record<AlertVariant, string> = {
+const messages: Record<OhmyuiAlertVariant, string> = {
   primary: 'A tip about the current page.',
   secondary: 'A note about a feature.',
   tertiary: 'A note about the community.',
@@ -33,10 +37,10 @@ const messages: Record<AlertVariant, string> = {
   info: 'The service is under maintenance tonight.',
   neutral: 'The report covers the last 30 days.',
 };
-const variants = Object.keys(messages) as AlertVariant[];
+const variants = Object.keys(messages) as OhmyuiAlertVariant[];
 
 /** Description of each appearance. */
-const appearances: Record<AlertAppearance, string> = {
+const appearances: Record<OhmyuiAlertAppearance, string> = {
   soft: 'A tinted surface with an accent bar.',
   outline: 'A bordered surface with an accent bar.',
   filled: 'A solid color for the messages that matter most.',
@@ -45,9 +49,9 @@ const appearances: Record<AlertAppearance, string> = {
 /** Column of alerts. */
 const column: CSSProperties = { display: 'grid', gap: 12, maxWidth: 560 };
 
-const meta: Meta<typeof Alert> = {
+const meta: Meta<typeof OhmyuiAlert> = {
   title: 'Components/Alert',
-  component: Alert,
+  component: OhmyuiAlert,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: Object.keys(appearances) },
@@ -75,7 +79,7 @@ const meta: Meta<typeof Alert> = {
   },
   render: (args) => (
     <div style={column}>
-      <Alert {...args} />
+      <OhmyuiAlert {...args} />
     </div>
   ),
 };
@@ -91,9 +95,9 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <Alert key={variant} variant={variant} title={variant} live="off">
+        <OhmyuiAlert key={variant} variant={variant} title={variant} live="off">
           {messages[variant]}
-        </Alert>
+        </OhmyuiAlert>
       ))}
     </div>
   ),
@@ -105,17 +109,19 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {(['success', 'error', 'neutral'] as const).flatMap((variant) =>
-        (Object.keys(appearances) as AlertAppearance[]).map((appearance) => (
-          <Alert
-            key={`${variant} ${appearance}`}
-            variant={variant}
-            appearance={appearance}
-            title={appearance}
-            live="off"
-          >
-            {appearances[appearance]}
-          </Alert>
-        )),
+        (Object.keys(appearances) as OhmyuiAlertAppearance[]).map(
+          (appearance) => (
+            <OhmyuiAlert
+              key={`${variant} ${appearance}`}
+              variant={variant}
+              appearance={appearance}
+              title={appearance}
+              live="off"
+            >
+              {appearances[appearance]}
+            </OhmyuiAlert>
+          ),
+        ),
       )}
     </div>
   ),
@@ -148,10 +154,10 @@ export const WithActions: Story = {
     actions: (
       <>
         <span>
-          <Button size="sm" variant="error" label="Try again" />
+          <OhmyuiButton size="sm" variant="error" label="Try again" />
         </span>
         <span>
-          <Button size="sm" variant="ghost" label="View details" />
+          <OhmyuiButton size="sm" variant="ghost" label="View details" />
         </span>
       </>
     ),
@@ -169,15 +175,15 @@ export const Accessibility: Story = {
   name: 'Accessibility / Live regions',
   render: () => (
     <div style={column}>
-      <Alert variant="error" title="The form has two errors">
+      <OhmyuiAlert variant="error" title="The form has two errors">
         Fill in the email address and the password.
-      </Alert>
-      <Alert variant="info" dismissible>
+      </OhmyuiAlert>
+      <OhmyuiAlert variant="info" dismissible>
         The changes are saved as a draft.
-      </Alert>
-      <Alert variant="neutral" live="off">
+      </OhmyuiAlert>
+      <OhmyuiAlert variant="neutral" live="off">
         This page explains how the billing works.
-      </Alert>
+      </OhmyuiAlert>
     </div>
   ),
   parameters: {

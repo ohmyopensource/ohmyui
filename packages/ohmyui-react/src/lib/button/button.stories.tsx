@@ -17,11 +17,11 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Download, Plus, Trash } from 'lucide-react';
-import { Button } from './button.js';
+import { OhmyuiButton } from './button.js';
 
-const meta: Meta<typeof Button> = {
+const meta: Meta<typeof OhmyuiButton> = {
   title: 'Components/Button',
-  component: Button,
+  component: OhmyuiButton,
   argTypes: {
     variant: {
       control: 'select',

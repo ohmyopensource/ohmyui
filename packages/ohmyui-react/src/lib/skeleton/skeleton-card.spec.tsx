@@ -17,11 +17,14 @@
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { SkeletonCard, type SkeletonCardProps } from './skeleton-card.js';
+import {
+  OhmyuiSkeletonCard,
+  type OhmyuiSkeletonCardProps,
+} from './skeleton-card.js';
 
 /** Renders a placeholder and returns its host element. */
-function renderCard(props: SkeletonCardProps = {}): HTMLElement {
-  const { container } = render(<SkeletonCard {...props} />);
+function renderCard(props: OhmyuiSkeletonCardProps = {}): HTMLElement {
+  const { container } = render(<OhmyuiSkeletonCard {...props} />);
   return container.querySelector('ohmyui-skeleton-card') as HTMLElement;
 }
 

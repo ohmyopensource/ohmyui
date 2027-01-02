@@ -24,29 +24,30 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Shape of the placeholders. */
-export type SkeletonVariant = 'text' | 'circle' | 'rect' | 'button' | 'badge';
+export type OhmyuiSkeletonVariant =
+  'text' | 'circle' | 'rect' | 'button' | 'badge';
 /** Animation of the placeholders, or a spinner in their place. */
-export type SkeletonAnimation =
+export type OhmyuiSkeletonAnimation =
   'shimmer' | 'pulse' | 'wave' | 'spinner' | 'none';
 /** Size of the placeholders when `width` and `height` are not set. */
-export type SkeletonSize = 'sm' | 'md' | 'lg' | 'full';
+export type OhmyuiSkeletonSize = 'sm' | 'md' | 'lg' | 'full';
 /** Corner radius of the placeholders. Circles stay round. */
-export type SkeletonRounded = 'none' | 'sm' | 'md' | 'lg' | 'full';
+export type OhmyuiSkeletonRounded = 'none' | 'sm' | 'md' | 'lg' | 'full';
 
 /** Props of Skeleton. */
-export interface SkeletonProps {
+export interface OhmyuiSkeletonProps {
   /** Shape of the placeholders. */
-  variant?: SkeletonVariant;
+  variant?: OhmyuiSkeletonVariant;
   /** Animation of the placeholders, or a spinner in their place. */
-  animation?: SkeletonAnimation;
+  animation?: OhmyuiSkeletonAnimation;
   /** Size of the placeholders when `width` and `height` are not set. */
-  size?: SkeletonSize;
+  size?: OhmyuiSkeletonSize;
   /** Width: pixels or a CSS length. Empty for the width of the size. */
   width?: number | string;
   /** Height: pixels or a CSS length. Empty for the height of the size. */
   height?: number | string;
   /** Corner radius. Circles stay round. */
-  rounded?: SkeletonRounded;
+  rounded?: OhmyuiSkeletonRounded;
   /** Number of placeholders, such as the lines of a paragraph. */
   count?: number;
   /** Space between the placeholders: a CSS length. Empty for the default. */
@@ -70,7 +71,7 @@ export interface SkeletonProps {
  * Placeholders in the shape of the content that is loading. Screen readers
  * hear the loading message once; the shapes are hidden from them.
  */
-export function Skeleton({
+export function OhmyuiSkeleton({
   variant = 'text',
   animation = 'shimmer',
   size = 'md',
@@ -84,7 +85,7 @@ export function Skeleton({
   ariaLabel = '',
   ariaHidden = false,
   ref,
-}: SkeletonProps) {
+}: OhmyuiSkeletonProps) {
   const texts = useOhmyuiI18n().messages.skeleton;
   const isSpinner = animation === 'spinner';
 

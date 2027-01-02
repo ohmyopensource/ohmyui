@@ -38,26 +38,31 @@ import {
   interpolate,
   type OverlayFit,
 } from '@ohmyopensource/ohmyui-core-js';
-import { Badge, type BadgeVariant } from '../badge/badge.js';
+import { OhmyuiBadge, type OhmyuiBadgeVariant } from '../badge/badge.js';
 import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 import { useOutsideClick } from '../utils/outside-click.js';
-import { Avatar, type AvatarDotStatus, type AvatarVariant } from './avatar.js';
+import {
+  OhmyuiAvatar,
+  type OhmyuiAvatarDotStatus,
+  type OhmyuiAvatarVariant,
+} from './avatar.js';
 
 /** Side of the avatar where the panel opens. */
-export type ProfilePanelSide = 'bottom' | 'top' | 'right' | 'left';
+export type OhmyuiProfilePanelSide = 'bottom' | 'top' | 'right' | 'left';
 /** Alignment of the panel along the side of the avatar. */
-export type ProfilePanelAlign = 'start' | 'center' | 'end';
+export type OhmyuiProfilePanelAlign = 'start' | 'center' | 'end';
 /** Alignment of the content of the panel; `auto` follows the placement. */
-export type ProfilePanelContentAlign = 'auto' | 'start' | 'center' | 'end';
+export type OhmyuiProfilePanelContentAlign =
+  'auto' | 'start' | 'center' | 'end';
 /** How the panel appears. */
-export type ProfilePanelAnimation = 'ios' | 'gmail' | 'fade' | 'scale';
+export type OhmyuiProfilePanelAnimation = 'ios' | 'gmail' | 'fade' | 'scale';
 
 /** An account shown by the panel. */
-export interface ProfileAccount {
+export interface OhmyuiProfileAccount {
   /** Unique identifier. */
   id: string;
   /** Name of the person or entity. */
@@ -71,19 +76,19 @@ export interface ProfileAccount {
   /** URL of the picture. Without it the avatar shows the initials. */
   avatarSrc?: string;
   /** Color of the avatar and of its ring. `primary` when not set. */
-  variant?: AvatarVariant;
+  variant?: OhmyuiAvatarVariant;
   /** Presence dot of the avatar. */
-  presence?: AvatarDotStatus;
+  presence?: OhmyuiAvatarDotStatus;
   /** Short label next to the account, for example a plan or a role. */
   badge?: string;
   /** Color of the badge. `neutral` when not set. */
-  badgeVariant?: BadgeVariant;
+  badgeVariant?: OhmyuiBadgeVariant;
   /** Whether this is the account in use. The first one when none is. */
   current?: boolean;
 }
 
 /** An action of the panel, in addition to the predefined ones. */
-export interface ProfilePanelAction {
+export interface OhmyuiProfilePanelAction {
   /** Identifier, unique among the actions. */
   id: string;
   /** Text of the action. */
@@ -97,11 +102,11 @@ export interface ProfilePanelAction {
 }
 
 /** Props of AvatarProfilePanel. */
-export interface AvatarProfilePanelProps {
+export interface OhmyuiAvatarProfilePanelProps {
   /** Accounts. The current one opens the panel; the others are listed. */
-  accounts?: ProfileAccount[];
+  accounts?: OhmyuiProfileAccount[];
   /** Actions listed before the predefined ones. */
-  actions?: ProfilePanelAction[];
+  actions?: OhmyuiProfilePanelAction[];
   /**
    * Whether the panel is open, set by the application together with
    * `onVisibleChange`. Leave it out to let the panel open and close itself.
@@ -110,15 +115,15 @@ export interface AvatarProfilePanelProps {
   /** Whether the panel starts open when `visible` is left out. */
   defaultVisible?: boolean;
   /** Side of the avatar where the panel opens. */
-  side?: ProfilePanelSide;
+  side?: OhmyuiProfilePanelSide;
   /** Alignment of the panel along that side. */
-  align?: ProfilePanelAlign;
+  align?: OhmyuiProfilePanelAlign;
   /** Whether the panel moves to the opposite side when it does not fit. */
   flip?: boolean;
   /** Alignment of the content. `auto` aligns it toward the avatar. */
-  contentAlign?: ProfilePanelContentAlign;
+  contentAlign?: OhmyuiProfilePanelContentAlign;
   /** How the panel appears. */
-  animation?: ProfilePanelAnimation;
+  animation?: OhmyuiProfilePanelAnimation;
   /** Width of the panel: pixels or a CSS length. */
   panelWidth?: number | string;
   /** Whether the current account in the panel is a button. */
@@ -136,11 +141,11 @@ export interface AvatarProfilePanelProps {
   /** Called when the panel closes. */
   onClosed?: () => void;
   /** Called with the account chosen among the other accounts. */
-  onAccountSelected?: (account: ProfileAccount) => void;
+  onAccountSelected?: (account: OhmyuiProfileAccount) => void;
   /** Called when the current account in the panel is pressed. */
-  onCurrentAccountClicked?: (account: ProfileAccount) => void;
+  onCurrentAccountClicked?: (account: OhmyuiProfileAccount) => void;
   /** Called with the custom action that is pressed. */
-  onActionClicked?: (action: ProfilePanelAction) => void;
+  onActionClicked?: (action: OhmyuiProfilePanelAction) => void;
   /** Called when the add account action is pressed. */
   onAddAccountClicked?: () => void;
   /** Called when the settings action is pressed. */
@@ -180,7 +185,7 @@ function AccountContent({
   hint,
   size,
 }: {
-  account: ProfileAccount;
+  account: OhmyuiProfileAccount;
   /** Text for screen readers before the name. */
   hint: string;
   /** Size of the avatar and of its ring. */
@@ -190,7 +195,7 @@ function AccountContent({
     <>
       <span className="ohmyui-profile-panel__hidden">{hint}</span>
       <span className="ohmyui-profile-panel__avatar" aria-hidden="true">
-        <Avatar
+        <OhmyuiAvatar
           size={size}
           ringSize={size}
           src={account.avatarSrc}
@@ -218,7 +223,7 @@ function AccountContent({
       </span>
       {account.badge ? (
         <span className="ohmyui-profile-panel__badge">
-          <Badge
+          <OhmyuiBadge
             size="xs"
             label={account.badge}
             variant={account.badgeVariant ?? 'neutral'}
@@ -239,7 +244,7 @@ function AccountContent({
  * Escape, a click outside or when the focus leaves it; the arrow keys move
  * between its rows. Elements with `overflow: hidden` around it cut the panel.
  */
-export function AvatarProfilePanel({
+export function OhmyuiAvatarProfilePanel({
   accounts = [],
   actions = [],
   visible,
@@ -264,7 +269,7 @@ export function AvatarProfilePanel({
   onSettingsClicked,
   onLogoutClicked,
   ref,
-}: AvatarProfilePanelProps) {
+}: OhmyuiAvatarProfilePanelProps) {
   const texts = useOhmyuiI18n().messages.profilePanel;
   const panelId = `ohmyui-profile-panel-${useId()}`;
   const root = useRef<HTMLDivElement>(null);
@@ -570,7 +575,7 @@ export function AvatarProfilePanel({
         onClick={() => (open ? closePanel() : openPanel(null))}
         onKeyDown={handleTriggerKeyDown}
       >
-        <Avatar
+        <OhmyuiAvatar
           ariaHidden
           size="md"
           ringSize="lg"

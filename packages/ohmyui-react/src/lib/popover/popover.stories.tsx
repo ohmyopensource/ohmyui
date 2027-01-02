@@ -18,12 +18,16 @@
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import { Input } from '../input/input.js';
-import { Popover, type PopoverSide, type PopoverSize } from './popover.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiInput } from '../input/input.js';
+import {
+  OhmyuiPopover,
+  type OhmyuiPopoverSide,
+  type OhmyuiPopoverSize,
+} from './popover.js';
 
-const sides: PopoverSide[] = ['top', 'bottom', 'left', 'right'];
-const sizes: PopoverSize[] = ['sm', 'md', 'lg'];
+const sides: OhmyuiPopoverSide[] = ['top', 'bottom', 'left', 'right'];
+const sizes: OhmyuiPopoverSize[] = ['sm', 'md', 'lg'];
 
 /** Row of triggers with room for the popovers around it. */
 const row: CSSProperties = {
@@ -39,8 +43,8 @@ function RenamePopover() {
   const [name, setName] = useState('ohmyui');
   const [visible, setVisible] = useState(false);
   return (
-    <Popover
-      trigger={<Button label={`Rename ${name}`} />}
+    <OhmyuiPopover
+      trigger={<OhmyuiButton label={`Rename ${name}`} />}
       title="Rename the project"
       size="lg"
       align="start"
@@ -54,18 +58,18 @@ function RenamePopover() {
           setVisible(false);
         }}
       >
-        <Input label="Name" name="name" defaultValue={name} required />
+        <OhmyuiInput label="Name" name="name" defaultValue={name} required />
         <span>
-          <Button type="submit" label="Save" size="sm" />
+          <OhmyuiButton type="submit" label="Save" size="sm" />
         </span>
       </form>
-    </Popover>
+    </OhmyuiPopover>
   );
 }
 
-const meta: Meta<typeof Popover> = {
+const meta: Meta<typeof OhmyuiPopover> = {
   title: 'Components/Popover',
-  component: Popover,
+  component: OhmyuiPopover,
   argTypes: {
     title: { control: 'text' },
     side: { control: 'select', options: sides },
@@ -78,7 +82,7 @@ const meta: Meta<typeof Popover> = {
     children: { control: 'text' },
   },
   args: {
-    trigger: <Button label="Share" />,
+    trigger: <OhmyuiButton label="Share" />,
     title: 'Share the project',
     side: 'bottom',
     align: 'center',
@@ -94,7 +98,7 @@ const meta: Meta<typeof Popover> = {
   },
   render: (args) => (
     <div style={row}>
-      <Popover {...args} />
+      <OhmyuiPopover {...args} />
     </div>
   ),
 };
@@ -110,15 +114,15 @@ export const Sides: Story = {
   render: () => (
     <div style={row}>
       {sides.map((side) => (
-        <Popover
+        <OhmyuiPopover
           key={side}
-          trigger={<Button label={side} variant="outline" />}
+          trigger={<OhmyuiButton label={side} variant="outline" />}
           title={side}
           side={side}
           size="sm"
         >
           It opens on the other side when there is no room here.
-        </Popover>
+        </OhmyuiPopover>
       ))}
     </div>
   ),
@@ -130,15 +134,15 @@ export const Sizes: Story = {
   render: () => (
     <div style={row}>
       {sizes.map((size) => (
-        <Popover
+        <OhmyuiPopover
           key={size}
-          trigger={<Button label={`Size ${size}`} variant="outline" />}
+          trigger={<OhmyuiButton label={`Size ${size}`} variant="outline" />}
           title={`Size ${size}`}
           size={size}
         >
           The popover is 240, 320 or 400 pixels wide, and never wider than the
           page.
-        </Popover>
+        </OhmyuiPopover>
       ))}
     </div>
   ),

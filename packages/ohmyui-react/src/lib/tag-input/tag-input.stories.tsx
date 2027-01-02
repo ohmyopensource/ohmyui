@@ -18,12 +18,12 @@
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  TagInput,
-  type TagInputAppearance,
-  type TagInputSize,
-  type TagInputVariant,
+  OhmyuiTagInput,
+  type OhmyuiTagInputAppearance,
+  type OhmyuiTagInputSize,
+  type OhmyuiTagInputVariant,
 } from './tag-input.js';
 
 const skills = [
@@ -41,7 +41,7 @@ const skills = [
   'TypeScript',
 ];
 
-const variants: TagInputVariant[] = [
+const variants: OhmyuiTagInputVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -50,8 +50,8 @@ const variants: TagInputVariant[] = [
   'error',
   'info',
 ];
-const appearances: TagInputAppearance[] = ['outline', 'filled', 'ghost'];
-const sizes: TagInputSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const appearances: OhmyuiTagInputAppearance[] = ['outline', 'filled', 'ghost'];
+const sizes: OhmyuiTagInputSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /** Column of fields. */
 const column: CSSProperties = { display: 'grid', gap: 20, maxWidth: 420 };
@@ -62,7 +62,7 @@ function SkillsForm() {
   const [sent, setSent] = useState(false);
   return (
     <form noValidate style={column} action={() => setSent(true)}>
-      <TagInput
+      <OhmyuiTagInput
         label="Skills"
         name="skill"
         placeholder="Add a skill"
@@ -75,16 +75,16 @@ function SkillsForm() {
         onValueChange={setTags}
       />
       <span>
-        <Button type="submit" label="Save" size="sm" />
+        <OhmyuiButton type="submit" label="Save" size="sm" />
       </span>
       <code>value: [{tags.join(', ')}]</code>
     </form>
   );
 }
 
-const meta: Meta<typeof TagInput> = {
+const meta: Meta<typeof OhmyuiTagInput> = {
   title: 'Components/TagInput',
-  component: TagInput,
+  component: OhmyuiTagInput,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: appearances },
@@ -132,7 +132,7 @@ const meta: Meta<typeof TagInput> = {
   },
   render: (args) => (
     <div style={column}>
-      <TagInput {...args} />
+      <OhmyuiTagInput {...args} />
     </div>
   ),
 };
@@ -148,7 +148,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <TagInput
+        <OhmyuiTagInput
           key={appearance}
           label={appearance}
           appearance={appearance}
@@ -173,7 +173,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <TagInput
+        <OhmyuiTagInput
           key={variant}
           label={variant}
           variant={variant}
@@ -190,7 +190,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <TagInput
+        <OhmyuiTagInput
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -206,23 +206,27 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <TagInput
+      <OhmyuiTagInput
         label="Empty"
         placeholder="Add a skill"
         hint="Press Enter to add a skill."
       />
-      <TagInput label="More rows" defaultValue={skills} clearable />
-      <TagInput
+      <OhmyuiTagInput label="More rows" defaultValue={skills} clearable />
+      <OhmyuiTagInput
         label="Error"
         errorMessage="Add at least one skill."
         placeholder="Add a skill"
       />
-      <TagInput
+      <OhmyuiTagInput
         label="Success"
         successMessage="Your profile is complete."
         defaultValue={['Java', 'Kotlin']}
       />
-      <TagInput label="Disabled" disabled defaultValue={['Java', 'Kotlin']} />
+      <OhmyuiTagInput
+        label="Disabled"
+        disabled
+        defaultValue={['Java', 'Kotlin']}
+      />
     </div>
   ),
 };

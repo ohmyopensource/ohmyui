@@ -31,27 +31,27 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 import { useInBrowser } from '../utils/in-browser.js';
 
-export type { EmbedSandbox } from '@ohmyopensource/ohmyui-core-js';
+export type { EmbedSandbox as OhmyuiEmbedSandbox } from '@ohmyopensource/ohmyui-core-js';
 
 /** Shape of the frame. */
-export type EmbedShape = 'square' | 'rounded';
+export type OhmyuiEmbedShape = 'square' | 'rounded';
 /** Aspect ratio of the frame; `auto` has a minimum height of 320px. */
-export type EmbedRatio = '1/1' | '4/3' | '3/2' | '16/9' | '3/4' | 'auto';
+export type OhmyuiEmbedRatio = '1/1' | '4/3' | '3/2' | '16/9' | '3/4' | 'auto';
 /** Shadow of the frame. */
-export type EmbedShadow = 'none' | 'sm' | 'md' | 'lg';
+export type OhmyuiEmbedShadow = 'none' | 'sm' | 'md' | 'lg';
 
 /** Props of Embed. */
-export interface EmbedProps {
+export interface OhmyuiEmbedProps {
   /** Address of the page: `http` or `https`. */
   src?: string;
   /** Name of the iframe for screen readers. "Embedded content" when empty. */
   title?: string;
   /** Shape of the frame. */
-  shape?: EmbedShape;
+  shape?: OhmyuiEmbedShape;
   /** Aspect ratio of the frame, unless `height` is set. */
-  ratio?: EmbedRatio;
+  ratio?: OhmyuiEmbedRatio;
   /** Shadow of the frame. */
-  shadow?: EmbedShadow;
+  shadow?: OhmyuiEmbedShadow;
   /** Whether the frame has a border. */
   bordered?: boolean;
   /** What the embedded page may do. */
@@ -92,7 +92,7 @@ interface FrameResult {
  * by default and runs in a sandbox (`safe`). It fills the width of its
  * container.
  */
-export function Embed({
+export function OhmyuiEmbed({
   src = '',
   title = '',
   shape = 'rounded',
@@ -110,7 +110,7 @@ export function Embed({
   onLoaded,
   onFailed,
   ref,
-}: EmbedProps) {
+}: OhmyuiEmbedProps) {
   const texts = useOhmyuiI18n().messages.embed;
   // The server leaves the iframe out: it would load before React listens.
   const inBrowser = useInBrowser();

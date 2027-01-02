@@ -41,19 +41,19 @@ import {
   typedListRow,
   type ListKey,
 } from '@ohmyopensource/ohmyui-core-js';
-import { Avatar, type AvatarDotStatus } from '../avatar/avatar.js';
-import { Badge, type BadgeVariant } from '../badge/badge.js';
-import { EmptyState } from '../empty-state/empty-state.js';
+import { OhmyuiAvatar, type OhmyuiAvatarDotStatus } from '../avatar/avatar.js';
+import { OhmyuiBadge, type OhmyuiBadgeVariant } from '../badge/badge.js';
+import { OhmyuiEmptyState } from '../empty-state/empty-state.js';
 import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { isRouterClick, useOhmyuiRouter } from '../router/router.js';
-import { SkeletonListItem } from '../skeleton/skeleton-list-item.js';
+import { OhmyuiSkeletonListItem } from '../skeleton/skeleton-list-item.js';
 import { classNames } from '../utils/class-names.js';
 
-export type { ListKey } from '@ohmyopensource/ohmyui-core-js';
+export type { ListKey as OhmyuiListKey } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the chosen and current rows, of the icons and of the focus. */
-export type ListVariant =
+export type OhmyuiListVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -63,25 +63,25 @@ export type ListVariant =
   | 'info'
   | 'neutral';
 /** Size of the rows, of the text and of the avatars. */
-export type ListSize = 'sm' | 'md' | 'lg';
+export type OhmyuiListSize = 'sm' | 'md' | 'lg';
 /**
  * Look of the rows: nothing between them (`plain`), a line between them
  * (`divided`), or each a card (`cards`).
  */
-export type ListAppearance = 'plain' | 'divided' | 'cards';
+export type OhmyuiListAppearance = 'plain' | 'divided' | 'cards';
 
 /** Avatar at the start of a row. */
-export interface ListItemAvatar {
+export interface OhmyuiListItemAvatar {
   /** Address of the image. */
   src?: string;
   /** Name for the initials; the title of the row without it. */
   name?: string;
   /** Presence dot, read after the title. */
-  status?: AvatarDotStatus;
+  status?: OhmyuiAvatarDotStatus;
 }
 
 /** A row of the list. */
-export interface ListItem {
+export interface OhmyuiListItem {
   /** Key of the row, for the choice and the current row; its index without. */
   id?: ListKey;
   /** Title of the row. */
@@ -96,11 +96,11 @@ export interface ListItem {
    */
   icon?: ReactNode;
   /** Avatar at the start of the row, in place of the icon. */
-  avatar?: ListItemAvatar;
+  avatar?: OhmyuiListItemAvatar;
   /** Text of a badge at the end of the row. */
   badge?: string | number;
   /** Color of the badge. */
-  badgeVariant?: BadgeVariant;
+  badgeVariant?: OhmyuiBadgeVariant;
   /**
    * Destination: a path of the application, with an optional query string and
    * fragment, or a URL with `external`.
@@ -113,7 +113,9 @@ export interface ListItem {
 }
 
 /** Click on a link or a button of a row. */
-export interface ListItemEvent<T extends ListItem = ListItem> {
+export interface OhmyuiListItemEvent<
+  T extends OhmyuiListItem = OhmyuiListItem,
+> {
   /** The row. */
   item: T;
   /** Position of the row, from 0. */
@@ -123,7 +125,7 @@ export interface ListItemEvent<T extends ListItem = ListItem> {
 }
 
 /** Props of List. */
-export interface ListProps<T extends ListItem = ListItem> {
+export interface OhmyuiListProps<T extends OhmyuiListItem = OhmyuiListItem> {
   /** Rows, in order. */
   items?: readonly T[];
   /** Whether the rows without `href` are buttons that call `onClicked`. */
@@ -157,13 +159,13 @@ export interface ListProps<T extends ListItem = ListItem> {
   /** Actions of the empty state, such as a Button. */
   emptyActions?: ReactNode;
   /** Look of the rows. */
-  appearance?: ListAppearance;
+  appearance?: OhmyuiListAppearance;
   /** Whether the list is in a frame like a card. */
   framed?: boolean;
   /** Color of the chosen and current rows, of the icons and of the focus. */
-  variant?: ListVariant;
+  variant?: OhmyuiListVariant;
   /** Size of the rows, of the text and of the avatars. */
-  size?: ListSize;
+  size?: OhmyuiListSize;
   /**
    * Content of a row, in place of its avatar, texts and badge. The link, the
    * button or the option around it stays.
@@ -175,7 +177,7 @@ export interface ListProps<T extends ListItem = ListItem> {
    */
   ariaLabel?: string;
   /** Called when a link or a button of a row is clicked. */
-  onClicked?: (click: ListItemEvent<T>) => void;
+  onClicked?: (click: OhmyuiListItemEvent<T>) => void;
   /** Called with the keys of the chosen rows when the user changes them. */
   onSelectionChange?: (keys: ListKey[]) => void;
   /** Element around the rows, inside the host element. */
@@ -196,15 +198,15 @@ const TYPEAHEAD_RESET = 500;
 /** Props of RowContent. */
 interface RowContentProps {
   /** The row. */
-  item: ListItem;
+  item: OhmyuiListItem;
   /** Whether the row is chosen. */
   selected: boolean;
   /** Whether the row is an option of a listbox. */
   selectable: boolean;
   /** Color of the list. */
-  variant: ListVariant;
+  variant: OhmyuiListVariant;
   /** Size of the list. */
-  size: ListSize;
+  size: OhmyuiListSize;
 }
 
 /** Avatar or icon, title, texts and badge of a row. */
@@ -224,7 +226,7 @@ function RowContent({
   if (avatar) {
     lead = (
       <span className="ohmyui-list__avatar" aria-hidden="true">
-        <Avatar
+        <OhmyuiAvatar
           src={avatar.src}
           name={avatar.name ?? item.title}
           dotStatus={status}
@@ -275,7 +277,7 @@ function RowContent({
           <span className="ohmyui-list__meta">{item.meta}</span>
         ) : null}
         {badge ? (
-          <Badge
+          <OhmyuiBadge
             size="sm"
             label={badge}
             variant={item.badgeVariant ?? variant}
@@ -302,7 +304,7 @@ function RowContent({
  * Links to the application open with the router of OhmyuiRouterProvider, or
  * load the page as plain links do when there is no provider.
  */
-export function List<T extends ListItem = ListItem>({
+export function OhmyuiList<T extends OhmyuiListItem = OhmyuiListItem>({
   items = [],
   clickable = false,
   selectable = false,
@@ -325,7 +327,7 @@ export function List<T extends ListItem = ListItem>({
   onClicked,
   onSelectionChange,
   ref,
-}: ListProps<T>) {
+}: OhmyuiListProps<T>) {
   const texts = useOhmyuiI18n().messages.list;
   const router = useOhmyuiRouter();
   const list = useRef<HTMLUListElement>(null);
@@ -513,7 +515,7 @@ export function List<T extends ListItem = ListItem>({
           {Array.from({ length: Math.max(loadingItems, 1) }, (_, index) => (
             <div key={index} className="ohmyui-list__row">
               <div className="ohmyui-list__skeleton">
-                <SkeletonListItem avatarSize={size} />
+                <OhmyuiSkeletonListItem avatarSize={size} />
               </div>
             </div>
           ))}
@@ -523,7 +525,7 @@ export function List<T extends ListItem = ListItem>({
     if (items.length === 0) {
       return (
         <div className="ohmyui-list__empty">
-          <EmptyState
+          <OhmyuiEmptyState
             size="sm"
             variant={variant}
             icon={emptyIcon}

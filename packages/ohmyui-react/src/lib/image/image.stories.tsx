@@ -18,14 +18,18 @@
 import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Image, type ImageRatio, type ImageShape } from './image.js';
+import {
+  OhmyuiImage,
+  type OhmyuiImageRatio,
+  type OhmyuiImageShape,
+} from './image.js';
 
 const IMAGE = 'https://picsum.photos/seed/ohmyui/800/600';
 const TALL_IMAGE = 'https://picsum.photos/seed/ohmyui2/600/800';
 const BROKEN_IMAGE = 'https://broken.invalid/image.jpg';
 
-const shapes: ImageShape[] = ['square', 'rounded', 'circle'];
-const ratios: ImageRatio[] = ['1/1', '4/3', '3/2', '16/9', '3/4'];
+const shapes: OhmyuiImageShape[] = ['square', 'rounded', 'circle'];
+const ratios: OhmyuiImageRatio[] = ['1/1', '4/3', '3/2', '16/9', '3/4'];
 
 /** Grid with a number of equal columns. */
 const grid = (columns: number, gap: number): CSSProperties => ({
@@ -34,9 +38,9 @@ const grid = (columns: number, gap: number): CSSProperties => ({
   gap,
 });
 
-const meta: Meta<typeof Image> = {
+const meta: Meta<typeof OhmyuiImage> = {
   title: 'Components/Image',
-  component: Image,
+  component: OhmyuiImage,
   argTypes: {
     src: { control: 'text' },
     alt: { control: 'text' },
@@ -83,7 +87,7 @@ export const Shapes: Story = {
   render: () => (
     <div style={grid(3, 16)}>
       {shapes.map((shape) => (
-        <Image
+        <OhmyuiImage
           key={shape}
           src={IMAGE}
           ratio="1/1"
@@ -101,7 +105,7 @@ export const Ratios: Story = {
   render: () => (
     <div style={{ ...grid(3, 16), alignItems: 'start' }}>
       {ratios.map((ratio) => (
-        <Image key={ratio} src={IMAGE} ratio={ratio} caption={ratio} />
+        <OhmyuiImage key={ratio} src={IMAGE} ratio={ratio} caption={ratio} />
       ))}
     </div>
   ),
@@ -112,10 +116,10 @@ export const Frames: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ ...grid(2, 24), padding: 8 }}>
-      <Image src={IMAGE} caption="Bordered" bordered />
-      <Image src={IMAGE} caption="Shadow sm" shadow="sm" />
-      <Image src={IMAGE} caption="Shadow md" shadow="md" />
-      <Image src={IMAGE} caption="Shadow lg" shadow="lg" />
+      <OhmyuiImage src={IMAGE} caption="Bordered" bordered />
+      <OhmyuiImage src={IMAGE} caption="Shadow sm" shadow="sm" />
+      <OhmyuiImage src={IMAGE} caption="Shadow md" shadow="md" />
+      <OhmyuiImage src={IMAGE} caption="Shadow lg" shadow="lg" />
     </div>
   ),
 };
@@ -125,8 +129,8 @@ export const Fits: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={grid(2, 16)}>
-      <Image src={TALL_IMAGE} caption="Cover" fit="cover" />
-      <Image src={TALL_IMAGE} caption="Contain" fit="contain" />
+      <OhmyuiImage src={TALL_IMAGE} caption="Cover" fit="cover" />
+      <OhmyuiImage src={TALL_IMAGE} caption="Contain" fit="contain" />
     </div>
   ),
 };

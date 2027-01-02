@@ -19,13 +19,16 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { User } from 'lucide-react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { CardStat, type CardStatProps } from './card-stat.js';
+import { OhmyuiCardStat, type OhmyuiCardStatProps } from './card-stat.js';
 
 /** Renders a card and returns a query inside its host element. */
-function renderCard(props: CardStatProps = {}, locale: 'en' | 'it' = 'en') {
+function renderCard(
+  props: OhmyuiCardStatProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
   const { container } = render(
     <OhmyuiI18nProvider locale={locale}>
-      <CardStat {...props} />
+      <OhmyuiCardStat {...props} />
     </OhmyuiI18nProvider>,
   );
   const host = container.querySelector('ohmyui-card-stat') as HTMLElement;

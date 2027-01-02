@@ -24,14 +24,14 @@ import {
   ImagePlus,
   MessageSquarePlus,
 } from 'lucide-react';
-import type { FabSize, FabVariant } from '../fab/fab.js';
+import type { OhmyuiFabSize, OhmyuiFabVariant } from '../fab/fab.js';
 import {
-  SpeedDial,
-  type SpeedDialAction,
-  type SpeedDialDirection,
+  OhmyuiSpeedDial,
+  type OhmyuiSpeedDialAction,
+  type OhmyuiSpeedDialDirection,
 } from './speed-dial.js';
 
-const variants: FabVariant[] = [
+const variants: OhmyuiFabVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -41,10 +41,10 @@ const variants: FabVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: FabSize[] = ['sm', 'md', 'lg'];
-const directions: SpeedDialDirection[] = ['up', 'down', 'start', 'end'];
+const sizes: OhmyuiFabSize[] = ['sm', 'md', 'lg'];
+const directions: OhmyuiSpeedDialDirection[] = ['up', 'down', 'start', 'end'];
 
-const actions: SpeedDialAction[] = [
+const actions: OhmyuiSpeedDialAction[] = [
   { id: 'message', label: 'Message', icon: <MessageSquarePlus /> },
   { id: 'event', label: 'Event', icon: <CalendarPlus /> },
   { id: 'file', label: 'File', icon: <FilePlus /> },
@@ -62,16 +62,16 @@ const stage: CSSProperties = {
 };
 
 /** Place of the button for each direction, with room for its actions. */
-const places: Record<SpeedDialDirection, CSSProperties> = {
+const places: Record<OhmyuiSpeedDialDirection, CSSProperties> = {
   up: { alignItems: 'flex-end', justifyContent: 'center', height: 260 },
   down: { alignItems: 'flex-start', justifyContent: 'center', height: 260 },
   start: { alignItems: 'center', justifyContent: 'flex-end', height: 140 },
   end: { alignItems: 'center', justifyContent: 'flex-start', height: 140 },
 };
 
-const meta: Meta<typeof SpeedDial> = {
+const meta: Meta<typeof OhmyuiSpeedDial> = {
   title: 'Components/SpeedDial',
-  component: SpeedDial,
+  component: OhmyuiSpeedDial,
   argTypes: {
     actions: { control: false },
     icon: { control: false },
@@ -105,7 +105,7 @@ const meta: Meta<typeof SpeedDial> = {
   },
   render: (args) => (
     <div style={stage}>
-      <SpeedDial {...args} />
+      <OhmyuiSpeedDial {...args} />
     </div>
   ),
 };
@@ -147,7 +147,7 @@ export const Directions: Story = {
     >
       {directions.map((direction) => (
         <div key={direction} style={{ display: 'flex', ...places[direction] }}>
-          <SpeedDial
+          <OhmyuiSpeedDial
             label={`Create, ${direction}`}
             direction={direction}
             labelSide={direction === 'down' ? 'end' : 'auto'}
@@ -176,7 +176,7 @@ export const Variants: Story = {
       style={{ display: 'flex', flexWrap: 'wrap', gap: 24, paddingTop: 130 }}
     >
       {variants.map((variant) => (
-        <SpeedDial
+        <OhmyuiSpeedDial
           key={variant}
           label={`Create, ${variant}`}
           variant={variant}
@@ -202,7 +202,7 @@ export const Sizes: Story = {
       }}
     >
       {sizes.map((size) => (
-        <SpeedDial
+        <OhmyuiSpeedDial
           key={size}
           label={`Create, ${size}`}
           size={size}
@@ -241,13 +241,13 @@ export const RightToLeft: Story = {
   },
   render: () => (
     <div dir="rtl" style={{ ...stage, justifyContent: 'space-between' }}>
-      <SpeedDial
+      <OhmyuiSpeedDial
         label="Create, up"
         labelSide="end"
         actions={enabled}
         defaultExpanded
       />
-      <SpeedDial
+      <OhmyuiSpeedDial
         label="Create, start"
         direction="start"
         variant="secondary"

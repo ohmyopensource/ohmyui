@@ -22,19 +22,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  DateTimePicker,
-  type DateTimePickerProps,
+  OhmyuiDateTimePicker,
+  type OhmyuiDateTimePickerProps,
 } from './date-time-picker.js';
 
 /** Renders a date time picker in a form. */
 function renderPicker(
-  props: DateTimePickerProps = {},
+  props: OhmyuiDateTimePickerProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: DateTimePickerProps) => (
+  const ui = (next: OhmyuiDateTimePickerProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <DateTimePicker label="Meeting" {...next} />
+        <OhmyuiDateTimePicker label="Meeting" {...next} />
       </form>
     </OhmyuiI18nProvider>
   );
@@ -80,7 +80,7 @@ function renderPicker(
     /** Presses a key on the element with the focus. */
     press: (key: string) =>
       fireEvent.keyDown(document.activeElement as Element, { key }),
-    update: (next: DateTimePickerProps) => rerender(ui(next)),
+    update: (next: OhmyuiDateTimePickerProps) => rerender(ui(next)),
   };
 }
 

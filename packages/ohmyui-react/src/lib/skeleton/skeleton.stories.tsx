@@ -18,12 +18,12 @@
 
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/button.js';
-import { Skeleton } from './skeleton.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiSkeleton } from './skeleton.js';
 
-const meta: Meta<typeof Skeleton> = {
+const meta: Meta<typeof OhmyuiSkeleton> = {
   title: 'Components/Skeleton',
-  component: Skeleton,
+  component: OhmyuiSkeleton,
   argTypes: {
     variant: {
       control: 'select',
@@ -63,7 +63,7 @@ const meta: Meta<typeof Skeleton> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 360 }}>
-      <Skeleton {...args} />
+      <OhmyuiSkeleton {...args} />
     </div>
   ),
 };
@@ -77,11 +77,11 @@ export const Playground: Story = {};
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24, maxWidth: 360 }}>
-      <Skeleton variant="text" count={2} />
-      <Skeleton variant="circle" />
-      <Skeleton variant="rect" size="sm" />
-      <Skeleton variant="button" />
-      <Skeleton variant="badge" rounded="full" />
+      <OhmyuiSkeleton variant="text" count={2} />
+      <OhmyuiSkeleton variant="circle" />
+      <OhmyuiSkeleton variant="rect" size="sm" />
+      <OhmyuiSkeleton variant="button" />
+      <OhmyuiSkeleton variant="badge" rounded="full" />
     </div>
   ),
 };
@@ -94,10 +94,10 @@ export const Paragraph: Story = {
 export const Animations: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24, maxWidth: 360 }}>
-      <Skeleton animation="shimmer" count={2} />
-      <Skeleton animation="pulse" count={2} />
-      <Skeleton animation="wave" count={2} />
-      <Skeleton animation="none" count={2} />
+      <OhmyuiSkeleton animation="shimmer" count={2} />
+      <OhmyuiSkeleton animation="pulse" count={2} />
+      <OhmyuiSkeleton animation="wave" count={2} />
+      <OhmyuiSkeleton animation="none" count={2} />
     </div>
   ),
 };
@@ -105,10 +105,10 @@ export const Spinner: Story = {
   name: 'Animations / Spinner',
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-      <Skeleton animation="spinner" size="sm" />
-      <Skeleton animation="spinner" size="md" />
-      <Skeleton animation="spinner" size="lg" />
-      <Skeleton animation="spinner" size="full" />
+      <OhmyuiSkeleton animation="spinner" size="sm" />
+      <OhmyuiSkeleton animation="spinner" size="md" />
+      <OhmyuiSkeleton animation="spinner" size="lg" />
+      <OhmyuiSkeleton animation="spinner" size="full" />
     </div>
   ),
 };
@@ -118,17 +118,17 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24, maxWidth: 360 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <Skeleton variant="circle" size="sm" />
-        <Skeleton variant="circle" size="md" />
-        <Skeleton variant="circle" size="lg" />
+        <OhmyuiSkeleton variant="circle" size="sm" />
+        <OhmyuiSkeleton variant="circle" size="md" />
+        <OhmyuiSkeleton variant="circle" size="lg" />
       </div>
-      <Skeleton variant="text" size="sm" />
-      <Skeleton variant="text" size="md" />
-      <Skeleton variant="text" size="lg" />
+      <OhmyuiSkeleton variant="text" size="sm" />
+      <OhmyuiSkeleton variant="text" size="md" />
+      <OhmyuiSkeleton variant="text" size="lg" />
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <Skeleton variant="button" size="sm" />
-        <Skeleton variant="button" size="md" />
-        <Skeleton variant="button" size="lg" />
+        <OhmyuiSkeleton variant="button" size="sm" />
+        <OhmyuiSkeleton variant="button" size="md" />
+        <OhmyuiSkeleton variant="button" size="lg" />
       </div>
     </div>
   ),
@@ -138,11 +138,11 @@ export const Sizes: Story = {
 export const Rounded: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 16 }}>
-      <Skeleton variant="rect" size="sm" width={80} rounded="none" />
-      <Skeleton variant="rect" size="sm" width={80} rounded="sm" />
-      <Skeleton variant="rect" size="sm" width={80} rounded="md" />
-      <Skeleton variant="rect" size="sm" width={80} rounded="lg" />
-      <Skeleton variant="rect" size="sm" width={80} rounded="full" />
+      <OhmyuiSkeleton variant="rect" size="sm" width={80} rounded="none" />
+      <OhmyuiSkeleton variant="rect" size="sm" width={80} rounded="sm" />
+      <OhmyuiSkeleton variant="rect" size="sm" width={80} rounded="md" />
+      <OhmyuiSkeleton variant="rect" size="sm" width={80} rounded="lg" />
+      <OhmyuiSkeleton variant="rect" size="sm" width={80} rounded="full" />
     </div>
   ),
 };
@@ -156,10 +156,10 @@ export const Composition: Story = {
   name: 'Layout / Composition',
   render: () => (
     <div style={{ display: 'flex', gap: 16, maxWidth: 360 }}>
-      <Skeleton variant="circle" />
+      <OhmyuiSkeleton variant="circle" />
       <div style={{ display: 'grid', flex: 1, gap: 10 }}>
-        <Skeleton variant="text" width="50%" />
-        <Skeleton variant="text" size="sm" count={2} />
+        <OhmyuiSkeleton variant="text" width="50%" />
+        <OhmyuiSkeleton variant="text" size="sm" count={2} />
       </div>
     </div>
   ),
@@ -173,14 +173,14 @@ export const SwapForTheContent: Story = {
     return (
       <div style={{ display: 'grid', gap: 16, maxWidth: 360 }}>
         <div style={{ justifySelf: 'start' }}>
-          <Button
+          <OhmyuiButton
             label={loading ? 'Show the content' : 'Show the skeleton'}
             variant="outline"
             onClicked={() => setLoading(!loading)}
           />
         </div>
         {loading ? (
-          <Skeleton count={3} />
+          <OhmyuiSkeleton count={3} />
         ) : (
           <p style={{ margin: 0, lineHeight: 1.6 }}>
             The content takes the place of the skeleton as soon as it is ready,
@@ -194,7 +194,7 @@ export const SwapForTheContent: Story = {
     docs: {
       description: {
         story:
-          'A condition in the JSX swaps the skeleton for the content: `loading ? <Skeleton count={3} /> : <p>…</p>`. A skeleton also works as the `fallback` of `Suspense`.',
+          'A condition in the JSX swaps the skeleton for the content: `loading ? <OhmyuiSkeleton count={3} /> : <p>…</p>`. A skeleton also works as the `fallback` of `Suspense`.',
       },
     },
   },

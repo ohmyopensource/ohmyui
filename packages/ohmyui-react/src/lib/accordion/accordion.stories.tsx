@@ -17,14 +17,14 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  Accordion,
-  type AccordionItem,
-  type AccordionVariant,
+  OhmyuiAccordion,
+  type OhmyuiAccordionItem,
+  type OhmyuiAccordionVariant,
 } from './accordion.js';
 
-const variants: AccordionVariant[] = [
+const variants: OhmyuiAccordionVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -35,7 +35,7 @@ const variants: AccordionVariant[] = [
   'neutral',
 ];
 
-const faq: AccordionItem[] = [
+const faq: OhmyuiAccordionItem[] = [
   {
     title: 'What is OhMyUI!?',
     content:
@@ -58,7 +58,7 @@ const faq: AccordionItem[] = [
   },
 ];
 
-const withExtras: AccordionItem[] = [
+const withExtras: OhmyuiAccordionItem[] = [
   {
     title: 'Profile',
     content: 'Name, photo and contact details.',
@@ -84,15 +84,15 @@ function ExamDate({ date }: { date: string }) {
     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
       <span style={{ flex: 1 }}>{date}</span>
       <div style={{ display: 'inline-flex' }}>
-        <Button label="Book" size="sm" />
+        <OhmyuiButton label="Book" size="sm" />
       </div>
     </div>
   );
 }
 
-const meta: Meta<typeof Accordion> = {
+const meta: Meta<typeof OhmyuiAccordion> = {
   title: 'Components/Accordion',
-  component: Accordion,
+  component: OhmyuiAccordion,
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: ['sm', 'md', 'lg'] },
@@ -114,7 +114,7 @@ const meta: Meta<typeof Accordion> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 560 }}>
-      <Accordion {...args} />
+      <OhmyuiAccordion {...args} />
     </div>
   ),
 };
@@ -135,7 +135,7 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <Accordion
+        <OhmyuiAccordion
           key={variant}
           items={[
             {
@@ -156,9 +156,9 @@ export const Variants: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24, maxWidth: 560 }}>
-      <Accordion items={faq.slice(0, 2)} size="sm" />
-      <Accordion items={faq.slice(0, 2)} size="md" />
-      <Accordion items={faq.slice(0, 2)} size="lg" />
+      <OhmyuiAccordion items={faq.slice(0, 2)} size="sm" />
+      <OhmyuiAccordion items={faq.slice(0, 2)} size="md" />
+      <OhmyuiAccordion items={faq.slice(0, 2)} size="lg" />
     </div>
   ),
 };
@@ -167,9 +167,9 @@ export const Sizes: Story = {
 export const Radii: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24, maxWidth: 560 }}>
-      <Accordion items={faq.slice(0, 2)} radius="sm" />
-      <Accordion items={faq.slice(0, 2)} radius="md" />
-      <Accordion items={faq.slice(0, 2)} radius="lg" />
+      <OhmyuiAccordion items={faq.slice(0, 2)} radius="sm" />
+      <OhmyuiAccordion items={faq.slice(0, 2)} radius="md" />
+      <OhmyuiAccordion items={faq.slice(0, 2)} radius="lg" />
     </div>
   ),
 };

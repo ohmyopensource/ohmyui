@@ -23,8 +23,8 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import { OhmyuiRouterProvider } from '../router/router.js';
 import {
-  ConversationItem,
-  type ConversationItemProps,
+  OhmyuiConversationItem,
+  type OhmyuiConversationItemProps,
 } from './conversation-item.js';
 
 const NOW = new Date(2026, 11, 5, 15, 0).getTime();
@@ -32,14 +32,14 @@ const HOUR = 60 * 60 * 1000;
 
 /** Renders a conversation and returns functions that read and change it. */
 function renderItem(
-  props: ConversationItemProps = {},
+  props: OhmyuiConversationItemProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
   const navigate = vi.fn();
-  const ui = (next: ConversationItemProps) => (
+  const ui = (next: OhmyuiConversationItemProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <OhmyuiRouterProvider navigate={navigate}>
-        <ConversationItem
+        <OhmyuiConversationItem
           name="Anna Bianchi"
           preview="See you at the library"
           time={NOW - 2 * HOUR}
@@ -61,7 +61,7 @@ function renderItem(
     part,
     row,
     text: () => row().textContent?.replace(/\s+/g, ' ').trim(),
-    update: (next: ConversationItemProps) => rerender(ui(next)),
+    update: (next: OhmyuiConversationItemProps) => rerender(ui(next)),
   };
 }
 
@@ -107,7 +107,7 @@ describe('ConversationItem', () => {
   });
 
   it('should write only the instant of the time on a server', () => {
-    const ui = <ConversationItem name="Anna" time={NOW - 20 * HOUR} />;
+    const ui = <OhmyuiConversationItem name="Anna" time={NOW - 20 * HOUR} />;
     const container = document.createElement('div');
     container.innerHTML = renderToString(ui);
     const time = container.querySelector('time') as HTMLTimeElement;

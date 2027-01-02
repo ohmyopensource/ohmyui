@@ -54,34 +54,34 @@ import {
   type TimeColumnsSize,
 } from './time-columns.js';
 
-export type { ClockTime } from '@ohmyopensource/ohmyui-core-js';
+export type { ClockTime as OhmyuiClockTime } from '@ohmyopensource/ohmyui-core-js';
 
 /** Value of a time picker: a time as `HH:mm` or `HH:mm:ss`, or null. */
-export type TimePickerValue = ClockTime | null;
+export type OhmyuiTimePickerValue = ClockTime | null;
 /** Hours of the clock: 12, with AM and PM, or 24. */
-export type TimePickerHourCycle = ClockHourCycle;
+export type OhmyuiTimePickerHourCycle = ClockHourCycle;
 /** Color of the focused field and of the chosen options. */
-export type TimePickerVariant = PickerVariant;
+export type OhmyuiTimePickerVariant = PickerVariant;
 /** Look of the field: a border, a filled background, or neither until hover. */
-export type TimePickerAppearance = PickerAppearance;
+export type OhmyuiTimePickerAppearance = PickerAppearance;
 /** Size of a time picker. */
-export type TimePickerSize = PickerSize;
+export type OhmyuiTimePickerSize = PickerSize;
 /** Validation state of a time picker, set by its messages. */
-export type TimePickerStatus = PickerStatus;
+export type OhmyuiTimePickerStatus = PickerStatus;
 
 /** Props of TimePicker. */
-export interface TimePickerProps extends PickerProps {
+export interface OhmyuiTimePickerProps extends PickerProps {
   /**
    * Chosen time as `HH:mm`, or `HH:mm:ss` with `showSeconds`; `null` when none
    * is chosen. The application sets it together with `onValueChange`. Leave it
    * out to let the time picker keep its value.
    */
-  value?: TimePickerValue;
+  value?: OhmyuiTimePickerValue;
   /**
    * Time chosen at the start when `value` is left out. The reset of the form
    * brings the time picker back to it.
    */
-  defaultValue?: TimePickerValue;
+  defaultValue?: OhmyuiTimePickerValue;
   /** Earliest time that can be chosen. */
   min?: ClockTime | null;
   /** Latest time that can be chosen. */
@@ -93,7 +93,7 @@ export interface TimePickerProps extends PickerProps {
   /** Whether the time has seconds. */
   showSeconds?: boolean;
   /** Hours of the clock; those of the current language when left out. */
-  hourCycle?: TimePickerHourCycle | null;
+  hourCycle?: OhmyuiTimePickerHourCycle | null;
   /**
    * Time that the dialog shows when no time is chosen; the current time when
    * left out.
@@ -105,11 +105,11 @@ export interface TimePickerProps extends PickerProps {
    */
   name?: string;
   /** Called with the time when the user changes it, or `null`. */
-  onValueChange?: (value: TimePickerValue) => void;
+  onValueChange?: (value: OhmyuiTimePickerValue) => void;
 }
 
 /** Size of the columns for each size of the field. */
-const COLUMN_SIZES: Record<TimePickerSize, TimeColumnsSize> = {
+const COLUMN_SIZES: Record<OhmyuiTimePickerSize, TimeColumnsSize> = {
   xs: 'sm',
   sm: 'sm',
   md: 'md',
@@ -129,7 +129,7 @@ const COLUMN_SIZES: Record<TimePickerSize, TimeColumnsSize> = {
  * gives way to the chosen time. An empty time picker is `null`. It fills the
  * width of its container.
  */
-export function TimePicker({
+export function OhmyuiTimePicker({
   value,
   defaultValue = null,
   min = null,
@@ -142,16 +142,16 @@ export function TimePicker({
   name = '',
   onValueChange,
   ...field
-}: TimePickerProps) {
+}: OhmyuiTimePickerProps) {
   const { variant, size = 'md', disabled = false } = field;
   const { locale, messages } = useOhmyuiI18n();
   const texts = messages.timePicker;
-  const [current, setOwnValue] = useFieldValue<TimePickerValue>(
+  const [current, setOwnValue] = useFieldValue<OhmyuiTimePickerValue>(
     value,
     defaultValue,
   );
   /** Value that the picker had when the dialog opened. */
-  const openedWith = useRef<TimePickerValue>(null);
+  const openedWith = useRef<OhmyuiTimePickerValue>(null);
 
   const options = {
     minuteStep,
@@ -166,7 +166,7 @@ export function TimePicker({
     chosen === null ? '' : formatClock(chosen, cycle, texts, showSeconds);
 
   /** Sets the value and passes it to the application when it changes. */
-  function change(next: TimePickerValue): void {
+  function change(next: OhmyuiTimePickerValue): void {
     if (next === current) return;
     setOwnValue(next);
     onValueChange?.(next);

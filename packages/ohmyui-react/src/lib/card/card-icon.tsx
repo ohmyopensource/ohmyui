@@ -16,14 +16,14 @@
  */
 
 import { createElement, type ReactNode } from 'react';
-import type { CardVariant } from './card.js';
+import type { OhmyuiCardVariant } from './card.js';
 
 /** Props of CardIcon. */
 interface CardIconProps {
   /** Icon shown in the tile. */
   icon: ReactNode;
   /** Variant of the card: `default` uses the primary colors. */
-  variant: CardVariant;
+  variant: OhmyuiCardVariant;
   /** CSS class of the host element, for the layout of the card. */
   className?: string;
 }

@@ -21,19 +21,22 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { ChatComposer, type ChatComposerProps } from './chat-composer.js';
+import {
+  OhmyuiChatComposer,
+  type OhmyuiChatComposerProps,
+} from './chat-composer.js';
 
 const file = (name: string, type: string) => new File(['x'], name, { type });
 
 /** Renders a composer and returns functions that read and change it. */
 function renderComposer(
-  props: ChatComposerProps = {},
+  props: OhmyuiChatComposerProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
   const onSent = vi.fn();
-  const ui = (next: ChatComposerProps) => (
+  const ui = (next: OhmyuiChatComposerProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <ChatComposer onSent={onSent} {...next} />
+      <OhmyuiChatComposer onSent={onSent} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -60,7 +63,7 @@ function renderComposer(
     /** Presses a key; false when the field does not write it. */
     press: (key: string, init: KeyboardEventInit = {}) =>
       fireEvent.keyDown(field, { key, ...init }),
-    update: (next: ChatComposerProps) => rerender(ui(next)),
+    update: (next: OhmyuiChatComposerProps) => rerender(ui(next)),
   };
 }
 

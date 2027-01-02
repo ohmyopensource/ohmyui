@@ -25,7 +25,7 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Color of the dots. */
-export type TypingIndicatorVariant =
+export type OhmyuiTypingIndicatorVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -35,12 +35,12 @@ export type TypingIndicatorVariant =
   | 'info'
   | 'neutral';
 /** Look of the indicator: dots in a bubble like a message, or alone. */
-export type TypingIndicatorAppearance = 'bubble' | 'plain';
+export type OhmyuiTypingIndicatorAppearance = 'bubble' | 'plain';
 /** Size of the dots and of the text. */
-export type TypingIndicatorSize = 'sm' | 'md' | 'lg';
+export type OhmyuiTypingIndicatorSize = 'sm' | 'md' | 'lg';
 
 /** Props of TypingIndicator. */
-export interface TypingIndicatorProps {
+export interface OhmyuiTypingIndicatorProps {
   /** Whether someone is writing. */
   active?: boolean;
   /** Names of the people who are writing. */
@@ -48,11 +48,11 @@ export interface TypingIndicatorProps {
   /** Whether the text is visible next to the dots; screen readers read it. */
   showText?: boolean;
   /** Look of the indicator. */
-  appearance?: TypingIndicatorAppearance;
+  appearance?: OhmyuiTypingIndicatorAppearance;
   /** Color of the dots. */
-  variant?: TypingIndicatorVariant;
+  variant?: OhmyuiTypingIndicatorVariant;
   /** Size of the dots and of the text. */
-  size?: TypingIndicatorSize;
+  size?: OhmyuiTypingIndicatorSize;
   /** Live region with the dots and the text. */
   ref?: Ref<HTMLDivElement>;
 }
@@ -65,7 +65,7 @@ export interface TypingIndicatorProps {
  * time someone starts writing: keep it in the page and change `active` and
  * `names`. With less motion the dots fade instead of moving.
  */
-export function TypingIndicator({
+export function OhmyuiTypingIndicator({
   active = true,
   names = [],
   showText = true,
@@ -73,7 +73,7 @@ export function TypingIndicator({
   variant = 'primary',
   size = 'md',
   ref,
-}: TypingIndicatorProps) {
+}: OhmyuiTypingIndicatorProps) {
   const texts = useOhmyuiI18n().messages.typingIndicator;
   return createElement(
     'ohmyui-typing-indicator',

@@ -20,9 +20,9 @@ import { createElement } from 'react';
 import { classNames } from '../utils/class-names.js';
 
 /** Direction of the line. */
-export type DividerOrientation = 'horizontal' | 'vertical';
+export type OhmyuiDividerOrientation = 'horizontal' | 'vertical';
 /** Color of the line. */
-export type DividerVariant =
+export type OhmyuiDividerVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -32,30 +32,30 @@ export type DividerVariant =
   | 'info'
   | 'neutral';
 /** Style of the line. */
-export type DividerAppearance = 'solid' | 'dashed' | 'dotted';
+export type OhmyuiDividerAppearance = 'solid' | 'dashed' | 'dotted';
 /** Thickness of the line: 1, 2, 4 or 8 pixels. */
-export type DividerSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiDividerSize = 'xs' | 'sm' | 'md' | 'lg';
 /** Space before and after the line: 0, 8, 16 or 24 pixels. */
-export type DividerSpacing = 'none' | 'sm' | 'md' | 'lg';
+export type OhmyuiDividerSpacing = 'none' | 'sm' | 'md' | 'lg';
 /** Position of the label along the line. */
-export type DividerLabelPosition = 'start' | 'center' | 'end';
+export type OhmyuiDividerLabelPosition = 'start' | 'center' | 'end';
 
 /** Props of Divider. */
-export interface DividerProps {
+export interface OhmyuiDividerProps {
   /** Direction of the line. */
-  orientation?: DividerOrientation;
+  orientation?: OhmyuiDividerOrientation;
   /** Color of the line. */
-  variant?: DividerVariant;
+  variant?: OhmyuiDividerVariant;
   /** Style of the line. */
-  appearance?: DividerAppearance;
+  appearance?: OhmyuiDividerAppearance;
   /** Thickness of the line. */
-  size?: DividerSize;
+  size?: OhmyuiDividerSize;
   /** Space before and after the line. */
-  spacing?: DividerSpacing;
+  spacing?: OhmyuiDividerSpacing;
   /** Text on the line. Empty for a plain line. */
   label?: string;
   /** Position of the label along the line. */
-  labelPosition?: DividerLabelPosition;
+  labelPosition?: OhmyuiDividerLabelPosition;
   /** Whether the line is only visual and hidden from screen readers. */
   decorative?: boolean;
 }
@@ -65,7 +65,7 @@ export interface DividerProps {
  * with the label as its name; set `decorative` when the separation is only
  * visual.
  */
-export function Divider({
+export function OhmyuiDivider({
   orientation = 'horizontal',
   variant = 'neutral',
   appearance = 'solid',
@@ -74,7 +74,7 @@ export function Divider({
   label = '',
   labelPosition = 'center',
   decorative = false,
-}: DividerProps) {
+}: OhmyuiDividerProps) {
   const classes = classNames({
     'ohmyui-divider': true,
     [`ohmyui-divider--${orientation}`]: true,

@@ -19,26 +19,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { Text } from '../text/text.js';
-import { Card } from './card.js';
+import { OhmyuiText } from '../text/text.js';
+import { OhmyuiCard } from './card.js';
 
 /** Router of the stories: it logs the path instead of opening it. */
 const navigate = action('navigate');
 
 const content = (
   <>
-    <Text as="h3" variant="h5">
+    <OhmyuiText as="h3" variant="h5">
       Monthly report
-    </Text>
-    <Text as="p" variant="body-sm" color="muted">
+    </OhmyuiText>
+    <OhmyuiText as="p" variant="body-sm" color="muted">
       Cards group related content and actions on a single surface.
-    </Text>
+    </OhmyuiText>
   </>
 );
 
-const meta: Meta<typeof Card> = {
+const meta: Meta<typeof OhmyuiCard> = {
   title: 'Components/Card',
-  component: Card,
+  component: OhmyuiCard,
   argTypes: {
     variant: {
       control: 'select',
@@ -75,7 +75,7 @@ const meta: Meta<typeof Card> = {
   render: (args) => (
     <OhmyuiRouterProvider navigate={navigate}>
       <div style={{ maxWidth: 360 }}>
-        <Card {...args} />
+        <OhmyuiCard {...args} />
       </div>
     </OhmyuiRouterProvider>
   ),
@@ -154,12 +154,12 @@ export const StretchHeight: Story = {
         gap: 16,
       }}
     >
-      <Card stretchHeight>{content}</Card>
-      <Card stretchHeight>
-        <Text as="h3" variant="h5">
+      <OhmyuiCard stretchHeight>{content}</OhmyuiCard>
+      <OhmyuiCard stretchHeight>
+        <OhmyuiText as="h3" variant="h5">
           Short
-        </Text>
-      </Card>
+        </OhmyuiText>
+      </OhmyuiCard>
     </div>
   ),
 };

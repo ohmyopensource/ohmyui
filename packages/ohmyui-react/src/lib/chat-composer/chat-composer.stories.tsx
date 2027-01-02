@@ -19,22 +19,22 @@ import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FaceSlightlySmiling } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import type { ChatMessageReply } from '../chat-message/chat-message.js';
+import { OhmyuiButton } from '../button/button.js';
+import type { OhmyuiChatMessageReply } from '../chat-message/chat-message.js';
 import {
-  ChatThread,
-  type ChatThreadMessage,
+  OhmyuiChatThread,
+  type OhmyuiChatThreadMessage,
 } from '../chat-thread/chat-thread.js';
-import { TypingIndicator } from '../typing-indicator/typing-indicator.js';
+import { OhmyuiTypingIndicator } from '../typing-indicator/typing-indicator.js';
 import {
-  ChatComposer,
-  type ChatComposerAttachment,
-  type ChatComposerMessage,
-  type ChatComposerSize,
-  type ChatComposerVariant,
+  OhmyuiChatComposer,
+  type OhmyuiChatComposerAttachment,
+  type OhmyuiChatComposerMessage,
+  type OhmyuiChatComposerSize,
+  type OhmyuiChatComposerVariant,
 } from './chat-composer.js';
 
-const variants: ChatComposerVariant[] = [
+const variants: OhmyuiChatComposerVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -44,12 +44,12 @@ const variants: ChatComposerVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: ChatComposerSize[] = ['sm', 'md', 'lg'];
+const sizes: OhmyuiChatComposerSize[] = ['sm', 'md', 'lg'];
 
 const width: CSSProperties = { maxWidth: 560 };
 const column: CSSProperties = { ...width, display: 'grid', gap: 12 };
 
-const question: ChatThreadMessage = {
+const question: OhmyuiChatThreadMessage = {
   id: 1,
   author: 'Anna Bianchi',
   text: 'Are you coming to the study group tonight?',
@@ -60,14 +60,14 @@ const question: ChatThreadMessage = {
 function WholeChat() {
   const [messages, setMessages] = useState([question]);
   const [answering, setAnswering] = useState(false);
-  const [replyTo, setReplyTo] = useState<ChatMessageReply | null>({
+  const [replyTo, setReplyTo] = useState<OhmyuiChatMessageReply | null>({
     author: 'Anna Bianchi',
     text: 'Are you coming to the study group tonight?',
     id: 1,
   });
 
   /** Adds the message to the thread, and an answer after a while. */
-  function send({ text }: ChatComposerMessage): void {
+  function send({ text }: OhmyuiChatComposerMessage): void {
     const id = `sent-${Date.now()}`;
     setMessages((list) => [
       ...list,
@@ -111,15 +111,19 @@ function WholeChat() {
         background: 'var(--ohmyui-color-surface-subtle)',
       }}
     >
-      <ChatThread
+      <OhmyuiChatThread
         height="340px"
         ariaLabel="Chat with Anna"
         messages={messages}
         typing={
-          <TypingIndicator size="sm" active={answering} names={['Anna']} />
+          <OhmyuiTypingIndicator
+            size="sm"
+            active={answering}
+            names={['Anna']}
+          />
         }
       />
-      <ChatComposer
+      <OhmyuiChatComposer
         replyTo={replyTo}
         onSent={send}
         onCancelled={() => setReplyTo(null)}
@@ -130,7 +134,9 @@ function WholeChat() {
 
 /** Attachments that the story uploads, as an application does. */
 function Uploads() {
-  const [attachments, setAttachments] = useState<ChatComposerAttachment[]>([
+  const [attachments, setAttachments] = useState<
+    OhmyuiChatComposerAttachment[]
+  >([
     {
       id: 'notes',
       name: 'graphs-lecture-12.pdf',
@@ -149,7 +155,7 @@ function Uploads() {
 
   /** Moves the upload of a file on, up to its end. */
   function advance(id: string, progress: number): void {
-    const status: ChatComposerAttachment['status'] =
+    const status: OhmyuiChatComposerAttachment['status'] =
       progress < 100 ? 'uploading' : 'done';
     setAttachments((list) =>
       list.map((item) =>
@@ -175,7 +181,7 @@ function Uploads() {
 
   return (
     <div style={width}>
-      <ChatComposer
+      <OhmyuiChatComposer
         attachments={attachments}
         onFilesAdded={upload}
         onAttachmentRemoved={({ index }) =>
@@ -187,9 +193,9 @@ function Uploads() {
   );
 }
 
-const meta: Meta<typeof ChatComposer> = {
+const meta: Meta<typeof OhmyuiChatComposer> = {
   title: 'Components/ChatComposer',
-  component: ChatComposer,
+  component: OhmyuiChatComposer,
   argTypes: {
     value: { control: false },
     variant: { control: 'select', options: variants },
@@ -222,7 +228,7 @@ const meta: Meta<typeof ChatComposer> = {
   },
   render: (args) => (
     <div style={width}>
-      <ChatComposer {...args} />
+      <OhmyuiChatComposer {...args} />
     </div>
   ),
 };
@@ -259,14 +265,14 @@ export const ReplyAndEdit: Story = {
   },
   render: () => (
     <div style={{ ...column, gap: 16 }}>
-      <ChatComposer
+      <OhmyuiChatComposer
         label="Reply"
         replyTo={{
           author: 'Anna Bianchi',
           text: 'Which room is the lab in this week? I cannot find it on the timetable.',
         }}
       />
-      <ChatComposer
+      <OhmyuiChatComposer
         label="Edit"
         defaultValue="The lab is in room B12."
         editing
@@ -300,9 +306,9 @@ export const WithActions: Story = {
   },
   render: () => (
     <div style={width}>
-      <ChatComposer
+      <OhmyuiChatComposer
         actions={
-          <Button
+          <OhmyuiButton
             variant="ghost"
             size="sm"
             rounded="full"
@@ -360,7 +366,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <ChatComposer
+        <OhmyuiChatComposer
           key={variant}
           variant={variant}
           defaultValue={`A message in ${variant}`}
@@ -377,7 +383,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <ChatComposer key={size} size={size} label={`Message, ${size}`} />
+        <OhmyuiChatComposer key={size} size={size} label={`Message, ${size}`} />
       ))}
     </div>
   ),

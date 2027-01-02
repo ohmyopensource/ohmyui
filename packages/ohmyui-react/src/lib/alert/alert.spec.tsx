@@ -19,13 +19,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Alert, type AlertProps } from './alert.js';
+import { OhmyuiAlert, type OhmyuiAlertProps } from './alert.js';
 
 /** Renders an alert and returns queries inside its host element. */
-function renderAlert(props: AlertProps = {}, locale: 'en' | 'it' = 'en') {
+function renderAlert(props: OhmyuiAlertProps = {}, locale: 'en' | 'it' = 'en') {
   const { container } = render(
     <OhmyuiI18nProvider locale={locale}>
-      <Alert {...props} />
+      <OhmyuiAlert {...props} />
     </OhmyuiI18nProvider>,
   );
   const host = container.querySelector('ohmyui-alert') as HTMLElement;
@@ -58,7 +58,7 @@ describe('Alert', () => {
   });
 
   it('should use the icon of the variant or the icon set', () => {
-    const icon = (props: AlertProps) => {
+    const icon = (props: OhmyuiAlertProps) => {
       const { query } = renderAlert(props);
       const markup = query('ohmyui-card-icon svg')?.innerHTML;
       cleanup();
@@ -100,7 +100,7 @@ describe('Alert', () => {
   });
 
   it('should read the kind of message in the current language', () => {
-    const kind = (props: AlertProps, locale: 'en' | 'it') => {
+    const kind = (props: OhmyuiAlertProps, locale: 'en' | 'it') => {
       const { query } = renderAlert(props, locale);
       const text = query('.ohmyui-alert__kind')?.textContent;
       cleanup();

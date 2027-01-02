@@ -21,13 +21,13 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Image, type ImageProps } from './image.js';
+import { OhmyuiImage, type OhmyuiImageProps } from './image.js';
 
 /** Renders an image and returns queries inside its host element. */
-function renderImage(props: ImageProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (changes: ImageProps) => (
+function renderImage(props: OhmyuiImageProps = {}, locale: 'en' | 'it' = 'en') {
+  const ui = (changes: OhmyuiImageProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Image src="photo.jpg" alt="A lake" {...props} {...changes} />
+      <OhmyuiImage src="photo.jpg" alt="A lake" {...props} {...changes} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui({}));
@@ -38,7 +38,7 @@ function renderImage(props: ImageProps = {}, locale: 'en' | 'it' = 'en') {
     img: () => query<HTMLImageElement>('img'),
     has: (name: string) =>
       query('.ohmyui-image').classList.contains(`ohmyui-image--${name}`),
-    update: (changes: ImageProps) => rerender(ui(changes)),
+    update: (changes: OhmyuiImageProps) => rerender(ui(changes)),
   };
 }
 
@@ -142,7 +142,7 @@ describe('Image', () => {
 
   it('should show an image that loaded before React was listening', () => {
     const container = document.createElement('div');
-    container.innerHTML = renderToString(<Image src="photo.jpg" />);
+    container.innerHTML = renderToString(<OhmyuiImage src="photo.jpg" />);
     document.body.appendChild(container);
     const prototype = HTMLImageElement.prototype;
     vi.spyOn(prototype, 'complete', 'get').mockReturnValue(true);
@@ -151,7 +151,7 @@ describe('Image', () => {
     ) {
       this.dispatchEvent(new Event('load'));
     });
-    render(<Image src="photo.jpg" />, { container, hydrate: true });
+    render(<OhmyuiImage src="photo.jpg" />, { container, hydrate: true });
     expect(container.querySelector('.ohmyui-image--loaded')).not.toBeNull();
   });
 });

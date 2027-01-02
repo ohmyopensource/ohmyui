@@ -18,15 +18,15 @@
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Divider,
-  type DividerAppearance,
-  type DividerLabelPosition,
-  type DividerSize,
-  type DividerSpacing,
-  type DividerVariant,
+  OhmyuiDivider,
+  type OhmyuiDividerAppearance,
+  type OhmyuiDividerLabelPosition,
+  type OhmyuiDividerSize,
+  type OhmyuiDividerSpacing,
+  type OhmyuiDividerVariant,
 } from './divider.js';
 
-const variants: DividerVariant[] = [
+const variants: OhmyuiDividerVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -36,15 +36,15 @@ const variants: DividerVariant[] = [
   'info',
   'neutral',
 ];
-const appearances: DividerAppearance[] = ['solid', 'dashed', 'dotted'];
-const sizes: Record<DividerSize, string> = {
+const appearances: OhmyuiDividerAppearance[] = ['solid', 'dashed', 'dotted'];
+const sizes: Record<OhmyuiDividerSize, string> = {
   xs: '1px',
   sm: '2px',
   md: '4px',
   lg: '8px',
 };
-const spacings: DividerSpacing[] = ['none', 'sm', 'md', 'lg'];
-const positions: DividerLabelPosition[] = ['start', 'center', 'end'];
+const spacings: OhmyuiDividerSpacing[] = ['none', 'sm', 'md', 'lg'];
+const positions: OhmyuiDividerLabelPosition[] = ['start', 'center', 'end'];
 
 /** Column of a readable width. */
 function Column({ children }: { children: ReactNode }) {
@@ -56,9 +56,9 @@ function Line({ children }: { children: ReactNode }) {
   return <p style={{ margin: 0 }}>{children}</p>;
 }
 
-const meta: Meta<typeof Divider> = {
+const meta: Meta<typeof OhmyuiDivider> = {
   title: 'Components/Divider',
-  component: Divider,
+  component: OhmyuiDivider,
   argTypes: {
     orientation: { control: 'select', options: ['horizontal', 'vertical'] },
     variant: { control: 'select', options: variants },
@@ -82,7 +82,7 @@ const meta: Meta<typeof Divider> = {
   render: (args) => (
     <Column>
       <Line>Account settings and preferences.</Line>
-      <Divider {...args} />
+      <OhmyuiDivider {...args} />
       <Line>Billing details and invoices.</Line>
     </Column>
   ),
@@ -99,7 +99,7 @@ export const Variants: Story = {
   render: () => (
     <Column>
       {variants.map((variant) => (
-        <Divider key={variant} variant={variant} label={variant} />
+        <OhmyuiDivider key={variant} variant={variant} label={variant} />
       ))}
     </Column>
   ),
@@ -111,7 +111,7 @@ export const Appearances: Story = {
   render: () => (
     <Column>
       {appearances.map((appearance) => (
-        <Divider
+        <OhmyuiDivider
           key={appearance}
           appearance={appearance}
           size="sm"
@@ -127,8 +127,8 @@ export const Sizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Column>
-      {(Object.keys(sizes) as DividerSize[]).map((size) => (
-        <Divider
+      {(Object.keys(sizes) as OhmyuiDividerSize[]).map((size) => (
+        <OhmyuiDivider
           key={size}
           variant="primary"
           size={size}
@@ -147,7 +147,7 @@ export const Spacings: Story = {
       {spacings.map((spacing) => (
         <div key={spacing}>
           <Line>{`Spacing: ${spacing}`}</Line>
-          <Divider spacing={spacing} />
+          <OhmyuiDivider spacing={spacing} />
         </div>
       ))}
       <Line>End of the list</Line>
@@ -162,7 +162,11 @@ export const LabelPositions: Story = {
   render: () => (
     <Column>
       {positions.map((position) => (
-        <Divider key={position} label={position} labelPosition={position} />
+        <OhmyuiDivider
+          key={position}
+          label={position}
+          labelPosition={position}
+        />
       ))}
     </Column>
   ),
@@ -175,9 +179,9 @@ export const Vertical: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center' }}>
       <span>Docs</span>
-      <Divider orientation="vertical" spacing="sm" />
+      <OhmyuiDivider orientation="vertical" spacing="sm" />
       <span>Components</span>
-      <Divider orientation="vertical" spacing="sm" />
+      <OhmyuiDivider orientation="vertical" spacing="sm" />
       <span>Releases</span>
     </div>
   ),
@@ -190,7 +194,7 @@ export const VerticalLabel: Story = {
       <p style={{ flex: 1, margin: 0 }}>
         Sign in with your email address and password.
       </p>
-      <Divider orientation="vertical" label="or" />
+      <OhmyuiDivider orientation="vertical" label="or" />
       <p style={{ flex: 1, margin: 0 }}>
         Sign in with your OhMyOpenSource! account.
       </p>
@@ -204,9 +208,9 @@ export const Accessibility: Story = {
   render: () => (
     <Column>
       <Line>Profile</Line>
-      <Divider label="Security" />
+      <OhmyuiDivider label="Security" />
       <Line>Password and two-factor authentication.</Line>
-      <Divider decorative />
+      <OhmyuiDivider decorative />
       <Line>Last change: two days ago.</Line>
     </Column>
   ),

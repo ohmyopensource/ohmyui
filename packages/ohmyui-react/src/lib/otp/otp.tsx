@@ -52,10 +52,10 @@ import { classNames } from '../utils/class-names.js';
 import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
-export type { OtpMode } from '@ohmyopensource/ohmyui-core-js';
+export type { OtpMode as OhmyuiOtpMode } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the box with the focus. */
-export type OtpVariant =
+export type OhmyuiOtpVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -64,14 +64,14 @@ export type OtpVariant =
   | 'error'
   | 'info';
 /** Look of the boxes: a border, a filled background, or neither until hover. */
-export type OtpAppearance = 'outline' | 'filled' | 'ghost';
+export type OhmyuiOtpAppearance = 'outline' | 'filled' | 'ghost';
 /** Size of the boxes. */
-export type OtpSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OhmyuiOtpSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** Validation state of the code, set by its messages. */
-export type OtpStatus = 'default' | 'success' | 'error';
+export type OhmyuiOtpStatus = 'default' | 'success' | 'error';
 
 /** Props of Otp. */
-export interface OtpProps {
+export interface OhmyuiOtpProps {
   /**
    * The code typed so far, set by the application together with
    * `onValueChange`. Leave it out to let the field keep its code.
@@ -104,11 +104,11 @@ export interface OtpProps {
   /** Success message below the boxes; it sets the success state. */
   successMessage?: string;
   /** Color of the box with the focus. */
-  variant?: OtpVariant;
+  variant?: OhmyuiOtpVariant;
   /** Look of the boxes. */
-  appearance?: OtpAppearance;
+  appearance?: OhmyuiOtpAppearance;
   /** Size of the boxes. */
-  size?: OtpSize;
+  size?: OhmyuiOtpSize;
   /** Whether the field is disabled. */
   disabled?: boolean;
   /** Whether a code is required; it adds a mark to the label. */
@@ -142,7 +142,7 @@ function selectBox(input: HTMLInputElement, caret: number): void {
  * takes the next character; the arrows, Home and End move between the boxes,
  * and Backspace clears the box and goes back. An empty code is `''`.
  */
-export function Otp({
+export function OhmyuiOtp({
   value,
   defaultValue = '',
   length = 6,
@@ -164,7 +164,7 @@ export function Otp({
   onValueChange,
   onCompleted,
   ref,
-}: OtpProps) {
+}: OhmyuiOtpProps) {
   const texts = useOhmyuiI18n().messages.otp;
   const generatedId = `ohmyui-otp-${useId()}`;
   const id = inputId || generatedId;
@@ -295,7 +295,7 @@ export function Otp({
     moveTo(code.length);
   }
 
-  let status: OtpStatus = 'default';
+  let status: OhmyuiOtpStatus = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const classes = classNames({

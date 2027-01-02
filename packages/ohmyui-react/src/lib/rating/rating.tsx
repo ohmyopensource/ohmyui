@@ -47,7 +47,7 @@ import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Color of the filled icons. */
-export type RatingVariant =
+export type OhmyuiRatingVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -57,12 +57,12 @@ export type RatingVariant =
   | 'info'
   | 'neutral';
 /** Size of the icons. */
-export type RatingSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OhmyuiRatingSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** Validation state of a rating, set by its messages. */
-export type RatingStatus = 'default' | 'success' | 'error';
+export type OhmyuiRatingStatus = 'default' | 'success' | 'error';
 
 /** Props of Rating. */
-export interface RatingProps {
+export interface OhmyuiRatingProps {
   /**
    * The rating, or `null` without a rating, set by the application together
    * with `onValueChange`. Leave it out to let the rating keep its value.
@@ -102,9 +102,9 @@ export interface RatingProps {
   /** Success message below the icons; it sets the success state. */
   successMessage?: string;
   /** Color of the filled icons. */
-  variant?: RatingVariant;
+  variant?: OhmyuiRatingVariant;
   /** Size of the icons. */
-  size?: RatingSize;
+  size?: OhmyuiRatingSize;
   /** Whether a rating is required; it adds a mark to the label. */
   required?: boolean;
   /** Whether the rating cannot change. */
@@ -132,7 +132,7 @@ const NO_LABELS: string[] = [];
  * `readonly` the rating is an image with any fraction of an icon, for an
  * average.
  */
-export function Rating({
+export function OhmyuiRating({
   value,
   defaultValue = null,
   max = 5,
@@ -154,7 +154,7 @@ export function Rating({
   name = '',
   onValueChange,
   ref,
-}: RatingProps) {
+}: OhmyuiRatingProps) {
   const { locale, messages } = useOhmyuiI18n();
   const texts = messages.rating;
   const ratingId = `ohmyui-rating-${useId()}`;
@@ -226,7 +226,7 @@ export function Rating({
       .filter(Boolean)
       .join(', ');
 
-  let status: RatingStatus = 'default';
+  let status: OhmyuiRatingStatus = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const classes = classNames({

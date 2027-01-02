@@ -20,25 +20,25 @@ import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { addDays, todayDate, weekday } from '@ohmyopensource/ohmyui-core-js';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import type { CalendarDate } from '../calendar/calendar.js';
+import { OhmyuiButton } from '../button/button.js';
+import type { OhmyuiCalendarDate } from '../calendar/calendar.js';
 import {
-  DateTimePicker,
-  type DateTimePickerAppearance,
-  type DateTimePickerSize,
-  type DateTimePickerValue,
-  type DateTimePickerVariant,
+  OhmyuiDateTimePicker,
+  type OhmyuiDateTimePickerAppearance,
+  type OhmyuiDateTimePickerSize,
+  type OhmyuiDateTimePickerValue,
+  type OhmyuiDateTimePickerVariant,
 } from './date-time-picker.js';
 
 /** Days counted from today, so that the stories always show the current month. */
 const today = todayDate();
-const inDays = (days: number): CalendarDate => addDays(today, days);
+const inDays = (days: number): OhmyuiCalendarDate => addDays(today, days);
 
 /** Saturdays and Sundays cannot be chosen. */
-const isWeekend = (date: CalendarDate): boolean =>
+const isWeekend = (date: OhmyuiCalendarDate): boolean =>
   weekday(date) === 0 || weekday(date) === 6;
 
-const variants: DateTimePickerVariant[] = [
+const variants: OhmyuiDateTimePickerVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -47,19 +47,23 @@ const variants: DateTimePickerVariant[] = [
   'error',
   'info',
 ];
-const appearances: DateTimePickerAppearance[] = ['outline', 'filled', 'ghost'];
-const sizes: DateTimePickerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const appearances: OhmyuiDateTimePickerAppearance[] = [
+  'outline',
+  'filled',
+  'ghost',
+];
+const sizes: OhmyuiDateTimePickerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /** Column of fields. */
 const column: CSSProperties = { display: 'grid', gap: 20, maxWidth: 360 };
 
 /** Form that shows an error message until a day and a time are chosen. */
 function DeadlineForm() {
-  const [deadline, setDeadline] = useState<DateTimePickerValue>(null);
+  const [deadline, setDeadline] = useState<OhmyuiDateTimePickerValue>(null);
   const [sent, setSent] = useState(false);
   return (
     <form noValidate style={column} action={() => setSent(true)}>
-      <DateTimePicker
+      <OhmyuiDateTimePicker
         label="Deadline"
         name="deadline"
         required
@@ -70,16 +74,16 @@ function DeadlineForm() {
         onValueChange={setDeadline}
       />
       <span>
-        <Button type="submit" label="Save" size="sm" />
+        <OhmyuiButton type="submit" label="Save" size="sm" />
       </span>
       <code>value: {deadline ?? 'null'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof DateTimePicker> = {
+const meta: Meta<typeof OhmyuiDateTimePicker> = {
   title: 'Components/DateTimePicker',
-  component: DateTimePicker,
+  component: OhmyuiDateTimePicker,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: appearances },
@@ -138,7 +142,7 @@ const meta: Meta<typeof DateTimePicker> = {
   },
   render: (args) => (
     <div style={column}>
-      <DateTimePicker {...args} />
+      <OhmyuiDateTimePicker {...args} />
     </div>
   ),
 };
@@ -154,7 +158,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <DateTimePicker
+        <OhmyuiDateTimePicker
           key={appearance}
           label={appearance}
           appearance={appearance}
@@ -179,7 +183,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <DateTimePicker
+        <OhmyuiDateTimePicker
           key={variant}
           label={variant}
           variant={variant}
@@ -204,7 +208,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <DateTimePicker
+        <OhmyuiDateTimePicker
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -221,22 +225,22 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <DateTimePicker
+      <OhmyuiDateTimePicker
         label="Hint"
         hint="Type the day and the time, or open the dialog."
       />
-      <DateTimePicker
+      <OhmyuiDateTimePicker
         label="Error"
         errorMessage="The room is booked at this time."
         defaultValue={`${inDays(2)}T10:00`}
       />
-      <DateTimePicker
+      <OhmyuiDateTimePicker
         label="Success"
         successMessage="The room is free."
         defaultValue={`${inDays(2)}T10:00`}
       />
-      <DateTimePicker label="Required" required />
-      <DateTimePicker
+      <OhmyuiDateTimePicker label="Required" required />
+      <OhmyuiDateTimePicker
         label="Disabled"
         disabled
         defaultValue={`${inDays(2)}T10:00`}

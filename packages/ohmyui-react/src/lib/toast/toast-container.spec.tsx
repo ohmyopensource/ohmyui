@@ -10,28 +10,31 @@
 
 /**
  * @file toast-container.spec.tsx
- * @description Unit tests of ToastContainer and of `toast`: the live regions,
- * a stack for each position, the removal of closed toasts, the defaults from
- * the props, the texts for screen readers in each language and the page
- * rendered by the server.
+ * @description Unit tests of ToastContainer and of `ohmyuiToast`: the live
+ * regions, a stack for each position, the removal of closed toasts, the
+ * defaults from the props, the texts for screen readers in each language and
+ * the page rendered by the server.
  */
 
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { ToastContainer, type ToastContainerProps } from './toast-container.js';
+import {
+  OhmyuiToastContainer,
+  type OhmyuiToastContainerProps,
+} from './toast-container.js';
 import { toastStore } from './toast-store.js';
-import { toast } from './toast.js';
+import { ohmyuiToast } from './toast.js';
 
 /** Renders the container and returns queries inside its host element. */
 function renderContainer(
-  props: ToastContainerProps = {},
+  props: OhmyuiToastContainerProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
   const { container } = render(
     <OhmyuiI18nProvider locale={locale}>
-      <ToastContainer {...props} />
+      <OhmyuiToastContainer {...props} />
     </OhmyuiI18nProvider>,
   );
   const host = container.querySelector('ohmyui-toast-container') as HTMLElement;
@@ -68,9 +71,9 @@ describe('ToastContainer', () => {
   it('should render a stack for each position in use, in one labeled region', () => {
     const { queryAll, texts } = renderContainer();
     act(() => {
-      toast.show('One');
-      toast.show('Two');
-      toast.show('Three', 'info', { position: 'bottom-center' });
+      ohmyuiToast.show('One');
+      ohmyuiToast.show('Two');
+      ohmyuiToast.show('Three', 'info', { position: 'bottom-center' });
     });
     const [region, ...others] = queryAll('.ohmyui-toast-container__region');
     expect(others.length).toBe(0);
@@ -90,7 +93,7 @@ describe('ToastContainer', () => {
   });
 
   it('should show the toasts that came before it', () => {
-    toast.success('Early');
+    ohmyuiToast.success('Early');
     const { texts } = renderContainer();
     expect(texts('.ohmyui-toast__message')).toEqual(['Early']);
   });
@@ -98,7 +101,7 @@ describe('ToastContainer', () => {
   it('should remove a closed toast and its empty stack after the exit', () => {
     const { queryAll } = renderContainer();
     act(() => {
-      toast.dismiss(toast.show('One'));
+      ohmyuiToast.dismiss(ohmyuiToast.show('One'));
     });
     expect(queryAll('.ohmyui-toast-item--leaving').length).toBe(1);
     act(() => {
@@ -115,9 +118,9 @@ describe('ToastContainer', () => {
       maxPerPosition: 2,
     });
     act(() => {
-      toast.show('One');
-      toast.error('Two');
-      toast.show('Three');
+      ohmyuiToast.show('One');
+      ohmyuiToast.error('Two');
+      ohmyuiToast.show('Three');
     });
     const position = 'bottom-center';
     expect(toastStore.toasts).toMatchObject([
@@ -126,7 +129,7 @@ describe('ToastContainer', () => {
       { message: 'Three', duration: 2000, position, leaving: false },
     ]);
     cleanup();
-    toast.show('Four');
+    ohmyuiToast.show('Four');
     expect(toastStore.toasts.at(-1)).toMatchObject({
       duration: 4000,
       position: 'top-right',
@@ -136,10 +139,10 @@ describe('ToastContainer', () => {
   it('should read errors and warnings at once and the others politely', () => {
     const { queryAll } = renderContainer();
     act(() => {
-      toast.success('Your changes are saved.', { title: 'Saved' });
-      toast.error('The file is too large.', { title: 'Upload failed!' });
-      toast.warning('Disk almost full.');
-      toast.neutral('Synced.');
+      ohmyuiToast.success('Your changes are saved.', { title: 'Saved' });
+      ohmyuiToast.error('The file is too large.', { title: 'Upload failed!' });
+      ohmyuiToast.warning('Disk almost full.');
+      ohmyuiToast.neutral('Synced.');
     });
     const [polite, urgent] = queryAll('.ohmyui-toast-container__announcer').map(
       (region) =>
@@ -158,7 +161,7 @@ describe('ToastContainer', () => {
   it('should use the texts of the current language', () => {
     const { queryAll, texts } = renderContainer({}, 'it');
     act(() => {
-      toast.info('Nuova versione disponibile.');
+      ohmyuiToast.info('Nuova versione disponibile.');
     });
     expect(
       queryAll('.ohmyui-toast-container__region')[0].getAttribute('aria-label'),
@@ -169,7 +172,7 @@ describe('ToastContainer', () => {
   });
 
   it('should render no toast on the server', () => {
-    toast.success('Saved');
-    expect(renderToString(<ToastContainer />)).not.toContain('Saved');
+    ohmyuiToast.success('Saved');
+    expect(renderToString(<OhmyuiToastContainer />)).not.toContain('Saved');
   });
 });

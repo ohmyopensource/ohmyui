@@ -19,13 +19,16 @@ import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { CopyButton, type CopyButtonProps } from './copy-button.js';
+import { OhmyuiCopyButton, type OhmyuiCopyButtonProps } from './copy-button.js';
 
 /** Renders a button and returns functions that read its parts. */
-function renderButton(props: CopyButtonProps = {}, locale: 'en' | 'it' = 'en') {
+function renderButton(
+  props: OhmyuiCopyButtonProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
   const { container } = render(
     <OhmyuiI18nProvider locale={locale}>
-      <CopyButton value="pnpm add ohmyui" {...props} />
+      <OhmyuiCopyButton value="pnpm add ohmyui" {...props} />
     </OhmyuiI18nProvider>,
   );
   const button = container.querySelector('button') as HTMLButtonElement;

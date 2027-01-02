@@ -18,15 +18,15 @@
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  NumberInput,
-  type NumberInputAppearance,
-  type NumberInputSize,
-  type NumberInputVariant,
+  OhmyuiNumberInput,
+  type OhmyuiNumberInputAppearance,
+  type OhmyuiNumberInputSize,
+  type OhmyuiNumberInputVariant,
 } from './number-input.js';
 
-const variants: NumberInputVariant[] = [
+const variants: OhmyuiNumberInputVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -35,8 +35,12 @@ const variants: NumberInputVariant[] = [
   'error',
   'info',
 ];
-const appearances: NumberInputAppearance[] = ['outline', 'filled', 'ghost'];
-const sizes: NumberInputSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const appearances: OhmyuiNumberInputAppearance[] = [
+  'outline',
+  'filled',
+  'ghost',
+];
+const sizes: OhmyuiNumberInputSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /** Column of fields. */
 const column: CSSProperties = { display: 'grid', gap: 20, maxWidth: 280 };
@@ -48,7 +52,7 @@ function AgeForm() {
   const invalid = sent && (age === null || age < 18);
   return (
     <form noValidate style={column} action={() => setSent(true)}>
-      <NumberInput
+      <OhmyuiNumberInput
         label="Age"
         name="age"
         required
@@ -58,16 +62,16 @@ function AgeForm() {
         onValueChange={setAge}
       />
       <span>
-        <Button type="submit" label="Continue" size="sm" />
+        <OhmyuiButton type="submit" label="Continue" size="sm" />
       </span>
       <code>value: {age ?? 'null'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof NumberInput> = {
+const meta: Meta<typeof OhmyuiNumberInput> = {
   title: 'Components/NumberInput',
-  component: NumberInput,
+  component: OhmyuiNumberInput,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: appearances },
@@ -114,7 +118,7 @@ const meta: Meta<typeof NumberInput> = {
   },
   render: (args) => (
     <div style={column}>
-      <NumberInput {...args} />
+      <OhmyuiNumberInput {...args} />
     </div>
   ),
 };
@@ -130,7 +134,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <NumberInput
+        <OhmyuiNumberInput
           key={appearance}
           label={appearance}
           appearance={appearance}
@@ -155,7 +159,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <NumberInput
+        <OhmyuiNumberInput
           key={variant}
           label={variant}
           variant={variant}
@@ -172,7 +176,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <NumberInput
+        <OhmyuiNumberInput
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -188,13 +192,17 @@ export const Controls: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <NumberInput
+      <OhmyuiNumberInput
         label="Buttons on the sides"
         controls="sides"
         defaultValue={4}
       />
-      <NumberInput label="Buttons at the end" controls="end" defaultValue={4} />
-      <NumberInput
+      <OhmyuiNumberInput
+        label="Buttons at the end"
+        controls="end"
+        defaultValue={4}
+      />
+      <OhmyuiNumberInput
         label="No buttons"
         controls="none"
         defaultValue={4}
@@ -209,23 +217,32 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <NumberInput label="Empty" placeholder="0" />
-      <NumberInput
+      <OhmyuiNumberInput label="Empty" placeholder="0" />
+      <OhmyuiNumberInput
         label="Hint"
         hint="From 1 to 8 people."
         min={1}
         max={8}
         defaultValue={2}
       />
-      <NumberInput
+      <OhmyuiNumberInput
         label="Tickets"
         errorMessage="Only 4 tickets are left."
         defaultValue={6}
       />
-      <NumberInput label="Rooms" successMessage="Available." defaultValue={2} />
-      <NumberInput label="At the limit" min={0} max={5} defaultValue={5} />
-      <NumberInput label="Read-only" readonly defaultValue={7} />
-      <NumberInput label="Disabled" disabled defaultValue={7} />
+      <OhmyuiNumberInput
+        label="Rooms"
+        successMessage="Available."
+        defaultValue={2}
+      />
+      <OhmyuiNumberInput
+        label="At the limit"
+        min={0}
+        max={5}
+        defaultValue={5}
+      />
+      <OhmyuiNumberInput label="Read-only" readonly defaultValue={7} />
+      <OhmyuiNumberInput label="Disabled" disabled defaultValue={7} />
     </div>
   ),
 };
@@ -236,7 +253,7 @@ export const PrefixSuffix: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <NumberInput
+      <OhmyuiNumberInput
         label="Price"
         prefix="€"
         min={0}
@@ -245,7 +262,7 @@ export const PrefixSuffix: Story = {
         defaultValue={12.5}
         controls="end"
       />
-      <NumberInput
+      <OhmyuiNumberInput
         label="Weight"
         suffix="kg"
         min={0}
@@ -253,7 +270,7 @@ export const PrefixSuffix: Story = {
         step={0.1}
         defaultValue={72.4}
       />
-      <NumberInput
+      <OhmyuiNumberInput
         label="Discount"
         suffix="%"
         min={0}

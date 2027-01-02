@@ -16,11 +16,11 @@
  */
 
 import { createElement, type ReactNode } from 'react';
-import { Card, type CardProps } from './card.js';
+import { OhmyuiCard, type OhmyuiCardProps } from './card.js';
 import { CardIcon } from './card-icon.js';
 
 /** Props of CardSimple: the ones of Card, without `radius`, and the texts. */
-export interface CardSimpleProps extends Omit<CardProps, 'radius'> {
+export interface OhmyuiCardSimpleProps extends Omit<OhmyuiCardProps, 'radius'> {
   /** Icon shown in the tile above the title, such as `<Bell />`. */
   icon?: ReactNode;
   /** Title of the card. */
@@ -30,24 +30,24 @@ export interface CardSimpleProps extends Omit<CardProps, 'radius'> {
 }
 
 /** Card with an icon tile, a title, a body text and more content. */
-export function CardSimple({
+export function OhmyuiCardSimple({
   icon = null,
   title = '',
   body = '',
   variant = 'default',
   children,
   ...card
-}: CardSimpleProps) {
+}: OhmyuiCardSimpleProps) {
   return createElement(
     'ohmyui-card-simple',
     null,
-    <Card {...card} variant={variant}>
+    <OhmyuiCard {...card} variant={variant}>
       <div className="ohmyui-card-simple">
         {icon ? <CardIcon icon={icon} variant={variant} /> : null}
         {title ? <h3 className="ohmyui-card-simple__title">{title}</h3> : null}
         {body ? <p className="ohmyui-card-simple__body">{body}</p> : null}
         {children}
       </div>
-    </Card>,
+    </OhmyuiCard>,
   );
 }

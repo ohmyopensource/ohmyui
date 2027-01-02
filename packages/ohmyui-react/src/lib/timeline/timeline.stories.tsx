@@ -26,15 +26,15 @@ import {
   Package,
   Truck,
 } from 'lucide-react';
-import { Text } from '../text/text.js';
+import { OhmyuiText } from '../text/text.js';
 import {
-  Timeline,
-  type TimelineItem,
-  type TimelineSize,
-  type TimelineVariant,
+  OhmyuiTimeline,
+  type OhmyuiTimelineItem,
+  type OhmyuiTimelineSize,
+  type OhmyuiTimelineVariant,
 } from './timeline.js';
 
-const variants: TimelineVariant[] = [
+const variants: OhmyuiTimelineVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -44,9 +44,9 @@ const variants: TimelineVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: TimelineSize[] = ['sm', 'md', 'lg'];
+const sizes: OhmyuiTimelineSize[] = ['sm', 'md', 'lg'];
 
-const order: TimelineItem[] = [
+const order: OhmyuiTimelineItem[] = [
   {
     title: 'Order placed',
     date: '2026-12-01T10:12:00',
@@ -74,7 +74,7 @@ const order: TimelineItem[] = [
     status: 'upcoming',
   },
 ];
-const history: TimelineItem[] = [
+const history: OhmyuiTimelineItem[] = [
   {
     title: 'Enrolled in Computer Science',
     date: '2023-09-15',
@@ -93,7 +93,7 @@ const history: TimelineItem[] = [
     variant: 'warning',
   },
 ];
-const exams: TimelineItem[] = [
+const exams: OhmyuiTimelineItem[] = [
   { title: 'Algorithms', icon: <BookOpen />, status: 'done' },
   { title: 'Databases', icon: <FileText />, status: 'current' },
   { title: 'Graduation', icon: <GraduationCap />, status: 'upcoming' },
@@ -119,9 +119,9 @@ function gridOf(width: number): CSSProperties {
   };
 }
 
-const meta: Meta<typeof Timeline> = {
+const meta: Meta<typeof OhmyuiTimeline> = {
   title: 'Components/Timeline',
-  component: Timeline,
+  component: OhmyuiTimeline,
   argTypes: {
     items: { control: false },
     orientation: { control: 'select', options: ['vertical', 'horizontal'] },
@@ -194,16 +194,16 @@ export const CustomEvents: Story = {
     },
   },
   render: () => (
-    <Timeline
+    <OhmyuiTimeline
       ariaLabel="Exams"
       variant="tertiary"
       items={exams}
       renderItem={(item, index) => (
         <div style={box}>
-          <Text as="strong">{item.title}</Text>
-          <Text as="span" color="muted">
+          <OhmyuiText as="strong">{item.title}</OhmyuiText>
+          <OhmyuiText as="span" color="muted">
             {`Exam ${index + 1} of ${exams.length}`}
-          </Text>
+          </OhmyuiText>
         </div>
       )}
     />
@@ -214,8 +214,8 @@ export const RightToLeft: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div dir="rtl" style={{ display: 'grid', gap: 32 }}>
-      <Timeline ariaLabel="Right to left order" items={order} />
-      <Timeline
+      <OhmyuiTimeline ariaLabel="Right to left order" items={order} />
+      <OhmyuiTimeline
         ariaLabel="Right to left career"
         align="alternate"
         items={history}
@@ -230,7 +230,7 @@ export const Variants: Story = {
   render: () => (
     <div style={gridOf(260)}>
       {variants.map((variant) => (
-        <Timeline
+        <OhmyuiTimeline
           key={variant}
           size="sm"
           ariaLabel={`${variant} order`}
@@ -248,7 +248,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={gridOf(300)}>
       {sizes.map((size) => (
-        <Timeline
+        <OhmyuiTimeline
           key={size}
           ariaLabel={`Order, ${size}`}
           size={size}

@@ -11,10 +11,10 @@
 /**
  * @file toast-container.tsx
  * @description ToastContainer (`ohmyui-toast-container`): the stacks of the
- * toasts of `toast`, one for each screen position in use, inside one region
- * named "Notifications", and the live regions that read each new toast to
- * screen readers, politely or, for errors and warnings, at once. Its props are
- * the defaults of every toast. It renders the same HTML as
+ * toasts of `ohmyuiToast`, one for each screen position in use, inside one
+ * region named "Notifications", and the live regions that read each new toast
+ * to screen readers, politely or, for errors and warnings, at once. Its props
+ * are the defaults of every toast. It renders the same HTML as
  * ToastContainerComponent of the Angular library.
  */
 
@@ -29,27 +29,27 @@ import {
   type Toast,
 } from '@ohmyopensource/ohmyui-core-js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { ToastItem } from './toast-item.js';
+import { OhmyuiToastItem } from './toast-item.js';
 import { toastStore } from './toast-store.js';
 
 /** Props of ToastContainer: the defaults of every toast. */
-export type ToastContainerProps = OhmyuiToastConfig;
+export type OhmyuiToastContainerProps = OhmyuiToastConfig;
 
 /** Toasts of the page that the server renders. */
 const NO_TOASTS: readonly Toast[] = [];
 
 /**
- * Shows the toasts of `toast`. Place it once, at the root of the application.
- * Each position in use has its own fixed stack; at the bottom positions the
- * stack grows upwards. Below 480px the stacks take the whole width of the
- * screen.
+ * Shows the toasts of `ohmyuiToast`. Place it once, at the root of the
+ * application. Each position in use has its own fixed stack; at the bottom
+ * positions the stack grows upwards. Below 480px the stacks take the whole
+ * width of the screen.
  */
-export function ToastContainer({
+export function OhmyuiToastContainer({
   duration,
   errorDuration,
   position,
   maxPerPosition,
-}: ToastContainerProps) {
+}: OhmyuiToastContainerProps) {
   const texts = useOhmyuiI18n().messages.toast;
   const toasts = useSyncExternalStore(
     toastStore.subscribe,
@@ -86,7 +86,7 @@ export function ToastContainer({
                 className={`ohmyui-toast-container__stack ohmyui-toast-container__stack--${stack}`}
               >
                 {stacked.map((toast) => (
-                  <ToastItem key={toast.id} toast={toast} />
+                  <OhmyuiToastItem key={toast.id} toast={toast} />
                 ))}
               </div>
             ) : null;

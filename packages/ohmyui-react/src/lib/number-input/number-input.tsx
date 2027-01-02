@@ -48,7 +48,7 @@ import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Color of the focused field. */
-export type NumberInputVariant =
+export type OhmyuiNumberInputVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -57,19 +57,19 @@ export type NumberInputVariant =
   | 'error'
   | 'info';
 /** Look of the field: a border, a filled background, or neither until hover. */
-export type NumberInputAppearance = 'outline' | 'filled' | 'ghost';
+export type OhmyuiNumberInputAppearance = 'outline' | 'filled' | 'ghost';
 /** Size of the field. */
-export type NumberInputSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OhmyuiNumberInputSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /**
  * Place of the buttons: one on each side of the number, both at the end, or
  * none.
  */
-export type NumberInputControls = 'sides' | 'end' | 'none';
+export type OhmyuiNumberInputControls = 'sides' | 'end' | 'none';
 /** Validation state of a number field, set by its messages. */
-export type NumberInputStatus = 'default' | 'success' | 'error';
+export type OhmyuiNumberInputStatus = 'default' | 'success' | 'error';
 
 /** Props of NumberInput. */
-export interface NumberInputProps {
+export interface OhmyuiNumberInputProps {
   /** Text above the field. */
   label?: string;
   /** Accessible name of the field when it has no label. */
@@ -83,13 +83,13 @@ export interface NumberInputProps {
   /** Success message below the field; it sets the success state. */
   successMessage?: string;
   /** Color of the focused field. */
-  variant?: NumberInputVariant;
+  variant?: OhmyuiNumberInputVariant;
   /** Look of the field. */
-  appearance?: NumberInputAppearance;
+  appearance?: OhmyuiNumberInputAppearance;
   /** Size of the field. */
-  size?: NumberInputSize;
+  size?: OhmyuiNumberInputSize;
   /** Place of the buttons that decrease and increase the value. */
-  controls?: NumberInputControls;
+  controls?: OhmyuiNumberInputControls;
   /** Lowest value, or null for none. */
   min?: number | null;
   /** Highest value, or null for none. */
@@ -146,7 +146,7 @@ const REPEAT_INTERVAL = 60;
  * the user can type freely; a value outside the limits moves to the nearest
  * limit.
  */
-export function NumberInput({
+export function OhmyuiNumberInput({
   label = '',
   ariaLabel = '',
   placeholder = '',
@@ -172,7 +172,7 @@ export function NumberInput({
   defaultValue = null,
   onValueChange,
   ref,
-}: NumberInputProps) {
+}: OhmyuiNumberInputProps) {
   const { locale, messages } = useOhmyuiI18n();
   const generatedId = `ohmyui-number-input-${useId()}`;
   const id = inputId || generatedId;
@@ -343,7 +343,7 @@ export function NumberInput({
    * Validation state: `error` with an error message, otherwise `success` with
    * a success message.
    */
-  let status: NumberInputStatus = 'default';
+  let status: OhmyuiNumberInputStatus = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const describedById =

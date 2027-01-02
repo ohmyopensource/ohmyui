@@ -27,7 +27,7 @@ import { classNames } from '../utils/class-names.js';
  * Color of the ring: a color of the palette, or `current` for the color of
  * the text around the spinner.
  */
-export type SpinnerVariant =
+export type OhmyuiSpinnerVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -38,20 +38,20 @@ export type SpinnerVariant =
   | 'neutral'
   | 'current';
 /** Size of the ring: 12, 16, 24, 36 or 48 pixels. */
-export type SpinnerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OhmyuiSpinnerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** Side of the ring where the label sits. */
-export type SpinnerLabelPosition = 'end' | 'bottom';
+export type OhmyuiSpinnerLabelPosition = 'end' | 'bottom';
 
 /** Props of Spinner. */
-export interface SpinnerProps {
+export interface OhmyuiSpinnerProps {
   /** Color of the ring. */
-  variant?: SpinnerVariant;
+  variant?: OhmyuiSpinnerVariant;
   /** Size of the ring and of the label. */
-  size?: SpinnerSize;
+  size?: OhmyuiSpinnerSize;
   /** Visible text next to the ring. Empty for the ring alone. */
   label?: string;
   /** Side of the ring where the label sits. */
-  labelPosition?: SpinnerLabelPosition;
+  labelPosition?: OhmyuiSpinnerLabelPosition;
   /**
    * Loading message for screen readers, in place of the default one. Read
    * only when there is no label.
@@ -70,7 +70,7 @@ export interface SpinnerProps {
  * Loading indicator. It is a status for screen readers, which read the
  * visible label or, without one, a loading message in the current language.
  */
-export function Spinner({
+export function OhmyuiSpinner({
   variant = 'primary',
   size = 'md',
   label = '',
@@ -78,7 +78,7 @@ export function Spinner({
   ariaLabel = '',
   decorative = false,
   className,
-}: SpinnerProps) {
+}: OhmyuiSpinnerProps) {
   const texts = useOhmyuiI18n().messages.spinner;
   const classes = classNames({
     'ohmyui-spinner': true,

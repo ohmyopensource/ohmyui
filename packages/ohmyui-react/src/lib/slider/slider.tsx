@@ -47,10 +47,10 @@ import { classNames } from '../utils/class-names.js';
 import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
-export type { SliderValue } from '@ohmyopensource/ohmyui-core-js';
+export type { SliderValue as OhmyuiSliderValue } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the filled part of the track and of the thumbs. */
-export type SliderVariant =
+export type OhmyuiSliderVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -60,12 +60,12 @@ export type SliderVariant =
   | 'info'
   | 'neutral';
 /** Size of the track and of the thumbs. */
-export type SliderSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiSliderSize = 'xs' | 'sm' | 'md' | 'lg';
 /** Validation state of a slider, set by its messages. */
-export type SliderStatus = 'default' | 'success' | 'error';
+export type OhmyuiSliderStatus = 'default' | 'success' | 'error';
 
 /** Mark on the track, with an optional text below it. */
-export interface SliderMark {
+export interface OhmyuiSliderMark {
   /** Value where the mark sits. */
   value: number;
   /** Text below the mark. */
@@ -85,9 +85,9 @@ interface SliderBaseProps {
   /** Success message below the slider; it sets the success state. */
   successMessage?: string;
   /** Color of the filled part of the track and of the thumbs. */
-  variant?: SliderVariant;
+  variant?: OhmyuiSliderVariant;
   /** Size of the track and of the thumbs. */
-  size?: SliderSize;
+  size?: OhmyuiSliderSize;
   /** Lowest value. */
   min?: number;
   /** Highest value. */
@@ -95,7 +95,7 @@ interface SliderBaseProps {
   /** Distance between two values the slider can take. */
   step?: number;
   /** Marks on the track, with an optional text below each one. */
-  marks?: SliderMark[];
+  marks?: OhmyuiSliderMark[];
   /** Whether the current value appears above the track, next to the label. */
   showValue?: boolean;
   /**
@@ -163,7 +163,7 @@ interface SliderRangeProps {
 }
 
 /** Props of Slider. With `range` the value is `[start, end]`. */
-export type SliderProps = SliderBaseProps &
+export type OhmyuiSliderProps = SliderBaseProps &
   (SliderSingleProps | SliderRangeProps);
 
 /** Drag of a thumb that started on the track. */
@@ -179,7 +179,7 @@ interface SliderDrag {
  * (arrows, Page Up, Page Down, Home, End), screen readers and form submission
  * work natively. With `range` it has two thumbs for a start and an end.
  */
-export function Slider(props: SliderProps) {
+export function OhmyuiSlider(props: OhmyuiSliderProps) {
   const {
     label = '',
     ariaLabel = '',
@@ -313,7 +313,7 @@ export function Slider(props: SliderProps) {
    * Validation state: `error` with an error message, otherwise `success` with
    * a success message.
    */
-  let status: SliderStatus = 'default';
+  let status: OhmyuiSliderStatus = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const describedById =

@@ -20,15 +20,18 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { NumberInput, type NumberInputProps } from './number-input.js';
+import {
+  OhmyuiNumberInput,
+  type OhmyuiNumberInputProps,
+} from './number-input.js';
 
 /** Renders a number field from 1 to 10 in a form and returns its parts. */
-function renderField(props: NumberInputProps = {}) {
+function renderField(props: OhmyuiNumberInputProps = {}) {
   const onValueChange = vi.fn();
-  const ui = (next: NumberInputProps, locale: 'en' | 'it') => (
+  const ui = (next: OhmyuiNumberInputProps, locale: 'en' | 'it') => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <NumberInput
+        <OhmyuiNumberInput
           label="Guests"
           min={1}
           max={10}
@@ -55,7 +58,7 @@ function renderField(props: NumberInputProps = {}) {
       fireEvent.change(input, { target: { value: text } });
       fireEvent.blur(input);
     },
-    update: (next: NumberInputProps, locale: 'en' | 'it' = 'en') =>
+    update: (next: OhmyuiNumberInputProps, locale: 'en' | 'it' = 'en') =>
       rerender(ui(next, locale)),
   };
 }

@@ -27,19 +27,19 @@ import {
   Share2,
   Trash,
 } from 'lucide-react';
-import { Button } from '../button/button.js';
-import { Card } from '../card/card.js';
-import { Text } from '../text/text.js';
-import { ContextMenu } from './context-menu.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiCard } from '../card/card.js';
+import { OhmyuiText } from '../text/text.js';
+import { OhmyuiContextMenu } from './context-menu.js';
 import {
-  DropdownMenu,
-  type DropdownMenuItem,
-  type DropdownMenuSelectEvent,
-  type DropdownMenuSize,
-  type DropdownMenuVariant,
+  OhmyuiDropdownMenu,
+  type OhmyuiDropdownMenuItem,
+  type OhmyuiDropdownMenuSelectEvent,
+  type OhmyuiDropdownMenuSize,
+  type OhmyuiDropdownMenuVariant,
 } from './dropdown-menu.js';
 
-const variants: DropdownMenuVariant[] = [
+const variants: OhmyuiDropdownMenuVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -49,9 +49,9 @@ const variants: DropdownMenuVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: DropdownMenuSize[] = ['xs', 'sm', 'md', 'lg'];
+const sizes: OhmyuiDropdownMenuSize[] = ['xs', 'sm', 'md', 'lg'];
 
-const fileActions: DropdownMenuItem[] = [
+const fileActions: OhmyuiDropdownMenuItem[] = [
   { id: 'open', label: 'Open', icon: <FolderOpen />, shortcut: 'Enter' },
   { id: 'rename', label: 'Rename', icon: <Pencil />, shortcut: 'F2' },
   { id: 'duplicate', label: 'Duplicate', icon: <Copy /> },
@@ -68,7 +68,7 @@ const fileActions: DropdownMenuItem[] = [
   { type: 'separator' },
   { id: 'delete', label: 'Delete', icon: <Trash />, danger: true },
 ];
-const rtlActions: DropdownMenuItem[] = [
+const rtlActions: OhmyuiDropdownMenuItem[] = [
   { id: 'open', label: 'فتح', icon: <FolderOpen /> },
   { id: 'rename', label: 'إعادة تسمية', icon: <Pencil /> },
   {
@@ -106,25 +106,25 @@ function FileRows() {
     <div style={{ maxWidth: 420 }}>
       <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
         {files.map(({ name, size }) => {
-          const choose = ({ item }: DropdownMenuSelectEvent) =>
+          const choose = ({ item }: OhmyuiDropdownMenuSelectEvent) =>
             setLast(`${item.label}: ${name}`);
           return (
             <li key={name}>
-              <ContextMenu
+              <OhmyuiContextMenu
                 items={fileActions}
                 ariaLabel={`Actions for ${name}`}
                 onSelected={choose}
               >
                 <div style={row}>
-                  <Text as="span" style={{ flex: 1 }}>
+                  <OhmyuiText as="span" style={{ flex: 1 }}>
                     {name}
-                  </Text>
-                  <Text as="small" color="muted">
+                  </OhmyuiText>
+                  <OhmyuiText as="small" color="muted">
                     {size}
-                  </Text>
-                  <DropdownMenu
+                  </OhmyuiText>
+                  <OhmyuiDropdownMenu
                     trigger={
-                      <Button
+                      <OhmyuiButton
                         variant="ghost"
                         size="sm"
                         iconOnly
@@ -137,14 +137,14 @@ function FileRows() {
                     onSelected={choose}
                   />
                 </div>
-              </ContextMenu>
+              </OhmyuiContextMenu>
             </li>
           );
         })}
       </ul>
-      <Text as="p" color="muted" role="status">
+      <OhmyuiText as="p" color="muted" role="status">
         {last}
-      </Text>
+      </OhmyuiText>
     </div>
   );
 }
@@ -155,7 +155,7 @@ function FileTable() {
   const [last, setLast] = useState('');
   return (
     <>
-      <ContextMenu
+      <OhmyuiContextMenu
         items={fileActions.map((item) => ({ ...item, disabled: !file }))}
         ariaLabel={file ? `Actions for ${file}` : 'File actions'}
         onOpened={(target) =>
@@ -167,10 +167,10 @@ function FileTable() {
           <thead>
             <tr>
               <th style={cell} scope="col">
-                <Text as="span">Name</Text>
+                <OhmyuiText as="span">Name</OhmyuiText>
               </th>
               <th style={cell} scope="col">
-                <Text as="span">Size</Text>
+                <OhmyuiText as="span">Size</OhmyuiText>
               </th>
             </tr>
           </thead>
@@ -178,7 +178,7 @@ function FileTable() {
             {files.map(({ name, size }) => (
               <tr key={name} data-file={name}>
                 <td style={cell}>
-                  <Button
+                  <OhmyuiButton
                     variant="flat"
                     size="sm"
                     label={name}
@@ -186,25 +186,25 @@ function FileTable() {
                   />
                 </td>
                 <td style={cell}>
-                  <Text as="span" color="muted">
+                  <OhmyuiText as="span" color="muted">
                     {size}
-                  </Text>
+                  </OhmyuiText>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </ContextMenu>
-      <Text as="p" color="muted" role="status">
+      </OhmyuiContextMenu>
+      <OhmyuiText as="p" color="muted" role="status">
         {last}
-      </Text>
+      </OhmyuiText>
     </>
   );
 }
 
-const meta: Meta<typeof ContextMenu> = {
+const meta: Meta<typeof OhmyuiContextMenu> = {
   title: 'Components/ContextMenu',
-  component: ContextMenu,
+  component: OhmyuiContextMenu,
   argTypes: {
     items: { control: false },
     variant: { control: 'select', options: variants },
@@ -223,12 +223,12 @@ const meta: Meta<typeof ContextMenu> = {
     onOpened: () => action('onOpened')(),
     onClosed: action('onClosed'),
     children: (
-      <Card clickable padding="lg" variant="neutral">
-        <Text as="p" align="center">
+      <OhmyuiCard clickable padding="lg" variant="neutral">
+        <OhmyuiText as="p" align="center">
           Right-click here, press Shift+F10 when the card has the focus, or
           press and hold it on a touch screen.
-        </Text>
-      </Card>
+        </OhmyuiText>
+      </OhmyuiCard>
     ),
   },
 };
@@ -278,13 +278,13 @@ export const RightToLeft: Story = {
   },
   render: () => (
     <div dir="rtl" lang="ar">
-      <ContextMenu items={rtlActions} ariaLabel="إجراءات">
-        <Card clickable padding="lg" variant="neutral">
-          <Text as="p" align="center">
+      <OhmyuiContextMenu items={rtlActions} ariaLabel="إجراءات">
+        <OhmyuiCard clickable padding="lg" variant="neutral">
+          <OhmyuiText as="p" align="center">
             انقر بزر الفأرة الأيمن هنا
-          </Text>
-        </Card>
-      </ContextMenu>
+          </OhmyuiText>
+        </OhmyuiCard>
+      </OhmyuiContextMenu>
     </div>
   ),
 };

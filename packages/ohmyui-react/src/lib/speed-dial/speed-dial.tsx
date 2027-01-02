@@ -38,10 +38,10 @@ import {
   type DialDirection,
 } from '@ohmyopensource/ohmyui-core-js';
 import {
-  Fab,
-  type FabPlacement,
-  type FabSize,
-  type FabVariant,
+  OhmyuiFab,
+  type OhmyuiFabPlacement,
+  type OhmyuiFabSize,
+  type OhmyuiFabVariant,
 } from '../fab/fab.js';
 import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
@@ -52,7 +52,7 @@ import { mergeRefs } from '../utils/merge-refs.js';
 import { useOutsideClick } from '../utils/outside-click.js';
 
 /** An action of a speed dial. */
-export interface SpeedDialAction {
+export interface OhmyuiSpeedDialAction {
   /** Value that identifies the action. */
   id?: string;
   /** Name of the action, shown beside its button. */
@@ -67,17 +67,17 @@ export interface SpeedDialAction {
  * Direction in which the actions open from the button: up, down, or toward
  * the side where lines start or end.
  */
-export type SpeedDialDirection = DialDirection;
+export type OhmyuiSpeedDialDirection = DialDirection;
 /**
  * Side of the actions where their labels show, in a speed dial that opens
  * up or down. `auto` puts them toward the middle of the viewport.
  */
-export type SpeedDialLabelSide = 'auto' | 'start' | 'end';
+export type OhmyuiSpeedDialLabelSide = 'auto' | 'start' | 'end';
 
 /** Props of SpeedDial. */
-export interface SpeedDialProps {
+export interface OhmyuiSpeedDialProps {
   /** Actions, from the one nearest to the button. */
-  actions?: readonly SpeedDialAction[];
+  actions?: readonly OhmyuiSpeedDialAction[];
   /**
    * Whether the actions are open, set by the application together with
    * `onExpandedChange`. Leave it out to let the speed dial open and close
@@ -96,26 +96,26 @@ export interface SpeedDialProps {
    */
   label?: string;
   /** Direction in which the actions open. */
-  direction?: SpeedDialDirection;
+  direction?: OhmyuiSpeedDialDirection;
   /** Color of the button and of the icons of the actions. */
-  variant?: FabVariant;
+  variant?: OhmyuiFabVariant;
   /** Size of the button and of the actions. */
-  size?: FabSize;
+  size?: OhmyuiFabSize;
   /** Place of the speed dial. */
-  placement?: FabPlacement;
+  placement?: OhmyuiFabPlacement;
   /**
    * Whether the labels always show beside the actions, when they open up or
    * down. Otherwise they show on hover and focus.
    */
   showLabels?: boolean;
   /** Side of the actions where their labels show. */
-  labelSide?: SpeedDialLabelSide;
+  labelSide?: OhmyuiSpeedDialLabelSide;
   /** Whether the button is disabled. */
   disabled?: boolean;
   /** Called with the new open state when the user opens or closes it. */
   onExpandedChange?: (expanded: boolean) => void;
   /** Called with the chosen action. */
-  onSelected?: (action: SpeedDialAction) => void;
+  onSelected?: (action: OhmyuiSpeedDialAction) => void;
   /** Button that opens the actions. */
   ref?: Ref<HTMLButtonElement>;
 }
@@ -143,7 +143,7 @@ function indexStyle(index: number): CSSProperties {
  * too. The labels show beside the actions of a speed dial that opens up or
  * down, and above them on hover and focus in the other directions.
  */
-export function SpeedDial({
+export function OhmyuiSpeedDial({
   actions = [],
   expanded,
   defaultExpanded = false,
@@ -160,7 +160,7 @@ export function SpeedDial({
   onExpandedChange,
   onSelected,
   ref,
-}: SpeedDialProps) {
+}: OhmyuiSpeedDialProps) {
   const texts = useOhmyuiI18n().messages.speedDial;
   const menuId = `ohmyui-speed-dial-${useId()}`;
   const root = useRef<HTMLElement>(null);
@@ -217,7 +217,7 @@ export function SpeedDial({
   }
 
   /** Calls `onSelected` for an action and closes the actions. */
-  function choose(action: SpeedDialAction): void {
+  function choose(action: OhmyuiSpeedDialAction): void {
     if (action.disabled) return;
     onSelected?.(action);
     dismiss();
@@ -278,7 +278,7 @@ export function SpeedDial({
       onBlur: handleBlur,
     },
     <div className={classes}>
-      <Fab
+      <OhmyuiFab
         ref={triggerRef}
         icon={open ? openIcon : icon}
         label={name}

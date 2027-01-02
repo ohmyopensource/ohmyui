@@ -18,11 +18,11 @@
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import { Fab, type FabProps } from './fab.js';
+import { OhmyuiFab, type OhmyuiFabProps } from './fab.js';
 
 /** Renders a floating action button and returns its host and its button. */
-function renderFab(props: Partial<FabProps> = {}) {
-  const { container } = render(<Fab label="New message" {...props} />);
+function renderFab(props: Partial<OhmyuiFabProps> = {}) {
+  const { container } = render(<OhmyuiFab label="New message" {...props} />);
   return {
     host: container.querySelector('ohmyui-fab') as HTMLElement,
     button: container.querySelector('button') as HTMLButtonElement,

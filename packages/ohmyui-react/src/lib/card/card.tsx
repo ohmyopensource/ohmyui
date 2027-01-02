@@ -31,7 +31,7 @@ import { buttonKeyDown, buttonKeyUp } from '../utils/button-keys.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Color variant of a card. */
-export type CardVariant =
+export type OhmyuiCardVariant =
   | 'default'
   | 'primary'
   | 'secondary'
@@ -42,24 +42,24 @@ export type CardVariant =
   | 'info'
   | 'neutral';
 /** Inner padding of a card. */
-export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
+export type OhmyuiCardPadding = 'none' | 'sm' | 'md' | 'lg';
 /** Elevation of a card. */
-export type CardShadow = 'none' | 'sm' | 'md' | 'lg';
+export type OhmyuiCardShadow = 'none' | 'sm' | 'md' | 'lg';
 /** Corner radius of a card. */
-export type CardRadius = 'sm' | 'md' | 'lg';
+export type OhmyuiCardRadius = 'sm' | 'md' | 'lg';
 /** Element rendered by a card: a container, an internal or external link. */
-export type CardMode = 'default' | 'link-internal' | 'link-external';
+export type OhmyuiCardMode = 'default' | 'link-internal' | 'link-external';
 
 /** Props of Card. */
-export interface CardProps {
+export interface OhmyuiCardProps {
   /** Color variant: background, border and accent bar. */
-  variant?: CardVariant;
+  variant?: OhmyuiCardVariant;
   /** Inner padding. */
-  padding?: CardPadding;
+  padding?: OhmyuiCardPadding;
   /** Elevation. */
-  shadow?: CardShadow;
+  shadow?: OhmyuiCardShadow;
   /** Corner radius. */
-  radius?: CardRadius;
+  radius?: OhmyuiCardRadius;
   /** Whether the card fills the height of its container. */
   stretchHeight?: boolean;
   /** Whether the card has a border. */
@@ -67,7 +67,7 @@ export interface CardProps {
   /** Whether the card has a bar in the accent color on its leading edge. */
   accentBar?: boolean;
   /** Element rendered: a container, an internal or an external link. */
-  mode?: CardMode;
+  mode?: OhmyuiCardMode;
   /**
    * Whether the card acts as a button and calls `onClicked`, when `mode` is
    * `default`. Its accessible name is the text of its content.
@@ -102,7 +102,7 @@ export interface CardProps {
  * Surface for grouped content: a container, an internal link or an external
  * link with the same look.
  */
-export function Card({
+export function OhmyuiCard({
   variant = 'default',
   padding = 'md',
   shadow = 'md',
@@ -119,7 +119,7 @@ export function Card({
   onClicked,
   children,
   ref,
-}: CardProps) {
+}: OhmyuiCardProps) {
   const router = useOhmyuiRouter();
   const texts = useOhmyuiI18n().messages.card;
 

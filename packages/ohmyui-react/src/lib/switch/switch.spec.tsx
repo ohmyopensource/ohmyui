@@ -19,11 +19,13 @@
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { Switch, type SwitchProps } from './switch.js';
+import { OhmyuiSwitch, type OhmyuiSwitchProps } from './switch.js';
 
 /** Renders a switch and returns its parts. */
-function renderSwitch(props: SwitchProps = {}) {
-  const { container } = render(<Switch label="Notifications" {...props} />);
+function renderSwitch(props: OhmyuiSwitchProps = {}) {
+  const { container } = render(
+    <OhmyuiSwitch label="Notifications" {...props} />,
+  );
   const host = container.querySelector('ohmyui-switch') as HTMLElement;
   return {
     root: host.querySelector('.ohmyui-switch') as HTMLElement,
@@ -72,7 +74,7 @@ describe('Switch', () => {
   it('should go back to defaultChecked when its form is reset', () => {
     const { container } = render(
       <form>
-        <Switch label="Newsletter" name="newsletter" defaultChecked />
+        <OhmyuiSwitch label="Newsletter" name="newsletter" defaultChecked />
       </form>,
     );
     const form = container.querySelector('form') as HTMLFormElement;
@@ -92,7 +94,7 @@ describe('Switch', () => {
   it('should keep the state of the application when its form is reset', () => {
     const newsletter = (checked: boolean) => (
       <form>
-        <Switch label="Newsletter" name="newsletter" checked={checked} />
+        <OhmyuiSwitch label="Newsletter" name="newsletter" checked={checked} />
       </form>
     );
     const { container, rerender } = render(newsletter(false));

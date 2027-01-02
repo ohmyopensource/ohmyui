@@ -32,7 +32,7 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Color of the alert, which tells the kind of message. */
-export type AlertVariant =
+export type OhmyuiAlertVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -44,20 +44,20 @@ export type AlertVariant =
 /**
  * Style of the alert: a tinted surface, a bordered surface or a solid color.
  */
-export type AlertAppearance = 'soft' | 'outline' | 'filled';
+export type OhmyuiAlertAppearance = 'soft' | 'outline' | 'filled';
 /**
  * How screen readers announce the alert when it appears: `assertive` at once,
  * `polite` when they are idle, `off` not at all. `auto` is assertive for
  * errors and warnings and polite for the other variants.
  */
-export type AlertLive = 'auto' | 'assertive' | 'polite' | 'off';
+export type OhmyuiAlertLive = 'auto' | 'assertive' | 'polite' | 'off';
 
 /** Props of Alert. */
-export interface AlertProps {
+export interface OhmyuiAlertProps {
   /** Color of the alert, which tells the kind of message. */
-  variant?: AlertVariant;
+  variant?: OhmyuiAlertVariant;
   /** Style of the alert. */
-  appearance?: AlertAppearance;
+  appearance?: OhmyuiAlertAppearance;
   /** Title above the content. Empty for an alert without a title. */
   title?: string;
   /**
@@ -76,7 +76,7 @@ export interface AlertProps {
    */
   visible?: boolean;
   /** How screen readers announce the alert when it appears. */
-  live?: AlertLive;
+  live?: OhmyuiAlertLive;
   /** Label of the dismiss button, in place of the default one. */
   closeLabel?: string;
   /** Buttons or links below the content. */
@@ -90,7 +90,7 @@ export interface AlertProps {
 }
 
 /** Message inside the page, with its text in the content. */
-export function Alert({
+export function OhmyuiAlert({
   variant = 'info',
   appearance = 'soft',
   title = '',
@@ -104,7 +104,7 @@ export function Alert({
   children,
   onVisibleChange,
   onDismissed,
-}: AlertProps) {
+}: OhmyuiAlertProps) {
   const texts = useOhmyuiI18n().messages.alert;
   const [shown, setOwnVisible] = useFieldValue(visible, true);
   if (!shown) return createElement('ohmyui-alert');

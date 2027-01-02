@@ -21,11 +21,11 @@ import { createRef, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Input, type InputProps } from './input.js';
+import { OhmyuiInput, type OhmyuiInputProps } from './input.js';
 
 /** Renders an input and returns its field element and native input. */
-function renderInput(props: InputProps = {}) {
-  const { container } = render(<Input {...props} />);
+function renderInput(props: OhmyuiInputProps = {}) {
+  const { container } = render(<OhmyuiInput {...props} />);
   return {
     container,
     field: container.querySelector(
@@ -145,7 +145,7 @@ describe('Input', () => {
         const [value, setValue] = useState('');
         return (
           <>
-            <Input value={value} onInputChange={setValue} />
+            <OhmyuiInput value={value} onInputChange={setValue} />
             <output>{value}</output>
           </>
         );
@@ -161,20 +161,20 @@ describe('Input', () => {
 
     it('should show in a textarea a value written after the user typed', () => {
       const { container, rerender } = render(
-        <Input type="textarea" value="Prima bozza" />,
+        <OhmyuiInput type="textarea" value="Prima bozza" />,
       );
       const textarea = container.querySelector(
         'textarea',
       ) as HTMLTextAreaElement;
       expect(textarea.value).toBe('Prima bozza');
-      rerender(<Input type="textarea" value="" />);
+      rerender(<OhmyuiInput type="textarea" value="" />);
       expect(textarea.value).toBe('');
     });
 
     it('should go back to defaultValue when its form is reset', () => {
       const { container } = render(
         <form>
-          <Input name="city" defaultValue="Termoli" clearable />
+          <OhmyuiInput name="city" defaultValue="Termoli" clearable />
         </form>,
       );
       const form = container.querySelector('form') as HTMLFormElement;
@@ -189,8 +189,8 @@ describe('Input', () => {
     it('should keep the value of the application when its form is reset', () => {
       const fields = (value: string) => (
         <form>
-          <Input name="city" value={value} />
-          <Input
+          <OhmyuiInput name="city" value={value} />
+          <OhmyuiInput
             name="country"
             type="select"
             value={value}
@@ -212,8 +212,8 @@ describe('Input', () => {
     it('should send its name and value with the form', () => {
       const { container } = render(
         <form>
-          <Input name="email" defaultValue="anna@example.com" />
-          <Input
+          <OhmyuiInput name="email" defaultValue="anna@example.com" />
+          <OhmyuiInput
             name="country"
             type="select"
             defaultValue="it"
@@ -292,7 +292,7 @@ describe('Input', () => {
   it('should use the texts of the language of the provider', () => {
     const { container } = render(
       <OhmyuiI18nProvider locale="it">
-        <Input type="password" />
+        <OhmyuiInput type="password" />
       </OhmyuiI18nProvider>,
     );
     expect(container.querySelector('button')?.getAttribute('aria-label')).toBe(

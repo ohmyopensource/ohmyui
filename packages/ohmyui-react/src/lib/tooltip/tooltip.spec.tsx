@@ -17,8 +17,8 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { Button } from '../button/button.js';
-import { Tooltip, type TooltipProps } from './tooltip.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiTooltip, type OhmyuiTooltipProps } from './tooltip.js';
 
 /** Elements in the top layer, which jsdom does not have. */
 const topLayer = new Set<Element>();
@@ -26,15 +26,15 @@ const topLayer = new Set<Element>();
 const mouse = { pointerType: 'mouse' };
 
 /** Renders a button with a tooltip and returns its parts. */
-function renderTooltip(props: Partial<TooltipProps> = {}) {
-  const ui = (next: Partial<TooltipProps>) => (
-    <Tooltip text="Publish the release" {...next}>
+function renderTooltip(props: Partial<OhmyuiTooltipProps> = {}) {
+  const ui = (next: Partial<OhmyuiTooltipProps>) => (
+    <OhmyuiTooltip text="Publish the release" {...next}>
       {next.children ?? (
         <button type="button" aria-describedby="hint">
           Publish
         </button>
       )}
-    </Tooltip>
+    </OhmyuiTooltip>
   );
   const { container, rerender, unmount } = render(ui(props));
   const tooltip = () =>
@@ -43,7 +43,7 @@ function renderTooltip(props: Partial<TooltipProps> = {}) {
     button: container.querySelector('button') as HTMLButtonElement,
     tooltip,
     visible: () => topLayer.has(tooltip()),
-    update: (next: Partial<TooltipProps>) => rerender(ui(next)),
+    update: (next: Partial<OhmyuiTooltipProps>) => rerender(ui(next)),
     unmount,
   };
 }
@@ -94,7 +94,7 @@ describe('Tooltip', () => {
 
   it('should describe the native button of a Button', () => {
     const { button, tooltip } = renderTooltip({
-      children: <Button label="Publish" />,
+      children: <OhmyuiButton label="Publish" />,
     });
     expect(button.getAttribute('aria-describedby')).toBe(tooltip().id);
   });

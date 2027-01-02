@@ -29,28 +29,28 @@ import {
 } from '@ohmyopensource/ohmyui-core-js';
 import { useFieldValue } from '../field/field.js';
 import {
-  Filter,
-  type FilterChipConfig,
-  type FilterSelectConfig,
-  type FilterState,
+  OhmyuiFilter,
+  type OhmyuiFilterChipConfig,
+  type OhmyuiFilterSelectConfig,
+  type OhmyuiFilterState,
 } from '../filter/filter.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Pagination } from '../pagination/pagination.js';
+import { OhmyuiPagination } from '../pagination/pagination.js';
 import {
-  Table,
-  type TableProps,
-  type TableSize,
-  type TableSort,
-  type TableVariant,
+  OhmyuiTable,
+  type OhmyuiTableProps,
+  type OhmyuiTableSize,
+  type OhmyuiTableSort,
+  type OhmyuiTableVariant,
 } from '../table/table.js';
 
 /** Color of the table, of the filters and of the pages. */
-export type DataTableVariant = TableVariant;
+export type OhmyuiDataTableVariant = OhmyuiTableVariant;
 /** Density of the table and size of the filters and of the pages. */
-export type DataTableSize = TableSize;
+export type OhmyuiDataTableSize = OhmyuiTableSize;
 
 /** Page shown and number of rows in a page. */
-export interface DataTablePage {
+export interface OhmyuiDataTablePage {
   /** Page shown, from 1. */
   page: number;
   /** Rows in a page. */
@@ -58,9 +58,9 @@ export interface DataTablePage {
 }
 
 /** Props of DataTable: the ones of Table, with the filters and the pages. */
-export interface DataTableProps<
+export interface OhmyuiDataTableProps<
   T extends object = Record<string, unknown>,
-> extends Omit<TableProps<T>, 'manualSort' | 'ref'> {
+> extends Omit<OhmyuiTableProps<T>, 'manualSort' | 'ref'> {
   /** Whether there is a search field. */
   searchable?: boolean;
   /** Placeholder of the search field. "Search…" when empty. */
@@ -68,9 +68,9 @@ export interface DataTableProps<
   /** Keys of the columns searched; all the columns by default. */
   searchKeys?: readonly string[];
   /** Select filters, by property of the rows. */
-  selects?: FilterSelectConfig[];
+  selects?: OhmyuiFilterSelectConfig[];
   /** Chip filters, by property of the rows. */
-  chips?: FilterChipConfig[];
+  chips?: OhmyuiFilterChipConfig[];
   /**
    * Rows in a page, set by the application together with `onPageChange`. Leave
    * it out to let the table keep the number.
@@ -81,21 +81,21 @@ export interface DataTableProps<
   /** Choices of rows in a page. */
   pageSizeOptions?: number[];
   /** Called with the state of the filters when they change. */
-  onFilterChange?: (state: FilterState) => void;
+  onFilterChange?: (state: OhmyuiFilterState) => void;
   /** Called with the page and the rows in a page when the user changes them. */
-  onPageChange?: (page: DataTablePage) => void;
+  onPageChange?: (page: OhmyuiDataTablePage) => void;
   /** Element around the filters, the table and the pages. */
   ref?: Ref<HTMLDivElement>;
 }
 
 /** Props of the empty state of the table. */
 type EmptyProps = Pick<
-  TableProps,
+  OhmyuiTableProps,
   'emptyIcon' | 'emptyTitle' | 'emptyDescription' | 'emptyActions'
 >;
 
 /** Filters that let every row pass. */
-const NO_FILTERS: FilterState = { search: '', selects: {}, chips: {} };
+const NO_FILTERS: OhmyuiFilterState = { search: '', selects: {}, chips: {} };
 /** Every column is searched, the same list at every render. */
 const EVERY_COLUMN: readonly string[] = [];
 
@@ -107,7 +107,7 @@ const EVERY_COLUMN: readonly string[] = [];
  * with the cells of `render`, the selection and the empty state are the ones of
  * Table. When the filters leave no rows, the empty state says so.
  */
-export function DataTable<T extends object = Record<string, unknown>>({
+export function OhmyuiDataTable<T extends object = Record<string, unknown>>({
   columns = [],
   rows = [],
   caption = '',
@@ -134,14 +134,14 @@ export function DataTable<T extends object = Record<string, unknown>>({
   onPageChange,
   ref,
   ...table
-}: DataTableProps<T>) {
+}: OhmyuiDataTableProps<T>) {
   const { locale, messages } = useOhmyuiI18n();
   const texts = messages.dataTable;
   const [currentSort, setOwnSort] = useFieldValue(sort, defaultSort);
   const [chosenSize, setOwnSize] = useFieldValue(pageSize, defaultPageSize);
   const [page, setPage] = useState(1);
   // Filters set by the user, or null before the first change.
-  const [filters, setFilters] = useState<FilterState | null>(null);
+  const [filters, setFilters] = useState<OhmyuiFilterState | null>(null);
   // Rows in a page just chosen by the user, until the pages go to the first.
   const newSize = useRef<number | null>(null);
 
@@ -169,14 +169,14 @@ export function DataTable<T extends object = Record<string, unknown>>({
   const noResults = rows.length > 0 && count === 0;
 
   /** Applies new filters and goes back to the first page. */
-  function handleFilterChange(state: FilterState): void {
+  function handleFilterChange(state: OhmyuiFilterState): void {
     setFilters(state);
     setPage(1);
     onFilterChange?.(state);
   }
 
   /** Sorts the rows. */
-  function handleSortChange(next: TableSort | null): void {
+  function handleSortChange(next: OhmyuiTableSort | null): void {
     setOwnSort(next);
     onSortChange?.(next);
   }
@@ -223,7 +223,7 @@ export function DataTable<T extends object = Record<string, unknown>>({
     <div ref={ref} className={`ohmyui-data-table ohmyui-data-table--${size}`}>
       {caption ? <p className="ohmyui-data-table__caption">{caption}</p> : null}
       {searchable || selects.length > 0 || chips.length > 0 ? (
-        <Filter
+        <OhmyuiFilter
           live
           searchable={searchable}
           searchPlaceholder={searchPlaceholder}
@@ -235,7 +235,7 @@ export function DataTable<T extends object = Record<string, unknown>>({
           onFilterChange={handleFilterChange}
         />
       ) : null}
-      <Table
+      <OhmyuiTable
         {...table}
         {...empty}
         columns={columns}
@@ -249,7 +249,7 @@ export function DataTable<T extends object = Record<string, unknown>>({
         onSortChange={handleSortChange}
       />
       {count > 0 && !loading ? (
-        <Pagination
+        <OhmyuiPagination
           totalItems={count}
           pageSize={rowsInPage}
           currentPage={currentPage}

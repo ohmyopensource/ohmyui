@@ -16,12 +16,12 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { User } from 'lucide-react';
-import { CardStat } from '../card/card-stat.js';
-import { SkeletonStat } from './skeleton-stat.js';
+import { OhmyuiCardStat } from '../card/card-stat.js';
+import { OhmyuiSkeletonStat } from './skeleton-stat.js';
 
-const meta: Meta<typeof SkeletonStat> = {
+const meta: Meta<typeof OhmyuiSkeletonStat> = {
   title: 'Components/SkeletonStat',
-  component: SkeletonStat,
+  component: OhmyuiSkeletonStat,
   argTypes: {
     padding: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
     shadow: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
@@ -36,7 +36,7 @@ const meta: Meta<typeof SkeletonStat> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 240 }}>
-      <SkeletonStat {...args} />
+      <OhmyuiSkeletonStat {...args} />
     </div>
   ),
 };
@@ -57,8 +57,8 @@ export const NextToTheCard: Story = {
         gap: 16,
       }}
     >
-      <SkeletonStat />
-      <CardStat icon={<User />} value="1,284" label="Active users" />
+      <OhmyuiSkeletonStat />
+      <OhmyuiCardStat icon={<User />} value="1,284" label="Active users" />
     </div>
   ),
 };

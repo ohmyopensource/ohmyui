@@ -19,17 +19,21 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bell, House, Settings, User } from 'lucide-react';
 import { action } from 'storybook/actions';
 import { useArgs } from 'storybook/preview-api';
-import { Tabs, type TabItem, type TabsProps } from './tabs.js';
+import {
+  OhmyuiTabs,
+  type OhmyuiTabItem,
+  type OhmyuiTabsProps,
+} from './tabs.js';
 
 const tabChange = action('onTabChange');
 
-const basicTabs: TabItem[] = [
+const basicTabs: OhmyuiTabItem[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'activity', label: 'Activity' },
   { id: 'settings', label: 'Settings' },
 ];
 
-const iconTabs: TabItem[] = [
+const iconTabs: OhmyuiTabItem[] = [
   { id: 'home', label: 'Home', icon: <House /> },
   {
     id: 'notifications',
@@ -41,15 +45,15 @@ const iconTabs: TabItem[] = [
   { id: 'settings', label: 'Settings', icon: <Settings /> },
 ];
 
-const withDisabled: TabItem[] = [
+const withDisabled: OhmyuiTabItem[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'activity', label: 'Activity', disabled: true },
   { id: 'settings', label: 'Settings' },
 ];
 
-const meta: Meta<typeof Tabs> = {
+const meta: Meta<typeof OhmyuiTabs> = {
   title: 'Components/Tabs',
-  component: Tabs,
+  component: OhmyuiTabs,
   argTypes: {
     tabStyle: {
       control: 'select',
@@ -74,9 +78,9 @@ const meta: Meta<typeof Tabs> = {
     tabs: { control: false },
   },
   render: function Render(args) {
-    const [, updateArgs] = useArgs<TabsProps>();
+    const [, updateArgs] = useArgs<OhmyuiTabsProps>();
     return (
-      <Tabs
+      <OhmyuiTabs
         {...args}
         onTabChange={(id) => {
           tabChange(id);

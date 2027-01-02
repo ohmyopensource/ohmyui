@@ -27,12 +27,12 @@ import {
 } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  SpeedDial,
-  type SpeedDialAction,
-  type SpeedDialProps,
+  OhmyuiSpeedDial,
+  type OhmyuiSpeedDialAction,
+  type OhmyuiSpeedDialProps,
 } from './speed-dial.js';
 
-const actions: SpeedDialAction[] = [
+const actions: OhmyuiSpeedDialAction[] = [
   { id: 'mail', label: 'Email', icon: <svg className="mail" /> },
   { id: 'call', label: 'Call', icon: <svg />, disabled: true },
   { id: 'share', label: 'Share', icon: <svg /> },
@@ -47,13 +47,16 @@ function press(key: string): Event {
 }
 
 /** Renders a speed dial next to another button and returns its parts. */
-function renderDial(props: SpeedDialProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: SpeedDialProps) => (
+function renderDial(
+  props: OhmyuiSpeedDialProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiSpeedDialProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <button className="outside" type="button">
         Outside
       </button>
-      <SpeedDial actions={actions} {...next} />
+      <OhmyuiSpeedDial actions={actions} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -74,7 +77,7 @@ function renderDial(props: SpeedDialProps = {}, locale: 'en' | 'it' = 'en') {
       act(() => trigger.focus());
       fireEvent.click(trigger, { detail: pointer ? 1 : 0 });
     },
-    update: (next: SpeedDialProps) => rerender(ui(next)),
+    update: (next: OhmyuiSpeedDialProps) => rerender(ui(next)),
   };
 }
 

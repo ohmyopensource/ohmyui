@@ -25,19 +25,19 @@ import {
   MapPin,
   Phone,
 } from 'lucide-react';
-import { Badge } from '../badge/badge.js';
-import { Button } from '../button/button.js';
-import { Link } from '../link/link.js';
+import { OhmyuiBadge } from '../badge/badge.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiLink } from '../link/link.js';
 import {
-  DescriptionList,
-  type DescriptionItem,
-  type DescriptionListAppearance,
-  type DescriptionListLayout,
-  type DescriptionListSize,
-  type DescriptionListVariant,
+  OhmyuiDescriptionList,
+  type OhmyuiDescriptionItem,
+  type OhmyuiDescriptionListAppearance,
+  type OhmyuiDescriptionListLayout,
+  type OhmyuiDescriptionListSize,
+  type OhmyuiDescriptionListVariant,
 } from './description-list.js';
 
-const variants: DescriptionListVariant[] = [
+const variants: OhmyuiDescriptionListVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -47,15 +47,15 @@ const variants: DescriptionListVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: DescriptionListSize[] = ['sm', 'md', 'lg'];
-const layouts: DescriptionListLayout[] = ['inline', 'stacked', 'grid'];
-const appearances: DescriptionListAppearance[] = [
+const sizes: OhmyuiDescriptionListSize[] = ['sm', 'md', 'lg'];
+const layouts: OhmyuiDescriptionListLayout[] = ['inline', 'stacked', 'grid'];
+const appearances: OhmyuiDescriptionListAppearance[] = [
   'plain',
   'divided',
   'striped',
 ];
 
-const student: DescriptionItem[] = [
+const student: OhmyuiDescriptionItem[] = [
   { term: 'Full name', value: 'Ada Lovelace' },
   { term: 'Student ID', value: 'S-104729' },
   { term: 'Email', value: 'ada.lovelace@example.org' },
@@ -63,13 +63,13 @@ const student: DescriptionItem[] = [
   { term: 'Exams passed', value: ['Analysis I', 'Algebra', 'Programming'] },
   { term: 'Phone' },
 ];
-const withIcons: DescriptionItem[] = [
+const withIcons: OhmyuiDescriptionItem[] = [
   { term: 'Email', value: 'ada.lovelace@example.org', icon: <Mail /> },
   { term: 'Phone', value: '+39 0874 404 111', icon: <Phone /> },
   { term: 'Campus', value: 'Campobasso', icon: <MapPin /> },
   { term: 'Enrolled', value: '1 October 2024', icon: <Calendar /> },
 ];
-const facts: DescriptionItem[] = [
+const facts: OhmyuiDescriptionItem[] = [
   { term: 'Course', value: 'Computer Science', icon: <GraduationCap /> },
   { term: 'Year', value: '3rd', icon: <Calendar /> },
   { term: 'Credits', value: '132 of 180', icon: <BookOpen /> },
@@ -81,16 +81,16 @@ const facts: DescriptionItem[] = [
     span: 2,
   },
 ];
-const withElements: DescriptionItem[] = [
+const withElements: OhmyuiDescriptionItem[] = [
   { term: 'Full name', value: 'Ada Lovelace' },
   {
     term: 'Status',
-    content: <Badge size="sm" variant="success" label="active" />,
+    content: <OhmyuiBadge size="sm" variant="success" label="active" />,
   },
   {
     term: 'Website',
     content: (
-      <Link
+      <OhmyuiLink
         mode="external"
         target="_self"
         href="https://example.org"
@@ -103,9 +103,9 @@ const withElements: DescriptionItem[] = [
 /** Column of lists. */
 const column: CSSProperties = { display: 'grid', gap: 40, maxWidth: 760 };
 
-const meta: Meta<typeof DescriptionList> = {
+const meta: Meta<typeof OhmyuiDescriptionList> = {
   title: 'Components/DescriptionList',
-  component: DescriptionList,
+  component: OhmyuiDescriptionList,
   argTypes: {
     items: { control: false },
     actions: { control: false },
@@ -149,7 +149,7 @@ export const Layouts: Story = {
   render: () => (
     <div style={column}>
       {layouts.map((layout) => (
-        <DescriptionList
+        <OhmyuiDescriptionList
           key={layout}
           title={layout}
           layout={layout}
@@ -190,7 +190,7 @@ export const Narrow: Story = {
   },
   render: () => (
     <div style={{ maxWidth: 360 }}>
-      <DescriptionList title="Student" items={student} />
+      <OhmyuiDescriptionList title="Student" items={student} />
     </div>
   ),
 };
@@ -201,14 +201,14 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <DescriptionList
+        <OhmyuiDescriptionList
           key={appearance}
           title={appearance}
           appearance={appearance}
           items={student.slice(0, 4)}
         />
       ))}
-      <DescriptionList
+      <OhmyuiDescriptionList
         title="striped grid"
         appearance="striped"
         layout="grid"
@@ -232,12 +232,12 @@ export const Framed: Story = {
   },
   render: () => (
     <div style={{ maxWidth: 760 }}>
-      <DescriptionList
+      <OhmyuiDescriptionList
         title="Student"
         subtitle="Personal details and enrollment."
         framed
         items={student}
-        actions={<Button size="sm" variant="outline" label="Edit" />}
+        actions={<OhmyuiButton size="sm" variant="outline" label="Edit" />}
       />
     </div>
   ),
@@ -255,7 +255,7 @@ export const Elements: Story = {
   },
   render: () => (
     <div style={{ maxWidth: 760 }}>
-      <DescriptionList items={withElements} />
+      <OhmyuiDescriptionList items={withElements} />
     </div>
   ),
 };
@@ -284,7 +284,7 @@ export const RightToLeft: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div dir="rtl" style={{ maxWidth: 760 }}>
-      <DescriptionList title="Student" framed items={withIcons} />
+      <OhmyuiDescriptionList title="Student" framed items={withIcons} />
     </div>
   ),
 };
@@ -301,7 +301,7 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <DescriptionList
+        <OhmyuiDescriptionList
           key={variant}
           size="sm"
           layout="stacked"
@@ -321,7 +321,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <DescriptionList
+        <OhmyuiDescriptionList
           key={size}
           title={`Size ${size}`}
           size={size}

@@ -16,11 +16,11 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Heart, Star } from 'lucide-react';
-import { Badge } from './badge.js';
+import { OhmyuiBadge } from './badge.js';
 
-const meta: Meta<typeof Badge> = {
+const meta: Meta<typeof OhmyuiBadge> = {
   title: 'Components/Badge',
-  component: Badge,
+  component: OhmyuiBadge,
   argTypes: {
     variant: {
       control: 'select',

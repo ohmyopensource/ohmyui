@@ -31,19 +31,19 @@ import {
   Trash,
   User,
 } from 'lucide-react';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { Text } from '../text/text.js';
+import { OhmyuiText } from '../text/text.js';
 import {
-  DropdownMenu,
-  type DropdownMenuItem,
-  type DropdownMenuSelectEvent,
-  type DropdownMenuSide,
-  type DropdownMenuSize,
-  type DropdownMenuVariant,
+  OhmyuiDropdownMenu,
+  type OhmyuiDropdownMenuItem,
+  type OhmyuiDropdownMenuSelectEvent,
+  type OhmyuiDropdownMenuSide,
+  type OhmyuiDropdownMenuSize,
+  type OhmyuiDropdownMenuVariant,
 } from './dropdown-menu.js';
 
-const variants: DropdownMenuVariant[] = [
+const variants: OhmyuiDropdownMenuVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -53,13 +53,13 @@ const variants: DropdownMenuVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: DropdownMenuSize[] = ['xs', 'sm', 'md', 'lg'];
-const sides: DropdownMenuSide[] = ['top', 'bottom', 'left', 'right'];
+const sizes: OhmyuiDropdownMenuSize[] = ['xs', 'sm', 'md', 'lg'];
+const sides: OhmyuiDropdownMenuSide[] = ['top', 'bottom', 'left', 'right'];
 
 /** Row of triggers. */
 const row: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 12 };
 
-const actions: DropdownMenuItem[] = [
+const actions: OhmyuiDropdownMenuItem[] = [
   { id: 'edit', label: 'Edit', icon: <Pencil />, shortcut: 'Ctrl+E' },
   { id: 'duplicate', label: 'Duplicate', icon: <Copy />, shortcut: 'Ctrl+D' },
   { id: 'archive', label: 'Archive', icon: <Archive />, disabled: true },
@@ -85,14 +85,14 @@ const actions: DropdownMenuItem[] = [
   { type: 'separator' },
   { id: 'delete', label: 'Delete', icon: <Trash />, danger: true },
 ];
-const short: DropdownMenuItem[] = [
+const short: OhmyuiDropdownMenuItem[] = [
   { id: 'edit', label: 'Edit', icon: <Pencil /> },
   { id: 'duplicate', label: 'Duplicate', icon: <Copy /> },
   { id: 'share', label: 'Share', icon: <Share2 /> },
   { type: 'separator' },
   { id: 'delete', label: 'Delete', icon: <Trash />, danger: true },
 ];
-const view: DropdownMenuItem[] = [
+const view: OhmyuiDropdownMenuItem[] = [
   { type: 'label', label: 'Panels' },
   { type: 'checkbox', id: 'sidebar', label: 'Sidebar', checked: true },
   { type: 'checkbox', id: 'minimap', label: 'Minimap' },
@@ -103,7 +103,7 @@ const view: DropdownMenuItem[] = [
   { type: 'radio', id: 'comfortable', label: 'Comfortable', checked: true },
   { type: 'radio', id: 'spacious', label: 'Spacious' },
 ];
-const account: DropdownMenuItem[] = [
+const account: OhmyuiDropdownMenuItem[] = [
   { type: 'label', label: 'luca@ohmyopensource.org' },
   { id: 'profile', label: 'Profile', icon: <User />, href: '/profile' },
   {
@@ -122,7 +122,7 @@ const account: DropdownMenuItem[] = [
   { type: 'separator' },
   { id: 'logout', label: 'Log out', icon: <LogOut /> },
 ];
-const rtl: DropdownMenuItem[] = [
+const rtl: OhmyuiDropdownMenuItem[] = [
   { id: 'edit', label: 'تحرير', icon: <Pencil /> },
   { id: 'copy', label: 'نسخ', icon: <Copy /> },
   {
@@ -139,7 +139,7 @@ const rtl: DropdownMenuItem[] = [
 ];
 
 /** Logs the chosen item, without its icon. */
-function logSelected({ item, checked }: DropdownMenuSelectEvent): void {
+function logSelected({ item, checked }: OhmyuiDropdownMenuSelectEvent): void {
   action('onSelected')(item.id, checked);
 }
 
@@ -157,10 +157,10 @@ function FileRows() {
             justifyContent: 'space-between',
           }}
         >
-          <Text as="span">{file}</Text>
-          <DropdownMenu
+          <OhmyuiText as="span">{file}</OhmyuiText>
+          <OhmyuiDropdownMenu
             trigger={
-              <Button
+              <OhmyuiButton
                 variant="ghost"
                 size="sm"
                 iconOnly
@@ -185,9 +185,9 @@ function FileRows() {
   );
 }
 
-const meta: Meta<typeof DropdownMenu> = {
+const meta: Meta<typeof OhmyuiDropdownMenu> = {
   title: 'Components/DropdownMenu',
-  component: DropdownMenu,
+  component: OhmyuiDropdownMenu,
   decorators: [
     (Story) => (
       <OhmyuiRouterProvider navigate={action('navigate')}>
@@ -205,7 +205,7 @@ const meta: Meta<typeof DropdownMenu> = {
     ariaLabel: { control: 'text' },
   },
   args: {
-    trigger: <Button label="Actions" variant="outline" />,
+    trigger: <OhmyuiButton label="Actions" variant="outline" />,
     items: actions,
     variant: 'primary',
     size: 'md',
@@ -238,9 +238,9 @@ export const Variants: Story = {
   render: () => (
     <div style={row}>
       {variants.map((variant) => (
-        <DropdownMenu
+        <OhmyuiDropdownMenu
           key={variant}
-          trigger={<Button label={variant} variant="outline" />}
+          trigger={<OhmyuiButton label={variant} variant="outline" />}
           variant={variant}
           items={actions}
         />
@@ -263,9 +263,9 @@ export const Sizes: Story = {
   render: () => (
     <div style={row}>
       {sizes.map((size) => (
-        <DropdownMenu
+        <OhmyuiDropdownMenu
           key={size}
-          trigger={<Button label={`Size ${size}`} variant="outline" />}
+          trigger={<OhmyuiButton label={`Size ${size}`} variant="outline" />}
           size={size}
           items={actions}
         />
@@ -288,15 +288,15 @@ export const Positions: Story = {
   render: () => (
     <div style={{ ...row, justifyContent: 'center', padding: '240px 24px' }}>
       {sides.map((side) => (
-        <DropdownMenu
+        <OhmyuiDropdownMenu
           key={side}
-          trigger={<Button label={side} variant="outline" />}
+          trigger={<OhmyuiButton label={side} variant="outline" />}
           side={side}
           items={short}
         />
       ))}
-      <DropdownMenu
-        trigger={<Button label="bottom, end" variant="outline" />}
+      <OhmyuiDropdownMenu
+        trigger={<OhmyuiButton label="bottom, end" variant="outline" />}
         align="end"
         items={short}
       />
@@ -367,8 +367,8 @@ export const RightToLeft: Story = {
   },
   render: () => (
     <div dir="rtl" lang="ar">
-      <DropdownMenu
-        trigger={<Button label="إجراءات" variant="outline" />}
+      <OhmyuiDropdownMenu
+        trigger={<OhmyuiButton label="إجراءات" variant="outline" />}
         items={rtl}
       />
     </div>

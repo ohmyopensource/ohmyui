@@ -10,8 +10,8 @@
 
 /**
  * @file toast.ts
- * @description toast: shows success, error, warning, info and neutral toasts
- * from anywhere in the application, also outside of the components, and
+ * @description ohmyuiToast: shows success, error, warning, info and neutral
+ * toasts from anywhere in the application, also outside of the components, and
  * closes them. ToastContainer renders them. It has the methods of ToastService
  * of the Angular library.
  */
@@ -21,17 +21,17 @@
 import type { ToastStore } from '@ohmyopensource/ohmyui-core-js';
 import { toastStore } from './toast-store.js';
 
-export { TOAST_POSITIONS } from '@ohmyopensource/ohmyui-core-js';
+export { TOAST_POSITIONS as OHMYUI_TOAST_POSITIONS } from '@ohmyopensource/ohmyui-core-js';
 export type {
-  Toast,
-  ToastAction,
-  ToastOptions,
-  ToastPosition,
-  ToastVariant,
+  Toast as OhmyuiToast,
+  ToastAction as OhmyuiToastAction,
+  ToastOptions as OhmyuiToastOptions,
+  ToastPosition as OhmyuiToastPosition,
+  ToastVariant as OhmyuiToastVariant,
 } from '@ohmyopensource/ohmyui-core-js';
 
-/** What `toast` does. */
-export type OhmyuiToast = Pick<
+/** What `ohmyuiToast` does. */
+export type OhmyuiToastController = Pick<
   ToastStore,
   | 'show'
   | 'success'
@@ -47,11 +47,12 @@ export type OhmyuiToast = Pick<
 >;
 
 /**
- * Toasts of the application: `toast.success('Saved')` shows one and returns
- * its identifier, `toast.dismiss(id)` closes it. Call it in the browser, from
- * a component or from any other code, with one `<ToastContainer />` in the
- * application. A toast closes when its time runs out, with its close button,
- * Escape or a swipe, or with `dismiss()`. Its time stops while the pointer is
- * over it, while it has the focus and while it is dragged.
+ * Toasts of the application: `ohmyuiToast.success('Saved')` shows one and
+ * returns its identifier, `ohmyuiToast.dismiss(id)` closes it. Call it in the
+ * browser, from a component or from any other code, with one
+ * `<OhmyuiToastContainer />` in the application. A toast closes when its time
+ * runs out, with its close button, Escape or a swipe, or with `dismiss()`. Its
+ * time stops while the pointer is over it, while it has the focus and while it
+ * is dragged.
  */
-export const toast: OhmyuiToast = toastStore;
+export const ohmyuiToast: OhmyuiToastController = toastStore;

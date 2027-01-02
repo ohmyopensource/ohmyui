@@ -36,7 +36,7 @@ import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Color of a checkbox when checked or indeterminate. */
-export type CheckboxVariant =
+export type OhmyuiCheckboxVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -46,22 +46,22 @@ export type CheckboxVariant =
   | 'info'
   | 'neutral';
 /** Size of a checkbox. */
-export type CheckboxSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiCheckboxSize = 'xs' | 'sm' | 'md' | 'lg';
 /** Side of the box where the label sits. */
-export type CheckboxLabelPosition = 'left' | 'right';
+export type OhmyuiCheckboxLabelPosition = 'left' | 'right';
 
 /** Props of Checkbox. */
-export interface CheckboxProps {
+export interface OhmyuiCheckboxProps {
   /** Text next to the box. */
   label?: string;
   /** Help text below the label. */
   description?: string;
   /** Color when checked or indeterminate. */
-  variant?: CheckboxVariant;
+  variant?: OhmyuiCheckboxVariant;
   /** Size of the checkbox. */
-  size?: CheckboxSize;
+  size?: OhmyuiCheckboxSize;
   /** Side of the box where the label sits. */
-  labelPosition?: CheckboxLabelPosition;
+  labelPosition?: OhmyuiCheckboxLabelPosition;
   /** Whether the checkbox is required in its form. */
   required?: boolean;
   /** Whether the checkbox is disabled. */
@@ -101,7 +101,7 @@ export interface CheckboxProps {
  * Checkbox built on a native `<input type="checkbox">`, so keyboard, screen
  * readers and form submission work as with any input.
  */
-export function Checkbox({
+export function OhmyuiCheckbox({
   label = '',
   description = '',
   variant = 'primary',
@@ -119,7 +119,7 @@ export function Checkbox({
   indeterminate = false,
   onCheckedChange,
   ref,
-}: CheckboxProps) {
+}: OhmyuiCheckboxProps) {
   const inputId = `ohmyui-checkbox-${useId()}`;
   const input = useRef<HTMLInputElement>(null);
   const inputRef = useMemo(() => mergeRefs(input, ref), [ref]);

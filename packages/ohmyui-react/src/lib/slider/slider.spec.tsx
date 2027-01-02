@@ -20,14 +20,17 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Slider, type SliderProps } from './slider.js';
+import { OhmyuiSlider, type OhmyuiSliderProps } from './slider.js';
 
 /** Renders a slider in a form and returns its parts. */
-function renderSlider(props: SliderProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: SliderProps) => (
+function renderSlider(
+  props: OhmyuiSliderProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiSliderProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <Slider label="Volume" step={10} {...next} />
+        <OhmyuiSlider label="Volume" step={10} {...next} />
       </form>
     </OhmyuiI18nProvider>
   );
@@ -40,7 +43,7 @@ function renderSlider(props: SliderProps = {}, locale: 'en' | 'it' = 'en') {
       Array.from(container.querySelectorAll<HTMLElement>(selector)),
     form: query<HTMLFormElement>('form'),
     inputs: () => Array.from(container.querySelectorAll('input')),
-    update: (next: SliderProps) => rerender(ui(next)),
+    update: (next: OhmyuiSliderProps) => rerender(ui(next)),
   };
 }
 

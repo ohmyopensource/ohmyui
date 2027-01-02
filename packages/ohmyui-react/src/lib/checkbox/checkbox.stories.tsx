@@ -18,13 +18,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { useArgs } from 'storybook/preview-api';
-import { Checkbox, type CheckboxProps } from './checkbox.js';
+import { OhmyuiCheckbox, type OhmyuiCheckboxProps } from './checkbox.js';
 
 const checkedChange = action('onCheckedChange');
 
-const meta: Meta<typeof Checkbox> = {
+const meta: Meta<typeof OhmyuiCheckbox> = {
   title: 'Components/Checkbox',
-  component: Checkbox,
+  component: OhmyuiCheckbox,
   argTypes: {
     variant: {
       control: 'select',
@@ -54,9 +54,9 @@ const meta: Meta<typeof Checkbox> = {
     errorMessage: { control: 'text' },
   },
   render: function Render(args) {
-    const [, updateArgs] = useArgs<CheckboxProps>();
+    const [, updateArgs] = useArgs<OhmyuiCheckboxProps>();
     return (
-      <Checkbox
+      <OhmyuiCheckbox
         {...args}
         checked={args.checked ?? false}
         onCheckedChange={(checked) => {

@@ -20,15 +20,15 @@ import { action } from 'storybook/actions';
 import { BookOpen, Folder, GraduationCap, House } from 'lucide-react';
 import { OhmyuiRouterProvider } from '../router/router.js';
 import {
-  Breadcrumb,
-  type BreadcrumbAppearance,
-  type BreadcrumbItem,
-  type BreadcrumbSeparator,
-  type BreadcrumbSize,
-  type BreadcrumbVariant,
+  OhmyuiBreadcrumb,
+  type OhmyuiBreadcrumbAppearance,
+  type OhmyuiBreadcrumbItem,
+  type OhmyuiBreadcrumbSeparator,
+  type OhmyuiBreadcrumbSize,
+  type OhmyuiBreadcrumbVariant,
 } from './breadcrumb.js';
 
-const variants: BreadcrumbVariant[] = [
+const variants: OhmyuiBreadcrumbVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -38,23 +38,28 @@ const variants: BreadcrumbVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: BreadcrumbSize[] = ['xs', 'sm', 'md', 'lg'];
-const appearances: BreadcrumbAppearance[] = ['plain', 'soft', 'pill'];
-const separators: BreadcrumbSeparator[] = ['chevron', 'slash', 'dot', 'arrow'];
+const sizes: OhmyuiBreadcrumbSize[] = ['xs', 'sm', 'md', 'lg'];
+const appearances: OhmyuiBreadcrumbAppearance[] = ['plain', 'soft', 'pill'];
+const separators: OhmyuiBreadcrumbSeparator[] = [
+  'chevron',
+  'slash',
+  'dot',
+  'arrow',
+];
 
-const project: BreadcrumbItem[] = [
+const project: OhmyuiBreadcrumbItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Projects', href: '/projects' },
   { label: 'OhMyUI!', href: '/projects/ohmyui' },
   { label: 'Settings' },
 ];
-const withIcons: BreadcrumbItem[] = [
+const withIcons: OhmyuiBreadcrumbItem[] = [
   { label: 'Home', href: '/', icon: <House />, iconOnly: true },
   { label: 'Courses', href: '/courses', icon: <GraduationCap /> },
   { label: 'Algorithms', href: '/courses/algorithms', icon: <BookOpen /> },
   { label: 'Lesson 4', icon: <Folder /> },
 ];
-const long: BreadcrumbItem[] = [
+const long: OhmyuiBreadcrumbItem[] = [
   { label: 'Home', href: '/', icon: <House />, iconOnly: true },
   { label: 'University', href: '/university' },
   { label: 'Department of Computer Science', href: '/university/cs' },
@@ -62,7 +67,7 @@ const long: BreadcrumbItem[] = [
   { label: 'Algorithms and data structures', href: '/courses/algorithms' },
   { label: 'Lesson 4: graphs and shortest paths' },
 ];
-const external: BreadcrumbItem[] = [
+const external: OhmyuiBreadcrumbItem[] = [
   {
     label: 'GitHub',
     href: 'https://github.com/ohmyopensource',
@@ -76,9 +81,9 @@ const external: BreadcrumbItem[] = [
   { label: 'Releases' },
 ];
 
-const meta: Meta<typeof Breadcrumb> = {
+const meta: Meta<typeof OhmyuiBreadcrumb> = {
   title: 'Components/Breadcrumb',
-  component: Breadcrumb,
+  component: OhmyuiBreadcrumb,
   decorators: [
     (Story) => (
       <OhmyuiRouterProvider navigate={action('navigate')}>
@@ -130,7 +135,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24 }}>
       {appearances.map((appearance) => (
-        <Breadcrumb
+        <OhmyuiBreadcrumb
           key={appearance}
           ariaLabel={`Path, ${appearance}`}
           appearance={appearance}
@@ -162,7 +167,7 @@ export const Variants: Story = {
     >
       {variants.flatMap((variant) =>
         (['soft', 'pill'] as const).map((appearance) => (
-          <Breadcrumb
+          <OhmyuiBreadcrumb
             key={`${variant} ${appearance}`}
             ariaLabel={`Path, ${variant} ${appearance}`}
             appearance={appearance}
@@ -182,7 +187,7 @@ export const Sizes: Story = {
     <div style={{ display: 'grid', gap: 20 }}>
       {sizes.flatMap((size) =>
         (['plain', 'pill'] as const).map((appearance) => (
-          <Breadcrumb
+          <OhmyuiBreadcrumb
             key={`${size} ${appearance}`}
             ariaLabel={`Path, size ${size}, ${appearance}`}
             appearance={appearance}
@@ -201,7 +206,7 @@ export const Separators: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
       {separators.map((separator) => (
-        <Breadcrumb
+        <OhmyuiBreadcrumb
           key={separator}
           ariaLabel={`Path, ${separator}`}
           separator={separator}
@@ -255,9 +260,9 @@ export const LongLabels: Story = {
           '.story-short ohmyui-breadcrumb { --ohmyui-breadcrumb-label-max-width: 9em; }'
         }
       </style>
-      <Breadcrumb ariaLabel="Path that wraps" items={long} />
+      <OhmyuiBreadcrumb ariaLabel="Path that wraps" items={long} />
       <div className="story-short">
-        <Breadcrumb
+        <OhmyuiBreadcrumb
           ariaLabel="Path with short labels"
           appearance="pill"
           items={long}
@@ -291,8 +296,8 @@ export const RightToLeft: Story = {
   },
   render: () => (
     <div dir="rtl" style={{ display: 'grid', gap: 16 }}>
-      <Breadcrumb ariaLabel="Path with chevrons" items={project} />
-      <Breadcrumb
+      <OhmyuiBreadcrumb ariaLabel="Path with chevrons" items={project} />
+      <OhmyuiBreadcrumb
         ariaLabel="Path with arrows"
         appearance="pill"
         separator="arrow"

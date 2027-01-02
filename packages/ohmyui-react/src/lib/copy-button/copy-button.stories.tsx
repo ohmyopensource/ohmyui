@@ -19,13 +19,13 @@ import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import {
-  CopyButton,
-  type CopyButtonAppearance,
-  type CopyButtonSize,
-  type CopyButtonVariant,
+  OhmyuiCopyButton,
+  type OhmyuiCopyButtonAppearance,
+  type OhmyuiCopyButtonSize,
+  type OhmyuiCopyButtonVariant,
 } from './copy-button.js';
 
-const variants: CopyButtonVariant[] = [
+const variants: OhmyuiCopyButtonVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -35,8 +35,12 @@ const variants: CopyButtonVariant[] = [
   'info',
   'neutral',
 ];
-const appearances: CopyButtonAppearance[] = ['ghost', 'outline', 'filled'];
-const sizes: CopyButtonSize[] = ['xs', 'sm', 'md', 'lg'];
+const appearances: OhmyuiCopyButtonAppearance[] = [
+  'ghost',
+  'outline',
+  'filled',
+];
+const sizes: OhmyuiCopyButtonSize[] = ['xs', 'sm', 'md', 'lg'];
 
 const command = 'pnpm add @ohmyopensource/ohmyui-react';
 const examples = [
@@ -44,9 +48,9 @@ const examples = [
   { label: 'Copy student ID', value: 'S-104729' },
 ];
 
-const meta: Meta<typeof CopyButton> = {
+const meta: Meta<typeof OhmyuiCopyButton> = {
   title: 'Components/CopyButton',
-  component: CopyButton,
+  component: OhmyuiCopyButton,
   argTypes: {
     appearance: { control: 'select', options: appearances },
     variant: { control: 'select', options: variants },
@@ -114,7 +118,7 @@ export const NextToText: Story = {
           >
             {value}
           </code>
-          <CopyButton label={label} value={value} />
+          <OhmyuiCopyButton label={label} value={value} />
         </div>
       ))}
     </div>
@@ -135,8 +139,12 @@ export const Appearances: Story = {
     >
       {appearances.map((appearance) => (
         <Fragment key={appearance}>
-          <CopyButton variant="primary" value="Hello" appearance={appearance} />
-          <CopyButton
+          <OhmyuiCopyButton
+            variant="primary"
+            value="Hello"
+            appearance={appearance}
+          />
+          <OhmyuiCopyButton
             variant="primary"
             value="Hello"
             appearance={appearance}
@@ -159,7 +167,7 @@ export const Variants: Story = {
           style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}
         >
           {variants.map((variant) => (
-            <CopyButton
+            <OhmyuiCopyButton
               key={variant}
               value="Hello"
               showLabel
@@ -188,8 +196,8 @@ export const Sizes: Story = {
     >
       {sizes.map((size) => (
         <Fragment key={size}>
-          <CopyButton appearance="outline" value="Hello" size={size} />
-          <CopyButton
+          <OhmyuiCopyButton appearance="outline" value="Hello" size={size} />
+          <OhmyuiCopyButton
             appearance="outline"
             value="Hello"
             size={size}

@@ -16,11 +16,11 @@
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { Kbd, type KbdProps } from './kbd.js';
+import { OhmyuiKbd, type OhmyuiKbdProps } from './kbd.js';
 
 /** Renders the keys and returns their texts. */
-function renderKeys(props: KbdProps) {
-  const { container } = render(<Kbd {...props} />);
+function renderKeys(props: OhmyuiKbdProps) {
+  const { container } = render(<OhmyuiKbd {...props} />);
   const texts = (selector: string) =>
     Array.from(container.querySelectorAll(selector), (el) => el.textContent);
   return {

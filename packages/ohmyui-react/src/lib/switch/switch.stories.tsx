@@ -19,12 +19,16 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { useArgs } from 'storybook/preview-api';
-import { Button } from '../button/button.js';
-import { Switch, type SwitchProps, type SwitchVariant } from './switch.js';
+import { OhmyuiButton } from '../button/button.js';
+import {
+  OhmyuiSwitch,
+  type OhmyuiSwitchProps,
+  type OhmyuiSwitchVariant,
+} from './switch.js';
 
 const checkedChange = action('onCheckedChange');
 
-const variants: SwitchVariant[] = [
+const variants: OhmyuiSwitchVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -47,16 +51,16 @@ function ProfileForm() {
         setSent(data.has('public') ? 'public' : 'private');
       }}
     >
-      <Switch label="Public profile" name="public" defaultChecked />
-      <Button type="submit" label="Save" size="sm" />
+      <OhmyuiSwitch label="Public profile" name="public" defaultChecked />
+      <OhmyuiButton type="submit" label="Save" size="sm" />
       <code>profile: {sent || 'not saved'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof Switch> = {
+const meta: Meta<typeof OhmyuiSwitch> = {
   title: 'Components/Switch',
-  component: Switch,
+  component: OhmyuiSwitch,
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: ['xs', 'sm', 'md', 'lg'] },
@@ -84,9 +88,9 @@ const meta: Meta<typeof Switch> = {
     disabled: false,
   },
   render: function Render(args) {
-    const [, updateArgs] = useArgs<SwitchProps>();
+    const [, updateArgs] = useArgs<OhmyuiSwitchProps>();
     return (
-      <Switch
+      <OhmyuiSwitch
         {...args}
         onCheckedChange={(checked) => {
           checkedChange(checked);
@@ -108,7 +112,7 @@ export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {variants.map((variant) => (
-        <Switch
+        <OhmyuiSwitch
           key={variant}
           label={variant}
           variant={variant}
@@ -124,10 +128,10 @@ export const Sizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
-      <Switch label="Size xs" size="xs" defaultChecked />
-      <Switch label="Size sm" size="sm" defaultChecked />
-      <Switch label="Size md" size="md" defaultChecked />
-      <Switch label="Size lg" size="lg" defaultChecked />
+      <OhmyuiSwitch label="Size xs" size="xs" defaultChecked />
+      <OhmyuiSwitch label="Size sm" size="sm" defaultChecked />
+      <OhmyuiSwitch label="Size md" size="md" defaultChecked />
+      <OhmyuiSwitch label="Size lg" size="lg" defaultChecked />
     </div>
   ),
 };
@@ -137,20 +141,20 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'grid', gap: 20 }}>
-      <Switch label="Off" />
-      <Switch label="On" defaultChecked />
-      <Switch label="Hint" hint="Receive a summary every week." />
-      <Switch
+      <OhmyuiSwitch label="Off" />
+      <OhmyuiSwitch label="On" defaultChecked />
+      <OhmyuiSwitch label="Hint" hint="Receive a summary every week." />
+      <OhmyuiSwitch
         label="Two-factor authentication"
         errorMessage="Turn it on to continue."
       />
-      <Switch
+      <OhmyuiSwitch
         label="Email verified"
         successMessage="Turned on."
         defaultChecked
       />
-      <Switch label="Disabled" disabled />
-      <Switch label="Disabled and on" disabled defaultChecked />
+      <OhmyuiSwitch label="Disabled" disabled />
+      <OhmyuiSwitch label="Disabled and on" disabled defaultChecked />
     </div>
   ),
 };

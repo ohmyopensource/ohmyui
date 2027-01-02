@@ -21,12 +21,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  DescriptionList,
-  type DescriptionItem,
-  type DescriptionListProps,
+  OhmyuiDescriptionList,
+  type OhmyuiDescriptionItem,
+  type OhmyuiDescriptionListProps,
 } from './description-list.js';
 
-const items: DescriptionItem[] = [
+const items: OhmyuiDescriptionItem[] = [
   { term: 'Name', value: 'Ada Lovelace' },
   { term: 'Email', value: 'ada@example.org', icon: <svg className="mail" /> },
   { term: 'Courses', value: ['Analysis', 'Algebra'] },
@@ -36,12 +36,12 @@ const items: DescriptionItem[] = [
 
 /** Renders a description list and returns functions that read its parts. */
 function renderList(
-  props: DescriptionListProps = {},
+  props: OhmyuiDescriptionListProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: DescriptionListProps) => (
+  const ui = (next: OhmyuiDescriptionListProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <DescriptionList items={items} {...next} />
+      <OhmyuiDescriptionList items={items} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -66,7 +66,7 @@ function renderList(
           pair.classList.contains('ohmyui-description-list__item--first'),
         )
         .map((pair) => pair.querySelector('dt')?.textContent),
-    update: (next: DescriptionListProps) => rerender(ui(next)),
+    update: (next: OhmyuiDescriptionListProps) => rerender(ui(next)),
   };
 }
 

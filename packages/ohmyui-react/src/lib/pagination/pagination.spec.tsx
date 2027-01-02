@@ -19,11 +19,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Pagination, type PaginationProps } from './pagination.js';
+import { OhmyuiPagination, type OhmyuiPaginationProps } from './pagination.js';
 
 /** Renders a pagination and returns its navigation element. */
-function renderPagination(props: PaginationProps = {}) {
-  const { container, rerender } = render(<Pagination {...props} />);
+function renderPagination(props: OhmyuiPaginationProps = {}) {
+  const { container, rerender } = render(<OhmyuiPagination {...props} />);
   const nav = container.querySelector('ohmyui-pagination > nav') as HTMLElement;
   return {
     nav,
@@ -64,7 +64,7 @@ describe('Pagination', () => {
   it('should use the texts of the language of the provider', () => {
     const { container } = render(
       <OhmyuiI18nProvider locale="it">
-        <Pagination totalItems={50} />
+        <OhmyuiPagination totalItems={50} />
       </OhmyuiI18nProvider>,
     );
     expect(container.querySelector('nav')?.getAttribute('aria-label')).toBe(

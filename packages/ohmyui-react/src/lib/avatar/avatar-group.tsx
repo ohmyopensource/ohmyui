@@ -22,14 +22,14 @@ import { createElement } from 'react';
 import { interpolate } from '@ohmyopensource/ohmyui-core-js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import {
-  Avatar,
-  type AvatarShape,
-  type AvatarSize,
-  type AvatarVariant,
+  OhmyuiAvatar,
+  type OhmyuiAvatarShape,
+  type OhmyuiAvatarSize,
+  type OhmyuiAvatarVariant,
 } from './avatar.js';
 
 /** An avatar of the group. */
-export interface AvatarGroupItem {
+export interface OhmyuiAvatarGroupItem {
   /** Full name, which gives the initials and the accessible name. */
   name?: string;
   /** Address of the picture. */
@@ -37,19 +37,19 @@ export interface AvatarGroupItem {
   /** Text alternative of the picture, in place of the name. */
   alt?: string;
   /** Color of the initials and of the icon. */
-  variant?: AvatarVariant;
+  variant?: OhmyuiAvatarVariant;
 }
 
 /** Props of AvatarGroup. */
-export interface AvatarGroupProps {
+export interface OhmyuiAvatarGroupProps {
   /** Avatars of the group, in order. */
-  avatars?: AvatarGroupItem[];
+  avatars?: OhmyuiAvatarGroupItem[];
   /** Number of avatars shown; the others are counted in "+N". */
   max?: number;
   /** Size of the avatars and of the counter. */
-  size?: AvatarSize;
+  size?: OhmyuiAvatarSize;
   /** Shape of the avatars and of the counter. */
-  shape?: AvatarShape;
+  shape?: OhmyuiAvatarShape;
   /** Name of the list for screen readers, such as "Team members". */
   ariaLabel?: string;
 }
@@ -59,13 +59,13 @@ export interface AvatarGroupProps {
  * document. Screen readers read it as a list of avatars, with the number of
  * the hidden ones as its last item.
  */
-export function AvatarGroup({
+export function OhmyuiAvatarGroup({
   avatars = [],
   max = 4,
   size = 'md',
   shape = 'circle',
   ariaLabel = '',
-}: AvatarGroupProps) {
+}: OhmyuiAvatarGroupProps) {
   const texts = useOhmyuiI18n().messages.avatarGroup;
   const shown = avatars.slice(0, Math.max(0, max));
   const hiddenCount = avatars.length - shown.length;
@@ -79,7 +79,7 @@ export function AvatarGroup({
     >
       {shown.map((avatar, index) => (
         <span key={index} className="ohmyui-avatar-group__item" role="listitem">
-          <Avatar
+          <OhmyuiAvatar
             name={avatar.name}
             src={avatar.src}
             alt={avatar.alt}

@@ -19,24 +19,24 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { useArgs } from 'storybook/preview-api';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  RadioGroup,
-  type RadioGroupProps,
-  type RadioOption,
-  type RadioVariant,
+  OhmyuiRadioGroup,
+  type OhmyuiRadioGroupProps,
+  type OhmyuiRadioOption,
+  type OhmyuiRadioVariant,
 } from './radio-group.js';
 
 const valueChange = action('onValueChange');
 
-const frequencies: RadioOption[] = [
+const frequencies: OhmyuiRadioOption[] = [
   { label: 'Daily', value: 'daily' },
   { label: 'Weekly', value: 'weekly' },
   { label: 'Monthly', value: 'monthly' },
   { label: 'Never', value: 'never', disabled: true },
 ];
 
-const plans: RadioOption[] = [
+const plans: OhmyuiRadioOption[] = [
   {
     label: 'Free',
     value: 'free',
@@ -54,7 +54,7 @@ const plans: RadioOption[] = [
   },
 ];
 
-const variants: RadioVariant[] = [
+const variants: OhmyuiRadioVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -80,7 +80,7 @@ function PlanForm() {
       }}
       action={() => setSent(true)}
     >
-      <RadioGroup
+      <OhmyuiRadioGroup
         label="Plan"
         name="plan"
         appearance="card"
@@ -90,15 +90,15 @@ function PlanForm() {
         errorMessage={sent && plan === null ? 'Choose a plan.' : ''}
         onValueChange={setPlan}
       />
-      <Button type="submit" label="Continue" size="sm" />
+      <OhmyuiButton type="submit" label="Continue" size="sm" />
       <code>value: {plan ?? 'null'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof RadioGroup> = {
+const meta: Meta<typeof OhmyuiRadioGroup> = {
   title: 'Components/RadioGroup',
-  component: RadioGroup,
+  component: OhmyuiRadioGroup,
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: ['xs', 'sm', 'md', 'lg'] },
@@ -130,9 +130,9 @@ const meta: Meta<typeof RadioGroup> = {
     value: 'weekly',
   },
   render: function Render(args) {
-    const [, updateArgs] = useArgs<RadioGroupProps>();
+    const [, updateArgs] = useArgs<OhmyuiRadioGroupProps>();
     return (
-      <RadioGroup
+      <OhmyuiRadioGroup
         {...args}
         onValueChange={(value) => {
           valueChange(value);
@@ -154,7 +154,7 @@ export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
       {variants.map((variant) => (
-        <RadioGroup
+        <OhmyuiRadioGroup
           key={variant}
           orientation="horizontal"
           size="sm"
@@ -174,7 +174,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24 }}>
       {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
-        <RadioGroup
+        <OhmyuiRadioGroup
           key={size}
           orientation="horizontal"
           label={size}
@@ -219,25 +219,25 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'grid', gap: 28 }}>
-      <RadioGroup
+      <OhmyuiRadioGroup
         label="Hint"
         hint="You can change it later."
         options={frequencies}
         defaultValue="daily"
       />
-      <RadioGroup
+      <OhmyuiRadioGroup
         label="Error"
         errorMessage="Choose how often."
         options={frequencies}
         required
       />
-      <RadioGroup
+      <OhmyuiRadioGroup
         label="Success"
         successMessage="Preference saved."
         options={frequencies}
         defaultValue="monthly"
       />
-      <RadioGroup
+      <OhmyuiRadioGroup
         label="Disabled"
         options={frequencies}
         defaultValue="weekly"

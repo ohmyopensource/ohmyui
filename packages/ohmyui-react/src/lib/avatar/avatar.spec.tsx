@@ -20,16 +20,16 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Avatar, type AvatarProps } from './avatar.js';
+import { OhmyuiAvatar, type OhmyuiAvatarProps } from './avatar.js';
 
 /** Renders an avatar and returns its element and a query inside it. */
-function renderAvatar(props: AvatarProps = {}) {
-  const { container, rerender } = render(<Avatar {...props} />);
+function renderAvatar(props: OhmyuiAvatarProps = {}) {
+  const { container, rerender } = render(<OhmyuiAvatar {...props} />);
   return {
     avatar: () =>
       container.querySelector('ohmyui-avatar > .ohmyui-avatar') as HTMLElement,
     query: (selector: string) => container.querySelector(selector),
-    update: (next: AvatarProps) => rerender(<Avatar {...next} />),
+    update: (next: OhmyuiAvatarProps) => rerender(<OhmyuiAvatar {...next} />),
   };
 }
 
@@ -66,7 +66,7 @@ describe('Avatar', () => {
   });
 
   it('should show the initials when the image failed before hydration', () => {
-    const avatar = <Avatar src="missing.png" name="Ada Lovelace" />;
+    const avatar = <OhmyuiAvatar src="missing.png" name="Ada Lovelace" />;
     const container = document.createElement('div');
     container.innerHTML = renderToString(avatar);
     document.body.appendChild(container);
@@ -152,7 +152,7 @@ describe('Avatar', () => {
   it('should add the presence in the language of the provider', () => {
     const { container } = render(
       <OhmyuiI18nProvider locale="it">
-        <Avatar name="Ada Lovelace" dotStatus="busy" />
+        <OhmyuiAvatar name="Ada Lovelace" dotStatus="busy" />
       </OhmyuiI18nProvider>,
     );
     expect(

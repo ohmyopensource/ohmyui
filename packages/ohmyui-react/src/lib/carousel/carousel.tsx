@@ -45,7 +45,7 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Color of the current dot and of the focus. */
-export type CarouselVariant =
+export type OhmyuiCarouselVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -55,10 +55,10 @@ export type CarouselVariant =
   | 'info'
   | 'neutral';
 /** Where the arrows are: over the sides of the slides, or under them. */
-export type CarouselArrowPlacement = 'sides' | 'below';
+export type OhmyuiCarouselArrowPlacement = 'sides' | 'below';
 
 /** Slide of a carousel. */
-export interface CarouselSlide {
+export interface OhmyuiCarouselSlide {
   /**
    * Key of the slide, so that its content keeps its state when slides are added
    * or removed before it; its position without it.
@@ -71,9 +71,9 @@ export interface CarouselSlide {
 }
 
 /** Props of Carousel. */
-export interface CarouselProps {
+export interface OhmyuiCarouselProps {
   /** Slides, in order. */
-  slides?: readonly CarouselSlide[];
+  slides?: readonly OhmyuiCarouselSlide[];
   /** Name of the carousel for screen readers, as "Featured courses". */
   label?: string;
   /** Number of slides in view. */
@@ -96,11 +96,11 @@ export interface CarouselProps {
    * Where the arrows are: over the sides of the slides, or under them, at the
    * end of the dots, so they cover no content.
    */
-  arrowPlacement?: CarouselArrowPlacement;
+  arrowPlacement?: OhmyuiCarouselArrowPlacement;
   /** Whether the dots show. */
   indicators?: boolean;
   /** Color of the current dot and of the focus. */
-  variant?: CarouselVariant;
+  variant?: OhmyuiCarouselVariant;
   /**
    * Called with the new position when the user, the rotation or the size of the
    * carousel changes it.
@@ -111,7 +111,7 @@ export interface CarouselProps {
 }
 
 /** Slides of a carousel without `slides`, the same at every render. */
-const NO_SLIDES: readonly CarouselSlide[] = [];
+const NO_SLIDES: readonly OhmyuiCarouselSlide[] = [];
 
 /**
  * Slides in a row. Each slide takes the width of the row, or a part of it with
@@ -123,7 +123,7 @@ const NO_SLIDES: readonly CarouselSlide[] = [];
  * carousel and stops when the focus enters it or when the user asks for less
  * motion; a button before the slides starts and stops it.
  */
-export function Carousel({
+export function OhmyuiCarousel({
   slides = NO_SLIDES,
   label = '',
   perView = 1,
@@ -137,7 +137,7 @@ export function Carousel({
   variant = 'primary',
   onIndexChange,
   ref,
-}: CarouselProps) {
+}: OhmyuiCarouselProps) {
   const texts = useOhmyuiI18n().messages.carousel;
   const track = useRef<HTMLDivElement>(null);
   const count = slides.length;
@@ -197,7 +197,10 @@ export function Carousel({
   }
 
   /** A slide, named after its label and its position. */
-  function renderSlide(slide: CarouselSlide, position: number): ReactNode {
+  function renderSlide(
+    slide: OhmyuiCarouselSlide,
+    position: number,
+  ): ReactNode {
     const attributes: HTMLAttributes<HTMLElement> & Attributes = {
       key: slide.id ?? position,
       className: 'ohmyui-carousel-slide',

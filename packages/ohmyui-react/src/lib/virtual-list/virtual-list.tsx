@@ -40,19 +40,19 @@ import {
   type VirtualRow,
   type VirtualScrollerOptions,
 } from '@ohmyopensource/ohmyui-core-js';
-import { EmptyState } from '../empty-state/empty-state.js';
+import { OhmyuiEmptyState } from '../empty-state/empty-state.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Spinner } from '../spinner/spinner.js';
+import { OhmyuiSpinner } from '../spinner/spinner.js';
 import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 export type {
-  VirtualListAlign,
-  VirtualListRange,
+  VirtualListAlign as OhmyuiVirtualListAlign,
+  VirtualListRange as OhmyuiVirtualListRange,
 } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the focus, of the spinner and of the empty state. */
-export type VirtualListVariant =
+export type OhmyuiVirtualListVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -63,7 +63,7 @@ export type VirtualListVariant =
   | 'neutral';
 
 /** Functions that scroll a list, given by `handleRef`. */
-export interface VirtualListHandle {
+export interface OhmyuiVirtualListHandle {
   /**
    * Scrolls to the row at an index: at the `start`, `center` or `end` of the
    * view, or with the least scrolling (`auto`, by default). The row is put back
@@ -80,7 +80,7 @@ export interface VirtualListHandle {
 }
 
 /** Props of VirtualList. */
-export interface VirtualListProps<T = unknown> {
+export interface OhmyuiVirtualListProps<T = unknown> {
   /** Items, in order. */
   items?: readonly T[];
   /**
@@ -113,7 +113,7 @@ export interface VirtualListProps<T = unknown> {
   /** Actions of the empty state, such as a Button. */
   emptyActions?: ReactNode;
   /** Color of the focus, of the spinner and of the empty state. */
-  variant?: VirtualListVariant;
+  variant?: OhmyuiVirtualListVariant;
   /** Whether the list is in a frame like a card. */
   framed?: boolean;
   /**
@@ -130,7 +130,7 @@ export interface VirtualListProps<T = unknown> {
   /** Called when the view comes near the end, once for each length. */
   onEndReached?: () => void;
   /** Receives the functions that scroll the list. */
-  handleRef?: Ref<VirtualListHandle>;
+  handleRef?: Ref<OhmyuiVirtualListHandle>;
   /** Element that scrolls, there when the list is not empty. */
   ref?: Ref<HTMLDivElement>;
 }
@@ -194,7 +194,7 @@ function Row({ row, count, scroller, children }: RowProps) {
  * with the focus stays drawn, and the list takes the focus to scroll with the
  * keyboard. Total height is limited by the browser to about 30 million pixels.
  */
-export function VirtualList<T = unknown>({
+export function OhmyuiVirtualList<T = unknown>({
   items = NO_ITEMS,
   itemKey = 'id',
   itemSize = 48,
@@ -216,7 +216,7 @@ export function VirtualList<T = unknown>({
   onEndReached,
   handleRef,
   ref,
-}: VirtualListProps<T>) {
+}: OhmyuiVirtualListProps<T>) {
   const texts = useOhmyuiI18n().messages.virtualList;
   const viewport = useRef<HTMLDivElement>(null);
   const viewportRef = useMemo(() => mergeRefs(viewport, ref), [ref]);
@@ -284,7 +284,7 @@ export function VirtualList<T = unknown>({
   function renderEmpty(): ReactNode {
     return (
       <div className="ohmyui-virtual-list__empty">
-        <EmptyState
+        <OhmyuiEmptyState
           size="sm"
           variant={variant}
           icon={emptyIcon}
@@ -331,7 +331,7 @@ export function VirtualList<T = unknown>({
         </div>
         {loading ? (
           <div className="ohmyui-virtual-list__loading" aria-hidden="true">
-            <Spinner size="sm" variant={variant} decorative />
+            <OhmyuiSpinner size="sm" variant={variant} decorative />
             <span>{texts.loading}</span>
           </div>
         ) : null}

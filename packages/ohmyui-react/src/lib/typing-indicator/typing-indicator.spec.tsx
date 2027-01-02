@@ -20,24 +20,24 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  TypingIndicator,
-  type TypingIndicatorProps,
+  OhmyuiTypingIndicator,
+  type OhmyuiTypingIndicatorProps,
 } from './typing-indicator.js';
 
 /** Renders an indicator and returns functions that read and change it. */
 function renderIndicator(
-  props: TypingIndicatorProps = {},
+  props: OhmyuiTypingIndicatorProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: TypingIndicatorProps) => (
+  const ui = (next: OhmyuiTypingIndicatorProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <TypingIndicator {...next} />
+      <OhmyuiTypingIndicator {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
   return {
     region: container.querySelector('[role="status"]') as HTMLElement,
-    update: (next: TypingIndicatorProps) => rerender(ui(next)),
+    update: (next: OhmyuiTypingIndicatorProps) => rerender(ui(next)),
   };
 }
 

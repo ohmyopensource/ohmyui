@@ -19,12 +19,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import {
-  Accordion,
-  type AccordionItem,
-  type AccordionProps,
+  OhmyuiAccordion,
+  type OhmyuiAccordionItem,
+  type OhmyuiAccordionProps,
 } from './accordion.js';
 
-const items: AccordionItem[] = [
+const items: OhmyuiAccordionItem[] = [
   { title: 'First', content: 'First content' },
   { title: 'Second', content: 'Second content', disabled: true },
   { title: 'Third', content: 'Third content', badge: 'New' },
@@ -32,9 +32,9 @@ const items: AccordionItem[] = [
 ];
 
 /** Renders an accordion and returns its parts and its open state. */
-function renderAccordion(props: AccordionProps = {}) {
+function renderAccordion(props: OhmyuiAccordionProps = {}) {
   const { container, rerender } = render(
-    <Accordion items={items} {...props} />,
+    <OhmyuiAccordion items={items} {...props} />,
   );
   const triggers = Array.from(
     container.querySelectorAll<HTMLButtonElement>(
@@ -51,8 +51,8 @@ function renderAccordion(props: AccordionProps = {}) {
     ),
     expanded: () =>
       triggers.map((t) => t.getAttribute('aria-expanded') === 'true'),
-    update: (next: AccordionProps) =>
-      rerender(<Accordion items={items} {...next} />),
+    update: (next: OhmyuiAccordionProps) =>
+      rerender(<OhmyuiAccordion items={items} {...next} />),
   };
 }
 

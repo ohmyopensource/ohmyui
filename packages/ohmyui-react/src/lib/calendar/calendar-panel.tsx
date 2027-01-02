@@ -61,7 +61,7 @@ import { classNames } from '../utils/class-names.js';
 import { noChanges } from '../utils/in-browser.js';
 
 /** Color of the chosen days and of the focus ring. */
-export type CalendarVariant =
+export type OhmyuiCalendarVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -70,7 +70,7 @@ export type CalendarVariant =
   | 'error'
   | 'info';
 /** Size of the days: 32, 40 or 48 pixels. */
-export type CalendarSize = 'sm' | 'md' | 'lg';
+export type OhmyuiCalendarSize = 'sm' | 'md' | 'lg';
 
 /** Props of CalendarPanel. */
 export interface CalendarPanelProps {
@@ -91,9 +91,9 @@ export interface CalendarPanelProps {
   /** Whether the weeks show their number of the year. */
   showWeekNumbers?: boolean;
   /** Color of the chosen days and of the focus ring. */
-  variant?: CalendarVariant;
+  variant?: OhmyuiCalendarVariant;
   /** Size of the days. */
-  size?: CalendarSize;
+  size?: OhmyuiCalendarSize;
   /** Whether the calendar has a border and a background of its own. */
   bordered?: boolean;
   /** Whether no day can be chosen. */

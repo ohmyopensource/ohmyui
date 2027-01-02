@@ -24,9 +24,9 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Shape of the indicator. */
-export type ProgressShape = 'bar' | 'circle';
+export type OhmyuiProgressShape = 'bar' | 'circle';
 /** Color of the completed part. */
-export type ProgressVariant =
+export type OhmyuiProgressVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -39,10 +39,10 @@ export type ProgressVariant =
  * Size: the height of a bar, from 4 to 12 pixels, or the diameter of a
  * circle, from 32 to 64 pixels.
  */
-export type ProgressSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiProgressSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /** Props of Progress. */
-export interface ProgressProps {
+export interface OhmyuiProgressProps {
   /**
    * Amount of work done, from 0 to `max`. Null when the amount is unknown:
    * the indicator moves without showing a value.
@@ -51,11 +51,11 @@ export interface ProgressProps {
   /** Amount of work of the whole task. */
   max?: number;
   /** Shape of the indicator. */
-  shape?: ProgressShape;
+  shape?: OhmyuiProgressShape;
   /** Color of the completed part. */
-  variant?: ProgressVariant;
+  variant?: OhmyuiProgressVariant;
   /** Size of the indicator and of its texts. */
-  size?: ProgressSize;
+  size?: OhmyuiProgressSize;
   /** Visible label, which names the progress bar. */
   label?: string;
   /**
@@ -80,7 +80,7 @@ export interface ProgressProps {
  * as its name and the current value, or as a running task when the value is
  * null.
  */
-export function Progress({
+export function OhmyuiProgress({
   value = 0,
   max = 100,
   shape = 'bar',
@@ -90,7 +90,7 @@ export function Progress({
   showValue = false,
   valueText = '',
   ariaLabel = '',
-}: ProgressProps) {
+}: OhmyuiProgressProps) {
   const texts = useOhmyuiI18n().messages.progress;
   const labelId = `ohmyui-progress-${useId()}-label`;
   const indeterminate = value === null;

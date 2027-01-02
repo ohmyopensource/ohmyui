@@ -20,7 +20,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { Plus } from 'lucide-react';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { Button } from './button.js';
+import { OhmyuiButton } from './button.js';
 
 /** Element of the button inside the host element. */
 function button(container: HTMLElement): HTMLElement {
@@ -31,21 +31,21 @@ describe('Button', () => {
   afterEach(() => cleanup());
 
   it('should render a native button in the host element', () => {
-    const { container } = render(<Button label="Save" />);
+    const { container } = render(<OhmyuiButton label="Save" />);
     const element = button(container);
     expect(element.tagName).toBe('BUTTON');
     expect(element.getAttribute('type')).toBe('button');
   });
 
   it('should default to primary variant, md size, md rounded', () => {
-    const { container } = render(<Button label="Save" />);
+    const { container } = render(<OhmyuiButton label="Save" />);
     expect(button(container).className).toBe(
       'ohmyui-btn ohmyui-btn--primary ohmyui-btn--md ohmyui-btn--rounded-md',
     );
   });
 
   it('should render the label', () => {
-    const { container } = render(<Button label="Save" />);
+    const { container } = render(<OhmyuiButton label="Save" />);
     expect(container.querySelector('.ohmyui-btn__label')?.textContent).toBe(
       'Save',
     );
@@ -58,7 +58,9 @@ describe('Button', () => {
       { loading: true },
       { succeeded: true },
     ]) {
-      const { container, unmount } = render(<Button label="Save" {...props} />);
+      const { container, unmount } = render(
+        <OhmyuiButton label="Save" {...props} />,
+      );
       const element = button(container) as HTMLButtonElement;
       expect(element.disabled).toBe(true);
       expect(element.getAttribute('aria-disabled')).toBe('true');
@@ -68,7 +70,7 @@ describe('Button', () => {
 
   it('should show a spinner and be busy while loading', () => {
     const { container } = render(
-      <Button label="Save" icon={<Plus />} loading />,
+      <OhmyuiButton label="Save" icon={<Plus />} loading />,
     );
     expect(button(container).getAttribute('aria-busy')).toBe('true');
     expect(container.querySelector('.ohmyui-btn__spinner')).not.toBeNull();
@@ -77,7 +79,9 @@ describe('Button', () => {
 
   it('should call onClicked when interactive', () => {
     const onClicked = vi.fn();
-    const { container } = render(<Button label="Save" onClicked={onClicked} />);
+    const { container } = render(
+      <OhmyuiButton label="Save" onClicked={onClicked} />,
+    );
     fireEvent.click(button(container));
     expect(onClicked).toHaveBeenCalledTimes(1);
   });
@@ -85,7 +89,7 @@ describe('Button', () => {
   it('should not call onClicked when inert', () => {
     const onClicked = vi.fn();
     const { container } = render(
-      <Button label="Save" disabled onClicked={onClicked} />,
+      <OhmyuiButton label="Save" disabled onClicked={onClicked} />,
     );
     fireEvent.click(button(container));
     expect(onClicked).not.toHaveBeenCalled();
@@ -93,10 +97,10 @@ describe('Button', () => {
 
   it('should prefer succeededLabel over label when succeeded', () => {
     const { container, rerender } = render(
-      <Button label="Save" succeededLabel="Saved!" />,
+      <OhmyuiButton label="Save" succeededLabel="Saved!" />,
     );
     expect(button(container).textContent).toBe('Save');
-    rerender(<Button label="Save" succeededLabel="Saved!" succeeded />);
+    rerender(<OhmyuiButton label="Save" succeededLabel="Saved!" succeeded />);
     expect(button(container).textContent).toBe('Saved!');
     expect(button(container).getAttribute('aria-pressed')).toBe('true');
     expect(button(container).classList).toContain(
@@ -106,18 +110,18 @@ describe('Button', () => {
   });
 
   it('should fall back to label when succeeded without succeededLabel', () => {
-    const { container } = render(<Button label="Save" succeeded />);
+    const { container } = render(<OhmyuiButton label="Save" succeeded />);
     expect(button(container).textContent).toBe('Save');
   });
 
   it('should place the icon on the chosen side', () => {
     const { container, rerender } = render(
-      <Button label="Add" icon={<Plus />} />,
+      <OhmyuiButton label="Add" icon={<Plus />} />,
     );
     expect(
       container.querySelector('.ohmyui-btn__icon--left svg'),
     ).not.toBeNull();
-    rerender(<Button label="Add" icon={<Plus />} iconPosition="right" />);
+    rerender(<OhmyuiButton label="Add" icon={<Plus />} iconPosition="right" />);
     expect(
       container.querySelector('.ohmyui-btn__icon--right svg'),
     ).not.toBeNull();
@@ -126,7 +130,7 @@ describe('Button', () => {
 
   it('should show only the icon, named by ariaLabel, when iconOnly', () => {
     const { container } = render(
-      <Button icon={<Plus />} iconOnly ariaLabel="Add item" />,
+      <OhmyuiButton icon={<Plus />} iconOnly ariaLabel="Add item" />,
     );
     expect(container.querySelector('.ohmyui-btn__label')).toBeNull();
     expect(button(container).getAttribute('aria-label')).toBe('Add item');
@@ -135,7 +139,7 @@ describe('Button', () => {
   describe('internal link', () => {
     it('should render a link with the href', () => {
       const { container } = render(
-        <Button
+        <OhmyuiButton
           label="Products"
           mode="link-internal"
           href="/products?page=2"
@@ -154,7 +158,7 @@ describe('Button', () => {
       const onClicked = vi.fn();
       const { container } = render(
         <OhmyuiRouterProvider navigate={navigate}>
-          <Button
+          <OhmyuiButton
             label="Products"
             mode="link-internal"
             href="/products?page=2"
@@ -171,7 +175,11 @@ describe('Button', () => {
       const navigate = vi.fn();
       const { container } = render(
         <OhmyuiRouterProvider navigate={navigate}>
-          <Button label="Products" mode="link-internal" href="/products" />
+          <OhmyuiButton
+            label="Products"
+            mode="link-internal"
+            href="/products"
+          />
         </OhmyuiRouterProvider>,
       );
       // Keep jsdom from following the link, after the component has seen the
@@ -187,7 +195,11 @@ describe('Button', () => {
       const navigate = vi.fn();
       const { container } = render(
         <OhmyuiRouterProvider navigate={navigate}>
-          <Button label="Products" mode="link-internal" href="/products" />
+          <OhmyuiButton
+            label="Products"
+            mode="link-internal"
+            href="/products"
+          />
         </OhmyuiRouterProvider>,
       );
       fireEvent.keyDown(button(container), { key: ' ' });
@@ -198,7 +210,11 @@ describe('Button', () => {
       const navigate = vi.fn();
       const { container } = render(
         <OhmyuiRouterProvider navigate={navigate}>
-          <Button label="Products" mode="link-internal" href="/products" />
+          <OhmyuiButton
+            label="Products"
+            mode="link-internal"
+            href="/products"
+          />
         </OhmyuiRouterProvider>,
       );
       fireEvent.keyDown(button(container), { key: ' ', repeat: true });
@@ -207,7 +223,7 @@ describe('Button', () => {
 
     it('should drop the href and leave the tab order when inert', () => {
       const { container } = render(
-        <Button
+        <OhmyuiButton
           label="Products"
           mode="link-internal"
           href="/products"
@@ -224,12 +240,16 @@ describe('Button', () => {
   describe('external link', () => {
     it('should use noopener noreferrer rel only when target is _blank', () => {
       const { container, rerender } = render(
-        <Button label="Docs" mode="link-external" href="https://example.com" />,
+        <OhmyuiButton
+          label="Docs"
+          mode="link-external"
+          href="https://example.com"
+        />,
       );
       expect(button(container).getAttribute('target')).toBe('_self');
       expect(button(container).hasAttribute('rel')).toBe(false);
       rerender(
-        <Button
+        <OhmyuiButton
           label="Docs"
           mode="link-external"
           href="https://example.com"
@@ -259,7 +279,7 @@ describe('Button', () => {
     it('should create a ripple on click and remove it afterwards', () => {
       vi.useFakeTimers();
       stubReducedMotion(false);
-      const { container } = render(<Button label="Save" />);
+      const { container } = render(<OhmyuiButton label="Save" />);
       fireEvent.click(button(container), { clientX: 10, clientY: 10 });
       expect(container.querySelector('.ohmyui-btn__ripple')).not.toBeNull();
       act(() => {
@@ -270,7 +290,7 @@ describe('Button', () => {
 
     it('should not create a ripple when the user reduces motion', () => {
       stubReducedMotion(true);
-      const { container } = render(<Button label="Save" />);
+      const { container } = render(<OhmyuiButton label="Save" />);
       fireEvent.click(button(container), { clientX: 10, clientY: 10 });
       expect(container.querySelector('.ohmyui-btn__ripple')).toBeNull();
     });
@@ -278,7 +298,7 @@ describe('Button', () => {
     it('should not create a ripple when inert', () => {
       stubReducedMotion(false);
       const { container } = render(
-        <Button
+        <OhmyuiButton
           label="Products"
           mode="link-internal"
           href="/products"

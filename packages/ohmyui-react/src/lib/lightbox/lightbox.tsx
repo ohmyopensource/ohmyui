@@ -54,7 +54,7 @@ import {
 } from '@ohmyopensource/ohmyui-core-js';
 import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Spinner } from '../spinner/spinner.js';
+import { OhmyuiSpinner } from '../spinner/spinner.js';
 import { classNames } from '../utils/class-names.js';
 import { isRtl } from '../utils/direction.js';
 import { useMissedImageEvents } from '../utils/image-events.js';
@@ -62,13 +62,13 @@ import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 import { restoreFocus } from '../utils/restore-focus.js';
 
-export type { LightboxImage } from '@ohmyopensource/ohmyui-core-js';
+export type { LightboxImage as OhmyuiLightboxImage } from '@ohmyopensource/ohmyui-core-js';
 
 /** State of the image shown. */
-export type LightboxImageStatus = 'loading' | 'loaded' | 'error';
+export type OhmyuiLightboxImageStatus = 'loading' | 'loaded' | 'error';
 
 /** Props of Lightbox. */
-export interface LightboxProps {
+export interface OhmyuiLightboxProps {
   /** Images to show. Without images the lightbox stays closed. */
   images?: readonly LightboxImage[];
   /**
@@ -131,7 +131,7 @@ const ANNOUNCE_MS = 150;
  * fingers zoom up to `maxZoom`, and a drag moves the zoomed image. A live region
  * says which image is shown; the page does not scroll under the lightbox.
  */
-export function Lightbox({
+export function OhmyuiLightbox({
   images = NO_IMAGES,
   visible = false,
   index,
@@ -146,7 +146,7 @@ export function Lightbox({
   onOpened,
   onClosed,
   ref,
-}: LightboxProps) {
+}: OhmyuiLightboxProps) {
   const texts = useOhmyuiI18n().messages.lightbox;
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogRef = useMemo(() => mergeRefs(dialog, ref), [ref]);
@@ -175,7 +175,7 @@ export function Lightbox({
 
   const page = wrapIndex(position, count, false);
   const image: LightboxImage | undefined = images[page];
-  let status: LightboxImageStatus = 'loading';
+  let status: OhmyuiLightboxImageStatus = 'loading';
   if (result?.page === page && result.src === image?.src) {
     status = result.status;
   }
@@ -377,7 +377,7 @@ export function Lightbox({
           onError={() => handleResult(src, 'error')}
         />
         {status === 'loading' ? (
-          <Spinner
+          <OhmyuiSpinner
             className="ohmyui-lightbox__spinner"
             size="lg"
             variant="current"

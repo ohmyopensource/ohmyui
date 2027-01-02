@@ -17,11 +17,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { Mail } from 'lucide-react';
-import { CardMinimal, type CardMinimalProps } from './card-minimal.js';
+import {
+  OhmyuiCardMinimal,
+  type OhmyuiCardMinimalProps,
+} from './card-minimal.js';
 
 /** Renders a card and returns a query inside its host element. */
-function renderCard(props: CardMinimalProps = {}) {
-  const { container } = render(<CardMinimal {...props} />);
+function renderCard(props: OhmyuiCardMinimalProps = {}) {
+  const { container } = render(<OhmyuiCardMinimal {...props} />);
   const host = container.querySelector('ohmyui-card-minimal') as HTMLElement;
   return {
     host,

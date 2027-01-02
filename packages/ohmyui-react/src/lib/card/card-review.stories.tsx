@@ -16,11 +16,11 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CardReview } from './card-review.js';
+import { OhmyuiCardReview } from './card-review.js';
 
-const meta: Meta<typeof CardReview> = {
+const meta: Meta<typeof OhmyuiCardReview> = {
   title: 'Components/CardReview',
-  component: CardReview,
+  component: OhmyuiCardReview,
   argTypes: {
     padding: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
     shadow: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
@@ -40,7 +40,7 @@ const meta: Meta<typeof CardReview> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 360 }}>
-      <CardReview {...args} />
+      <OhmyuiCardReview {...args} />
     </div>
   ),
 };
@@ -81,14 +81,14 @@ export const TestimonialRow: Story = {
         gap: 16,
       }}
     >
-      <CardReview
+      <OhmyuiCardReview
         rating={5}
         body="Clear documentation and components that just work."
         reviewer={{ name: 'Ada Lovelace', detail: 'Lead engineer' }}
         verified
         stretchHeight
       />
-      <CardReview
+      <OhmyuiCardReview
         rating={4.5}
         body="The dark theme saved us a week. The tokens make every screen consistent, and the components follow them everywhere."
         reviewer={{ name: 'Grace Hopper', detail: 'Product designer' }}

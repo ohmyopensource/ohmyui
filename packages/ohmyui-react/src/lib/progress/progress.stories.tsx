@@ -18,13 +18,13 @@
 import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Progress,
-  type ProgressSize,
-  type ProgressVariant,
+  OhmyuiProgress,
+  type OhmyuiProgressSize,
+  type OhmyuiProgressVariant,
 } from './progress.js';
 
 /** Value shown for each color. */
-const values: Record<ProgressVariant, number> = {
+const values: Record<OhmyuiProgressVariant, number> = {
   primary: 80,
   secondary: 70,
   tertiary: 60,
@@ -34,15 +34,15 @@ const values: Record<ProgressVariant, number> = {
   info: 40,
   neutral: 20,
 };
-const variants = Object.keys(values) as ProgressVariant[];
-const sizes: ProgressSize[] = ['xs', 'sm', 'md', 'lg'];
+const variants = Object.keys(values) as OhmyuiProgressVariant[];
+const sizes: OhmyuiProgressSize[] = ['xs', 'sm', 'md', 'lg'];
 
 /** Column of indicators. */
 const column: CSSProperties = { display: 'grid', gap: 16, maxWidth: 420 };
 
-const meta: Meta<typeof Progress> = {
+const meta: Meta<typeof OhmyuiProgress> = {
   title: 'Components/Progress',
-  component: Progress,
+  component: OhmyuiProgress,
   argTypes: {
     value: { control: { type: 'number', min: 0 } },
     max: { control: { type: 'number', min: 1 } },
@@ -67,7 +67,7 @@ const meta: Meta<typeof Progress> = {
   },
   render: (args) => (
     <div style={column}>
-      <Progress {...args} />
+      <OhmyuiProgress {...args} />
     </div>
   ),
 };
@@ -89,7 +89,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <Progress
+        <OhmyuiProgress
           key={variant}
           variant={variant}
           label={variant}
@@ -106,7 +106,7 @@ export const CircleVariants: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {variants.map((variant) => (
-        <Progress
+        <OhmyuiProgress
           key={variant}
           shape="circle"
           variant={variant}
@@ -126,7 +126,7 @@ export const Sizes: Story = {
     <>
       <div style={column}>
         {sizes.map((size, index) => (
-          <Progress
+          <OhmyuiProgress
             key={size}
             size={size}
             label={size}
@@ -144,7 +144,7 @@ export const Sizes: Story = {
         }}
       >
         {sizes.map((size, index) => (
-          <Progress
+          <OhmyuiProgress
             key={size}
             shape="circle"
             size={size}
@@ -164,8 +164,8 @@ export const Indeterminate: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <Progress label="Preparing the archive" value={null} />
-      <Progress shape="circle" label="Connecting" value={null} />
+      <OhmyuiProgress label="Preparing the archive" value={null} />
+      <OhmyuiProgress shape="circle" label="Connecting" value={null} />
     </div>
   ),
 };
@@ -179,13 +179,13 @@ export const Accessibility: Story = {
   name: 'Accessibility / Name and value',
   render: () => (
     <div style={column}>
-      <Progress
+      <OhmyuiProgress
         label="Files uploaded"
         value={3}
         max={10}
         valueText="3 of 10 files"
       />
-      <Progress ariaLabel="Profile completed" value={65} showValue />
+      <OhmyuiProgress ariaLabel="Profile completed" value={65} showValue />
     </div>
   ),
   parameters: {

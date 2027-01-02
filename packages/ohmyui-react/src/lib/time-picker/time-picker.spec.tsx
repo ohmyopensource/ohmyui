@@ -21,14 +21,17 @@ import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { TimePicker, type TimePickerProps } from './time-picker.js';
+import { OhmyuiTimePicker, type OhmyuiTimePickerProps } from './time-picker.js';
 
 /** Renders a time picker in a form. */
-function renderPicker(props: TimePickerProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: TimePickerProps) => (
+function renderPicker(
+  props: OhmyuiTimePickerProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiTimePickerProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <TimePicker label="Start" {...next} />
+        <OhmyuiTimePicker label="Start" {...next} />
       </form>
     </OhmyuiI18nProvider>
   );
@@ -73,7 +76,7 @@ function renderPicker(props: TimePickerProps = {}, locale: 'en' | 'it' = 'en') {
     press: (key: string) =>
       fireEvent.keyDown(document.activeElement as Element, { key }),
     focused: () => document.activeElement?.textContent,
-    update: (next: TimePickerProps) => rerender(ui(next)),
+    update: (next: OhmyuiTimePickerProps) => rerender(ui(next)),
   };
 }
 

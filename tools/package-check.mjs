@@ -219,14 +219,14 @@ const REACT_APP_TSCONFIG = `{
 const REACT_APP_MAIN = `import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Send } from 'lucide-react';
-import { Button, OhmyuiI18nProvider } from '@ohmyopensource/ohmyui-react';
+import { OhmyuiButton, OhmyuiI18nProvider } from '@ohmyopensource/ohmyui-react';
 import '@ohmyopensource/ohmyui-tokens/styles.css';
 import '@ohmyopensource/ohmyui-react/styles.css';
 
 createRoot(document.getElementById('root') as HTMLElement).render(
   <StrictMode>
     <OhmyuiI18nProvider locale="it">
-      <Button label="Send" icon={<Send />} />
+      <OhmyuiButton label="Send" icon={<Send />} />
     </OhmyuiI18nProvider>
   </StrictMode>,
 );

@@ -47,32 +47,32 @@ import {
   type ReactionToggle,
 } from '@ohmyopensource/ohmyui-core-js';
 import {
-  ChatMessage,
-  type ChatAttachmentEvent,
-  type ChatMessageSize,
-  type ChatMessageVariant,
+  OhmyuiChatMessage,
+  type OhmyuiChatAttachmentEvent,
+  type OhmyuiChatMessageSize,
+  type OhmyuiChatMessageVariant,
 } from '../chat-message/chat-message.js';
-import { EmptyState } from '../empty-state/empty-state.js';
+import { OhmyuiEmptyState } from '../empty-state/empty-state.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Reactions } from '../reactions/reactions.js';
-import { Spinner } from '../spinner/spinner.js';
+import { OhmyuiReactions } from '../reactions/reactions.js';
+import { OhmyuiSpinner } from '../spinner/spinner.js';
 import { classNames } from '../utils/class-names.js';
 import { useInBrowser } from '../utils/in-browser.js';
 import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 export type {
-  ChatThreadKey,
-  ChatThreadMessage,
+  ChatThreadKey as OhmyuiChatThreadKey,
+  ChatThreadMessage as OhmyuiChatThreadMessage,
 } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the outgoing bubbles, of the separators and of the focus. */
-export type ChatThreadVariant = ChatMessageVariant;
+export type OhmyuiChatThreadVariant = OhmyuiChatMessageVariant;
 /** Size of the messages. */
-export type ChatThreadSize = ChatMessageSize;
+export type OhmyuiChatThreadSize = OhmyuiChatMessageSize;
 
 /** Place of a message, for `renderMessage` and `renderActions`. */
-export interface ChatThreadMessageContext {
+export interface OhmyuiChatThreadMessageContext {
   /** Place of the message in the group of its author. */
   position: ChatMessageGroupPosition;
   /** Index of the message in the thread. */
@@ -80,13 +80,13 @@ export interface ChatThreadMessageContext {
 }
 
 /** A reaction added or removed by the user on a message. */
-export interface ChatThreadReaction extends ReactionToggle {
+export interface OhmyuiChatThreadReaction extends ReactionToggle {
   /** The message. */
   message: ChatThreadMessage;
 }
 
 /** A click on the quote of a message. */
-export interface ChatThreadReply {
+export interface OhmyuiChatThreadReply {
   /** The message with the quote. */
   message: ChatThreadMessage;
   /** Key of the quoted message. */
@@ -96,13 +96,13 @@ export interface ChatThreadReply {
 }
 
 /** A click on an attachment of a message. */
-export interface ChatThreadAttachment extends ChatAttachmentEvent {
+export interface OhmyuiChatThreadAttachment extends OhmyuiChatAttachmentEvent {
   /** The message. */
   message: ChatThreadMessage;
 }
 
 /** Functions that scroll a thread, given by `handleRef`. */
-export interface ChatThreadHandle {
+export interface OhmyuiChatThreadHandle {
   /** Scrolls to the end; `smooth` animates the scroll. */
   scrollToEnd: (behavior?: ScrollBehavior) => void;
   /**
@@ -116,11 +116,11 @@ export interface ChatThreadHandle {
 /** Content made from a message and its place. */
 type RenderMessage = (
   message: ChatThreadMessage,
-  context: ChatThreadMessageContext,
+  context: OhmyuiChatThreadMessageContext,
 ) => ReactNode;
 
 /** Props of ChatThread. */
-export interface ChatThreadProps {
+export interface OhmyuiChatThreadProps {
   /** Messages from the oldest to the newest. */
   messages?: readonly ChatThreadMessage[];
   /** Key of the first message not read yet: a separator goes before it. */
@@ -134,9 +134,9 @@ export interface ChatThreadProps {
   /** Whether incoming messages have a column for the avatars. */
   showAvatars?: boolean;
   /** Color of the outgoing bubbles, of the separators and of the focus. */
-  variant?: ChatThreadVariant;
+  variant?: OhmyuiChatThreadVariant;
   /** Size of the messages. */
-  size?: ChatThreadSize;
+  size?: OhmyuiChatThreadSize;
   /** Title of the empty thread; the text of the current language without it. */
   emptyTitle?: string;
   /** Text of the empty thread; the text of the current language without it. */
@@ -158,15 +158,15 @@ export interface ChatThreadProps {
   /** Called when the log reaches the end or leaves it. */
   onAtEndChange?: (atEnd: boolean) => void;
   /** Called with a reaction added or removed by the user. */
-  onReactionToggled?: (reaction: ChatThreadReaction) => void;
+  onReactionToggled?: (reaction: OhmyuiChatThreadReaction) => void;
   /** Called when the user clicks the quote of a message. */
-  onReplyClicked?: (reply: ChatThreadReply) => void;
+  onReplyClicked?: (reply: OhmyuiChatThreadReply) => void;
   /** Called when the user clicks an attachment. */
-  onAttachmentClicked?: (click: ChatThreadAttachment) => void;
+  onAttachmentClicked?: (click: OhmyuiChatThreadAttachment) => void;
   /** Called with a failed message that the user wants to send again. */
   onRetried?: (message: ChatThreadMessage) => void;
   /** Receives the functions that scroll the thread. */
-  handleRef?: Ref<ChatThreadHandle>;
+  handleRef?: Ref<OhmyuiChatThreadHandle>;
   /** The log, which scrolls. */
   ref?: Ref<HTMLDivElement>;
 }
@@ -181,17 +181,17 @@ const LOG_TAB_INDEX = 0;
 interface MessageHandlers {
   react: (message: ChatThreadMessage, toggle: ReactionToggle) => void;
   reply: (message: ChatThreadMessage, id: ChatThreadKey) => void;
-  open: (message: ChatThreadMessage, click: ChatAttachmentEvent) => void;
+  open: (message: ChatThreadMessage, click: OhmyuiChatAttachmentEvent) => void;
   retry: (message: ChatThreadMessage) => void;
 }
 
 /** Props of Message. */
-interface MessageProps extends ChatThreadMessageContext {
+interface MessageProps extends OhmyuiChatThreadMessageContext {
   message: ChatThreadMessage;
   highlighted: boolean;
   showAvatar: boolean;
-  variant: ChatThreadVariant;
-  size: ChatThreadSize;
+  variant: OhmyuiChatThreadVariant;
+  size: OhmyuiChatThreadSize;
   renderMessage: RenderMessage | undefined;
   renderActions: RenderMessage | undefined;
   handlers: RefObject<MessageHandlers>;
@@ -213,7 +213,7 @@ const Message = memo(function Message({
   if (renderMessage) return renderMessage(message, { position, index });
   const { reactions } = message;
   return (
-    <ChatMessage
+    <OhmyuiChatMessage
       text={message.text}
       direction={message.direction}
       author={message.author}
@@ -232,7 +232,7 @@ const Message = memo(function Message({
       actions={renderActions?.(message, { position, index })}
       reactions={
         reactions?.length ? (
-          <Reactions
+          <OhmyuiReactions
             size="sm"
             reactions={reactions}
             variant={variant}
@@ -262,7 +262,7 @@ const Message = memo(function Message({
  * on a quote goes to the quoted message and highlights it. The thread does not
  * send anything: its callbacks tell the application what the user did.
  */
-export function ChatThread({
+export function OhmyuiChatThread({
   messages = NO_MESSAGES,
   unreadFrom = null,
   groupWithin = 5,
@@ -285,7 +285,7 @@ export function ChatThread({
   onRetried,
   handleRef,
   ref,
-}: ChatThreadProps) {
+}: OhmyuiChatThreadProps) {
   const { locale, messages: allTexts } = useOhmyuiI18n();
   const texts = allTexts.chatThread;
   const log = useRef<HTMLDivElement>(null);
@@ -414,7 +414,7 @@ export function ChatThread({
           <div className="ohmyui-chat-thread__loading" aria-hidden="true">
             {loading ? (
               <>
-                <Spinner size="sm" variant={variant} decorative />
+                <OhmyuiSpinner size="sm" variant={variant} decorative />
                 <span>{texts.loading}</span>
               </>
             ) : null}
@@ -436,7 +436,7 @@ export function ChatThread({
                   'ohmyui-chat-thread__empty--hidden': loading,
                 })}
               >
-                <EmptyState
+                <OhmyuiEmptyState
                   size="sm"
                   variant={variant}
                   icon={<MessagesSquare />}

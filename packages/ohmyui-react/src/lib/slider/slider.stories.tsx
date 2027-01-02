@@ -18,15 +18,15 @@
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  Slider,
-  type SliderMark,
-  type SliderSize,
-  type SliderVariant,
+  OhmyuiSlider,
+  type OhmyuiSliderMark,
+  type OhmyuiSliderSize,
+  type OhmyuiSliderVariant,
 } from './slider.js';
 
-const variants: SliderVariant[] = [
+const variants: OhmyuiSliderVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -36,16 +36,16 @@ const variants: SliderVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: SliderSize[] = ['xs', 'sm', 'md', 'lg'];
+const sizes: OhmyuiSliderSize[] = ['xs', 'sm', 'md', 'lg'];
 
-const levels: SliderMark[] = [
+const levels: OhmyuiSliderMark[] = [
   { value: 0, label: 'Off' },
   { value: 25, label: 'Low' },
   { value: 50, label: 'Medium' },
   { value: 75, label: 'High' },
   { value: 100, label: 'Max' },
 ];
-const hours: SliderMark[] = [
+const hours: OhmyuiSliderMark[] = [
   { value: 0, label: '0:00' },
   { value: 6 },
   { value: 12, label: '12:00' },
@@ -69,14 +69,14 @@ function SettingsForm() {
         );
       }}
     >
-      <Slider
+      <OhmyuiSlider
         label="Volume"
         name="volume"
         value={volume}
         onValueChange={setVolume}
         showValue
       />
-      <Slider
+      <OhmyuiSlider
         label="Budget"
         name="budget"
         range
@@ -86,16 +86,16 @@ function SettingsForm() {
         showValue
       />
       <span>
-        <Button type="submit" label="Save" size="sm" />
+        <OhmyuiButton type="submit" label="Save" size="sm" />
       </span>
       <code>sent: {sent || 'nothing yet'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof Slider> = {
+const meta: Meta<typeof OhmyuiSlider> = {
   title: 'Components/Slider',
-  component: Slider,
+  component: OhmyuiSlider,
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: sizes },
@@ -132,12 +132,12 @@ const meta: Meta<typeof Slider> = {
   },
   render: (args) => (
     <div style={column}>
-      <Slider {...args} />
+      <OhmyuiSlider {...args} />
     </div>
   ),
 };
 export default meta;
-type Story = StoryObj<typeof Slider>;
+type Story = StoryObj<typeof OhmyuiSlider>;
 
 /* Playground */
 export const Playground: Story = {};
@@ -148,7 +148,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant, index) => (
-        <Slider
+        <OhmyuiSlider
           key={variant}
           label={variant}
           variant={variant}
@@ -165,7 +165,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <Slider
+        <OhmyuiSlider
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -181,16 +181,29 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <Slider label="Hint" hint="Applies to every speaker." defaultValue={40} />
-      <Slider
+      <OhmyuiSlider
+        label="Hint"
+        hint="Applies to every speaker."
+        defaultValue={40}
+      />
+      <OhmyuiSlider
         label="Volume"
         errorMessage="Too loud for this room."
         defaultValue={95}
         showValue
       />
-      <Slider label="Brightness" successMessage="Saved." defaultValue={70} />
-      <Slider label="Disabled" disabled defaultValue={30} />
-      <Slider label="Disabled range" disabled range defaultValue={[20, 70]} />
+      <OhmyuiSlider
+        label="Brightness"
+        successMessage="Saved."
+        defaultValue={70}
+      />
+      <OhmyuiSlider label="Disabled" disabled defaultValue={30} />
+      <OhmyuiSlider
+        label="Disabled range"
+        disabled
+        range
+        defaultValue={[20, 70]}
+      />
     </div>
   ),
 };
@@ -201,7 +214,7 @@ export const Range: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <Slider
+      <OhmyuiSlider
         label="Price"
         range
         max={500}
@@ -221,14 +234,14 @@ export const Marks: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <Slider
+      <OhmyuiSlider
         label="Fan speed"
         variant="info"
         step={25}
         defaultValue={50}
         marks={levels}
       />
-      <Slider
+      <OhmyuiSlider
         label="Opening hours"
         variant="tertiary"
         range

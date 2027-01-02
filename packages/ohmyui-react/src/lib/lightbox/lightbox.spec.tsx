@@ -21,12 +21,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  Lightbox,
-  type LightboxImage,
-  type LightboxProps,
+  OhmyuiLightbox,
+  type OhmyuiLightboxImage,
+  type OhmyuiLightboxProps,
 } from './lightbox.js';
 
-const images: LightboxImage[] = [
+const images: OhmyuiLightboxImage[] = [
   { src: '/a.jpg', alt: 'Library', caption: 'The library at night' },
   { src: '/b.jpg', alt: 'Lab', thumbnail: '/b-small.jpg' },
   { src: '/c.jpg', alt: 'Canteen' },
@@ -34,14 +34,14 @@ const images: LightboxImage[] = [
 ];
 
 /** A page with a button that opens the lightbox. */
-function Page({ onVisibleChange, ...props }: LightboxProps) {
+function Page({ onVisibleChange, ...props }: OhmyuiLightboxProps) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" className="opener" onClick={() => setOpen(true)}>
         Open
       </button>
-      <Lightbox
+      <OhmyuiLightbox
         images={images}
         defaultIndex={1}
         {...props}
@@ -56,8 +56,11 @@ function Page({ onVisibleChange, ...props }: LightboxProps) {
 }
 
 /** Renders the page and returns functions that read and use the lightbox. */
-function renderPage(props: LightboxProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: LightboxProps) => (
+function renderPage(
+  props: OhmyuiLightboxProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiLightboxProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <Page {...next} />
     </OhmyuiI18nProvider>
@@ -101,7 +104,7 @@ function renderPage(props: LightboxProps = {}, locale: 'en' | 'it' = 'en') {
       pointer('pointerdown', 100, target);
       pointer('pointerup', 100, target);
     },
-    update: (next: LightboxProps) => rerender(ui(next)),
+    update: (next: OhmyuiLightboxProps) => rerender(ui(next)),
   };
 }
 
@@ -166,7 +169,11 @@ describe('Lightbox', () => {
   it('should leave the closing to the application', () => {
     const onVisibleChange = vi.fn();
     const { container } = render(
-      <Lightbox images={images} visible onVisibleChange={onVisibleChange} />,
+      <OhmyuiLightbox
+        images={images}
+        visible
+        onVisibleChange={onVisibleChange}
+      />,
     );
     const dialog = container.querySelector('dialog') as HTMLDialogElement;
     // Escape in a browser.
@@ -184,7 +191,7 @@ describe('Lightbox', () => {
     const onKeyDown = vi.fn();
     const { container } = render(
       <div role="presentation" onKeyDown={onKeyDown}>
-        <Lightbox images={images} visible />
+        <OhmyuiLightbox images={images} visible />
       </div>,
     );
     const dialog = container.querySelector('dialog') as HTMLDialogElement;

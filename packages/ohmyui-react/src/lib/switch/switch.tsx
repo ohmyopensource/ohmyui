@@ -34,7 +34,7 @@ import { classNames } from '../utils/class-names.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Color of the switch when it is on. */
-export type SwitchVariant =
+export type OhmyuiSwitchVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -44,12 +44,12 @@ export type SwitchVariant =
   | 'info'
   | 'neutral';
 /** Size of the switch and of its label. */
-export type SwitchSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiSwitchSize = 'xs' | 'sm' | 'md' | 'lg';
 /** Side of the switch where the label sits. */
-export type SwitchLabelPosition = 'left' | 'right';
+export type OhmyuiSwitchLabelPosition = 'left' | 'right';
 
 /** Props of Switch. */
-export interface SwitchProps {
+export interface OhmyuiSwitchProps {
   /** Name of the setting, next to the switch. */
   label?: string;
   /** Text next to the label while the switch is on, such as "On". */
@@ -65,11 +65,11 @@ export interface SwitchProps {
   /** Success message below the switch; it sets the success state. */
   successMessage?: string;
   /** Color of the switch when it is on. */
-  variant?: SwitchVariant;
+  variant?: OhmyuiSwitchVariant;
   /** Size of the switch and of its label. */
-  size?: SwitchSize;
+  size?: OhmyuiSwitchSize;
   /** Side of the switch where the label sits. */
-  labelPosition?: SwitchLabelPosition;
+  labelPosition?: OhmyuiSwitchLabelPosition;
   /** Whether the switch is disabled. */
   disabled?: boolean;
   /** `name` of the native input, the key of the value in the form data. */
@@ -94,7 +94,7 @@ export interface SwitchProps {
  * On/off switch built on a native `<input type="checkbox" role="switch">`, so
  * Space, screen readers and form submission work natively.
  */
-export function Switch({
+export function OhmyuiSwitch({
   label = '',
   labelOn = '',
   labelOff = '',
@@ -111,7 +111,7 @@ export function Switch({
   defaultChecked = false,
   onCheckedChange,
   ref,
-}: SwitchProps) {
+}: OhmyuiSwitchProps) {
   const inputId = `ohmyui-switch-${useId()}`;
   const hintId = `${inputId}-hint`;
   const input = useRef<HTMLInputElement>(null);

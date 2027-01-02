@@ -15,11 +15,11 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SkeletonListItem } from './skeleton-list-item.js';
+import { OhmyuiSkeletonListItem } from './skeleton-list-item.js';
 
-const meta: Meta<typeof SkeletonListItem> = {
+const meta: Meta<typeof OhmyuiSkeletonListItem> = {
   title: 'Components/SkeletonListItem',
-  component: SkeletonListItem,
+  component: OhmyuiSkeletonListItem,
   argTypes: {
     avatarSize: { control: 'select', options: ['sm', 'md', 'lg'] },
     ariaLabel: { control: 'text' },
@@ -30,7 +30,7 @@ const meta: Meta<typeof SkeletonListItem> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 360 }}>
-      <SkeletonListItem {...args} />
+      <OhmyuiSkeletonListItem {...args} />
     </div>
   ),
 };
@@ -45,9 +45,9 @@ export const AvatarSizes: Story = {
   name: 'Sizes / Avatar',
   render: () => (
     <div style={{ display: 'grid', gap: 20, maxWidth: 360 }}>
-      <SkeletonListItem avatarSize="sm" />
-      <SkeletonListItem avatarSize="md" />
-      <SkeletonListItem avatarSize="lg" />
+      <OhmyuiSkeletonListItem avatarSize="sm" />
+      <OhmyuiSkeletonListItem avatarSize="md" />
+      <OhmyuiSkeletonListItem avatarSize="lg" />
     </div>
   ),
 };
@@ -59,7 +59,7 @@ export const List: Story = {
     <div role="list" style={{ display: 'grid', gap: 16, maxWidth: 360 }}>
       {[1, 2, 3, 4].map((row) => (
         <div key={row} role="listitem">
-          <SkeletonListItem />
+          <OhmyuiSkeletonListItem />
         </div>
       ))}
     </div>

@@ -42,20 +42,20 @@ import {
   type ReactionToggle,
 } from '@ohmyopensource/ohmyui-core-js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Popover } from '../popover/popover.js';
-import { Tooltip } from '../tooltip/tooltip.js';
+import { OhmyuiPopover } from '../popover/popover.js';
+import { OhmyuiTooltip } from '../tooltip/tooltip.js';
 import { classNames } from '../utils/class-names.js';
 import { isRtl } from '../utils/direction.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 export {
-  REACTION_OPTIONS,
-  type Reaction,
-  type ReactionToggle,
+  REACTION_OPTIONS as OHMYUI_REACTION_OPTIONS,
+  type Reaction as OhmyuiReaction,
+  type ReactionToggle as OhmyuiReactionToggle,
 } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the reactions of the current user and of the focus. */
-export type ReactionsVariant =
+export type OhmyuiReactionsVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -65,10 +65,10 @@ export type ReactionsVariant =
   | 'info'
   | 'neutral';
 /** Size of the reactions. */
-export type ReactionsSize = 'sm' | 'md' | 'lg';
+export type OhmyuiReactionsSize = 'sm' | 'md' | 'lg';
 
 /** Props of Reactions. */
-export interface ReactionsProps {
+export interface OhmyuiReactionsProps {
   /** The reactions. */
   reactions?: readonly Reaction[];
   /** Emoji offered by the button that adds a reaction. */
@@ -78,9 +78,9 @@ export interface ReactionsProps {
   /** Whether the reactions are only shown and cannot be changed. */
   readonly?: boolean;
   /** Color of the reactions of the current user and of the focus. */
-  variant?: ReactionsVariant;
+  variant?: OhmyuiReactionsVariant;
   /** Size of the reactions. */
-  size?: ReactionsSize;
+  size?: OhmyuiReactionsSize;
   /** Name of the toolbar; "Reactions" in the current language without it. */
   ariaLabel?: string;
   /** Called with the reaction added or removed by the user. */
@@ -104,7 +104,7 @@ const OPTIONS = '.ohmyui-reactions__option';
  * and the arrows, Home and End move inside it. With `readonly` the reactions
  * are only shown.
  */
-export function Reactions({
+export function OhmyuiReactions({
   reactions = [],
   options = REACTION_OPTIONS,
   addable = true,
@@ -114,7 +114,7 @@ export function Reactions({
   ariaLabel = '',
   onToggled,
   ref,
-}: ReactionsProps) {
+}: OhmyuiReactionsProps) {
   const { locale, messages } = useOhmyuiI18n();
   const texts = messages.reactions;
   const root = useRef<HTMLDivElement>(null);
@@ -210,9 +210,9 @@ export function Reactions({
         aria-label={ariaLabel || texts.label}
       >
         {shown.map((reaction) => (
-          <Tooltip key={reaction.emoji} text={reaction.label}>
+          <OhmyuiTooltip key={reaction.emoji} text={reaction.label}>
             <span className={itemClass(reaction)}>{content(reaction)}</span>
-          </Tooltip>
+          </OhmyuiTooltip>
         ))}
       </div>,
     );
@@ -232,7 +232,7 @@ export function Reactions({
           const { emoji } = reaction;
           const reacted = !!reaction.reacted;
           return (
-            <Tooltip key={emoji} text={reaction.label}>
+            <OhmyuiTooltip key={emoji} text={reaction.label}>
               <button
                 ref={itemRef}
                 type="button"
@@ -248,12 +248,12 @@ export function Reactions({
               >
                 {content(reaction)}
               </button>
-            </Tooltip>
+            </OhmyuiTooltip>
           );
         })}
       </span>
       {canAdd ? (
-        <Popover
+        <OhmyuiPopover
           visible={open}
           onVisibleChange={setOpen}
           size="sm"
@@ -296,7 +296,7 @@ export function Reactions({
               </button>
             ))}
           </div>
-        </Popover>
+        </OhmyuiPopover>
       ) : null}
     </div>,
   );

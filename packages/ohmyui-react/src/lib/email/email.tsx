@@ -25,12 +25,12 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Color variant of an email link. */
-export type EmailVariant = 'primary' | 'secondary' | 'neutral' | 'ghost';
+export type OhmyuiEmailVariant = 'primary' | 'secondary' | 'neutral' | 'ghost';
 /** Size of an email link. */
-export type EmailSize = 'sm' | 'md' | 'lg';
+export type OhmyuiEmailSize = 'sm' | 'md' | 'lg';
 
 /** Props of Email. */
-export interface EmailProps {
+export interface OhmyuiEmailProps {
   /** Email address of the link, also shown when `label` is empty. */
   email: string;
   /** Text shown instead of the address. */
@@ -40,9 +40,9 @@ export interface EmailProps {
   /** Body prefilled in the email. */
   body?: string;
   /** Color variant. */
-  variant?: EmailVariant;
+  variant?: OhmyuiEmailVariant;
   /** Size of the text and the icon. */
-  size?: EmailSize;
+  size?: OhmyuiEmailSize;
   /** Whether the envelope icon is shown. */
   showIcon?: boolean;
   /** Whether the text is underlined on hover. */
@@ -55,7 +55,7 @@ export interface EmailProps {
  * Mailto link. Its accessible label always contains the full address; with a
  * custom label, it starts with that label.
  */
-export function Email({
+export function OhmyuiEmail({
   email,
   label = '',
   subject = '',
@@ -65,7 +65,7 @@ export function Email({
   showIcon = true,
   underline = true,
   ref,
-}: EmailProps) {
+}: OhmyuiEmailProps) {
   const texts = useOhmyuiI18n().messages.email;
 
   /** Visible text: the label, or the address. */

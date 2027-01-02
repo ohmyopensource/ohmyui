@@ -26,15 +26,15 @@ import {
   fireEvent,
   render,
 } from '@testing-library/react';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import { OhmyuiRouterProvider } from '../router/router.js';
 import {
-  DropdownMenu,
-  type DropdownMenuItem,
-  type DropdownMenuProps,
+  OhmyuiDropdownMenu,
+  type OhmyuiDropdownMenuItem,
+  type OhmyuiDropdownMenuProps,
 } from './dropdown-menu.js';
 
-const items: DropdownMenuItem[] = [
+const items: OhmyuiDropdownMenuItem[] = [
   { id: 'edit', label: 'Edit', icon: <svg />, shortcut: 'Ctrl+E' },
   { id: 'duplicate', label: 'Duplicate' },
   { id: 'archive', label: 'Archive', disabled: true },
@@ -88,12 +88,12 @@ function stopNavigation(event: Event): void {
 }
 
 /** Renders a menu next to another button and returns its parts. */
-function renderMenu(props: Partial<DropdownMenuProps> = {}) {
+function renderMenu(props: Partial<OhmyuiDropdownMenuProps> = {}) {
   const navigate = vi.fn();
-  const ui = (next: Partial<DropdownMenuProps>) => (
+  const ui = (next: Partial<OhmyuiDropdownMenuProps>) => (
     <OhmyuiRouterProvider navigate={navigate}>
-      <DropdownMenu
-        trigger={<Button label="Actions" />}
+      <OhmyuiDropdownMenu
+        trigger={<OhmyuiButton label="Actions" />}
         items={items}
         {...next}
       />
@@ -131,7 +131,7 @@ function renderMenu(props: Partial<DropdownMenuProps> = {}) {
       act(() => trigger.focus());
       fireEvent.click(trigger, { detail: pointer ? 1 : 0 });
     },
-    update: (next: Partial<DropdownMenuProps>) => rerender(ui(next)),
+    update: (next: Partial<OhmyuiDropdownMenuProps>) => rerender(ui(next)),
   };
 }
 
@@ -508,8 +508,8 @@ describe('DropdownMenu', () => {
     function SavingMenu() {
       const [visible, setVisible] = useState(false);
       return (
-        <DropdownMenu
-          trigger={<Button label="View" />}
+        <OhmyuiDropdownMenu
+          trigger={<OhmyuiButton label="View" />}
           items={[{ type: 'checkbox', label: 'Grid' }]}
           visible={visible}
           onVisibleChange={setVisible}

@@ -19,12 +19,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  AvatarGroup,
-  type AvatarGroupItem,
-  type AvatarGroupProps,
+  OhmyuiAvatarGroup,
+  type OhmyuiAvatarGroupItem,
+  type OhmyuiAvatarGroupProps,
 } from './avatar-group.js';
 
-const TEAM: AvatarGroupItem[] = [
+const TEAM: OhmyuiAvatarGroupItem[] = [
   { name: 'Ada Lovelace' },
   { name: 'Alan Turing', variant: 'secondary' },
   { name: 'Grace Hopper', variant: 'tertiary' },
@@ -34,10 +34,13 @@ const TEAM: AvatarGroupItem[] = [
 ];
 
 /** Renders a group and returns its parts. */
-function renderGroup(props: AvatarGroupProps = {}, locale: 'en' | 'it' = 'en') {
+function renderGroup(
+  props: OhmyuiAvatarGroupProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
   const { container } = render(
     <OhmyuiI18nProvider locale={locale}>
-      <AvatarGroup avatars={TEAM} {...props} />
+      <OhmyuiAvatarGroup avatars={TEAM} {...props} />
     </OhmyuiI18nProvider>,
   );
   const group = container.querySelector(

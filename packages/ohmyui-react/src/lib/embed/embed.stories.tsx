@@ -17,18 +17,18 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Embed, type EmbedRatio } from './embed.js';
+import { OhmyuiEmbed, type OhmyuiEmbedRatio } from './embed.js';
 
 const ROME =
   'https://www.openstreetmap.org/export/embed.html?bbox=12.4,41.8,12.6,42.0&layer=mapnik';
 const MILAN =
   'https://www.openstreetmap.org/export/embed.html?bbox=9.1,45.4,9.3,45.6&layer=mapnik';
 
-const ratios: EmbedRatio[] = ['1/1', '4/3', '3/2', '16/9'];
+const ratios: OhmyuiEmbedRatio[] = ['1/1', '4/3', '3/2', '16/9'];
 
-const meta: Meta<typeof Embed> = {
+const meta: Meta<typeof OhmyuiEmbed> = {
   title: 'Components/Embed',
-  component: Embed,
+  component: OhmyuiEmbed,
   argTypes: {
     src: { control: 'text' },
     title: { control: 'text' },
@@ -85,14 +85,14 @@ export const Frames: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'grid', gap: 24, padding: 8 }}>
-      <Embed src={MILAN} title="Map of Milan, bordered" />
-      <Embed
+      <OhmyuiEmbed src={MILAN} title="Map of Milan, bordered" />
+      <OhmyuiEmbed
         src={MILAN}
         title="Map of Milan, with a shadow"
         bordered={false}
         shadow="lg"
       />
-      <Embed src={MILAN} title="Map of Milan, square" shape="square" />
+      <OhmyuiEmbed src={MILAN} title="Map of Milan, square" shape="square" />
     </div>
   ),
 };
@@ -110,7 +110,7 @@ export const Ratios: Story = {
       }}
     >
       {ratios.map((ratio) => (
-        <Embed
+        <OhmyuiEmbed
           key={ratio}
           src={ROME}
           title={`Map of Rome, ${ratio}`}

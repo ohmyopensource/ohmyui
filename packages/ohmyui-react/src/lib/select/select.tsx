@@ -61,14 +61,14 @@ import { mergeRefs } from '../utils/merge-refs.js';
 import { useOutsideClick } from '../utils/outside-click.js';
 
 /** Value of an option. */
-export type SelectValue = string | number;
+export type OhmyuiSelectValue = string | number;
 
 /** Option of a select. */
-export interface SelectOption {
+export interface OhmyuiSelectOption {
   /** Text of the option. */
   label: string;
   /** Value of the option, passed to `onValueChange` with its type. */
-  value: SelectValue;
+  value: OhmyuiSelectValue;
   /** Second line of the option, in a smaller and lighter text. */
   description?: string;
   /** Whether the option cannot be chosen. */
@@ -78,7 +78,7 @@ export interface SelectOption {
 }
 
 /** Color of the focused field and of the check of the chosen options. */
-export type SelectVariant =
+export type OhmyuiSelectVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -87,16 +87,16 @@ export type SelectVariant =
   | 'error'
   | 'info';
 /** Look of the field: a border, a filled background, or neither until hover. */
-export type SelectAppearance = 'outline' | 'filled' | 'ghost';
+export type OhmyuiSelectAppearance = 'outline' | 'filled' | 'ghost';
 /** Size of a select. */
-export type SelectSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OhmyuiSelectSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** Validation state of a select, set by its messages. */
-export type SelectStatus = 'default' | 'success' | 'error';
+export type OhmyuiSelectStatus = 'default' | 'success' | 'error';
 
 /** Props of Select for single and multiple choice. */
 interface SelectBaseProps {
   /** Options, in the order of the list; grouped options gather in groups. */
-  options?: SelectOption[];
+  options?: OhmyuiSelectOption[];
   /** Label above the field. */
   label?: string;
   /** Accessible name of the field when it has no label. */
@@ -112,11 +112,11 @@ interface SelectBaseProps {
   /** Success message below the field; it sets the success state. */
   successMessage?: string;
   /** Color of the focused field and of the check of the chosen options. */
-  variant?: SelectVariant;
+  variant?: OhmyuiSelectVariant;
   /** Look of the field. */
-  appearance?: SelectAppearance;
+  appearance?: OhmyuiSelectAppearance;
   /** Size of the field and of the list. */
-  size?: SelectSize;
+  size?: OhmyuiSelectSize;
   /** Whether the list has a search field. */
   searchable?: boolean;
   /** Placeholder of the search field. "Search…" when empty. */
@@ -159,16 +159,16 @@ interface SelectSingleProps {
    * together with `onValueChange`. Leave it out to let the select keep its
    * value.
    */
-  value?: SelectValue | null;
+  value?: OhmyuiSelectValue | null;
   /**
    * Value chosen at the start when `value` is left out. The reset of the form
    * brings the select back to it.
    */
-  defaultValue?: SelectValue | null;
+  defaultValue?: OhmyuiSelectValue | null;
   /** Called with the value when the user changes it. */
-  onValueChange?: (value: SelectValue | null) => void;
+  onValueChange?: (value: OhmyuiSelectValue | null) => void;
   /** Called with the chosen option when the user changes it. */
-  onSelectChange?: (option: SelectOption | null) => void;
+  onSelectChange?: (option: OhmyuiSelectOption | null) => void;
 }
 
 /** Value and callbacks of a select with `multiple`. */
@@ -179,39 +179,41 @@ interface SelectMultipleProps {
    * Chosen values, set by the application together with `onValueChange`. Leave
    * them out to let the select keep its values.
    */
-  value?: SelectValue[];
+  value?: OhmyuiSelectValue[];
   /**
    * Values chosen at the start when `value` is left out. The reset of the form
    * brings the select back to them.
    */
-  defaultValue?: SelectValue[];
+  defaultValue?: OhmyuiSelectValue[];
   /** Called with the values when the user changes them. */
-  onValueChange?: (values: SelectValue[]) => void;
+  onValueChange?: (values: OhmyuiSelectValue[]) => void;
   /** Called with the chosen options when the user changes them. */
-  onSelectChange?: (options: SelectOption[]) => void;
+  onSelectChange?: (options: OhmyuiSelectOption[]) => void;
 }
 
 /** Props of Select. With `multiple` the value is an array. */
-export type SelectProps = SelectBaseProps &
+export type OhmyuiSelectProps = SelectBaseProps &
   (SelectSingleProps | SelectMultipleProps);
 
 /** Pause in milliseconds after which typed letters start a new search. */
 const TYPEAHEAD_RESET = 500;
 
 /** Options of a select without any, the same array at every render. */
-const NO_OPTIONS: SelectOption[] = [];
+const NO_OPTIONS: OhmyuiSelectOption[] = [];
 
 /** Chosen values as an array, empty when nothing is chosen. */
-function toValues(value: SelectValue | SelectValue[] | null): SelectValue[] {
+function toValues(
+  value: OhmyuiSelectValue | OhmyuiSelectValue[] | null,
+): OhmyuiSelectValue[] {
   if (value === null || value === '') return [];
   return Array.isArray(value) ? value : [value];
 }
 
 /** Options that match a text, in the order of the list. */
 function matchingOptions(
-  options: readonly SelectOption[],
+  options: readonly OhmyuiSelectOption[],
   text: string,
-): SelectOption[] {
+): OhmyuiSelectOption[] {
   return orderItems(filterItems(options, text, 'contains'));
 }
 
@@ -231,7 +233,7 @@ function isPrintable(event: KeyboardEvent): boolean {
  * when it does not fit below. Values keep their type and an empty single
  * select is `null`. It fills the width of its container.
  */
-export function Select(props: SelectProps) {
+export function OhmyuiSelect(props: OhmyuiSelectProps) {
   const {
     options = NO_OPTIONS,
     label = '',
@@ -272,7 +274,7 @@ export function Select(props: SelectProps) {
   const searchInput = useRef<HTMLInputElement>(null);
 
   const [current, setOwnValue] = useFieldValue<
-    SelectValue | SelectValue[] | null
+    OhmyuiSelectValue | OhmyuiSelectValue[] | null
   >(value, defaultValue);
   useFormReset(trigger, () => setOwnValue(defaultValue));
   const values = multiple ? toValues(current) : toValues(current).slice(0, 1);
@@ -351,7 +353,7 @@ export function Select(props: SelectProps) {
   useOutsideClick(root, isOpen, () => closeList());
 
   /** Sets the chosen values and passes them to the application. */
-  function commit(next: SelectValue[]): void {
+  function commit(next: OhmyuiSelectValue[]): void {
     const chosen = next.flatMap(
       (item) => options.find((option) => option.value === item) ?? [],
     );
@@ -370,7 +372,7 @@ export function Select(props: SelectProps) {
    * Chooses an option. A single select closes; with `multiple` the option is
    * added or removed and the list stays open.
    */
-  function choose(option: SelectOption): void {
+  function choose(option: OhmyuiSelectOption): void {
     if (option.disabled) return;
     if (multiple) {
       commit(
@@ -530,7 +532,7 @@ export function Select(props: SelectProps) {
     closeList();
   }
 
-  let status: SelectStatus = 'default';
+  let status: OhmyuiSelectStatus = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const showClear = clearable && hasValue && !disabled && !loading;

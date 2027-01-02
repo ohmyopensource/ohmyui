@@ -25,12 +25,12 @@ import {
   interpolate,
   reviewStars,
 } from '@ohmyopensource/ohmyui-core-js';
-import { Avatar } from '../avatar/avatar.js';
+import { OhmyuiAvatar } from '../avatar/avatar.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Card, type CardProps } from './card.js';
+import { OhmyuiCard, type OhmyuiCardProps } from './card.js';
 
 /** Author of a review. */
-export interface CardReviewer {
+export interface OhmyuiCardReviewer {
   /** Name of the reviewer, also the source of the avatar initials. */
   name: string;
   /** Line below the name, such as a role, a company or a place. */
@@ -40,8 +40,8 @@ export interface CardReviewer {
 }
 
 /** Props of CardReview: the ones of Card for its look, and the review. */
-export interface CardReviewProps extends Pick<
-  CardProps,
+export interface OhmyuiCardReviewProps extends Pick<
+  OhmyuiCardProps,
   'padding' | 'shadow' | 'bordered' | 'hoverable' | 'stretchHeight' | 'ref'
 > {
   /** Rating from 0 to 5; a fraction shows a half star. */
@@ -49,7 +49,7 @@ export interface CardReviewProps extends Pick<
   /** Text of the review, shown as a quotation. */
   body?: string;
   /** Author of the review. */
-  reviewer: CardReviewer;
+  reviewer: OhmyuiCardReviewer;
   /** Whether the reviewer has a verified mark. */
   verified?: boolean;
   /** Whether the rating number is shown next to the stars. */
@@ -57,21 +57,21 @@ export interface CardReviewProps extends Pick<
 }
 
 /** Card for a review, with a star rating, the text and the reviewer. */
-export function CardReview({
+export function OhmyuiCardReview({
   rating = 5,
   body = '',
   reviewer,
   verified = false,
   showRatingNumber = true,
   ...card
-}: CardReviewProps) {
+}: OhmyuiCardReviewProps) {
   const texts = useOhmyuiI18n().messages.cardReview;
   const shownRating = clampReviewRating(rating);
 
   return createElement(
     'ohmyui-card-review',
     null,
-    <Card {...card}>
+    <OhmyuiCard {...card}>
       <div className="ohmyui-card-review">
         <div
           className="ohmyui-card-review__rating"
@@ -98,7 +98,7 @@ export function CardReview({
           <q>{body}</q>
         </p>
         <div className="ohmyui-card-review__reviewer">
-          <Avatar
+          <OhmyuiAvatar
             name={reviewer.name}
             src={reviewer.avatarSrc}
             size="sm"
@@ -127,6 +127,6 @@ export function CardReview({
           </div>
         </div>
       </div>
-    </Card>,
+    </OhmyuiCard>,
   );
 }

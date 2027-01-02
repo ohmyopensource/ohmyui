@@ -19,24 +19,28 @@
 import { createRef, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Popover, type PopoverProps } from './popover.js';
+import { OhmyuiPopover, type OhmyuiPopoverProps } from './popover.js';
 
 /** Renders a popover next to another button and returns its parts. */
 function renderPopover(
-  props: Partial<PopoverProps> = {},
+  props: Partial<OhmyuiPopoverProps> = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: Partial<PopoverProps>) => (
+  const ui = (next: Partial<OhmyuiPopoverProps>) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Popover trigger={<Button label="Share" />} title="Share" {...next}>
+      <OhmyuiPopover
+        trigger={<OhmyuiButton label="Share" />}
+        title="Share"
+        {...next}
+      >
         {next.children ?? (
           <button className="copy" type="button">
             Copy the link
           </button>
         )}
-      </Popover>
+      </OhmyuiPopover>
       <button className="outside" type="button">
         Outside
       </button>
@@ -61,7 +65,7 @@ function renderPopover(
       act(() => trigger.focus());
       fireEvent.click(trigger);
     },
-    update: (next: Partial<PopoverProps>) => rerender(ui(next)),
+    update: (next: Partial<OhmyuiPopoverProps>) => rerender(ui(next)),
   };
 }
 
@@ -69,15 +73,15 @@ function renderPopover(
 function ControlledPopover() {
   const [visible, setVisible] = useState(false);
   return (
-    <Popover
-      trigger={<Button label="Rename" />}
+    <OhmyuiPopover
+      trigger={<OhmyuiButton label="Rename" />}
       visible={visible}
       onVisibleChange={setVisible}
     >
       <button className="save" type="button" onClick={() => setVisible(false)}>
         Save
       </button>
-    </Popover>
+    </OhmyuiPopover>
   );
 }
 

@@ -16,11 +16,11 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Email } from './email.js';
+import { OhmyuiEmail } from './email.js';
 
-const meta: Meta<typeof Email> = {
+const meta: Meta<typeof OhmyuiEmail> = {
   title: 'Components/Email',
-  component: Email,
+  component: OhmyuiEmail,
   argTypes: {
     variant: {
       control: 'select',

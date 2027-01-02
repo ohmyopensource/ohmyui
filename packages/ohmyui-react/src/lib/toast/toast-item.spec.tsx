@@ -18,22 +18,28 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { ToastContainer } from './toast-container.js';
+import { OhmyuiToastContainer } from './toast-container.js';
 import { toastStore } from './toast-store.js';
-import { toast, type ToastOptions } from './toast.js';
+import { ohmyuiToast, type OhmyuiToastOptions } from './toast.js';
 
 /** Mouse with its main button, for the pointer events. */
 const mouse = { pointerId: 1, pointerType: 'mouse', button: 0 };
 
 /** Shows a toast and returns its parts. */
-function showToast(options: ToastOptions = {}, locale: 'en' | 'it' = 'en') {
+function showToast(
+  options: OhmyuiToastOptions = {},
+  locale: 'en' | 'it' = 'en',
+) {
   const { container } = render(
     <OhmyuiI18nProvider locale={locale}>
-      <ToastContainer />
+      <OhmyuiToastContainer />
     </OhmyuiI18nProvider>,
   );
   act(() => {
-    toast.success('Your changes are saved.', { title: 'Saved', ...options });
+    ohmyuiToast.success('Your changes are saved.', {
+      title: 'Saved',
+      ...options,
+    });
   });
   const query = <T extends HTMLElement = HTMLElement>(selector: string) =>
     container.querySelector<T>(selector) as T;

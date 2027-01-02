@@ -22,14 +22,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { Heart } from 'lucide-react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Rating, type RatingProps } from './rating.js';
+import { OhmyuiRating, type OhmyuiRatingProps } from './rating.js';
 
 /** Renders a rating in a form and returns its parts. */
-function renderRating(props: RatingProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: RatingProps) => (
+function renderRating(
+  props: OhmyuiRatingProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiRatingProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <Rating label="Quality" {...next} />
+        <OhmyuiRating label="Quality" {...next} />
       </form>
     </OhmyuiI18nProvider>
   );
@@ -58,7 +61,7 @@ function renderRating(props: RatingProps = {}, locale: 'en' | 'it' = 'en') {
     click: (index: number) => fireEvent.click(hits()[index]),
     hover: (index: number) => fireEvent.pointerEnter(hits()[index]),
     leave: () => fireEvent.pointerLeave(query('.ohmyui-rating__items')),
-    update: (next: RatingProps) => rerender(ui(next)),
+    update: (next: OhmyuiRatingProps) => rerender(ui(next)),
   };
 }
 
@@ -283,7 +286,7 @@ describe('Rating', () => {
   });
 
   it('should use the texts of the current language', () => {
-    const props: RatingProps = { label: '', allowHalf: true, max: 2 };
+    const props: OhmyuiRatingProps = { label: '', allowHalf: true, max: 2 };
     const { query, names, update } = renderRating(props, 'it');
     expect(query('fieldset').getAttribute('aria-label')).toBe('Valutazione');
     expect(names()).toEqual([

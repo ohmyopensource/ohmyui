@@ -51,9 +51,9 @@ import {
 import { useMenuChoices } from './menu-choices.js';
 
 /** Kind of entry in a menu. */
-export type DropdownMenuItemType = MenuItemType;
+export type OhmyuiDropdownMenuItemType = MenuItemType;
 /** Color of the highlighted item, the check marks and the focus ring. */
-export type DropdownMenuVariant =
+export type OhmyuiDropdownMenuVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -63,20 +63,20 @@ export type DropdownMenuVariant =
   | 'info'
   | 'neutral';
 /** Size of the text of the items: 11, 13, 15 or 17 pixels. */
-export type DropdownMenuSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiDropdownMenuSize = 'xs' | 'sm' | 'md' | 'lg';
 /** Side of the trigger where the menu opens. */
-export type DropdownMenuSide = OverlaySide;
+export type OhmyuiDropdownMenuSide = OverlaySide;
 /** Alignment of the menu along the side of the trigger. */
-export type DropdownMenuAlign = OverlayAlign;
+export type OhmyuiDropdownMenuAlign = OverlayAlign;
 
 /** An entry of a menu: an item, a separator or the label of a group. */
-export interface DropdownMenuItem {
+export interface OhmyuiDropdownMenuItem {
   /**
    * Kind of entry: an action or a link (`item`, the default), a `checkbox`
    * or `radio` item, a `separator`, or the `label` of the items that follow
    * it up to the next separator or label.
    */
-  type?: DropdownMenuItemType;
+  type?: OhmyuiDropdownMenuItemType;
   /**
    * Identifier of the item, passed to `onSelected`. It is also the key of the
    * state of checkbox and radio items; without it the label is used.
@@ -116,34 +116,34 @@ export interface DropdownMenuItem {
   /** Whether the item cannot be chosen. */
   disabled?: boolean;
   /** Entries of a submenu that opens beside the item. */
-  children?: readonly DropdownMenuItem[];
+  children?: readonly OhmyuiDropdownMenuItem[];
 }
 
 /** Item chosen in the menu. */
-export interface DropdownMenuSelectEvent {
+export interface OhmyuiDropdownMenuSelectEvent {
   /** The chosen item. */
-  item: DropdownMenuItem;
+  item: OhmyuiDropdownMenuItem;
   /** New state of a checkbox or radio item, or null for the other items. */
   checked: boolean | null;
 }
 
 /** Props of DropdownMenu. */
-export interface DropdownMenuProps {
+export interface OhmyuiDropdownMenuProps {
   /** Button that opens and closes the menu, such as a Button. */
   trigger: ReactElement;
   /** Entries of the menu. */
-  items?: readonly DropdownMenuItem[];
+  items?: readonly OhmyuiDropdownMenuItem[];
   /** Color of the highlighted item, the check marks and the focus ring. */
-  variant?: DropdownMenuVariant;
+  variant?: OhmyuiDropdownMenuVariant;
   /** Size of the text of the items. */
-  size?: DropdownMenuSize;
+  size?: OhmyuiDropdownMenuSize;
   /** Side of the trigger where the menu opens. */
-  side?: DropdownMenuSide;
+  side?: OhmyuiDropdownMenuSide;
   /**
    * Alignment of the menu along the side of the trigger. Above or below it,
    * `start` and `end` follow the reading direction of the page.
    */
-  align?: DropdownMenuAlign;
+  align?: OhmyuiDropdownMenuAlign;
   /**
    * Accessible name of the menu, in place of the text of its trigger, which
    * names it by default.
@@ -159,7 +159,7 @@ export interface DropdownMenuProps {
   /** Called with the new open state when the user opens or closes the menu. */
   onVisibleChange?: (visible: boolean) => void;
   /** Called when an item is chosen. */
-  onSelected?: (event: DropdownMenuSelectEvent) => void;
+  onSelected?: (event: OhmyuiDropdownMenuSelectEvent) => void;
   /** Called when the menu opens. */
   onOpened?: () => void;
   /** Called when the menu closes. */
@@ -177,7 +177,7 @@ export interface DropdownMenuProps {
  * items keep their state and keep the menu open on click and Space; the other
  * items close it.
  */
-export function DropdownMenu({
+export function OhmyuiDropdownMenu({
   trigger,
   items = [],
   variant = 'primary',
@@ -192,7 +192,7 @@ export function DropdownMenu({
   onOpened,
   onClosed,
   ref,
-}: DropdownMenuProps) {
+}: OhmyuiDropdownMenuProps) {
   const id = `ohmyui-dropdown-menu-${useId()}`;
   const root = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDivElement>(null);

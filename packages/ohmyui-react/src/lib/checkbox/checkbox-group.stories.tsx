@@ -15,12 +15,12 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Checkbox } from './checkbox.js';
-import { CheckboxGroup } from './checkbox-group.js';
+import { OhmyuiCheckbox } from './checkbox.js';
+import { OhmyuiCheckboxGroup } from './checkbox-group.js';
 
-const meta: Meta<typeof CheckboxGroup> = {
+const meta: Meta<typeof OhmyuiCheckboxGroup> = {
   title: 'Components/CheckboxGroup',
-  component: CheckboxGroup,
+  component: OhmyuiCheckboxGroup,
   argTypes: {
     orientation: { control: 'select', options: ['vertical', 'horizontal'] },
     required: { control: 'boolean' },
@@ -42,9 +42,9 @@ export const Playground: Story = {
     orientation: 'vertical',
     children: (
       <>
-        <Checkbox label="Email" defaultChecked />
-        <Checkbox label="SMS" />
-        <Checkbox label="Push notifications" />
+        <OhmyuiCheckbox label="Email" defaultChecked />
+        <OhmyuiCheckbox label="SMS" />
+        <OhmyuiCheckbox label="Push notifications" />
       </>
     ),
   },
@@ -57,9 +57,9 @@ export const Vertical: Story = {
     orientation: 'vertical',
     children: (
       <>
-        <Checkbox label="Design" defaultChecked />
-        <Checkbox label="Development" defaultChecked />
-        <Checkbox label="Marketing" />
+        <OhmyuiCheckbox label="Design" defaultChecked />
+        <OhmyuiCheckbox label="Development" defaultChecked />
+        <OhmyuiCheckbox label="Marketing" />
       </>
     ),
   },
@@ -70,9 +70,9 @@ export const Horizontal: Story = {
     orientation: 'horizontal',
     children: (
       <>
-        <Checkbox label="Design" defaultChecked />
-        <Checkbox label="Development" defaultChecked />
-        <Checkbox label="Marketing" />
+        <OhmyuiCheckbox label="Design" defaultChecked />
+        <OhmyuiCheckbox label="Development" defaultChecked />
+        <OhmyuiCheckbox label="Marketing" />
       </>
     ),
   },
@@ -85,8 +85,8 @@ export const Disabled: Story = {
     disabled: true,
     children: (
       <>
-        <Checkbox label="Email" defaultChecked />
-        <Checkbox label="SMS" />
+        <OhmyuiCheckbox label="Email" defaultChecked />
+        <OhmyuiCheckbox label="SMS" />
       </>
     ),
   },
@@ -100,8 +100,8 @@ export const WithError: Story = {
     required: true,
     children: (
       <>
-        <Checkbox label="Email" />
-        <Checkbox label="SMS" />
+        <OhmyuiCheckbox label="Email" />
+        <OhmyuiCheckbox label="SMS" />
       </>
     ),
   },
@@ -115,8 +115,8 @@ export const AccessibleFieldset: Story = {
     description: 'Choose how you want to be contacted.',
     children: (
       <>
-        <Checkbox label="Email" defaultChecked />
-        <Checkbox label="SMS" />
+        <OhmyuiCheckbox label="Email" defaultChecked />
+        <OhmyuiCheckbox label="SMS" />
       </>
     ),
   },
@@ -136,9 +136,9 @@ export const AccessibleDisabledCascade: Story = {
     disabled: true,
     children: (
       <>
-        <Checkbox label="Email" defaultChecked />
-        <Checkbox label="SMS" />
-        <Checkbox label="Push" />
+        <OhmyuiCheckbox label="Email" defaultChecked />
+        <OhmyuiCheckbox label="SMS" />
+        <OhmyuiCheckbox label="Push" />
       </>
     ),
   },

@@ -16,15 +16,15 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CalendarX, FolderOpen, Inbox, Plus, SearchX } from 'lucide-react';
-import { Button } from '../button/button.js';
-import { Text } from '../text/text.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiText } from '../text/text.js';
 import {
-  EmptyState,
-  type EmptyStateSize,
-  type EmptyStateVariant,
+  OhmyuiEmptyState,
+  type OhmyuiEmptyStateSize,
+  type OhmyuiEmptyStateVariant,
 } from './empty-state.js';
 
-const variants: EmptyStateVariant[] = [
+const variants: OhmyuiEmptyStateVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -34,11 +34,11 @@ const variants: EmptyStateVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: EmptyStateSize[] = ['sm', 'md', 'lg'];
+const sizes: OhmyuiEmptyStateSize[] = ['sm', 'md', 'lg'];
 
-const meta: Meta<typeof EmptyState> = {
+const meta: Meta<typeof OhmyuiEmptyState> = {
   title: 'Components/EmptyState',
-  component: EmptyState,
+  component: OhmyuiEmptyState,
   argTypes: {
     icon: { control: false },
     actions: { control: false },
@@ -55,7 +55,7 @@ const meta: Meta<typeof EmptyState> = {
     title: 'No messages yet',
     description:
       'Messages from your teachers and classmates show up here. Start a conversation to ask a question.',
-    actions: <Button label="New message" icon={<Plus />} />,
+    actions: <OhmyuiButton label="New message" icon={<Plus />} />,
     variant: 'primary',
     size: 'md',
     appearance: 'plain',
@@ -85,7 +85,7 @@ export const Dashed: Story = {
     icon: <FolderOpen />,
     title: 'This folder is empty',
     description: 'Drop files here or upload them from your computer.',
-    actions: <Button label="Upload files" />,
+    actions: <OhmyuiButton label="Upload files" />,
   },
 };
 
@@ -108,7 +108,7 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <EmptyState
+        <OhmyuiEmptyState
           key={variant}
           size="sm"
           appearance="dashed"
@@ -127,7 +127,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
       {sizes.map((size) => (
-        <EmptyState
+        <OhmyuiEmptyState
           key={size}
           appearance="dashed"
           variant="tertiary"
@@ -154,22 +154,22 @@ export const Search: Story = {
     },
   },
   render: () => (
-    <EmptyState
+    <OhmyuiEmptyState
       variant="neutral"
       icon={<SearchX />}
       title={'No results for "algoritmi"'}
       description="Check the spelling or try fewer words."
       actions={
         <>
-          <Button variant="ghost" label="Clear the filters" />
-          <Button label="Search everywhere" />
+          <OhmyuiButton variant="ghost" label="Clear the filters" />
+          <OhmyuiButton label="Search everywhere" />
         </>
       }
     >
-      <Text as="small" color="muted">
+      <OhmyuiText as="small" color="muted">
         Searched in: courses, lessons and exams.
-      </Text>
-    </EmptyState>
+      </OhmyuiText>
+    </OhmyuiEmptyState>
   ),
 };
 

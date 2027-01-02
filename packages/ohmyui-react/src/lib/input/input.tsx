@@ -53,7 +53,7 @@ import { mergeRefs } from '../utils/merge-refs.js';
  * Kind of field: a native input of that type, a textarea (`textarea`) or a
  * select (`select`).
  */
-export type InputType =
+export type OhmyuiInputType =
   | 'text'
   | 'email'
   | 'password'
@@ -64,15 +64,15 @@ export type InputType =
   | 'textarea'
   | 'select';
 /** Size of an input. */
-export type InputSize = 'sm' | 'md' | 'lg';
+export type OhmyuiInputSize = 'sm' | 'md' | 'lg';
 /** Color of the border and the focus ring of a focused input. */
-export type InputVariant =
+export type OhmyuiInputVariant =
   'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info';
 /** Validation state of an input, set by its messages. */
-export type InputStatus = 'default' | 'success' | 'error';
+export type OhmyuiInputStatus = 'default' | 'success' | 'error';
 
 /** Option of an input of type `select`. */
-export interface InputSelectOption {
+export interface OhmyuiInputSelectOption {
   /** Text of the option. */
   label: string;
   /** Value of the option. */
@@ -82,9 +82,9 @@ export interface InputSelectOption {
 }
 
 /** Props of Input. */
-export interface InputProps {
+export interface OhmyuiInputProps {
   /** Kind of field. */
-  type?: InputType;
+  type?: OhmyuiInputType;
   /** Text of the label above the field. */
   label?: string;
   /** Text shown in the empty field. */
@@ -101,16 +101,16 @@ export interface InputProps {
    */
   successMessage?: string;
   /** Options of a select. */
-  options?: InputSelectOption[];
+  options?: OhmyuiInputSelectOption[];
   /**
    * Text of the empty first option of a select. When empty, the text of the
    * current language is used.
    */
   selectPlaceholder?: string;
   /** Color of the border and the focus ring when focused. */
-  variant?: InputVariant;
+  variant?: OhmyuiInputVariant;
   /** Size of the field. */
-  size?: InputSize;
+  size?: OhmyuiInputSize;
   /** Whether the field fills the width of its container. */
   fullWidth?: boolean;
   /** Icon shown before the value, such as `<Search />` from lucide-react. */
@@ -181,7 +181,7 @@ export interface InputProps {
  * Form field built on a native `<input>`, `<textarea>` or `<select>`, so
  * keyboard, screen readers and form submission work as with any field.
  */
-export function Input({
+export function OhmyuiInput({
   type = 'text',
   label = '',
   placeholder = '',
@@ -218,7 +218,7 @@ export function Input({
   onInputEnter,
   onCleared,
   ref,
-}: InputProps) {
+}: OhmyuiInputProps) {
   const generatedId = `ohmyui-input-${useId()}`;
   const id = inputId || generatedId;
   const texts = useOhmyuiI18n().messages.input;
@@ -240,7 +240,7 @@ export function Input({
    * Validation state: `error` with an error message, otherwise `success` with
    * a success message.
    */
-  let status: InputStatus = 'default';
+  let status: OhmyuiInputStatus = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const showClearBtn = clearable && !!current && !disabled && !readonly;

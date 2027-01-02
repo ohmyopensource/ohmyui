@@ -10,8 +10,8 @@
 
 /**
  * @file toast-store.ts
- * @description Toasts of the application, shared by `toast`, which shows and
- * closes them, and by ToastContainer, which renders them. It is not part of
+ * @description Toasts of the application, shared by `ohmyuiToast`, which shows
+ * and closes them, and by ToastContainer, which renders them. It is not part of
  * the public API.
  */
 

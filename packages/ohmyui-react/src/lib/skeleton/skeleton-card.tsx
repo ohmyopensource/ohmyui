@@ -19,13 +19,13 @@
 'use client';
 
 import { createElement } from 'react';
-import { Card, type CardProps } from '../card/card.js';
+import { OhmyuiCard, type OhmyuiCardProps } from '../card/card.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Skeleton } from './skeleton.js';
+import { OhmyuiSkeleton } from './skeleton.js';
 
 /** Props of SkeletonCard: the ones of Card for its look, and the content. */
-export interface SkeletonCardProps extends Pick<
-  CardProps,
+export interface OhmyuiSkeletonCardProps extends Pick<
+  OhmyuiCardProps,
   'padding' | 'shadow' | 'bordered' | 'ref'
 > {
   /** Whether the placeholder has an icon tile above the lines. */
@@ -35,22 +35,22 @@ export interface SkeletonCardProps extends Pick<
 }
 
 /** Loading placeholder in the shape of a simple card. */
-export function SkeletonCard({
+export function OhmyuiSkeletonCard({
   withIcon = true,
   ariaLabel = '',
   ...card
-}: SkeletonCardProps) {
+}: OhmyuiSkeletonCardProps) {
   const texts = useOhmyuiI18n().messages.skeleton;
   return createElement(
     'ohmyui-skeleton-card',
     null,
-    <Card {...card}>
+    <OhmyuiCard {...card}>
       <div className="ohmyui-skeleton-card" role="status">
         <span className="ohmyui-skeleton-card__label">
           {ariaLabel || texts.label}
         </span>
         {withIcon ? (
-          <Skeleton
+          <OhmyuiSkeleton
             variant="rect"
             width="var(--ohmyui-skeleton-card-icon-box)"
             height="var(--ohmyui-skeleton-card-icon-box)"
@@ -58,9 +58,9 @@ export function SkeletonCard({
             ariaHidden
           />
         ) : null}
-        <Skeleton variant="text" size="lg" width="60%" ariaHidden />
-        <Skeleton variant="text" count={2} ariaHidden />
+        <OhmyuiSkeleton variant="text" size="lg" width="60%" ariaHidden />
+        <OhmyuiSkeleton variant="text" count={2} ariaHidden />
       </div>
-    </Card>,
+    </OhmyuiCard>,
   );
 }

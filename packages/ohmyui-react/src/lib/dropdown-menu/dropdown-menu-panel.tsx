@@ -56,13 +56,13 @@ import { isRtl } from '../utils/direction.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 import { moveOverlay, useTopLayer, viewportSize } from '../utils/top-layer.js';
 import type {
-  DropdownMenuItem,
-  DropdownMenuSize,
-  DropdownMenuVariant,
+  OhmyuiDropdownMenuItem,
+  OhmyuiDropdownMenuSize,
+  OhmyuiDropdownMenuVariant,
 } from './dropdown-menu.js';
 
 /** An item of a menu, with its router destination. */
-export type MenuEntry = CoreMenuEntry<DropdownMenuItem>;
+export type MenuEntry = CoreMenuEntry<OhmyuiDropdownMenuItem>;
 
 /**
  * Item that takes the focus when a menu opens, the menu itself, or null to
@@ -86,7 +86,7 @@ interface OpenSubmenu extends MenuFocusRequest {
 /** Props of DropdownMenuPanel. */
 export interface DropdownMenuPanelProps {
   /** Entries of the menu. */
-  items: readonly DropdownMenuItem[];
+  items: readonly OhmyuiDropdownMenuItem[];
   /** Whether the menu is open. */
   open: boolean;
   /** Where the focus goes when the menu opens. */
@@ -100,9 +100,9 @@ export interface DropdownMenuPanelProps {
   /** State of the checkbox and radio items, by key. */
   checked: MenuState;
   /** Color of the highlighted item, the check marks and the focus ring. */
-  variant: DropdownMenuVariant;
+  variant: OhmyuiDropdownMenuVariant;
   /** Size of the text of the items. */
-  size: DropdownMenuSize;
+  size: OhmyuiDropdownMenuSize;
   /** Side of the anchor where the menu opens. */
   side: OverlaySide;
   /** Alignment of the menu along the side of the anchor. */

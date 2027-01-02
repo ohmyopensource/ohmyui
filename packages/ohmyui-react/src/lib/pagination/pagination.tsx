@@ -43,10 +43,10 @@ import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
-export type { PageItem } from '@ohmyopensource/ohmyui-core-js';
+export type { PageItem as OhmyuiPageItem } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the current page in a pagination. */
-export type PaginationVariant =
+export type OhmyuiPaginationVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -55,15 +55,15 @@ export type PaginationVariant =
   | 'error'
   | 'info';
 /** Size of a pagination. */
-export type PaginationSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiPaginationSize = 'xs' | 'sm' | 'md' | 'lg';
 /**
  * Emphasis of the current page: a filled button with a shadow (`filled`), a
  * tinted button (`soft`) or colored text only (`minimal`).
  */
-export type PaginationEmphasis = 'filled' | 'soft' | 'minimal';
+export type OhmyuiPaginationEmphasis = 'filled' | 'soft' | 'minimal';
 
 /** Props of Pagination. */
-export interface PaginationProps {
+export interface OhmyuiPaginationProps {
   /** Total number of items. */
   totalItems?: number;
   /**
@@ -98,11 +98,11 @@ export interface PaginationProps {
   /** Whether every control is disabled. */
   disabled?: boolean;
   /** Color of the current page. */
-  variant?: PaginationVariant;
+  variant?: OhmyuiPaginationVariant;
   /** Size of the pagination. */
-  size?: PaginationSize;
+  size?: OhmyuiPaginationSize;
   /** Emphasis of the current page. */
-  emphasis?: PaginationEmphasis;
+  emphasis?: OhmyuiPaginationEmphasis;
   /**
    * Whether the first and last page buttons are also shown on small screens.
    */
@@ -121,7 +121,7 @@ export interface PaginationProps {
 }
 
 /** Page navigation for a list split into pages. */
-export function Pagination({
+export function OhmyuiPagination({
   totalItems = 0,
   pageSize,
   defaultPageSize = 10,
@@ -142,7 +142,7 @@ export function Pagination({
   onPageChange,
   onPageSizeChange,
   ref,
-}: PaginationProps) {
+}: OhmyuiPaginationProps) {
   const texts = useOhmyuiI18n().messages.pagination;
   const [page, setOwnPage] = useFieldValue(currentPage, defaultCurrentPage);
   const [rows, setOwnRows] = useFieldValue(pageSize, defaultPageSize);

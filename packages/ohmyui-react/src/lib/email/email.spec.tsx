@@ -18,13 +18,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Email, type EmailProps } from './email.js';
+import { OhmyuiEmail, type OhmyuiEmailProps } from './email.js';
 
 const ADDRESS = 'ciao@ohmyopensource.dev';
 
 /** Renders an email link and returns the link element. */
-function renderEmail(props: Partial<EmailProps> = {}): HTMLAnchorElement {
-  const { container } = render(<Email email={ADDRESS} {...props} />);
+function renderEmail(props: Partial<OhmyuiEmailProps> = {}): HTMLAnchorElement {
+  const { container } = render(<OhmyuiEmail email={ADDRESS} {...props} />);
   return container.querySelector('ohmyui-email > a') as HTMLAnchorElement;
 }
 
@@ -84,7 +84,7 @@ describe('Email', () => {
   it('should name the link in the language of the provider', () => {
     const { container } = render(
       <OhmyuiI18nProvider locale="it">
-        <Email email={ADDRESS} />
+        <OhmyuiEmail email={ADDRESS} />
       </OhmyuiI18nProvider>,
     );
     expect(container.querySelector('a')?.getAttribute('aria-label')).toBe(

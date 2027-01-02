@@ -20,9 +20,13 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { TreeView, type TreeNode, type TreeViewProps } from './tree-view.js';
+import {
+  OhmyuiTreeView,
+  type OhmyuiTreeNode,
+  type OhmyuiTreeViewProps,
+} from './tree-view.js';
 
-const tree: TreeNode[] = [
+const tree: OhmyuiTreeNode[] = [
   {
     id: 'src',
     label: 'src',
@@ -47,10 +51,13 @@ const labelOf = (item: Element | null) =>
   item?.querySelector('.ohmyui-tree-view__label')?.textContent;
 
 /** Renders a tree and returns functions that read its parts. */
-function renderTree(props: TreeViewProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: TreeViewProps) => (
+function renderTree(
+  props: OhmyuiTreeViewProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiTreeViewProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <TreeView label="Files" nodes={tree} {...next} />
+      <OhmyuiTreeView label="Files" nodes={tree} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -66,7 +73,7 @@ function renderTree(props: TreeViewProps = {}, locale: 'en' | 'it' = 'en') {
       items().find((item) => labelOf(item) === label) as HTMLElement,
     labels: () => items().map(labelOf),
     status: () => query('[role="status"]').textContent,
-    update: (next: TreeViewProps) => rerender(ui(next)),
+    update: (next: OhmyuiTreeViewProps) => rerender(ui(next)),
   };
 }
 
@@ -247,7 +254,7 @@ describe('TreeView', () => {
   it('should leave the open and chosen nodes to the application', () => {
     const onExpandedChange = vi.fn();
     const onSelectedChange = vi.fn();
-    const props: TreeViewProps = {
+    const props: OhmyuiTreeViewProps = {
       selection: 'single',
       expanded: [],
       selected: ['docs'],
@@ -288,7 +295,7 @@ describe('TreeView', () => {
   });
 
   it('should change the icon of an open node', () => {
-    const nodes: TreeNode[] = [
+    const nodes: OhmyuiTreeNode[] = [
       {
         id: 'folder',
         label: 'Folder',

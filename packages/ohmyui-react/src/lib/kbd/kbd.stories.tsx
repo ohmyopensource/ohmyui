@@ -15,9 +15,9 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Kbd, type KbdSize, type KbdVariant } from './kbd.js';
+import { OhmyuiKbd, type OhmyuiKbdSize, type OhmyuiKbdVariant } from './kbd.js';
 
-const variants: KbdVariant[] = [
+const variants: OhmyuiKbdVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -27,11 +27,11 @@ const variants: KbdVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: KbdSize[] = ['xs', 'sm', 'md', 'lg'];
+const sizes: OhmyuiKbdSize[] = ['xs', 'sm', 'md', 'lg'];
 
-const meta: Meta<typeof Kbd> = {
+const meta: Meta<typeof OhmyuiKbd> = {
   title: 'Components/Kbd',
-  component: Kbd,
+  component: OhmyuiKbd,
   argTypes: {
     keys: { control: 'object' },
     separator: { control: 'text' },
@@ -57,10 +57,10 @@ export const SingleKey: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', gap: 8 }}>
-      <Kbd>Esc</Kbd>
-      <Kbd>Enter</Kbd>
-      <Kbd>Tab</Kbd>
-      <Kbd>A</Kbd>
+      <OhmyuiKbd>Esc</OhmyuiKbd>
+      <OhmyuiKbd>Enter</OhmyuiKbd>
+      <OhmyuiKbd>Tab</OhmyuiKbd>
+      <OhmyuiKbd>A</OhmyuiKbd>
     </div>
   ),
 };
@@ -69,10 +69,10 @@ export const Combinations: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
-      <Kbd keys={['Ctrl', 'C']} />
-      <Kbd keys={['Ctrl', 'Shift', 'P']} />
-      <Kbd keys={['Alt', 'Tab']} />
-      <Kbd keys={['G', 'D']} separator="then" />
+      <OhmyuiKbd keys={['Ctrl', 'C']} />
+      <OhmyuiKbd keys={['Ctrl', 'Shift', 'P']} />
+      <OhmyuiKbd keys={['Alt', 'Tab']} />
+      <OhmyuiKbd keys={['G', 'D']} separator="then" />
     </div>
   ),
 };
@@ -83,9 +83,9 @@ export const Variants: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
       {variants.map((variant) => (
-        <Kbd key={variant} variant={variant}>
+        <OhmyuiKbd key={variant} variant={variant}>
           {variant}
-        </Kbd>
+        </OhmyuiKbd>
       ))}
     </div>
   ),
@@ -97,7 +97,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
       {sizes.map((size) => (
-        <Kbd key={size} size={size} keys={['Ctrl', 'K']} />
+        <OhmyuiKbd key={size} size={size} keys={['Ctrl', 'K']} />
       ))}
     </div>
   ),
@@ -109,9 +109,9 @@ export const InText: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <p style={{ margin: 0, maxWidth: 480, lineHeight: 1.8 }}>
-      Press <Kbd size="sm" keys={['Ctrl', 'K']} /> to open the search, then{' '}
-      <Kbd size="sm">Enter</Kbd> to go to the first result or{' '}
-      <Kbd size="sm">Esc</Kbd> to close it.
+      Press <OhmyuiKbd size="sm" keys={['Ctrl', 'K']} /> to open the search,
+      then <OhmyuiKbd size="sm">Enter</OhmyuiKbd> to go to the first result or{' '}
+      <OhmyuiKbd size="sm">Esc</OhmyuiKbd> to close it.
     </p>
   ),
 };
@@ -121,7 +121,7 @@ export const Accessibility: Story = {
   name: 'Accessibility / Keyboard input',
   render: () => (
     <p style={{ margin: 0 }}>
-      Save with <Kbd keys={['Ctrl', 'S']} />.
+      Save with <OhmyuiKbd keys={['Ctrl', 'S']} />.
     </p>
   ),
   parameters: {

@@ -18,12 +18,12 @@
 
 import { createElement, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Card, type CardProps } from './card.js';
+import { OhmyuiCard, type OhmyuiCardProps } from './card.js';
 import { CardIcon } from './card-icon.js';
 
 /** Props of CardNav: the ones of Card that apply to it, and the texts. */
-export interface CardNavProps extends Pick<
-  CardProps,
+export interface OhmyuiCardNavProps extends Pick<
+  OhmyuiCardProps,
   | 'variant'
   | 'padding'
   | 'shadow'
@@ -48,18 +48,18 @@ export interface CardNavProps extends Pick<
  * Navigation card with an icon tile, a title, a subtitle and an arrow: a
  * button that calls `onClicked`, or a link when `mode` is a link.
  */
-export function CardNav({
+export function OhmyuiCardNav({
   title = '',
   subtitle = '',
   icon = null,
   variant = 'default',
   mode = 'default',
   ...card
-}: CardNavProps) {
+}: OhmyuiCardNavProps) {
   return createElement(
     'ohmyui-card-nav',
     null,
-    <Card
+    <OhmyuiCard
       {...card}
       variant={variant}
       mode={mode}
@@ -80,6 +80,6 @@ export function CardNav({
           <ArrowRight />
         </span>
       </div>
-    </Card>,
+    </OhmyuiCard>,
   );
 }

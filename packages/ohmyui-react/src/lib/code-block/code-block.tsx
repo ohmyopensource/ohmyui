@@ -38,12 +38,12 @@ import {
   tokenizeCode,
   type CodeLine,
 } from '@ohmyopensource/ohmyui-core-js';
-import { CopyButton } from '../copy-button/copy-button.js';
+import { OhmyuiCopyButton } from '../copy-button/copy-button.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Props of CodeBlock. */
-export interface CodeBlockProps {
+export interface OhmyuiCodeBlockProps {
   /** Code to show. */
   code?: string;
   /** Language of the code, as `ts`, `html` or `bash`. */
@@ -82,7 +82,7 @@ export interface CodeBlockProps {
  * and are not copied with the text. When the code scrolls, the block can be
  * reached with Tab and is a region named after the file or the language.
  */
-export function CodeBlock({
+export function OhmyuiCodeBlock({
   code = '',
   language = '',
   filename = '',
@@ -95,7 +95,7 @@ export function CodeBlock({
   copyable = true,
   onCopied,
   ref,
-}: CodeBlockProps) {
+}: OhmyuiCodeBlockProps) {
   const texts = useOhmyuiI18n().messages.codeBlock;
   const frame = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
@@ -140,7 +140,7 @@ export function CodeBlock({
           <span className="ohmyui-code-block__language">{languageName}</span>
         ) : null}
         {copyable ? (
-          <CopyButton
+          <OhmyuiCopyButton
             className="ohmyui-code-block__copy"
             size="xs"
             value={text}

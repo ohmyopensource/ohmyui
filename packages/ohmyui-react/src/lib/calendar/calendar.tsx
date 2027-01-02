@@ -30,18 +30,21 @@ import {
 import { useFieldValue, useFormReset } from '../field/field.js';
 import {
   CalendarPanel,
-  type CalendarSize,
-  type CalendarVariant,
+  type OhmyuiCalendarSize,
+  type OhmyuiCalendarVariant,
 } from './calendar-panel.js';
 import { DateFields } from './date-fields.js';
 
 export type {
-  CalendarDate,
-  CalendarRange,
-  CalendarValue,
-  CalendarWeekday,
+  CalendarDate as OhmyuiCalendarDate,
+  CalendarRange as OhmyuiCalendarRange,
+  CalendarValue as OhmyuiCalendarValue,
+  CalendarWeekday as OhmyuiCalendarWeekday,
 } from '@ohmyopensource/ohmyui-core-js';
-export type { CalendarSize, CalendarVariant } from './calendar-panel.js';
+export type {
+  OhmyuiCalendarSize,
+  OhmyuiCalendarVariant,
+} from './calendar-panel.js';
 
 /** Props of every calendar. */
 interface CalendarBaseProps {
@@ -59,9 +62,9 @@ interface CalendarBaseProps {
   /** Whether the weeks show their number of the year (ISO 8601). */
   showWeekNumbers?: boolean;
   /** Color of the chosen days and of the focus ring. */
-  variant?: CalendarVariant;
+  variant?: OhmyuiCalendarVariant;
   /** Size of the days. */
-  size?: CalendarSize;
+  size?: OhmyuiCalendarSize;
   /** Whether the calendar has a border and a background of its own. */
   bordered?: boolean;
   /** Whether no day can be chosen. */
@@ -124,7 +127,7 @@ interface CalendarRangeProps {
 }
 
 /** Props of Calendar. With `range` the value is `{ start, end }`. */
-export type CalendarProps = CalendarBaseProps &
+export type OhmyuiCalendarProps = CalendarBaseProps &
   (CalendarSingleProps | CalendarRangeProps);
 
 /**
@@ -135,7 +138,7 @@ export type CalendarProps = CalendarBaseProps &
  * title opens the views of the months and the years. Names of months and days,
  * labels and the first day of the week follow the current language.
  */
-export function Calendar(props: CalendarProps) {
+export function OhmyuiCalendar(props: OhmyuiCalendarProps) {
   const {
     range = false,
     min,

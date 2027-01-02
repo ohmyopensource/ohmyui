@@ -18,15 +18,15 @@
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  Otp,
-  type OtpAppearance,
-  type OtpSize,
-  type OtpVariant,
+  OhmyuiOtp,
+  type OhmyuiOtpAppearance,
+  type OhmyuiOtpSize,
+  type OhmyuiOtpVariant,
 } from './otp.js';
 
-const variants: OtpVariant[] = [
+const variants: OhmyuiOtpVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -35,8 +35,8 @@ const variants: OtpVariant[] = [
   'error',
   'info',
 ];
-const appearances: OtpAppearance[] = ['outline', 'filled', 'ghost'];
-const sizes: OtpSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const appearances: OhmyuiOtpAppearance[] = ['outline', 'filled', 'ghost'];
+const sizes: OhmyuiOtpSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /** Column of fields. */
 const column: CSSProperties = { display: 'grid', gap: 20 };
@@ -47,7 +47,7 @@ function CodeForm() {
   const [sent, setSent] = useState(false);
   return (
     <form noValidate style={column} action={() => setSent(true)}>
-      <Otp
+      <OhmyuiOtp
         label="Verification code"
         name="code"
         required
@@ -56,16 +56,16 @@ function CodeForm() {
         onValueChange={setCode}
       />
       <span>
-        <Button type="submit" label="Verify" size="sm" />
+        <OhmyuiButton type="submit" label="Verify" size="sm" />
       </span>
       <code>value: {code || 'empty'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof Otp> = {
+const meta: Meta<typeof OhmyuiOtp> = {
   title: 'Components/Otp',
-  component: Otp,
+  component: OhmyuiOtp,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: appearances },
@@ -113,7 +113,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <Otp
+        <OhmyuiOtp
           key={appearance}
           label={appearance}
           appearance={appearance}
@@ -138,7 +138,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <Otp
+        <OhmyuiOtp
           key={variant}
           label={variant}
           variant={variant}
@@ -155,7 +155,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <Otp
+        <OhmyuiOtp
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -171,18 +171,18 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <Otp
+      <OhmyuiOtp
         label="Error"
         errorMessage="The code is not valid. Try again."
         defaultValue="123456"
       />
-      <Otp
+      <OhmyuiOtp
         label="Success"
         successMessage="Code verified."
         defaultValue="123456"
       />
-      <Otp label="Required" required />
-      <Otp label="Disabled" disabled defaultValue="123" />
+      <OhmyuiOtp label="Required" required />
+      <OhmyuiOtp label="Disabled" disabled defaultValue="123" />
     </div>
   ),
 };

@@ -20,13 +20,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  Filter,
-  type FilterChipConfig,
-  type FilterProps,
-  type FilterSelectConfig,
+  OhmyuiFilter,
+  type OhmyuiFilterChipConfig,
+  type OhmyuiFilterProps,
+  type OhmyuiFilterSelectConfig,
 } from './filter.js';
 
-const selects: FilterSelectConfig[] = [
+const selects: OhmyuiFilterSelectConfig[] = [
   {
     key: 'year',
     label: 'Year',
@@ -44,7 +44,7 @@ const selects: FilterSelectConfig[] = [
   },
 ];
 
-const chips: FilterChipConfig[] = [
+const chips: OhmyuiFilterChipConfig[] = [
   {
     key: 'term',
     label: 'Term',
@@ -71,11 +71,14 @@ const empty = {
 };
 
 /** Renders a filter and returns its parts and what the user can do. */
-function renderFilter(props: FilterProps = {}, locale: 'en' | 'it' = 'en') {
+function renderFilter(
+  props: OhmyuiFilterProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
   const onFilterChange = vi.fn();
-  const filter = (next: FilterProps) => (
+  const filter = (next: OhmyuiFilterProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Filter
+      <OhmyuiFilter
         selects={selects}
         chips={chips}
         onFilterChange={onFilterChange}
@@ -109,7 +112,7 @@ function renderFilter(props: FilterProps = {}, locale: 'en' | 'it' = 'en') {
       ) as HTMLButtonElement,
     buttons: () =>
       queryAll('ohmyui-button').map((element) => element.textContent),
-    update: (next: FilterProps) => rerender(filter(next)),
+    update: (next: OhmyuiFilterProps) => rerender(filter(next)),
   };
 }
 

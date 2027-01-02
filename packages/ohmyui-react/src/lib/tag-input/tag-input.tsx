@@ -59,7 +59,7 @@ import { mergeRefs } from '../utils/merge-refs.js';
 import { useOutsideClick } from '../utils/outside-click.js';
 
 /** Color of the focused field and of the focused tag. */
-export type TagInputVariant =
+export type OhmyuiTagInputVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -68,14 +68,14 @@ export type TagInputVariant =
   | 'error'
   | 'info';
 /** Look of the field: a border, a filled background, or neither until hover. */
-export type TagInputAppearance = 'outline' | 'filled' | 'ghost';
+export type OhmyuiTagInputAppearance = 'outline' | 'filled' | 'ghost';
 /** Size of a tag input. */
-export type TagInputSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OhmyuiTagInputSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** Validation state of a tag input, set by its messages. */
-export type TagInputStatus = 'default' | 'success' | 'error';
+export type OhmyuiTagInputStatus = 'default' | 'success' | 'error';
 
 /** Props of TagInput. */
-export interface TagInputProps {
+export interface OhmyuiTagInputProps {
   /**
    * Tags, in the order they were added, set by the application together with
    * `onValueChange`. Leave them out to let the field keep its tags.
@@ -105,11 +105,11 @@ export interface TagInputProps {
   /** Success message below the field; it sets the success state. */
   successMessage?: string;
   /** Color of the focused field and of the focused tag. */
-  variant?: TagInputVariant;
+  variant?: OhmyuiTagInputVariant;
   /** Look of the field. */
-  appearance?: TagInputAppearance;
+  appearance?: OhmyuiTagInputAppearance;
   /** Size of the field and of the tags. */
-  size?: TagInputSize;
+  size?: OhmyuiTagInputSize;
   /** Keys that add the typed text as a tag, besides Enter. */
   separators?: string[];
   /** Maximum number of tags, with a counter below the field; 0 for none. */
@@ -170,7 +170,7 @@ const REPEAT_MARK = String.fromCharCode(0xa0);
  * hear the tags that are added and removed. It fills the width of its
  * container.
  */
-export function TagInput({
+export function OhmyuiTagInput({
   value,
   defaultValue = NO_TAGS,
   suggestions = null,
@@ -201,7 +201,7 @@ export function TagInput({
   onRemoved,
   onSearchChange,
   ref,
-}: TagInputProps) {
+}: OhmyuiTagInputProps) {
   const { messages } = useOhmyuiI18n();
   const texts = messages.tagInput;
   // The texts of the list are the ones of Combobox.
@@ -553,7 +553,7 @@ export function TagInput({
     if (next) leave();
   }
 
-  let status: TagInputStatus = 'default';
+  let status: OhmyuiTagInputStatus = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const isEmpty = tags.length === 0;

@@ -16,12 +16,12 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bell } from 'lucide-react';
-import { CardSimple } from '../card/card-simple.js';
-import { SkeletonCard } from './skeleton-card.js';
+import { OhmyuiCardSimple } from '../card/card-simple.js';
+import { OhmyuiSkeletonCard } from './skeleton-card.js';
 
-const meta: Meta<typeof SkeletonCard> = {
+const meta: Meta<typeof OhmyuiSkeletonCard> = {
   title: 'Components/SkeletonCard',
-  component: SkeletonCard,
+  component: OhmyuiSkeletonCard,
   argTypes: {
     padding: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
     shadow: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
@@ -38,7 +38,7 @@ const meta: Meta<typeof SkeletonCard> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 320 }}>
-      <SkeletonCard {...args} />
+      <OhmyuiSkeletonCard {...args} />
     </div>
   ),
 };
@@ -65,8 +65,8 @@ export const NextToTheCard: Story = {
         gap: 16,
       }}
     >
-      <SkeletonCard />
-      <CardSimple
+      <OhmyuiSkeletonCard />
+      <OhmyuiCardSimple
         icon={<Bell />}
         title="Notifications"
         body="Alerts for new messages, grades and deadlines."

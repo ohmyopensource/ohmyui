@@ -18,9 +18,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Tabs, type TabItem, type TabsProps } from './tabs.js';
+import {
+  OhmyuiTabs,
+  type OhmyuiTabItem,
+  type OhmyuiTabsProps,
+} from './tabs.js';
 
-const tabs: TabItem[] = [
+const tabs: OhmyuiTabItem[] = [
   { id: 'a', label: 'A' },
   { id: 'b', label: 'B' },
   { id: 'c', label: 'C', disabled: true },
@@ -28,8 +32,10 @@ const tabs: TabItem[] = [
 ];
 
 /** Renders a tab list and returns the list and its tabs. */
-function renderTabs(props: TabsProps = {}) {
-  const { container } = render(<Tabs tabs={tabs} activeTab="a" {...props} />);
+function renderTabs(props: OhmyuiTabsProps = {}) {
+  const { container } = render(
+    <OhmyuiTabs tabs={tabs} activeTab="a" {...props} />,
+  );
   return {
     list: container.querySelector(
       'ohmyui-tabs > [role="tablist"]',
@@ -106,7 +112,7 @@ describe('Tabs', () => {
     it('should label the tab list in the language of the provider', () => {
       const { container } = render(
         <OhmyuiI18nProvider locale="it">
-          <Tabs tabs={tabs} activeTab="a" />
+          <OhmyuiTabs tabs={tabs} activeTab="a" />
         </OhmyuiI18nProvider>,
       );
       expect(

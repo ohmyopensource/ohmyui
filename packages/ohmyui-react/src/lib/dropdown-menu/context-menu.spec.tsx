@@ -25,10 +25,13 @@ import {
   fireEvent,
   render,
 } from '@testing-library/react';
-import { ContextMenu, type ContextMenuProps } from './context-menu.js';
-import type { DropdownMenuItem } from './dropdown-menu.js';
+import {
+  OhmyuiContextMenu,
+  type OhmyuiContextMenuProps,
+} from './context-menu.js';
+import type { OhmyuiDropdownMenuItem } from './dropdown-menu.js';
 
-const items: DropdownMenuItem[] = [
+const items: OhmyuiDropdownMenuItem[] = [
   { id: 'open', label: 'Open' },
   { id: 'rename', label: 'Rename' },
   { type: 'checkbox', id: 'pin', label: 'Pin' },
@@ -50,17 +53,17 @@ function openPopovers(container: HTMLElement): void {
 }
 
 /** Renders two files in an area with a menu, and returns the parts. */
-function renderArea(props: Partial<ContextMenuProps> = {}) {
-  const ui = (next: Partial<ContextMenuProps>) => (
+function renderArea(props: Partial<OhmyuiContextMenuProps> = {}) {
+  const ui = (next: Partial<OhmyuiContextMenuProps>) => (
     <>
-      <ContextMenu items={items} ariaLabel="File actions" {...next}>
+      <OhmyuiContextMenu items={items} ariaLabel="File actions" {...next}>
         <button className="report" type="button">
           report.pdf
         </button>
         <button className="photo" type="button">
           photo.png
         </button>
-      </ContextMenu>
+      </OhmyuiContextMenu>
       <button className="outside" type="button">
         Outside
       </button>
@@ -81,7 +84,7 @@ function renderArea(props: Partial<ContextMenuProps> = {}) {
         container.querySelectorAll<HTMLElement>('[data-menu-item]'),
       ).find((element) => element.textContent === label) as HTMLElement,
     isOpen: () => topLayer.has(menu),
-    update: (next: Partial<ContextMenuProps>) => rerender(ui(next)),
+    update: (next: Partial<OhmyuiContextMenuProps>) => rerender(ui(next)),
     unmount,
   };
 }
@@ -276,12 +279,12 @@ describe('ContextMenu', () => {
 
   it('should open the menu of the innermost area', () => {
     const { container } = render(
-      <ContextMenu items={items} ariaLabel="Folder actions">
+      <OhmyuiContextMenu items={items} ariaLabel="Folder actions">
         <p>Folder</p>
-        <ContextMenu items={items} ariaLabel="File actions">
+        <OhmyuiContextMenu items={items} ariaLabel="File actions">
           <button type="button">report.pdf</button>
-        </ContextMenu>
-      </ContextMenu>,
+        </OhmyuiContextMenu>
+      </OhmyuiContextMenu>,
     );
     openPopovers(container);
     const opened = () =>

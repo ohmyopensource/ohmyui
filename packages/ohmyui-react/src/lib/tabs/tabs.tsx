@@ -31,7 +31,7 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Tab of a tab list. */
-export interface TabItem {
+export interface OhmyuiTabItem {
   /** Id of the tab, passed to `onTabChange`. */
   id: string;
   /** Text of the tab. */
@@ -44,7 +44,7 @@ export interface TabItem {
   disabled?: boolean;
 }
 /** Color of the active tab in a tab list. */
-export type TabVariant =
+export type OhmyuiTabVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -53,18 +53,18 @@ export type TabVariant =
   | 'error'
   | 'info';
 /** Size of a tab list. */
-export type TabSize = 'sm' | 'md' | 'lg';
+export type OhmyuiTabSize = 'sm' | 'md' | 'lg';
 /**
  * Look of the tabs: a line under the active tab (`line`), a filled pill
  * (`pill`), cards with border and background (`card`) or an animated
  * underline under the text (`underline`).
  */
-export type TabStyle = 'line' | 'pill' | 'card' | 'underline';
+export type OhmyuiTabStyle = 'line' | 'pill' | 'card' | 'underline';
 
 /** Props of Tabs. */
-export interface TabsProps {
+export interface OhmyuiTabsProps {
   /** Tabs to show. */
-  tabs?: TabItem[];
+  tabs?: OhmyuiTabItem[];
   /**
    * Id of the active tab, set by the application together with
    * `onTabChange`. Leave it out to let the tab list keep the active tab.
@@ -73,11 +73,11 @@ export interface TabsProps {
   /** Id of the tab active at the start when `activeTab` is left out. */
   defaultActiveTab?: string;
   /** Look of the tabs. */
-  tabStyle?: TabStyle;
+  tabStyle?: OhmyuiTabStyle;
   /** Color of the active tab. */
-  variant?: TabVariant;
+  variant?: OhmyuiTabVariant;
   /** Size of the tabs. */
-  size?: TabSize;
+  size?: OhmyuiTabSize;
   /** Whether the tabs share the width of the container equally. */
   fullWidth?: boolean;
   /** Whether the tabs are stacked vertically. */
@@ -100,7 +100,11 @@ export interface TabsProps {
  * @param from Index of the current tab.
  * @param direction 1 for the next tab, -1 for the previous one.
  */
-function nextEnabled(tabs: TabItem[], from: number, direction: 1 | -1): number {
+function nextEnabled(
+  tabs: OhmyuiTabItem[],
+  from: number,
+  direction: 1 | -1,
+): number {
   const count = tabs.length;
   for (let step = 1; step <= count; step++) {
     const index = (from + direction * step + count) % count;
@@ -114,7 +118,7 @@ function nextEnabled(tabs: TabItem[], from: number, direction: 1 | -1): number {
  *
  * @param tabs The tabs.
  */
-function lastEnabled(tabs: TabItem[]): number {
+function lastEnabled(tabs: OhmyuiTabItem[]): number {
   for (let index = tabs.length - 1; index >= 0; index--) {
     if (!tabs[index].disabled) return index;
   }
@@ -128,7 +132,7 @@ function lastEnabled(tabs: TabItem[]): number {
  * keys move the focus to the next or previous enabled tab and select it, Home
  * and End to the first and last enabled tab.
  */
-export function Tabs({
+export function OhmyuiTabs({
   tabs = [],
   activeTab,
   defaultActiveTab = '',
@@ -140,7 +144,7 @@ export function Tabs({
   ariaLabel = '',
   onTabChange,
   ref,
-}: TabsProps) {
+}: OhmyuiTabsProps) {
   const texts = useOhmyuiI18n().messages.tabs;
   const [current, setOwnTab] = useFieldValue(activeTab, defaultActiveTab);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -149,7 +153,7 @@ export function Tabs({
   const firstEnabled = tabs.findIndex((tab) => !tab.disabled);
 
   /** Selects the tab, unless it is disabled or already active. */
-  function selectTab(tab: TabItem): void {
+  function selectTab(tab: OhmyuiTabItem): void {
     if (tab.disabled || tab.id === current) return;
     setOwnTab(tab.id);
     onTabChange?.(tab.id);

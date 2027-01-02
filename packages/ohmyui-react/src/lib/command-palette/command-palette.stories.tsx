@@ -37,19 +37,19 @@ import {
   User,
 } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import { Kbd } from '../kbd/kbd.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiKbd } from '../kbd/kbd.js';
 import {
-  CommandPalette,
-  type CommandPaletteItem,
-  type CommandPaletteProps,
-  type CommandPaletteSelection,
-  type CommandPaletteSize,
-  type CommandPaletteVariant,
+  OhmyuiCommandPalette,
+  type OhmyuiCommandPaletteItem,
+  type OhmyuiCommandPaletteProps,
+  type OhmyuiCommandPaletteSelection,
+  type OhmyuiCommandPaletteSize,
+  type OhmyuiCommandPaletteVariant,
 } from './command-palette.js';
-import { useHotkeyKeys } from './hotkey-keys.js';
+import { useOhmyuiHotkeyKeys } from './hotkey-keys.js';
 
-const variants: CommandPaletteVariant[] = [
+const variants: OhmyuiCommandPaletteVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -59,9 +59,9 @@ const variants: CommandPaletteVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: CommandPaletteSize[] = ['sm', 'md', 'lg'];
+const sizes: OhmyuiCommandPaletteSize[] = ['sm', 'md', 'lg'];
 
-const commands: CommandPaletteItem[] = [
+const commands: OhmyuiCommandPaletteItem[] = [
   {
     id: 'dashboard',
     label: 'Dashboard',
@@ -193,16 +193,16 @@ const searchBox: CSSProperties = {
 };
 
 /** A palette that opens from a search box with the keys of the shortcut. */
-function SearchPalette({ hotkey, ...props }: CommandPaletteProps) {
-  const keys = useHotkeyKeys(hotkey);
+function SearchPalette({ hotkey, ...props }: OhmyuiCommandPaletteProps) {
+  const keys = useOhmyuiHotkeyKeys(hotkey);
   return (
-    <CommandPalette
+    <OhmyuiCommandPalette
       {...props}
       hotkey={hotkey}
       trigger={
         <button type="button" style={searchBox}>
           <span>Search…</span>
-          <Kbd size="xs" keys={keys} />
+          <OhmyuiKbd size="xs" keys={keys} />
         </button>
       }
     />
@@ -210,7 +210,10 @@ function SearchPalette({ hotkey, ...props }: CommandPaletteProps) {
 }
 
 /** A palette that shows the last command chosen. */
-function PlaygroundExample({ onSelected, ...props }: CommandPaletteProps) {
+function PlaygroundExample({
+  onSelected,
+  ...props
+}: OhmyuiCommandPaletteProps) {
   const [chosen, setChosen] = useState('none');
   return (
     <div style={column}>
@@ -231,7 +234,7 @@ function RecentExample() {
   const [recent, setRecent] = useState(['calendar']);
 
   /** Moves the key of the chosen command to the top. */
-  function remember({ item }: CommandPaletteSelection): void {
+  function remember({ item }: OhmyuiCommandPaletteSelection): void {
     const key = item.id ?? item.label;
     setRecent([key, ...recent.filter((other) => other !== key)].slice(0, 5));
   }
@@ -266,8 +269,8 @@ function ServerExample() {
   }
 
   return (
-    <CommandPalette
-      trigger={<Button label="Find a student" />}
+    <OhmyuiCommandPalette
+      trigger={<OhmyuiButton label="Find a student" />}
       hotkey={null}
       filter="none"
       placeholder="Name of the student…"
@@ -282,9 +285,9 @@ function ServerExample() {
   );
 }
 
-const meta: Meta<typeof CommandPalette> = {
+const meta: Meta<typeof OhmyuiCommandPalette> = {
   title: 'Components/CommandPalette',
-  component: CommandPalette,
+  component: OhmyuiCommandPalette,
   parameters: {
     docs: { story: { inline: false, iframeHeight: 640 } },
   },
@@ -328,7 +331,7 @@ export const Playground: Story = {
     docs: {
       description: {
         story:
-          'Press Ctrl+K, or Cmd+K on a Mac, anywhere in the page, or press the button. Type to find a command: "dark" finds "Change theme / Dark", "grades" finds "Exams" by its keywords. `useHotkeyKeys` gives the keys shown in the button.',
+          'Press Ctrl+K, or Cmd+K on a Mac, anywhere in the page, or press the button. Type to find a command: "dark" finds "Change theme / Dark", "grades" finds "Exams" by its keywords. `useOhmyuiHotkeyKeys` gives the keys shown in the button.',
       },
     },
   },
@@ -353,9 +356,9 @@ export const Variants: Story = {
   render: () => (
     <div style={row}>
       {variants.map((variant) => (
-        <CommandPalette
+        <OhmyuiCommandPalette
           key={variant}
-          trigger={<Button variant="outline" label={variant} />}
+          trigger={<OhmyuiButton variant="outline" label={variant} />}
           commands={commands}
           hotkey={null}
           variant={variant}
@@ -379,9 +382,9 @@ export const Sizes: Story = {
   render: () => (
     <div style={row}>
       {sizes.map((size) => (
-        <CommandPalette
+        <OhmyuiCommandPalette
           key={size}
-          trigger={<Button variant="outline" label={`Size ${size}`} />}
+          trigger={<OhmyuiButton variant="outline" label={`Size ${size}`} />}
           commands={commands}
           hotkey={null}
           size={size}

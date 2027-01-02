@@ -19,13 +19,13 @@
 'use client';
 
 import { createElement } from 'react';
-import { Card, type CardProps } from '../card/card.js';
+import { OhmyuiCard, type OhmyuiCardProps } from '../card/card.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Skeleton } from './skeleton.js';
+import { OhmyuiSkeleton } from './skeleton.js';
 
 /** Props of SkeletonStat: the ones of Card for its look, and the message. */
-export interface SkeletonStatProps extends Pick<
-  CardProps,
+export interface OhmyuiSkeletonStatProps extends Pick<
+  OhmyuiCardProps,
   'padding' | 'shadow' | 'bordered' | 'ref'
 > {
   /** Loading message for screen readers, in place of the default one. */
@@ -33,31 +33,34 @@ export interface SkeletonStatProps extends Pick<
 }
 
 /** Loading placeholder in the shape of a statistic card. */
-export function SkeletonStat({ ariaLabel = '', ...card }: SkeletonStatProps) {
+export function OhmyuiSkeletonStat({
+  ariaLabel = '',
+  ...card
+}: OhmyuiSkeletonStatProps) {
   const texts = useOhmyuiI18n().messages.skeleton;
   return createElement(
     'ohmyui-skeleton-stat',
     null,
-    <Card {...card}>
+    <OhmyuiCard {...card}>
       <div className="ohmyui-skeleton-stat" role="status">
         <span className="ohmyui-skeleton-stat__label">
           {ariaLabel || texts.label}
         </span>
-        <Skeleton
+        <OhmyuiSkeleton
           variant="rect"
           width="var(--ohmyui-skeleton-stat-icon-box)"
           height="var(--ohmyui-skeleton-stat-icon-box)"
           rounded="md"
           ariaHidden
         />
-        <Skeleton
+        <OhmyuiSkeleton
           variant="text"
           width="50%"
           height="var(--ohmyui-skeleton-stat-value-height)"
           ariaHidden
         />
-        <Skeleton variant="text" size="sm" width="65%" ariaHidden />
+        <OhmyuiSkeleton variant="text" size="sm" width="65%" ariaHidden />
       </div>
-    </Card>,
+    </OhmyuiCard>,
   );
 }

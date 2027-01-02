@@ -40,7 +40,7 @@ import { mergeRefs } from '../utils/merge-refs.js';
  * Color of the links on hover, the focus ring, the soft bar and the current
  * pill.
  */
-export type BreadcrumbVariant =
+export type OhmyuiBreadcrumbVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -50,18 +50,18 @@ export type BreadcrumbVariant =
   | 'info'
   | 'neutral';
 /** Size of the text: 11, 13, 15 or 17 pixels. */
-export type BreadcrumbSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiBreadcrumbSize = 'xs' | 'sm' | 'md' | 'lg';
 /**
  * Look of the path: links on the page (`plain`), a tinted bar with an accent
  * bar (`soft`) or pages as chips, with the current one in the gradient of the
  * color (`pill`).
  */
-export type BreadcrumbAppearance = 'plain' | 'soft' | 'pill';
+export type OhmyuiBreadcrumbAppearance = 'plain' | 'soft' | 'pill';
 /** Icon between two pages. */
-export type BreadcrumbSeparator = 'chevron' | 'slash' | 'dot' | 'arrow';
+export type OhmyuiBreadcrumbSeparator = 'chevron' | 'slash' | 'dot' | 'arrow';
 
 /** A page of the path. */
-export interface BreadcrumbItem {
+export interface OhmyuiBreadcrumbItem {
   /** Name of the page. */
   label: string;
   /**
@@ -78,9 +78,9 @@ export interface BreadcrumbItem {
 }
 
 /** Page clicked in the path. */
-export interface BreadcrumbClickEvent {
+export interface OhmyuiBreadcrumbClickEvent {
   /** The clicked page. */
-  item: BreadcrumbItem;
+  item: OhmyuiBreadcrumbItem;
   /** Index of the page in `items`. */
   index: number;
   /** The click event. */
@@ -88,20 +88,20 @@ export interface BreadcrumbClickEvent {
 }
 
 /** Props of Breadcrumb. */
-export interface BreadcrumbProps {
+export interface OhmyuiBreadcrumbProps {
   /** Pages of the path, from the first to the current one. */
-  items?: readonly BreadcrumbItem[];
+  items?: readonly OhmyuiBreadcrumbItem[];
   /**
    * Color of the links on hover, the focus ring, the soft bar and the current
    * pill.
    */
-  variant?: BreadcrumbVariant;
+  variant?: OhmyuiBreadcrumbVariant;
   /** Size of the text. */
-  size?: BreadcrumbSize;
+  size?: OhmyuiBreadcrumbSize;
   /** Look of the path. */
-  appearance?: BreadcrumbAppearance;
+  appearance?: OhmyuiBreadcrumbAppearance;
   /** Icon between two pages. */
-  separator?: BreadcrumbSeparator;
+  separator?: OhmyuiBreadcrumbSeparator;
   /**
    * Number of pages above which the middle of the path collapses into a
    * button. 0 never collapses it.
@@ -120,13 +120,13 @@ export interface BreadcrumbProps {
    */
   ariaLabel?: string;
   /** Called when a page of the path is clicked. */
-  onClicked?: (click: BreadcrumbClickEvent) => void;
+  onClicked?: (click: OhmyuiBreadcrumbClickEvent) => void;
   /** Landmark inside the host element. */
   ref?: Ref<HTMLElement>;
 }
 
 /** Icon of each separator. */
-const SEPARATORS: Record<BreadcrumbSeparator, ReactNode> = {
+const SEPARATORS: Record<OhmyuiBreadcrumbSeparator, ReactNode> = {
   chevron: <ChevronRight />,
   slash: <Slash />,
   dot: <Dot />,
@@ -134,7 +134,7 @@ const SEPARATORS: Record<BreadcrumbSeparator, ReactNode> = {
 };
 
 /** Icon and label of a page. */
-function PageContent({ item }: { item: BreadcrumbItem }) {
+function PageContent({ item }: { item: OhmyuiBreadcrumbItem }) {
   return (
     <>
       {item.icon ? (
@@ -165,7 +165,7 @@ function PageContent({ item }: { item: BreadcrumbItem }) {
  * load the page as plain links do when there is no provider; pages with
  * `external` are always plain links.
  */
-export function Breadcrumb({
+export function OhmyuiBreadcrumb({
   items = [],
   variant = 'primary',
   size = 'md',
@@ -177,7 +177,7 @@ export function Breadcrumb({
   ariaLabel = '',
   onClicked,
   ref,
-}: BreadcrumbProps) {
+}: OhmyuiBreadcrumbProps) {
   const texts = useOhmyuiI18n().messages.breadcrumb;
   const router = useOhmyuiRouter();
   const nav = useRef<HTMLElement>(null);
@@ -220,7 +220,7 @@ export function Breadcrumb({
    * a plain click, if there is one.
    */
   function handleClick(
-    item: BreadcrumbItem,
+    item: OhmyuiBreadcrumbItem,
     index: number,
     event: MouseEvent<HTMLAnchorElement>,
   ): void {
@@ -232,7 +232,7 @@ export function Breadcrumb({
   }
 
   /** A page of the path: the current one, a link or plain text. */
-  function renderPage(item: BreadcrumbItem, index: number): ReactNode {
+  function renderPage(item: OhmyuiBreadcrumbItem, index: number): ReactNode {
     if (index === items.length - 1) {
       return (
         <span

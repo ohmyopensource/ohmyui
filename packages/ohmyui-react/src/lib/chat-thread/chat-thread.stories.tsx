@@ -21,16 +21,16 @@ import { useRef, useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FaceSlightlySmilingPlus, Reply } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import { TypingIndicator } from '../typing-indicator/typing-indicator.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiTypingIndicator } from '../typing-indicator/typing-indicator.js';
 import {
-  ChatThread,
-  type ChatThreadMessage,
-  type ChatThreadReaction,
-  type ChatThreadVariant,
+  OhmyuiChatThread,
+  type OhmyuiChatThreadMessage,
+  type OhmyuiChatThreadReaction,
+  type OhmyuiChatThreadVariant,
 } from './chat-thread.js';
 
-const variants: ChatThreadVariant[] = [
+const variants: OhmyuiChatThreadVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -49,7 +49,7 @@ function ago(minutes: number): number {
 }
 
 /** A conversation of a course group over yesterday and today. */
-const conversation: ChatThreadMessage[] = [
+const conversation: OhmyuiChatThreadMessage[] = [
   {
     id: 1,
     author: 'Anna Bianchi',
@@ -139,9 +139,9 @@ const frame: CSSProperties = {
 
 /** Applies a reaction of the user to a message, as an application does. */
 function react(
-  list: readonly ChatThreadMessage[],
-  { message, emoji, reacted }: ChatThreadReaction,
-): ChatThreadMessage[] {
+  list: readonly OhmyuiChatThreadMessage[],
+  { message, emoji, reacted }: OhmyuiChatThreadReaction,
+): OhmyuiChatThreadMessage[] {
   const { reactions = [] } = message;
   const next = reactions.some((reaction) => reaction.emoji === emoji)
     ? reactions.map((reaction) =>
@@ -158,7 +158,7 @@ function react(
 }
 
 /** Six older messages of the same author two by two. */
-function olderMessages(batch: number): ChatThreadMessage[] {
+function olderMessages(batch: number): OhmyuiChatThreadMessage[] {
   const start = 3 * 24 * 60 + batch * 60;
   return Array.from({ length: 6 }, (_, i) => ({
     id: `older-${batch}-${i}`,
@@ -177,7 +177,7 @@ function LiveChat() {
   const nextId = useRef(100);
 
   /** Adds a message at the end. */
-  function add(message: Omit<ChatThreadMessage, 'id' | 'time'>): void {
+  function add(message: Omit<OhmyuiChatThreadMessage, 'id' | 'time'>): void {
     const id = nextId.current;
     nextId.current += 1;
     setMessages((list) => [...list, { ...message, id, time: Date.now() }]);
@@ -199,7 +199,7 @@ function LiveChat() {
       <div
         style={{ ...frame, background: 'var(--ohmyui-color-surface-subtle)' }}
       >
-        <ChatThread
+        <OhmyuiChatThread
           height="380px"
           ariaLabel="Course group"
           messages={messages}
@@ -207,13 +207,17 @@ function LiveChat() {
           onStartReached={loadOlder}
           onReactionToggled={(event) => setMessages(react(messages, event))}
           typing={
-            <TypingIndicator size="sm" active={typing} names={['Giulia']} />
+            <OhmyuiTypingIndicator
+              size="sm"
+              active={typing}
+              names={['Giulia']}
+            />
           }
         />
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         <span>
-          <Button
+          <OhmyuiButton
             size="sm"
             label="Receive a message"
             onClicked={() => {
@@ -226,7 +230,7 @@ function LiveChat() {
           />
         </span>
         <span>
-          <Button
+          <OhmyuiButton
             size="sm"
             variant="outline"
             label="Send a message"
@@ -236,7 +240,7 @@ function LiveChat() {
           />
         </span>
         <span>
-          <Button
+          <OhmyuiButton
             size="sm"
             variant="ghost"
             label={typing ? 'Giulia stops writing' : 'Giulia writes'}
@@ -249,11 +253,11 @@ function LiveChat() {
 }
 
 /** Buttons beside the bubble of a message. */
-function renderActions({ id }: ChatThreadMessage) {
+function renderActions({ id }: OhmyuiChatThreadMessage) {
   return (
     <>
       <span>
-        <Button
+        <OhmyuiButton
           variant="ghost"
           size="xs"
           rounded="full"
@@ -263,7 +267,7 @@ function renderActions({ id }: ChatThreadMessage) {
         />
       </span>
       <span>
-        <Button
+        <OhmyuiButton
           variant="ghost"
           size="xs"
           rounded="full"
@@ -276,9 +280,9 @@ function renderActions({ id }: ChatThreadMessage) {
   );
 }
 
-const meta: Meta<typeof ChatThread> = {
+const meta: Meta<typeof OhmyuiChatThread> = {
   title: 'Components/ChatThread',
-  component: ChatThread,
+  component: OhmyuiChatThread,
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: ['sm', 'md', 'lg'] },
@@ -305,7 +309,7 @@ const meta: Meta<typeof ChatThread> = {
   },
   render: (args) => (
     <div style={frame}>
-      <ChatThread {...args} />
+      <OhmyuiChatThread {...args} />
     </div>
   ),
 };
@@ -342,7 +346,7 @@ export const Actions: Story = {
   },
   render: () => (
     <div style={frame}>
-      <ChatThread
+      <OhmyuiChatThread
         height="420px"
         messages={conversation}
         renderActions={renderActions}
@@ -402,7 +406,7 @@ export const Variants: Story = {
     >
       {(['secondary', 'success'] as const).map((variant) => (
         <div key={variant} style={{ ...frame, maxWidth: undefined }}>
-          <ChatThread
+          <OhmyuiChatThread
             height="320px"
             size="sm"
             variant={variant}

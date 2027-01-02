@@ -18,12 +18,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  FileUpload,
-  type FileUploadItem,
-  type FileUploadSize,
-  type FileUploadVariant,
+  OhmyuiFileUpload,
+  type OhmyuiFileUploadItem,
+  type OhmyuiFileUploadSize,
+  type OhmyuiFileUploadVariant,
 } from './file-upload.js';
 
 /** A file of a name, a type and a size in bytes, for the stories. */
@@ -38,7 +38,7 @@ const demo = sample('Product demo.mp4', 'video/mp4', 48_000_000);
 const contract = sample('Contract.pdf', 'application/pdf', 420_000);
 
 /** Files in each state of an upload. */
-const uploads: FileUploadItem[] = [
+const uploads: OhmyuiFileUploadItem[] = [
   { file: report },
   { file: photo, status: 'uploading', progress: 64 },
   { file: budget, status: 'done' },
@@ -49,7 +49,7 @@ const uploads: FileUploadItem[] = [
   },
 ];
 
-const variants: FileUploadVariant[] = [
+const variants: OhmyuiFileUploadVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -58,7 +58,7 @@ const variants: FileUploadVariant[] = [
   'error',
   'info',
 ];
-const sizes: FileUploadSize[] = ['sm', 'md', 'lg'];
+const sizes: OhmyuiFileUploadSize[] = ['sm', 'md', 'lg'];
 
 /** Column of file uploads. */
 const column: CSSProperties = { display: 'grid', gap: 24, maxWidth: 480 };
@@ -68,7 +68,7 @@ const SERVER_LIMIT = 5_000_000;
 
 /** Uploads the added files to a simulated server, with their progress. */
 function ServerUpload() {
-  const [items, setItems] = useState<FileUploadItem[]>([]);
+  const [items, setItems] = useState<OhmyuiFileUploadItem[]>([]);
   const timers = useRef(new Map<File, ReturnType<typeof setInterval>>());
   useEffect(() => {
     const running = timers.current;
@@ -76,7 +76,7 @@ function ServerUpload() {
   }, []);
 
   /** Changes the item of a file. */
-  function patch(file: File, change: Partial<FileUploadItem>): void {
+  function patch(file: File, change: Partial<OhmyuiFileUploadItem>): void {
     setItems((list) =>
       list.map((item) => (item.file === file ? { ...item, ...change } : item)),
     );
@@ -114,7 +114,7 @@ function ServerUpload() {
 
   return (
     <div style={column}>
-      <FileUpload
+      <OhmyuiFileUpload
         label="Documents"
         hint="Any file. The simulated server stops the files over 5 MB."
         multiple
@@ -140,18 +140,18 @@ function ResumeForm() {
         setSent(files.map((file) => file.name).join(', '));
       }}
     >
-      <FileUpload label="Resume" name="resume" accept=".pdf" required />
+      <OhmyuiFileUpload label="Resume" name="resume" accept=".pdf" required />
       <span>
-        <Button type="submit" label="Send" size="sm" />
+        <OhmyuiButton type="submit" label="Send" size="sm" />
       </span>
       <code>sent: {sent}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof FileUpload> = {
+const meta: Meta<typeof OhmyuiFileUpload> = {
   title: 'Components/FileUpload',
-  component: FileUpload,
+  component: OhmyuiFileUpload,
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: sizes },
@@ -188,7 +188,7 @@ const meta: Meta<typeof FileUpload> = {
   },
   render: (args) => (
     <div style={column}>
-      <FileUpload {...args} />
+      <OhmyuiFileUpload {...args} />
     </div>
   ),
 };
@@ -218,7 +218,12 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <FileUpload key={variant} size="sm" label={variant} variant={variant} />
+        <OhmyuiFileUpload
+          key={variant}
+          size="sm"
+          label={variant}
+          variant={variant}
+        />
       ))}
     </div>
   ),
@@ -230,7 +235,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <FileUpload
+        <OhmyuiFileUpload
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -254,14 +259,14 @@ export const States: Story = {
   },
   render: () => (
     <div style={column}>
-      <FileUpload label="Uploads" multiple defaultValue={uploads} />
-      <FileUpload label="Error" errorMessage="Add at least one file." />
-      <FileUpload
+      <OhmyuiFileUpload label="Uploads" multiple defaultValue={uploads} />
+      <OhmyuiFileUpload label="Error" errorMessage="Add at least one file." />
+      <OhmyuiFileUpload
         label="Success"
         successMessage="All the files are uploaded."
         defaultValue={[uploads[2]]}
       />
-      <FileUpload label="Disabled" disabled defaultValue={[uploads[2]]} />
+      <OhmyuiFileUpload label="Disabled" disabled defaultValue={[uploads[2]]} />
     </div>
   ),
 };

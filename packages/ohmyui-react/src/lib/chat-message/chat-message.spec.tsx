@@ -23,19 +23,19 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  ChatMessage,
-  type ChatAttachmentEvent,
-  type ChatMessageProps,
+  OhmyuiChatMessage,
+  type OhmyuiChatAttachmentEvent,
+  type OhmyuiChatMessageProps,
 } from './chat-message.js';
 
 /** Renders a message and returns functions that read and change it. */
 function renderMessage(
-  props: ChatMessageProps = {},
+  props: OhmyuiChatMessageProps = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: ChatMessageProps) => (
+  const ui = (next: OhmyuiChatMessageProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <ChatMessage text="Hello" author="Luca Rossi" {...next} />
+      <OhmyuiChatMessage text="Hello" author="Luca Rossi" {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -53,7 +53,7 @@ function renderMessage(
       ),
     text: (name: string) =>
       part(name)?.textContent?.replace(/\s+/g, ' ').trim(),
-    update: (next: ChatMessageProps) => rerender(ui(next)),
+    update: (next: OhmyuiChatMessageProps) => rerender(ui(next)),
   };
 }
 
@@ -111,7 +111,7 @@ describe('ChatMessage', () => {
   });
 
   it('should write only the instant of the time on a server', () => {
-    const ui = <ChatMessage text="Hello" time="2026-12-05T09:30:00Z" />;
+    const ui = <OhmyuiChatMessage text="Hello" time="2026-12-05T09:30:00Z" />;
     const container = document.createElement('div');
     container.innerHTML = renderToString(ui);
     const time = container.querySelector('time') as HTMLTimeElement;
@@ -147,7 +147,7 @@ describe('ChatMessage', () => {
   });
 
   it('should mark an edited message and keep only a note when deleted', () => {
-    const props: ChatMessageProps = {
+    const props: OhmyuiChatMessageProps = {
       edited: true,
       direction: 'outgoing',
       status: 'sent',
@@ -204,7 +204,7 @@ describe('ChatMessage', () => {
   });
 
   it('should tell the clicks on the attachments', () => {
-    const onAttachmentClicked = vi.fn((click: ChatAttachmentEvent) =>
+    const onAttachmentClicked = vi.fn((click: OhmyuiChatAttachmentEvent) =>
       click.event.preventDefault(),
     );
     const { parts } = renderMessage({

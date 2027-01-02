@@ -50,24 +50,24 @@ import {
   type FileUploadItem,
   type FileUploadRejection,
 } from '@ohmyopensource/ohmyui-core-js';
-import { Button, type ButtonSize } from '../button/button.js';
+import { OhmyuiButton, type OhmyuiButtonSize } from '../button/button.js';
 import { useFieldValue, useFormReset } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Progress } from '../progress/progress.js';
+import { OhmyuiProgress } from '../progress/progress.js';
 import { classNames } from '../utils/class-names.js';
 import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 import { FileTypeIcon } from './file-type-icon.js';
 
 export type {
-  FileUploadItem,
-  FileUploadRejection,
-  FileUploadRejectReason,
-  FileUploadStatus,
+  FileUploadItem as OhmyuiFileUploadItem,
+  FileUploadRejection as OhmyuiFileUploadRejection,
+  FileUploadRejectReason as OhmyuiFileUploadRejectReason,
+  FileUploadStatus as OhmyuiFileUploadStatus,
 } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the drop area while a file is dragged over it. */
-export type FileUploadVariant =
+export type OhmyuiFileUploadVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -76,12 +76,12 @@ export type FileUploadVariant =
   | 'error'
   | 'info';
 /** Size of the drop area and of the list. */
-export type FileUploadSize = 'sm' | 'md' | 'lg';
+export type OhmyuiFileUploadSize = 'sm' | 'md' | 'lg';
 /** Validation state, set by the messages. */
-export type FileUploadStatusMessage = 'default' | 'success' | 'error';
+export type OhmyuiFileUploadStatusMessage = 'default' | 'success' | 'error';
 
 /** Props of FileUpload. */
-export interface FileUploadProps {
+export interface OhmyuiFileUploadProps {
   /**
    * Chosen files and the state of their upload, set by the application
    * together with `onValueChange`. Leave them out to let the component keep
@@ -116,9 +116,9 @@ export interface FileUploadProps {
   /** Success message below the drop area; it sets the success state. */
   successMessage?: string;
   /** Color of the drop area while a file is dragged over it. */
-  variant?: FileUploadVariant;
+  variant?: OhmyuiFileUploadVariant;
   /** Size of the drop area and of the list. */
-  size?: FileUploadSize;
+  size?: OhmyuiFileUploadSize;
   /** Whether no file can be added or removed. */
   disabled?: boolean;
   /** Whether a file is required; it adds a mark to the label. */
@@ -146,7 +146,7 @@ export interface FileUploadProps {
 const NO_FILES: FileUploadItem[] = [];
 
 /** Size of the choose button for each size of the component. */
-const BUTTON_SIZES: Record<FileUploadSize, ButtonSize> = {
+const BUTTON_SIZES: Record<OhmyuiFileUploadSize, OhmyuiButtonSize> = {
   sm: 'xs',
   md: 'sm',
   lg: 'md',
@@ -186,7 +186,7 @@ function focusChoose(container: Element | null): void {
  * error of each upload through `status`, `progress` and `error` of the items
  * of `value`; or, with `name`, the form sends the files.
  */
-export function FileUpload({
+export function OhmyuiFileUpload({
   value,
   defaultValue = NO_FILES,
   accept = '',
@@ -209,7 +209,7 @@ export function FileUpload({
   onRemoved,
   onRejected,
   ref,
-}: FileUploadProps) {
+}: OhmyuiFileUploadProps) {
   const { locale, messages } = useOhmyuiI18n();
   const texts = messages.fileUpload;
   const generatedId = `ohmyui-file-upload-${useId()}`;
@@ -356,7 +356,7 @@ export function FileUpload({
     addFiles(Array.from(event.dataTransfer.files));
   }
 
-  let status: FileUploadStatusMessage = 'default';
+  let status: OhmyuiFileUploadStatusMessage = 'default';
   if (errorMessage) status = 'error';
   else if (successMessage) status = 'success';
   const classes = classNames({
@@ -431,7 +431,7 @@ export function FileUpload({
             </span>
           </span>
           {state === 'uploading' ? (
-            <Progress
+            <OhmyuiProgress
               size="xs"
               value={progress}
               variant={variant}
@@ -488,7 +488,7 @@ export function FileUpload({
         <span className="ohmyui-file-upload__drop-text">{dropText}</span>
         <span className="ohmyui-file-upload__or">{texts.or}</span>
         <span className="ohmyui-file-upload__choose">
-          <Button
+          <OhmyuiButton
             variant="outline"
             size={BUTTON_SIZES[size]}
             label={multiple ? texts.chooseMultiple : texts.chooseSingle}

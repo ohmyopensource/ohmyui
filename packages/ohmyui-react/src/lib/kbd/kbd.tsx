@@ -18,7 +18,7 @@
 import { createElement, type ReactNode } from 'react';
 
 /** Color of the key caps. */
-export type KbdVariant =
+export type OhmyuiKbdVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -28,10 +28,10 @@ export type KbdVariant =
   | 'info'
   | 'neutral';
 /** Size of the key caps: 16, 20, 24 or 28 pixels high. */
-export type KbdSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiKbdSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /** Props of Kbd. */
-export interface KbdProps {
+export interface OhmyuiKbdProps {
   /**
    * Keys of a combination, such as `['Ctrl', 'K']`. Empty for one key taken
    * from the content.
@@ -40,9 +40,9 @@ export interface KbdProps {
   /** Text between the keys of a combination. */
   separator?: string;
   /** Color of the key caps. */
-  variant?: KbdVariant;
+  variant?: OhmyuiKbdVariant;
   /** Size of the key caps. */
-  size?: KbdSize;
+  size?: OhmyuiKbdSize;
   /** Name of the key, when `keys` is empty. */
   children?: ReactNode;
 }
@@ -51,13 +51,13 @@ export interface KbdProps {
  * Keyboard input, in `kbd` elements as HTML defines them: one key from the
  * content, or a combination of keys from `keys`.
  */
-export function Kbd({
+export function OhmyuiKbd({
   keys = [],
   separator = '+',
   variant = 'neutral',
   size = 'md',
   children,
-}: KbdProps) {
+}: OhmyuiKbdProps) {
   return createElement(
     'ohmyui-kbd',
     null,

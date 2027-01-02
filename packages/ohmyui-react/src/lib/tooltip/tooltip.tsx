@@ -35,9 +35,9 @@ import { anchorBox, anchorControl } from '../utils/anchor.js';
 import { moveOverlay, useTopLayer, viewportSize } from '../utils/top-layer.js';
 
 /** Side of the element where the tooltip opens. */
-export type TooltipSide = OverlaySide;
+export type OhmyuiTooltipSide = OverlaySide;
 /** Color of the tooltip. */
-export type TooltipVariant =
+export type OhmyuiTooltipVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -48,13 +48,13 @@ export type TooltipVariant =
   | 'neutral';
 
 /** Props of Tooltip. */
-export interface TooltipProps {
+export interface OhmyuiTooltipProps {
   /** Text of the tooltip. Empty for no tooltip. */
   text?: string;
   /** Side of the element where the tooltip opens. */
-  side?: TooltipSide;
+  side?: OhmyuiTooltipSide;
   /** Color of the tooltip. */
-  variant?: TooltipVariant;
+  variant?: OhmyuiTooltipVariant;
   /** Whether the tooltip is turned off. */
   disabled?: boolean;
   /** Delay in milliseconds before the tooltip shows on mouse over. */
@@ -88,12 +88,13 @@ function otherDescriptions(element: Element, id: string): string[] {
 }
 
 /**
- * Tooltip of an element: `<Tooltip text="Copy the link">…</Tooltip>` around
- * it. The text describes the element and does not name it: an icon button
- * still needs its own label. The tooltip does not open on touch, because a tap
- * activates the element.
+ * Tooltip of an element:
+ * `<OhmyuiTooltip text="Copy the link">…</OhmyuiTooltip>` around it. The text
+ * describes the element and does not name it: an icon button still needs its
+ * own label. The tooltip does not open on touch, because a tap activates the
+ * element.
  */
-export function Tooltip({
+export function OhmyuiTooltip({
   text = '',
   side = 'top',
   variant = 'neutral',
@@ -101,7 +102,7 @@ export function Tooltip({
   showDelay = 300,
   hideDelay = 100,
   children,
-}: TooltipProps) {
+}: OhmyuiTooltipProps) {
   const id = `ohmyui-tooltip-${useId()}`;
   const root = useRef<HTMLElement>(null);
   const panel = useRef<HTMLSpanElement>(null);

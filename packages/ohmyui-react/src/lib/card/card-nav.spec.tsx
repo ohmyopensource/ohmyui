@@ -18,13 +18,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { Settings } from 'lucide-react';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { CardNav, type CardNavProps } from './card-nav.js';
+import { OhmyuiCardNav, type OhmyuiCardNavProps } from './card-nav.js';
 
 /** Renders a card and returns a query inside its host element. */
-function renderCard(props: CardNavProps = {}, navigate = vi.fn()) {
+function renderCard(props: OhmyuiCardNavProps = {}, navigate = vi.fn()) {
   const { container } = render(
     <OhmyuiRouterProvider navigate={navigate}>
-      <CardNav title="Settings" {...props} />
+      <OhmyuiCardNav title="Settings" {...props} />
     </OhmyuiRouterProvider>,
   );
   const host = container.querySelector('ohmyui-card-nav') as HTMLElement;

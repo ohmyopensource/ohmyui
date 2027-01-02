@@ -19,12 +19,12 @@
 import { Fragment, useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  RelativeTime,
-  type RelativeTimeFormat,
-  type RelativeTimeProps,
+  OhmyuiRelativeTime,
+  type OhmyuiRelativeTimeFormat,
+  type OhmyuiRelativeTimeProps,
 } from './relative-time.js';
 
-const formats: RelativeTimeFormat[] = ['long', 'short', 'narrow'];
+const formats: OhmyuiRelativeTimeFormat[] = ['long', 'short', 'narrow'];
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -61,14 +61,14 @@ const table: CSSProperties = {
 const muted: CSSProperties = { color: 'var(--ohmyui-color-text-muted)' };
 
 /** A time that starts 35 seconds before the story opens. */
-function RecentTime(props: RelativeTimeProps) {
+function RecentTime(props: OhmyuiRelativeTimeProps) {
   const [start] = useState(() => fromNow(-35 * SECOND));
-  return <RelativeTime {...props} datetime={start} />;
+  return <OhmyuiRelativeTime {...props} datetime={start} />;
 }
 
-const meta: Meta<typeof RelativeTime> = {
+const meta: Meta<typeof OhmyuiRelativeTime> = {
   title: 'Components/RelativeTime',
-  component: RelativeTime,
+  component: OhmyuiRelativeTime,
   argTypes: {
     datetime: { control: 'text' },
     format: { control: 'select', options: formats },
@@ -82,7 +82,7 @@ const meta: Meta<typeof RelativeTime> = {
   },
   render: (args) => (
     <p style={text}>
-      <RelativeTime {...args} />
+      <OhmyuiRelativeTime {...args} />
     </p>
   ),
 };
@@ -110,7 +110,7 @@ export const PastAndFuture: Story = {
         <Fragment key={name}>
           <dt style={muted}>{name}</dt>
           <dd style={{ margin: 0 }}>
-            <RelativeTime datetime={fromNow(offset)} />
+            <OhmyuiRelativeTime datetime={fromNow(offset)} />
           </dd>
         </Fragment>
       ))}
@@ -132,7 +132,7 @@ export const InASentence: Story = {
     <div style={{ ...text, display: 'grid', gap: 8 }}>
       <p style={{ margin: 0 }}>
         Luca edited the exam schedule{' '}
-        <RelativeTime datetime={fromNow(-12 * MINUTE)} />.
+        <OhmyuiRelativeTime datetime={fromNow(-12 * MINUTE)} />.
       </p>
       <p
         style={{
@@ -141,7 +141,7 @@ export const InASentence: Story = {
           color: 'var(--ohmyui-color-text-subtle)',
         }}
       >
-        Submission closes <RelativeTime datetime={fromNow(3 * DAY)} />.
+        Submission closes <OhmyuiRelativeTime datetime={fromNow(3 * DAY)} />.
       </p>
     </div>
   ),
@@ -164,7 +164,7 @@ export const Formats: Story = {
         <Fragment key={format}>
           <dt style={muted}>{format}</dt>
           <dd style={{ margin: 0 }}>
-            <RelativeTime datetime={fromNow(-3 * HOUR)} format={format} />
+            <OhmyuiRelativeTime datetime={fromNow(-3 * HOUR)} format={format} />
           </dd>
         </Fragment>
       ))}

@@ -29,7 +29,7 @@ import { Plus } from 'lucide-react';
 import { classNames } from '../utils/class-names.js';
 
 /** Color of a floating action button. */
-export type FabVariant =
+export type OhmyuiFabVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -39,18 +39,18 @@ export type FabVariant =
   | 'info'
   | 'neutral';
 /** Size of a floating action button: 40, 56 or 64 pixels. */
-export type FabSize = 'sm' | 'md' | 'lg';
+export type OhmyuiFabSize = 'sm' | 'md' | 'lg';
 /**
  * Place of a floating action button: in the flow of the page (`inline`) or
  * fixed to a corner of the viewport, on the side where lines start or end.
  */
-export type FabPlacement =
+export type OhmyuiFabPlacement =
   'inline' | 'bottom-end' | 'bottom-start' | 'top-end' | 'top-start';
 /** Kind of popup that a floating action button opens. */
-export type FabPopup = 'menu' | 'dialog' | 'listbox';
+export type OhmyuiFabPopup = 'menu' | 'dialog' | 'listbox';
 
 /** Props of Fab. */
-export interface FabProps {
+export interface OhmyuiFabProps {
   /**
    * Icon of the button, such as `<Pencil />` from lucide-react, a plus by
    * default. `null` leaves it out.
@@ -64,11 +64,11 @@ export interface FabProps {
   /** Whether the button shows its label beside the icon. */
   extended?: boolean;
   /** Color of the button. */
-  variant?: FabVariant;
+  variant?: OhmyuiFabVariant;
   /** Size of the button. */
-  size?: FabSize;
+  size?: OhmyuiFabSize;
   /** Place of the button. */
-  placement?: FabPlacement;
+  placement?: OhmyuiFabPlacement;
   /** Whether the button is disabled. */
   disabled?: boolean;
   /** Type of the native button. */
@@ -81,7 +81,7 @@ export interface FabProps {
   /** Id of the element that the button opens (`aria-controls`). */
   ariaControls?: string;
   /** Kind of popup that the button opens (`aria-haspopup`). */
-  ariaHaspopup?: FabPopup;
+  ariaHaspopup?: OhmyuiFabPopup;
   /** Called when the button is clicked. */
   onClicked?: (event: MouseEvent<HTMLButtonElement>) => void;
   /** Native button. */
@@ -95,7 +95,7 @@ export interface FabProps {
  * It sits in the flow of the page or, with `placement`, in a corner of the
  * viewport above the content, away from the safe areas of the screen.
  */
-export function Fab({
+export function OhmyuiFab({
   icon = <Plus />,
   label,
   extended = false,
@@ -109,9 +109,9 @@ export function Fab({
   ariaHaspopup,
   onClicked,
   ref,
-}: FabProps) {
+}: OhmyuiFabProps) {
   const host: HTMLAttributes<HTMLElement> & {
-    'data-placement': FabPlacement;
+    'data-placement': OhmyuiFabPlacement;
   } = { 'data-placement': placement };
   const classes = classNames({
     'ohmyui-fab': true,

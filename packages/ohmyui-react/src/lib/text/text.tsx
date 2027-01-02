@@ -25,7 +25,7 @@ import {
 } from 'react';
 
 /** Step of the typography scale. */
-export type TextVariant =
+export type OhmyuiTextVariant =
   | 'display'
   | 'h1'
   | 'h2'
@@ -42,7 +42,7 @@ export type TextVariant =
   | 'code'
   | 'blockquote';
 /** Text color, from the semantic tokens. */
-export type TextColor =
+export type OhmyuiTextColor =
   | 'default'
   | 'muted'
   | 'subtle'
@@ -56,12 +56,12 @@ export type TextColor =
   | 'white'
   | 'inherit';
 /** Font weight. */
-export type TextWeight =
+export type OhmyuiTextWeight =
   'normal' | 'medium' | 'semibold' | 'bold' | 'extrabold';
 /** Text alignment. */
-export type TextAlign = 'left' | 'center' | 'right' | 'justify';
+export type OhmyuiTextAlign = 'left' | 'center' | 'right' | 'justify';
 /** HTML element of a text: the elements that take `ohmyuiText` in Angular. */
-export type TextElement =
+export type OhmyuiTextElement =
   | 'h1'
   | 'h2'
   | 'h3'
@@ -81,21 +81,24 @@ export type TextElement =
  * Props of Text. The attributes of the element, such as `id` or `htmlFor`
  * for a label, pass to it.
  */
-export interface TextProps extends Omit<HTMLAttributes<HTMLElement>, 'color'> {
+export interface OhmyuiTextProps extends Omit<
+  HTMLAttributes<HTMLElement>,
+  'color'
+> {
   /**
    * HTML element of the text. Choose the element that gives the text its
    * meaning, such as `h2` for a section title: the variant changes only the
    * look.
    */
-  as?: TextElement;
+  as?: OhmyuiTextElement;
   /** Step of the typography scale. */
-  variant?: TextVariant;
+  variant?: OhmyuiTextVariant;
   /** Text color. */
-  color?: TextColor;
+  color?: OhmyuiTextColor;
   /** Font weight. When empty, the weight of the variant is used. */
-  weight?: TextWeight | '';
+  weight?: OhmyuiTextWeight | '';
   /** Text alignment. When empty, the text inherits it. */
-  align?: TextAlign | '';
+  align?: OhmyuiTextAlign | '';
   /** Whether the text is italic. */
   italic?: boolean;
   /** Whether the text is underlined. */
@@ -125,7 +128,7 @@ export interface TextProps extends Omit<HTMLAttributes<HTMLElement>, 'color'> {
  * Typography styles applied to a semantic HTML element, a `span` when `as`
  * is not set.
  */
-export function Text({
+export function OhmyuiText({
   as = 'span',
   variant = 'body',
   color = 'default',
@@ -141,7 +144,7 @@ export function Text({
   className,
   children,
   ...attributes
-}: TextProps) {
+}: OhmyuiTextProps) {
   const classes = [
     'ohmyui-text',
     `ohmyui-text--${variant}`,

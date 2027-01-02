@@ -17,16 +17,19 @@
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { Checkbox } from './checkbox.js';
-import { CheckboxGroup, type CheckboxGroupProps } from './checkbox-group.js';
+import { OhmyuiCheckbox } from './checkbox.js';
+import {
+  OhmyuiCheckboxGroup,
+  type OhmyuiCheckboxGroupProps,
+} from './checkbox-group.js';
 
 /** Renders a group with two checkboxes. */
-function renderGroup(props: CheckboxGroupProps = {}) {
+function renderGroup(props: OhmyuiCheckboxGroupProps = {}) {
   const { container } = render(
-    <CheckboxGroup label="Notifiche" {...props}>
-      <Checkbox label="Email" />
-      <Checkbox label="SMS" />
-    </CheckboxGroup>,
+    <OhmyuiCheckboxGroup label="Notifiche" {...props}>
+      <OhmyuiCheckbox label="Email" />
+      <OhmyuiCheckbox label="SMS" />
+    </OhmyuiCheckboxGroup>,
   );
   return {
     container,

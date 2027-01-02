@@ -19,23 +19,23 @@ import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { addDays, todayDate, weekday } from '@ohmyopensource/ohmyui-core-js';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  Calendar,
-  type CalendarDate,
-  type CalendarSize,
-  type CalendarVariant,
+  OhmyuiCalendar,
+  type OhmyuiCalendarDate,
+  type OhmyuiCalendarSize,
+  type OhmyuiCalendarVariant,
 } from './calendar.js';
 
 /** Days counted from today, so that the stories always show the current month. */
 const today = todayDate();
-const inDays = (days: number): CalendarDate => addDays(today, days);
+const inDays = (days: number): OhmyuiCalendarDate => addDays(today, days);
 
 /** Saturdays and Sundays cannot be chosen. */
-const isWeekend = (date: CalendarDate): boolean =>
+const isWeekend = (date: OhmyuiCalendarDate): boolean =>
   weekday(date) === 0 || weekday(date) === 6;
 
-const variants: CalendarVariant[] = [
+const variants: OhmyuiCalendarVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -44,7 +44,7 @@ const variants: CalendarVariant[] = [
   'error',
   'info',
 ];
-const sizes: CalendarSize[] = ['sm', 'md', 'lg'];
+const sizes: OhmyuiCalendarSize[] = ['sm', 'md', 'lg'];
 
 /** Row of calendars. */
 const row: CSSProperties = {
@@ -64,21 +64,21 @@ function StartForm() {
         setSent(String(data.get('start') ?? 'no day'));
       }}
     >
-      <Calendar
+      <OhmyuiCalendar
         ariaLabel="Start date"
         name="start"
         bordered
         defaultValue={inDays(2)}
       />
-      <Button type="submit" label="Continue" size="sm" />
+      <OhmyuiButton type="submit" label="Continue" size="sm" />
       <code>sent: {sent}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof Calendar> = {
+const meta: Meta<typeof OhmyuiCalendar> = {
   title: 'Components/Calendar',
-  component: Calendar,
+  component: OhmyuiCalendar,
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: sizes },
@@ -112,7 +112,7 @@ const meta: Meta<typeof Calendar> = {
   },
 };
 export default meta;
-type Story = StoryObj<typeof Calendar>;
+type Story = StoryObj<typeof OhmyuiCalendar>;
 
 /* Playground */
 export const Playground: Story = {};
@@ -131,7 +131,7 @@ export const Variants: Story = {
   render: () => (
     <div style={row}>
       {variants.map((variant) => (
-        <Calendar
+        <OhmyuiCalendar
           key={variant}
           size="sm"
           bordered
@@ -150,7 +150,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={row}>
       {sizes.map((size) => (
-        <Calendar
+        <OhmyuiCalendar
           key={size}
           bordered
           ariaLabel={`Size ${size}`}

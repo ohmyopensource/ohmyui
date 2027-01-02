@@ -17,11 +17,11 @@
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { Divider, type DividerProps } from './divider.js';
+import { OhmyuiDivider, type OhmyuiDividerProps } from './divider.js';
 
 /** Renders a divider and returns its parts. */
-function renderDivider(props: DividerProps = {}) {
-  const { container } = render(<Divider {...props} />);
+function renderDivider(props: OhmyuiDividerProps = {}) {
+  const { container } = render(<OhmyuiDivider {...props} />);
   return {
     divider: container.querySelector(
       'ohmyui-divider > .ohmyui-divider',

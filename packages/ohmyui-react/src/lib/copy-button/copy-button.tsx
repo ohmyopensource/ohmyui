@@ -32,7 +32,7 @@ import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Color of the button. */
-export type CopyButtonVariant =
+export type OhmyuiCopyButtonVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -42,14 +42,14 @@ export type CopyButtonVariant =
   | 'info'
   | 'neutral';
 /** Look of the button: no background, a border, or a tinted background. */
-export type CopyButtonAppearance = 'ghost' | 'outline' | 'filled';
+export type OhmyuiCopyButtonAppearance = 'ghost' | 'outline' | 'filled';
 /** Size of the button. */
-export type CopyButtonSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiCopyButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 /** What the button shows: ready to copy, copied, or failed to copy. */
-export type CopyButtonState = 'idle' | 'copied' | 'failed';
+export type OhmyuiCopyButtonState = 'idle' | 'copied' | 'failed';
 
 /** Props of CopyButton. */
-export interface CopyButtonProps {
+export interface OhmyuiCopyButtonProps {
   /** Text to copy. */
   value?: string;
   /** Text of the button; "Copy" by default. */
@@ -59,11 +59,11 @@ export interface CopyButtonProps {
   /** Whether the text of the button is visible next to the icon. */
   showLabel?: boolean;
   /** Look of the button. */
-  appearance?: CopyButtonAppearance;
+  appearance?: OhmyuiCopyButtonAppearance;
   /** Color of the button. */
-  variant?: CopyButtonVariant;
+  variant?: OhmyuiCopyButtonVariant;
   /** Size of the button. */
-  size?: CopyButtonSize;
+  size?: OhmyuiCopyButtonSize;
   /** Time during which the button shows the result, in milliseconds. */
   timeout?: number;
   /** Whether the button cannot be used. */
@@ -89,7 +89,7 @@ const ICONS = { idle: <Copy />, copied: <Check />, failed: <X /> };
  * and the text is the name of the button. `onCopied` and `onFailed` say how it
  * went.
  */
-export function CopyButton({
+export function OhmyuiCopyButton({
   value = '',
   label = '',
   copiedLabel = '',
@@ -103,15 +103,15 @@ export function CopyButton({
   onCopied,
   onFailed,
   ref,
-}: CopyButtonProps) {
+}: OhmyuiCopyButtonProps) {
   const texts = useOhmyuiI18n().messages.copyButton;
-  const [state, setState] = useState<CopyButtonState>('idle');
+  const [state, setState] = useState<OhmyuiCopyButtonState>('idle');
   const [announced, setAnnounced] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   /** Shows a result for `timeout` milliseconds and announces it. */
-  function show(result: CopyButtonState): void {
+  function show(result: OhmyuiCopyButtonState): void {
     clearTimeout(timer.current);
     setState(result);
     // Clear first, so the same message is announced again.

@@ -16,11 +16,11 @@
  */
 
 import { createElement } from 'react';
-import { Avatar } from '../avatar/avatar.js';
-import { Card, type CardProps } from './card.js';
+import { OhmyuiAvatar } from '../avatar/avatar.js';
+import { OhmyuiCard, type OhmyuiCardProps } from './card.js';
 
 /** Member of a team shown by a team card. */
-export interface CardTeamMember {
+export interface OhmyuiCardTeamMember {
   /** Name of the member, also the source of the avatar initials. */
   name: string;
   /** Role of the member in the team. */
@@ -30,8 +30,8 @@ export interface CardTeamMember {
 }
 
 /** Props of CardTeam: the ones of Card for its look, and the member. */
-export interface CardTeamProps extends Pick<
-  CardProps,
+export interface OhmyuiCardTeamProps extends Pick<
+  OhmyuiCardProps,
   | 'padding'
   | 'shadow'
   | 'bordered'
@@ -41,25 +41,25 @@ export interface CardTeamProps extends Pick<
   | 'ref'
 > {
   /** Member shown by the card. */
-  member: CardTeamMember;
+  member: OhmyuiCardTeamMember;
   /** Text below the name and the role. */
   description?: string;
 }
 
 /** Card for a member of a team, with avatar, name, role and description. */
-export function CardTeam({
+export function OhmyuiCardTeam({
   member,
   description = '',
   children,
   ...card
-}: CardTeamProps) {
+}: OhmyuiCardTeamProps) {
   return createElement(
     'ohmyui-card-team',
     null,
-    <Card {...card}>
+    <OhmyuiCard {...card}>
       <div className="ohmyui-card-team">
         <div className="ohmyui-card-team__header">
-          <Avatar
+          <OhmyuiAvatar
             name={member.name}
             src={member.avatarSrc}
             size="md"
@@ -75,6 +75,6 @@ export function CardTeam({
         ) : null}
         {children}
       </div>
-    </Card>,
+    </OhmyuiCard>,
   );
 }

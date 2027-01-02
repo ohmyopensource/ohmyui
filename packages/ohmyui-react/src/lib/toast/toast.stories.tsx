@@ -10,38 +10,38 @@
 
 /**
  * @file toast.stories.tsx
- * @description Storybook stories of the toasts: a playground on `toast`, the
- * variants and the content of a toast, the six positions, a stack with its
+ * @description Storybook stories of the toasts: a playground on `ohmyuiToast`,
+ * the variants and the content of a toast, the six positions, a stack with its
  * limit and the accessibility notes.
  */
 
 import { useEffect, useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import { useLatest } from '../utils/latest.js';
-import { ToastContainer } from './toast-container.js';
-import { ToastItem } from './toast-item.js';
+import { OhmyuiToastContainer } from './toast-container.js';
+import { OhmyuiToastItem } from './toast-item.js';
 import { toastStore } from './toast-store.js';
 import {
-  TOAST_POSITIONS,
-  toast,
-  type Toast,
-  type ToastPosition,
-  type ToastVariant,
+  OHMYUI_TOAST_POSITIONS,
+  ohmyuiToast,
+  type OhmyuiToast,
+  type OhmyuiToastPosition,
+  type OhmyuiToastVariant,
 } from './toast.js';
 
 /** Controls of the playground. */
 interface ToastStoryArgs {
-  variant: ToastVariant;
+  variant: OhmyuiToastVariant;
   title: string;
   message: string;
   duration: number;
-  position: ToastPosition;
+  position: OhmyuiToastPosition;
   dismissible: boolean;
   actionLabel: string;
 }
 
-const variants: ToastVariant[] = [
+const variants: OhmyuiToastVariant[] = [
   'success',
   'info',
   'warning',
@@ -75,7 +75,7 @@ function PlaygroundToast({
 }: ToastStoryArgs) {
   /** Shows a toast with the options of the Controls. */
   function show(): void {
-    toast.show(message, variant, {
+    ohmyuiToast.show(message, variant, {
       title: title || undefined,
       duration,
       position,
@@ -89,9 +89,9 @@ function PlaygroundToast({
   return (
     <>
       <span style={{ display: 'inline-flex' }}>
-        <Button label="Show a toast" onClicked={show} />
+        <OhmyuiButton label="Show a toast" onClicked={show} />
       </span>
-      <ToastContainer />
+      <OhmyuiToastContainer />
     </>
   );
 }
@@ -99,16 +99,16 @@ function PlaygroundToast({
 /** Shows a toast in each corner on load, and in any position on click. */
 function PositionToasts() {
   /** Shows a toast in a position. */
-  function show(position: ToastPosition): void {
-    toast.info(`This toast appears ${position.replace('-', ' ')}.`, {
+  function show(position: OhmyuiToastPosition): void {
+    ohmyuiToast.info(`This toast appears ${position.replace('-', ' ')}.`, {
       title: 'Position',
       position,
     });
   }
   useFirstToasts(() =>
-    TOAST_POSITIONS.filter((position) => !position.endsWith('center')).forEach(
-      show,
-    ),
+    OHMYUI_TOAST_POSITIONS.filter(
+      (position) => !position.endsWith('center'),
+    ).forEach(show),
   );
   return (
     <>
@@ -122,9 +122,9 @@ function PositionToasts() {
           minHeight: 480,
         }}
       >
-        {TOAST_POSITIONS.map((position) => (
+        {OHMYUI_TOAST_POSITIONS.map((position) => (
           <span key={position}>
-            <Button
+            <OhmyuiButton
               variant="ghost"
               size="sm"
               label={position}
@@ -133,7 +133,7 @@ function PositionToasts() {
           </span>
         ))}
       </div>
-      <ToastContainer />
+      <OhmyuiToastContainer />
     </>
   );
 }
@@ -145,7 +145,7 @@ function StackedToasts() {
   function add(): void {
     const variant = variants[count.current % variants.length];
     count.current += 1;
-    toast.show(`Toast number ${count.current}.`, variant, {
+    ohmyuiToast.show(`Toast number ${count.current}.`, variant, {
       title: `Update ${count.current}`,
       duration: 8000,
     });
@@ -157,27 +157,27 @@ function StackedToasts() {
     <>
       <div style={{ display: 'flex', gap: 8 }}>
         <span>
-          <Button label="Add a toast" onClicked={add} />
+          <OhmyuiButton label="Add a toast" onClicked={add} />
         </span>
         <span>
-          <Button
+          <OhmyuiButton
             variant="ghost"
             label="Close all"
-            onClicked={() => toast.dismissAll()}
+            onClicked={() => ohmyuiToast.dismissAll()}
           />
         </span>
       </div>
-      <ToastContainer />
+      <OhmyuiToastContainer />
     </>
   );
 }
 
 /** A toast object for the static stories, with its time stopped. */
 function sample(
-  variant: ToastVariant,
+  variant: OhmyuiToastVariant,
   message: string,
-  extra: Partial<Toast> = {},
-): Toast {
+  extra: Partial<OhmyuiToast> = {},
+): OhmyuiToast {
   return {
     id: `story-${variant}-${message.length}`,
     variant,
@@ -192,11 +192,11 @@ function sample(
 }
 
 /** Toasts in a column, outside of the container. */
-function Column({ toasts }: { toasts: Toast[] }) {
+function Column({ toasts }: { toasts: OhmyuiToast[] }) {
   return (
     <div style={{ width: 380, maxWidth: '100%' }}>
       {toasts.map((item) => (
-        <ToastItem key={item.id} toast={item} />
+        <OhmyuiToastItem key={item.id} toast={item} />
       ))}
     </div>
   );
@@ -212,7 +212,7 @@ const meta: Meta<ToastStoryArgs> = {
     title: { control: 'text' },
     message: { control: 'text' },
     duration: { control: { type: 'number', min: 0, step: 500 } },
-    position: { control: 'select', options: [...TOAST_POSITIONS] },
+    position: { control: 'select', options: [...OHMYUI_TOAST_POSITIONS] },
     dismissible: { control: 'boolean' },
     actionLabel: { control: 'text' },
   },

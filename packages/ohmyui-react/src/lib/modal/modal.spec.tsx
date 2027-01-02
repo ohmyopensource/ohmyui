@@ -20,17 +20,17 @@ import { createElement, useState, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Modal, type ModalProps } from './modal.js';
+import { OhmyuiModal, type OhmyuiModalProps } from './modal.js';
 
 /** Modal with the button that opens it, as in an application. */
-function Example({ onVisibleChange, ...props }: ModalProps) {
+function Example({ onVisibleChange, ...props }: OhmyuiModalProps) {
   const [visible, setVisible] = useState(false);
   return (
     <>
       <button id="trigger" type="button" onClick={() => setVisible(true)}>
         Open
       </button>
-      <Modal
+      <OhmyuiModal
         title="Settings"
         {...props}
         visible={visible}
@@ -44,7 +44,7 @@ function Example({ onVisibleChange, ...props }: ModalProps) {
             Save
           </button>
         )}
-      </Modal>
+      </OhmyuiModal>
     </>
   );
 }
@@ -69,7 +69,7 @@ function openModal(): void {
 }
 
 /** Renders the example and opens its modal. */
-function renderOpen(props: ModalProps = {}) {
+function renderOpen(props: OhmyuiModalProps = {}) {
   const view = render(<Example {...props} />);
   openModal();
   return view;
@@ -94,7 +94,7 @@ describe('Modal', () => {
   });
 
   it('should render nothing while closed', () => {
-    render(<Modal title="Settings" />);
+    render(<OhmyuiModal title="Settings" />);
     expect(get('ohmyui-modal').childElementCount).toBe(0);
   });
 
@@ -113,9 +113,11 @@ describe('Modal', () => {
   it('should close with visible, after the exit animation', () => {
     const onClosed = vi.fn();
     const { rerender } = render(
-      <Modal title="Settings" visible onClosed={onClosed} />,
+      <OhmyuiModal title="Settings" visible onClosed={onClosed} />,
     );
-    rerender(<Modal title="Settings" visible={false} onClosed={onClosed} />);
+    rerender(
+      <OhmyuiModal title="Settings" visible={false} onClosed={onClosed} />,
+    );
     expect(
       get('.ohmyui-modal').classList.contains('ohmyui-modal--visible'),
     ).toBe(false);
@@ -129,11 +131,13 @@ describe('Modal', () => {
   it('should open again during the exit animation', () => {
     const onClosed = vi.fn();
     const { rerender } = render(
-      <Modal title="Settings" visible onClosed={onClosed} />,
+      <OhmyuiModal title="Settings" visible onClosed={onClosed} />,
     );
-    rerender(<Modal title="Settings" visible={false} onClosed={onClosed} />);
+    rerender(
+      <OhmyuiModal title="Settings" visible={false} onClosed={onClosed} />,
+    );
     wait(100);
-    rerender(<Modal title="Settings" visible onClosed={onClosed} />);
+    rerender(<OhmyuiModal title="Settings" visible onClosed={onClosed} />);
     wait(300);
     expect(
       get('.ohmyui-modal').classList.contains('ohmyui-modal--visible'),
@@ -168,7 +172,11 @@ describe('Modal', () => {
   it('should stay open when the application keeps visible', () => {
     const onVisibleChange = vi.fn();
     render(
-      <Modal title="Settings" visible onVisibleChange={onVisibleChange} />,
+      <OhmyuiModal
+        title="Settings"
+        visible
+        onVisibleChange={onVisibleChange}
+      />,
     );
     fireEvent.click(get('.ohmyui-modal__close'));
     wait(300);
@@ -219,12 +227,12 @@ describe('Modal', () => {
   });
 
   it('should use ariaLabel or the default label without a title', () => {
-    const { rerender } = render(<Modal visible />);
+    const { rerender } = render(<OhmyuiModal visible />);
     expect(get('.ohmyui-modal').getAttribute('aria-label')).toBe('Dialog');
     expect(get('.ohmyui-modal__header').className).toBe(
       'ohmyui-modal__header ohmyui-modal__header--bare',
     );
-    rerender(<Modal visible ariaLabel="Image preview" />);
+    rerender(<OhmyuiModal visible ariaLabel="Image preview" />);
     expect(get('.ohmyui-modal').getAttribute('aria-label')).toBe(
       'Image preview',
     );
@@ -233,7 +241,7 @@ describe('Modal', () => {
   it('should label the close button in the current language', () => {
     render(
       <OhmyuiI18nProvider locale="it">
-        <Modal visible />
+        <OhmyuiModal visible />
       </OhmyuiI18nProvider>,
     );
     expect(get('.ohmyui-modal__close').getAttribute('aria-label')).toBe(
@@ -242,7 +250,7 @@ describe('Modal', () => {
   });
 
   it('should hide the header without title and close button', () => {
-    render(<Modal visible showCloseButton={false} />);
+    render(<OhmyuiModal visible showCloseButton={false} />);
     expect(query('.ohmyui-modal__header')).toBeNull();
   });
 
@@ -321,12 +329,12 @@ describe('Modal', () => {
 
   it('should render the custom footer, or an empty one', () => {
     const { rerender } = render(
-      <Modal visible footer={<span className="custom">Step 1</span>} />,
+      <OhmyuiModal visible footer={<span className="custom">Step 1</span>} />,
     );
     expect(query('.ohmyui-modal__footer > .custom')?.textContent).toBe(
       'Step 1',
     );
-    rerender(<Modal visible />);
+    rerender(<OhmyuiModal visible />);
     expect(get('.ohmyui-modal__footer').childNodes.length).toBe(0);
   });
 
@@ -371,9 +379,9 @@ describe('Modal', () => {
           {modal}
         </>
       );
-      const { rerender } = render(page(<Modal title="Settings" />));
+      const { rerender } = render(page(<OhmyuiModal title="Settings" />));
       act(() => get('#before').focus());
-      rerender(page(<Modal title="Settings" visible />));
+      rerender(page(<OhmyuiModal title="Settings" visible />));
       expect(document.activeElement).toBe(get('.ohmyui-modal__close'));
       rerender(page(null));
       expect(query('.ohmyui-modal')).toBeNull();
@@ -399,9 +407,13 @@ describe('Modal', () => {
       const [outer, setOuter] = useState(true);
       const [inner, setInner] = useState(true);
       return (
-        <Modal title="Outer" visible={outer} onVisibleChange={setOuter}>
-          <Modal title="Inner" visible={inner} onVisibleChange={setInner} />
-        </Modal>
+        <OhmyuiModal title="Outer" visible={outer} onVisibleChange={setOuter}>
+          <OhmyuiModal
+            title="Inner"
+            visible={inner}
+            onVisibleChange={setInner}
+          />
+        </OhmyuiModal>
       );
     }
     render(<Nested />);

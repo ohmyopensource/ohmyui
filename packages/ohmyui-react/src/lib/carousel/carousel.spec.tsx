@@ -20,7 +20,7 @@ import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Carousel, type CarouselProps } from './carousel.js';
+import { OhmyuiCarousel, type OhmyuiCarouselProps } from './carousel.js';
 
 const slides = [
   { label: 'Library', content: 'Library' },
@@ -33,10 +33,13 @@ const slides = [
 let resize: () => void = () => undefined;
 
 /** Renders a carousel and returns functions that read its parts. */
-function renderCarousel(props: CarouselProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: CarouselProps) => (
+function renderCarousel(
+  props: OhmyuiCarouselProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiCarouselProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Carousel label="Campus" slides={slides} {...next} />
+      <OhmyuiCarousel label="Campus" slides={slides} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -54,7 +57,7 @@ function renderCarousel(props: CarouselProps = {}, locale: 'en' | 'it' = 'en') {
     current: () =>
       dots().findIndex((dot) => dot.getAttribute('aria-current') === 'true'),
     status: () => query('[role="status"]').textContent,
-    update: (next: CarouselProps) => rerender(ui(next)),
+    update: (next: OhmyuiCarouselProps) => rerender(ui(next)),
   };
 }
 

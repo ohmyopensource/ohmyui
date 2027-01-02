@@ -33,16 +33,16 @@ import { useMissedImageEvents } from '../utils/image-events.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 /** Shape of the frame. */
-export type ImageShape = 'square' | 'rounded' | 'circle';
+export type OhmyuiImageShape = 'square' | 'rounded' | 'circle';
 /** Aspect ratio of the frame; `auto` follows the image. */
-export type ImageRatio = '1/1' | '4/3' | '3/2' | '16/9' | '3/4' | 'auto';
+export type OhmyuiImageRatio = '1/1' | '4/3' | '3/2' | '16/9' | '3/4' | 'auto';
 /** How the image fills the frame. */
-export type ImageFit = 'cover' | 'contain';
+export type OhmyuiImageFit = 'cover' | 'contain';
 /** Shadow of the frame. */
-export type ImageShadow = 'none' | 'sm' | 'md' | 'lg';
+export type OhmyuiImageShadow = 'none' | 'sm' | 'md' | 'lg';
 
 /** Props of Image. */
-export interface ImageProps {
+export interface OhmyuiImageProps {
   /** URL of the image. */
   src?: string;
   /** Text alternative. Empty for a decorative image. */
@@ -52,13 +52,13 @@ export interface ImageProps {
   /** Caption below the image. */
   caption?: string;
   /** Shape of the frame. */
-  shape?: ImageShape;
+  shape?: OhmyuiImageShape;
   /** Aspect ratio of the frame. */
-  ratio?: ImageRatio;
+  ratio?: OhmyuiImageRatio;
   /** How the image fills the frame. */
-  fit?: ImageFit;
+  fit?: OhmyuiImageFit;
   /** Shadow of the frame. */
-  shadow?: ImageShadow;
+  shadow?: OhmyuiImageShadow;
   /** Whether the frame has a border. */
   bordered?: boolean;
   /** Whether the browser loads the image only when it nears the viewport. */
@@ -88,7 +88,7 @@ interface ImageResult {
  * image is decorative and screen readers skip it. It fills the width of its
  * container.
  */
-export function Image({
+export function OhmyuiImage({
   src = '',
   alt = '',
   description = '',
@@ -104,7 +104,7 @@ export function Image({
   onLoaded,
   onFailed,
   ref,
-}: ImageProps) {
+}: OhmyuiImageProps) {
   const texts = useOhmyuiI18n().messages.image;
   const descriptionId = `ohmyui-image-${useId()}-description`;
   const image = useRef<HTMLImageElement>(null);

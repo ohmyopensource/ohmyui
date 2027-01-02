@@ -23,15 +23,15 @@ import { CreditCard, KeyRound } from 'lucide-react';
 import { action } from 'storybook/actions';
 import { useArgs } from 'storybook/preview-api';
 import {
-  AvatarProfilePanel,
-  type AvatarProfilePanelProps,
-  type ProfileAccount,
-  type ProfilePanelAction,
+  OhmyuiAvatarProfilePanel,
+  type OhmyuiAvatarProfilePanelProps,
+  type OhmyuiProfileAccount,
+  type OhmyuiProfilePanelAction,
 } from './avatar-profile-panel.js';
 
 const visibleChange = action('onVisibleChange');
 
-const accounts: ProfileAccount[] = [
+const accounts: OhmyuiProfileAccount[] = [
   {
     id: 'ada',
     name: 'Ada Lovelace',
@@ -65,7 +65,7 @@ const accounts: ProfileAccount[] = [
   },
 ];
 
-const customActions: ProfilePanelAction[] = [
+const customActions: OhmyuiProfilePanelAction[] = [
   { id: 'billing', label: 'Billing', icon: <CreditCard /> },
   { id: 'security', label: 'Security', icon: <KeyRound /> },
 ];
@@ -79,9 +79,9 @@ const customActions: ProfilePanelAction[] = [
 function stage(
   justifyContent: CSSProperties['justifyContent'],
   alignItems: CSSProperties['alignItems'],
-): (args: AvatarProfilePanelProps) => ReactElement {
+): (args: OhmyuiAvatarProfilePanelProps) => ReactElement {
   return function Render(args) {
-    const [, updateArgs] = useArgs<AvatarProfilePanelProps>();
+    const [, updateArgs] = useArgs<OhmyuiAvatarProfilePanelProps>();
     return (
       <div
         style={{
@@ -93,7 +93,7 @@ function stage(
           padding: 24,
         }}
       >
-        <AvatarProfilePanel
+        <OhmyuiAvatarProfilePanel
           {...args}
           onVisibleChange={(visible) => {
             visibleChange(visible);
@@ -105,9 +105,9 @@ function stage(
   };
 }
 
-const meta: Meta<typeof AvatarProfilePanel> = {
+const meta: Meta<typeof OhmyuiAvatarProfilePanel> = {
   title: 'Components/AvatarProfilePanel',
-  component: AvatarProfilePanel,
+  component: OhmyuiAvatarProfilePanel,
   parameters: {
     layout: 'fullscreen',
     docs: { story: { inline: false, iframeHeight: 560 } },

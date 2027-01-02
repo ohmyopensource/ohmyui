@@ -19,14 +19,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { Link } from './link.js';
+import { OhmyuiLink } from './link.js';
 
 /** Router of the stories: it logs the path instead of opening it. */
 const navigate = action('navigate');
 
-const meta: Meta<typeof Link> = {
+const meta: Meta<typeof OhmyuiLink> = {
   title: 'Components/Link',
-  component: Link,
+  component: OhmyuiLink,
   decorators: [
     (Story) => (
       <OhmyuiRouterProvider navigate={navigate}>

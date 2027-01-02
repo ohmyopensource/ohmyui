@@ -18,18 +18,18 @@
 import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  ColorPicker,
-  type ColorPickerAppearance,
-  type ColorPickerFormat,
-  type ColorPickerSize,
-  type ColorPickerSwatch,
-  type ColorPickerValue,
-  type ColorPickerVariant,
+  OhmyuiColorPicker,
+  type OhmyuiColorPickerAppearance,
+  type OhmyuiColorPickerFormat,
+  type OhmyuiColorPickerSize,
+  type OhmyuiColorPickerSwatch,
+  type OhmyuiColorPickerValue,
+  type OhmyuiColorPickerVariant,
 } from './color-picker.js';
 
-const variants: ColorPickerVariant[] = [
+const variants: OhmyuiColorPickerVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -38,12 +38,16 @@ const variants: ColorPickerVariant[] = [
   'error',
   'info',
 ];
-const appearances: ColorPickerAppearance[] = ['outline', 'filled', 'ghost'];
-const sizes: ColorPickerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
-const formats: ColorPickerFormat[] = ['hex', 'rgb', 'hsl'];
+const appearances: OhmyuiColorPickerAppearance[] = [
+  'outline',
+  'filled',
+  'ghost',
+];
+const sizes: OhmyuiColorPickerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const formats: OhmyuiColorPickerFormat[] = ['hex', 'rgb', 'hsl'];
 
 /** Suggested colors with their names. */
-const palette: ColorPickerSwatch[] = [
+const palette: OhmyuiColorPickerSwatch[] = [
   { color: '#ef4444', label: 'Red' },
   { color: '#f97316', label: 'Orange' },
   { color: '#eab308', label: 'Yellow' },
@@ -63,11 +67,11 @@ const column: CSSProperties = { display: 'grid', gap: 20, maxWidth: 320 };
 
 /** Form that shows an error message until a color is chosen. */
 function BrandForm() {
-  const [color, setColor] = useState<ColorPickerValue>(null);
+  const [color, setColor] = useState<OhmyuiColorPickerValue>(null);
   const [sent, setSent] = useState(false);
   return (
     <form noValidate style={column} action={() => setSent(true)}>
-      <ColorPicker
+      <OhmyuiColorPicker
         label="Brand color"
         name="brand"
         required
@@ -77,16 +81,16 @@ function BrandForm() {
         onValueChange={setColor}
       />
       <span>
-        <Button type="submit" label="Save" size="sm" />
+        <OhmyuiButton type="submit" label="Save" size="sm" />
       </span>
       <code>value: {color ?? 'null'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof ColorPicker> = {
+const meta: Meta<typeof OhmyuiColorPicker> = {
   title: 'Components/ColorPicker',
-  component: ColorPicker,
+  component: OhmyuiColorPicker,
   argTypes: {
     variant: { control: 'select', options: variants },
     appearance: { control: 'select', options: appearances },
@@ -130,7 +134,7 @@ const meta: Meta<typeof ColorPicker> = {
   },
   render: (args) => (
     <div style={column}>
-      <ColorPicker {...args} />
+      <OhmyuiColorPicker {...args} />
     </div>
   ),
 };
@@ -146,7 +150,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={column}>
       {appearances.map((appearance) => (
-        <ColorPicker
+        <OhmyuiColorPicker
           key={appearance}
           label={appearance}
           appearance={appearance}
@@ -171,7 +175,7 @@ export const Variants: Story = {
   render: () => (
     <div style={column}>
       {variants.map((variant) => (
-        <ColorPicker
+        <OhmyuiColorPicker
           key={variant}
           label={variant}
           variant={variant}
@@ -196,7 +200,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <ColorPicker
+        <OhmyuiColorPicker
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -214,19 +218,19 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <ColorPicker label="Hint" hint="Type a color or open the dialog." />
-      <ColorPicker
+      <OhmyuiColorPicker label="Hint" hint="Type a color or open the dialog." />
+      <OhmyuiColorPicker
         label="Error"
         errorMessage="Choose a darker color for the text."
         defaultValue="#fde68a"
       />
-      <ColorPicker
+      <OhmyuiColorPicker
         label="Success"
         successMessage="The text is readable on this color."
         defaultValue="#1e3a8a"
       />
-      <ColorPicker label="Required" required />
-      <ColorPicker label="Disabled" disabled defaultValue="#22c55e" />
+      <OhmyuiColorPicker label="Required" required />
+      <OhmyuiColorPicker label="Disabled" disabled defaultValue="#22c55e" />
     </div>
   ),
 };
@@ -246,7 +250,7 @@ export const Formats: Story = {
   render: () => (
     <div style={column}>
       {formats.map((format) => (
-        <ColorPicker
+        <OhmyuiColorPicker
           key={format}
           label={format}
           format={format}

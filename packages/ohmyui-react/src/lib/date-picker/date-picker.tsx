@@ -38,7 +38,7 @@ import {
   CalendarPanel,
   focusCalendar,
   type CalendarPanelProps,
-  type CalendarSize,
+  type OhmyuiCalendarSize,
 } from '../calendar/calendar-panel.js';
 import { DateFields } from '../calendar/date-fields.js';
 import { useFieldValue } from '../field/field.js';
@@ -56,15 +56,15 @@ import {
  * Value of a date picker: a day as `YYYY-MM-DD`, `{ start, end }` with
  * `range`, or null.
  */
-export type DatePickerValue = CalendarValue;
+export type OhmyuiDatePickerValue = CalendarValue;
 /** Color of the focused field and of the chosen days. */
-export type DatePickerVariant = PickerVariant;
+export type OhmyuiDatePickerVariant = PickerVariant;
 /** Look of the field: a border, a filled background, or neither until hover. */
-export type DatePickerAppearance = PickerAppearance;
+export type OhmyuiDatePickerAppearance = PickerAppearance;
 /** Size of a date picker. */
-export type DatePickerSize = PickerSize;
+export type OhmyuiDatePickerSize = PickerSize;
 /** Validation state of a date picker, set by its messages. */
-export type DatePickerStatus = PickerStatus;
+export type OhmyuiDatePickerStatus = PickerStatus;
 
 /** Props of every date picker. */
 interface DatePickerBaseProps extends PickerProps {
@@ -133,11 +133,11 @@ interface DatePickerRangeProps {
 }
 
 /** Props of DatePicker. With `range` the value is `{ start, end }`. */
-export type DatePickerProps = DatePickerBaseProps &
+export type OhmyuiDatePickerProps = DatePickerBaseProps &
   (DatePickerSingleProps | DatePickerRangeProps);
 
 /** Size of the calendar for each size of the field. */
-const CALENDAR_SIZES: Record<DatePickerSize, CalendarSize> = {
+const CALENDAR_SIZES: Record<OhmyuiDatePickerSize, OhmyuiCalendarSize> = {
   xs: 'sm',
   sm: 'sm',
   md: 'md',
@@ -156,7 +156,7 @@ const CALENDAR_SIZES: Record<DatePickerSize, CalendarSize> = {
  * was. With `range` the dialog closes after the last day. An empty date picker
  * is `null`. It fills the width of its container.
  */
-export function DatePicker(props: DatePickerProps) {
+export function OhmyuiDatePicker(props: OhmyuiDatePickerProps) {
   const {
     range = false,
     min = null,

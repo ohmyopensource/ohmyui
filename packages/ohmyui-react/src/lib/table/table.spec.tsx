@@ -20,7 +20,11 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Table, type TableColumn, type TableProps } from './table.js';
+import {
+  OhmyuiTable,
+  type OhmyuiTableColumn,
+  type OhmyuiTableProps,
+} from './table.js';
 
 interface Person {
   id: number;
@@ -36,7 +40,7 @@ const people: Person[] = [
   { id: 4, name: 'alan', role: 'Researcher', age: 41 },
 ];
 
-const columns: TableColumn<Person>[] = [
+const columns: OhmyuiTableColumn<Person>[] = [
   { key: 'name', label: 'Name', sortable: true, width: '200px' },
   { key: 'role', label: 'Role' },
   {
@@ -50,12 +54,12 @@ const columns: TableColumn<Person>[] = [
 
 /** Renders a table and returns functions that read its parts. */
 function renderTable(
-  props: TableProps<Person> = {},
+  props: OhmyuiTableProps<Person> = {},
   locale: 'en' | 'it' = 'en',
 ) {
-  const ui = (next: TableProps<Person>) => (
+  const ui = (next: OhmyuiTableProps<Person>) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Table caption="Team" columns={columns} rows={people} {...next} />
+      <OhmyuiTable caption="Team" columns={columns} rows={people} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -83,7 +87,7 @@ function renderTable(
       ),
     boxes: () => queryAll('input') as HTMLInputElement[],
     status: () => query('.ohmyui-table__status').textContent,
-    update: (next: TableProps<Person>) => rerender(ui(next)),
+    update: (next: OhmyuiTableProps<Person>) => rerender(ui(next)),
   };
 }
 
@@ -164,7 +168,7 @@ describe('Table', () => {
 
   it('should leave the sort to the application', () => {
     const onSortChange = vi.fn();
-    const props: TableProps<Person> = {
+    const props: OhmyuiTableProps<Person> = {
       sort: { key: 'age', direction: 'desc' },
       onSortChange,
     };

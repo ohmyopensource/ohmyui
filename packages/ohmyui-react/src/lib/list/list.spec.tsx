@@ -27,9 +27,13 @@ import {
 } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { List, type ListItem, type ListProps } from './list.js';
+import {
+  OhmyuiList,
+  type OhmyuiListItem,
+  type OhmyuiListProps,
+} from './list.js';
 
-const people: ListItem[] = [
+const people: OhmyuiListItem[] = [
   {
     id: 'ada',
     title: 'Ada Lovelace',
@@ -43,19 +47,19 @@ const people: ListItem[] = [
   { id: 'linus', title: 'Linus Torvalds' },
 ];
 
-const pages: ListItem[] = [
+const pages: OhmyuiListItem[] = [
   { title: 'Reports', href: '/reports?month=11#summary' },
   { title: 'Docs', href: 'https://example.org', external: true },
   { title: 'Archive', href: '/archive', disabled: true },
 ];
 
 /** Renders a list and returns functions that read its parts. */
-function renderList(props: ListProps = {}, locale: 'en' | 'it' = 'en') {
+function renderList(props: OhmyuiListProps = {}, locale: 'en' | 'it' = 'en') {
   const navigate = vi.fn();
-  const ui = (next: ListProps) => (
+  const ui = (next: OhmyuiListProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <OhmyuiRouterProvider navigate={navigate}>
-        <List items={people} {...next} />
+        <OhmyuiList items={people} {...next} />
         <button className="outside" type="button">
           Outside
         </button>
@@ -81,7 +85,7 @@ function renderList(props: ListProps = {}, locale: 'en' | 'it' = 'en') {
         ),
     /** Position of the row that Tab reaches. */
     tabStop: () => options().findIndex((option) => option.tabIndex === 0),
-    update: (next: ListProps) => rerender(ui(next)),
+    update: (next: OhmyuiListProps) => rerender(ui(next)),
   };
 }
 
@@ -230,7 +234,7 @@ describe('List', () => {
 
   it('should leave the choice to the application', () => {
     const onSelectionChange = vi.fn();
-    const props: ListProps = {
+    const props: OhmyuiListProps = {
       selectable: true,
       selection: ['ada'],
       onSelectionChange,

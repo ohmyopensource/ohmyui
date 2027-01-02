@@ -23,12 +23,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import {
-  Combobox,
-  type ComboboxOption,
-  type ComboboxProps,
+  OhmyuiCombobox,
+  type OhmyuiComboboxOption,
+  type OhmyuiComboboxProps,
 } from './combobox.js';
 
-const options: ComboboxOption[] = [
+const options: OhmyuiComboboxOption[] = [
   { label: 'Ancona', value: 'an' },
   { label: 'Bari', value: 'ba', disabled: true },
   { label: 'Cantù', value: 'co' },
@@ -38,11 +38,14 @@ const options: ComboboxOption[] = [
 ];
 
 /** Renders a combobox in a form, with a button after it. */
-function renderCombobox(props: ComboboxProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: ComboboxProps) => (
+function renderCombobox(
+  props: OhmyuiComboboxProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiComboboxProps) => (
     <OhmyuiI18nProvider locale={locale}>
       <form>
-        <Combobox options={options} label="City" debounce={0} {...next} />
+        <OhmyuiCombobox options={options} label="City" debounce={0} {...next} />
       </form>
       <button className="outside" type="button">
         Outside
@@ -75,7 +78,7 @@ function renderCombobox(props: ComboboxProps = {}, locale: 'en' | 'it' = 'en') {
       act(() => field.focus());
       act(() => query('.outside').focus());
     },
-    update: (next: ComboboxProps) => rerender(ui(next)),
+    update: (next: OhmyuiComboboxProps) => rerender(ui(next)),
   };
 }
 
@@ -264,7 +267,11 @@ describe('Combobox', () => {
   });
 
   it('should show options from a server and the loading row', () => {
-    const props: ComboboxProps = { filter: 'none', options: [], minLength: 2 };
+    const props: OhmyuiComboboxProps = {
+      filter: 'none',
+      options: [],
+      minLength: 2,
+    };
     const { query, field, list, labels, active, status, type, update } =
       renderCombobox(props);
     type('R');

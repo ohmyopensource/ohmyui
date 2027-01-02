@@ -19,11 +19,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { Link, type LinkProps } from './link.js';
+import { OhmyuiLink, type OhmyuiLinkProps } from './link.js';
 
 /** Renders a link and returns the link element. */
-function renderLink(props: Partial<LinkProps> = {}): HTMLAnchorElement {
-  const { container } = render(<Link href="/docs" {...props} />);
+function renderLink(props: Partial<OhmyuiLinkProps> = {}): HTMLAnchorElement {
+  const { container } = render(<OhmyuiLink href="/docs" {...props} />);
   return container.querySelector('ohmyui-link > a') as HTMLAnchorElement;
 }
 
@@ -103,7 +103,7 @@ describe('Link', () => {
   it('should say it in the language of the provider', () => {
     const { container } = render(
       <OhmyuiI18nProvider locale="it">
-        <Link href="https://github.com" mode="external" label="GitHub" />
+        <OhmyuiLink href="https://github.com" mode="external" label="GitHub" />
       </OhmyuiI18nProvider>,
     );
     expect(container.querySelector('a')?.getAttribute('aria-label')).toBe(
@@ -123,7 +123,7 @@ describe('Link', () => {
     const navigate = vi.fn();
     const { container } = render(
       <OhmyuiRouterProvider navigate={navigate}>
-        <Link href="/docs?tab=api" label="Docs" />
+        <OhmyuiLink href="/docs?tab=api" label="Docs" />
       </OhmyuiRouterProvider>,
     );
     const link = container.querySelector('a') as HTMLAnchorElement;
@@ -135,7 +135,7 @@ describe('Link', () => {
     const navigate = vi.fn();
     const { container } = render(
       <OhmyuiRouterProvider navigate={navigate}>
-        <Link href="/docs" label="Docs" />
+        <OhmyuiLink href="/docs" label="Docs" />
       </OhmyuiRouterProvider>,
     );
     document.addEventListener('click', stopNavigation);
@@ -150,7 +150,7 @@ describe('Link', () => {
     const navigate = vi.fn();
     const { container } = render(
       <OhmyuiRouterProvider navigate={navigate}>
-        <Link href="https://github.com" mode="external" label="GitHub" />
+        <OhmyuiLink href="https://github.com" mode="external" label="GitHub" />
       </OhmyuiRouterProvider>,
     );
     document.addEventListener('click', stopNavigation);

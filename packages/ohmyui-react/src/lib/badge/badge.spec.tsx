@@ -19,7 +19,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { Star } from 'lucide-react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Badge } from './badge.js';
+import { OhmyuiBadge } from './badge.js';
 
 /** Element of the badge inside the host element. */
 function badge(container: HTMLElement): HTMLElement {
@@ -30,21 +30,21 @@ describe('Badge', () => {
   afterEach(() => cleanup());
 
   it('should default to primary variant, md size, pill shape', () => {
-    const { container } = render(<Badge label="New" />);
+    const { container } = render(<OhmyuiBadge label="New" />);
     expect(badge(container).className).toBe(
       'ohmyui-badge ohmyui-badge--primary ohmyui-badge--md ohmyui-badge--pill',
     );
   });
 
   it('should render the label', () => {
-    const { container } = render(<Badge label="New" />);
+    const { container } = render(<OhmyuiBadge label="New" />);
     expect(container.querySelector('.ohmyui-badge__label')?.textContent).toBe(
       'New',
     );
   });
 
   it('should switch to count mode when count > 0', () => {
-    const { container } = render(<Badge label="New" count={5} />);
+    const { container } = render(<OhmyuiBadge label="New" count={5} />);
     expect(container.querySelector('.ohmyui-badge__count')?.textContent).toBe(
       '5',
     );
@@ -53,21 +53,21 @@ describe('Badge', () => {
   });
 
   it('should cap the count at maxCount', () => {
-    const { container } = render(<Badge count={150} maxCount={99} />);
+    const { container } = render(<OhmyuiBadge count={150} maxCount={99} />);
     expect(container.querySelector('.ohmyui-badge__count')?.textContent).toBe(
       '99+',
     );
   });
 
   it('should be dot-only when dot is true and there is no label or count', () => {
-    const { container } = render(<Badge dot />);
+    const { container } = render(<OhmyuiBadge dot />);
     expect(badge(container).classList).toContain('ohmyui-badge--dot-only');
     expect(container.querySelector('.ohmyui-badge__dot')).not.toBeNull();
     expect(container.querySelector('.ohmyui-badge__label')).toBeNull();
   });
 
   it('should not be dot-only when a label is present', () => {
-    const { container } = render(<Badge dot label="Online" />);
+    const { container } = render(<OhmyuiBadge dot label="Online" />);
     expect(badge(container).classList).not.toContain('ohmyui-badge--dot-only');
     expect(container.querySelector('.ohmyui-badge__dot')).not.toBeNull();
     expect(container.querySelector('.ohmyui-badge__label')?.textContent).toBe(
@@ -77,30 +77,32 @@ describe('Badge', () => {
 
   it('should place the icon on the chosen side, but not next to a count', () => {
     const { container, rerender } = render(
-      <Badge label="Featured" icon={<Star />} iconPosition="right" />,
+      <OhmyuiBadge label="Featured" icon={<Star />} iconPosition="right" />,
     );
     expect(
       container.querySelector('.ohmyui-badge__icon--right svg'),
     ).not.toBeNull();
     expect(badge(container).classList).toContain('ohmyui-badge--icon-right');
-    rerender(<Badge count={3} icon={<Star />} />);
+    rerender(<OhmyuiBadge count={3} icon={<Star />} />);
     expect(container.querySelector('.ohmyui-badge__icon')).toBeNull();
   });
 
   it('should be named by its text, or be an image named by ariaLabel', () => {
-    const { container, rerender } = render(<Badge label="New" />);
+    const { container, rerender } = render(<OhmyuiBadge label="New" />);
     expect(badge(container).getAttribute('role')).toBeNull();
     expect(badge(container).getAttribute('aria-label')).toBeNull();
-    rerender(<Badge label="New" ariaLabel="New release" />);
+    rerender(<OhmyuiBadge label="New" ariaLabel="New release" />);
     expect(badge(container).getAttribute('role')).toBe('img');
     expect(badge(container).getAttribute('aria-label')).toBe('New release');
-    rerender(<Badge label="New" ariaLabel="New release" removable />);
+    rerender(<OhmyuiBadge label="New" ariaLabel="New release" removable />);
     expect(badge(container).getAttribute('role')).toBe('status');
     expect(badge(container).getAttribute('aria-label')).toBe('New release');
   });
 
   it('should make a dot-only badge an image named by ariaLabel', () => {
-    const { container } = render(<Badge dot ariaLabel="Status: online" />);
+    const { container } = render(
+      <OhmyuiBadge dot ariaLabel="Status: online" />,
+    );
     expect(badge(container).getAttribute('role')).toBe('img');
     expect(badge(container).getAttribute('aria-label')).toBe('Status: online');
   });
@@ -109,7 +111,7 @@ describe('Badge', () => {
     const onRemoved = vi.fn();
     const onOutsideClick = vi.fn();
     const { container } = render(
-      <Badge label="React" removable onRemoved={onRemoved} />,
+      <OhmyuiBadge label="React" removable onRemoved={onRemoved} />,
     );
     const remove = container.querySelector(
       '.ohmyui-badge__remove',
@@ -125,7 +127,7 @@ describe('Badge', () => {
   it('should translate the label of the remove button', () => {
     const { container, rerender } = render(
       <OhmyuiI18nProvider locale="it">
-        <Badge label="React" removable />
+        <OhmyuiBadge label="React" removable />
       </OhmyuiI18nProvider>,
     );
     const remove = () =>
@@ -133,7 +135,7 @@ describe('Badge', () => {
     expect(remove().getAttribute('aria-label')).toBe('Rimuovi React');
     rerender(
       <OhmyuiI18nProvider locale="it">
-        <Badge removable />
+        <OhmyuiBadge removable />
       </OhmyuiI18nProvider>,
     );
     expect(remove().getAttribute('aria-label')).toBe('Rimuovi');

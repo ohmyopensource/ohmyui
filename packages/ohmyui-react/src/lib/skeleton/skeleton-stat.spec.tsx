@@ -16,11 +16,14 @@
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { SkeletonStat, type SkeletonStatProps } from './skeleton-stat.js';
+import {
+  OhmyuiSkeletonStat,
+  type OhmyuiSkeletonStatProps,
+} from './skeleton-stat.js';
 
 /** Renders a placeholder and returns its host element. */
-function renderStat(props: SkeletonStatProps = {}): HTMLElement {
-  const { container } = render(<SkeletonStat {...props} />);
+function renderStat(props: OhmyuiSkeletonStatProps = {}): HTMLElement {
+  const { container } = render(<OhmyuiSkeletonStat {...props} />);
   return container.querySelector('ohmyui-skeleton-stat') as HTMLElement;
 }
 

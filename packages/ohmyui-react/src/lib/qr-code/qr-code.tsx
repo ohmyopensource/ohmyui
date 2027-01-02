@@ -45,13 +45,13 @@ import {
   type QrImageFormat,
   type QrModuleShape,
 } from '@ohmyopensource/ohmyui-core-js';
-import { Button } from '../button/button.js';
+import { OhmyuiButton } from '../button/button.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 import { useLatest } from '../utils/latest.js';
 
 /** Color of the frame and of the colored parts of the code. */
-export type QrCodeVariant =
+export type OhmyuiQrCodeVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -61,52 +61,52 @@ export type QrCodeVariant =
   | 'info'
   | 'neutral';
 /** Width of the code. */
-export type QrCodeSize = 'sm' | 'md' | 'lg';
+export type OhmyuiQrCodeSize = 'sm' | 'md' | 'lg';
 /**
  * Error correction level: the code can still be read with about 7% (`L`), 15%
  * (`M`), 25% (`Q`) or 30% (`H`) of it damaged or covered.
  */
-export type QrCodeErrorCorrection = QrErrorCorrection;
+export type OhmyuiQrCodeErrorCorrection = QrErrorCorrection;
 /** Shape of the data modules: squares, rounded shapes or dots. */
-export type QrCodeModuleShape = QrModuleShape;
+export type OhmyuiQrCodeModuleShape = QrModuleShape;
 /** Shape of the three finder patterns in the corners. */
-export type QrCodeEyeShape = QrEyeShape;
+export type OhmyuiQrCodeEyeShape = QrEyeShape;
 /**
  * Parts of the code in the dark tone of `variant`: none, the finder patterns,
  * or the whole code.
  */
-export type QrCodeColored = 'none' | 'eyes' | 'all';
+export type OhmyuiQrCodeColored = 'none' | 'eyes' | 'all';
 /** Format of the downloaded file. */
-export type QrCodeFormat = QrImageFormat;
+export type OhmyuiQrCodeFormat = QrImageFormat;
 
 /** Functions that export a code, given by `handleRef`. */
-export interface QrCodeHandle {
+export interface OhmyuiQrCodeHandle {
   /** The code as a standalone SVG document, empty when there is no code. */
   toSvg: () => string;
   /** The code as an image file, a PNG of at least 1024 pixels by default. */
-  toBlob: (format?: QrCodeFormat) => Promise<Blob>;
+  toBlob: (format?: OhmyuiQrCodeFormat) => Promise<Blob>;
   /** Downloads the code as a file, in `downloadFormat` by default. */
-  download: (format?: QrCodeFormat) => Promise<void>;
+  download: (format?: OhmyuiQrCodeFormat) => Promise<void>;
   /** Copies the code to the clipboard as a PNG image, during a click. */
   copy: () => Promise<void>;
 }
 
 /** Props of QrCode. */
-export interface QrCodeProps {
+export interface OhmyuiQrCodeProps {
   /** Text in the code. */
   value?: string;
   /** Error correction level; `H` when there is a logo. */
-  errorCorrection?: QrCodeErrorCorrection;
+  errorCorrection?: OhmyuiQrCodeErrorCorrection;
   /** Color of the frame and of the colored parts of the code. */
-  variant?: QrCodeVariant;
+  variant?: OhmyuiQrCodeVariant;
   /** Parts of the code in the dark tone of `variant`. */
-  colored?: QrCodeColored;
+  colored?: OhmyuiQrCodeColored;
   /** Shape of the data modules. */
-  moduleShape?: QrCodeModuleShape;
+  moduleShape?: OhmyuiQrCodeModuleShape;
   /** Shape of the three finder patterns. */
-  eyeShape?: QrCodeEyeShape;
+  eyeShape?: OhmyuiQrCodeEyeShape;
   /** Width of the code. */
-  size?: QrCodeSize;
+  size?: OhmyuiQrCodeSize;
   /** Whether the code sits in a frame, with the caption and the buttons. */
   framed?: boolean;
   /** Text under the code. */
@@ -126,15 +126,15 @@ export interface QrCodeProps {
   /** Name of the downloaded file, without the extension. */
   downloadName?: string;
   /** Format of the downloaded file. */
-  downloadFormat?: QrCodeFormat;
+  downloadFormat?: OhmyuiQrCodeFormat;
   /** Name of the code for screen readers; by default, the text in it. */
   ariaLabel?: string;
   /** Called with the format after the code has been downloaded. */
-  onDownloaded?: (format: QrCodeFormat) => void;
+  onDownloaded?: (format: OhmyuiQrCodeFormat) => void;
   /** Called after the code has been copied as an image. */
   onCopied?: () => void;
   /** Receives the functions that export the code. */
-  handleRef?: Ref<QrCodeHandle>;
+  handleRef?: Ref<OhmyuiQrCodeHandle>;
   /** Figure with the code, inside the host element. */
   ref?: Ref<HTMLElement>;
 }
@@ -155,7 +155,7 @@ const COPIED_DURATION = 2000;
  * `ariaLabel`. `handleRef` gives the functions that export the code, for
  * buttons of the page.
  */
-export function QrCode({
+export function OhmyuiQrCode({
   value = '',
   errorCorrection = 'M',
   variant = 'primary',
@@ -176,7 +176,7 @@ export function QrCode({
   onCopied,
   handleRef,
   ref,
-}: QrCodeProps) {
+}: OhmyuiQrCodeProps) {
   const texts = useOhmyuiI18n().messages.qrCode;
   const svg = useRef<SVGSVGElement>(null);
   const [justCopied, setJustCopied] = useState(false);
@@ -210,7 +210,7 @@ export function QrCode({
   }
 
   /** The code as an image file. */
-  async function toBlob(format: QrCodeFormat = 'png'): Promise<Blob> {
+  async function toBlob(format: OhmyuiQrCodeFormat = 'png'): Promise<Blob> {
     const image = getImage();
     if (!image) throw new Error('No QR code to export.');
     return qrImageBlob(image, format);
@@ -218,7 +218,7 @@ export function QrCode({
 
   /** Downloads the code as a file. */
   async function download(
-    format: QrCodeFormat = downloadFormat,
+    format: OhmyuiQrCodeFormat = downloadFormat,
   ): Promise<void> {
     try {
       const blob = await toBlob(format);
@@ -312,7 +312,7 @@ export function QrCode({
       <div className="ohmyui-qr-code__actions">
         {downloadable ? (
           <span>
-            <Button
+            <OhmyuiButton
               variant="outline"
               size="sm"
               label={texts.download}
@@ -323,7 +323,7 @@ export function QrCode({
         ) : null}
         {copyable ? (
           <span>
-            <Button
+            <OhmyuiButton
               variant="outline"
               size="sm"
               label={justCopied ? texts.copiedShort : texts.copy}

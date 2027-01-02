@@ -32,7 +32,7 @@ import { isRouterClick, useOhmyuiRouter } from '../router/router.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Color variant of a button. */
-export type ButtonVariant =
+export type OhmyuiButtonVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -45,38 +45,38 @@ export type ButtonVariant =
   | 'outline-error'
   | 'flat';
 /** Size of a button. */
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
+export type OhmyuiButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 /** Corner radius of a button. */
-export type ButtonRounded = 'none' | 'sm' | 'md' | 'lg' | 'full';
+export type OhmyuiButtonRounded = 'none' | 'sm' | 'md' | 'lg' | 'full';
 /**
  * Element rendered by a button: a native `<button>` (`button`), a link to a
  * path of the application (`link-internal`) or a link to another site
  * (`link-external`).
  */
-export type ButtonMode = 'button' | 'link-internal' | 'link-external';
+export type OhmyuiButtonMode = 'button' | 'link-internal' | 'link-external';
 /** Type of the native `<button>`. */
-export type ButtonType = 'button' | 'submit' | 'reset';
+export type OhmyuiButtonType = 'button' | 'submit' | 'reset';
 /** Side of the label where the icon sits. */
-export type ButtonIconPosition = 'left' | 'right';
+export type OhmyuiButtonIconPosition = 'left' | 'right';
 /** Look of a button in the succeeded state. */
-export type ButtonSucceededStyle = 'filled' | 'ghost';
+export type OhmyuiButtonSucceededStyle = 'filled' | 'ghost';
 
 /** Props of Button. */
-export interface ButtonProps {
+export interface OhmyuiButtonProps {
   /** Text of the button. */
   label?: string;
   /** Color variant. */
-  variant?: ButtonVariant;
+  variant?: OhmyuiButtonVariant;
   /** Size of the button. */
-  size?: ButtonSize;
+  size?: OhmyuiButtonSize;
   /** Corner radius. */
-  rounded?: ButtonRounded;
+  rounded?: OhmyuiButtonRounded;
   /** Whether the button fills the width of its container. */
   fullWidth?: boolean;
   /** Icon shown next to the label: a lucide-react icon, such as `<Plus />`. */
   icon?: ReactNode;
   /** Side of the label where the icon sits. */
-  iconPosition?: ButtonIconPosition;
+  iconPosition?: OhmyuiButtonIconPosition;
   /**
    * Whether the button shows only the icon, as a square. Set `ariaLabel` too:
    * the button has no visible text.
@@ -92,13 +92,13 @@ export interface ButtonProps {
    */
   succeeded?: boolean;
   /** Look of the button in the succeeded state. */
-  succeededStyle?: ButtonSucceededStyle;
+  succeededStyle?: OhmyuiButtonSucceededStyle;
   /** Text shown in the succeeded state. When empty, the label is kept. */
   succeededLabel?: string;
   /** Element rendered: a native button, an internal link or an external link. */
-  mode?: ButtonMode;
+  mode?: OhmyuiButtonMode;
   /** Type of the native button, used when `mode` is `button`. */
-  type?: ButtonType;
+  type?: OhmyuiButtonType;
   /**
    * Destination of the link: the path of the application, with an optional
    * query string, when `mode` is `link-internal`, or the URL when `mode` is
@@ -137,7 +137,7 @@ const RIPPLE_TIMEOUT = 600;
  * Internal links open with the router of OhmyuiRouterProvider, or load the
  * page as plain links do when there is no provider.
  */
-export function Button({
+export function OhmyuiButton({
   label = '',
   variant = 'primary',
   size = 'md',
@@ -158,7 +158,7 @@ export function Button({
   ariaLabel = '',
   onClicked,
   ref,
-}: ButtonProps) {
+}: OhmyuiButtonProps) {
   const router = useOhmyuiRouter();
   const [ripple, setRipple] = useState<Ripple | null>(null);
 

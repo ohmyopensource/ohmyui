@@ -63,19 +63,19 @@ import {
 import { useFieldValue } from '../field/field.js';
 import { FileTypeIcon } from '../file-upload/file-type-icon.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
-import { Progress } from '../progress/progress.js';
+import { OhmyuiProgress } from '../progress/progress.js';
 import { classNames } from '../utils/class-names.js';
 import { useLatest } from '../utils/latest.js';
 import { mergeRefs } from '../utils/merge-refs.js';
 
 export type {
-  ChatComposerAttachment,
-  ChatComposerMessage,
-  ChatComposerRemoval,
+  ChatComposerAttachment as OhmyuiChatComposerAttachment,
+  ChatComposerMessage as OhmyuiChatComposerMessage,
+  ChatComposerRemoval as OhmyuiChatComposerRemoval,
 } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the send button, of the reply bar and of the focus. */
-export type ChatComposerVariant =
+export type OhmyuiChatComposerVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -85,10 +85,10 @@ export type ChatComposerVariant =
   | 'info'
   | 'neutral';
 /** Size of the field. */
-export type ChatComposerSize = 'sm' | 'md' | 'lg';
+export type OhmyuiChatComposerSize = 'sm' | 'md' | 'lg';
 
 /** Props of ChatComposer. */
-export interface ChatComposerProps {
+export interface OhmyuiChatComposerProps {
   /**
    * Text of the message, set by the application together with `onValueChange`.
    * Leave it out to let the field keep its text.
@@ -123,9 +123,9 @@ export interface ChatComposerProps {
   /** Pause after which the user stops writing, in milliseconds. */
   typingTimeout?: number;
   /** Color of the send button, of the bar and of the focus. */
-  variant?: ChatComposerVariant;
+  variant?: OhmyuiChatComposerVariant;
   /** Size of the field. */
-  size?: ChatComposerSize;
+  size?: OhmyuiChatComposerSize;
   /** Buttons next to the send button. */
   actions?: ReactNode;
   /** Called with the message when the user sends it. */
@@ -162,7 +162,7 @@ function keyOf({ id }: ChatComposerAttachment, index: number): string {
  * `onSent` gives the text and the attachments and the field empties.
  * `onTypingChange` says when the user starts and stops writing.
  */
-export function ChatComposer({
+export function OhmyuiChatComposer({
   value,
   defaultValue = '',
   placeholder = '',
@@ -188,7 +188,7 @@ export function ChatComposer({
   onCancelled,
   onTypingChange,
   ref,
-}: ChatComposerProps) {
+}: OhmyuiChatComposerProps) {
   const { locale, messages } = useOhmyuiI18n();
   const texts = messages.chatComposer;
   const id = `ohmyui-chat-composer-${useId()}`;
@@ -389,7 +389,7 @@ export function ChatComposer({
           <span className="ohmyui-chat-composer__attachment-name">{name}</span>{' '}
           <span className="ohmyui-chat-composer__attachment-meta">{meta}</span>
           {status === 'uploading' ? (
-            <Progress
+            <OhmyuiProgress
               size="xs"
               value={attachment.progress ?? null}
               variant={variant}

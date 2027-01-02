@@ -26,19 +26,19 @@ import {
   GraduationCap,
   Settings,
 } from 'lucide-react';
-import { Badge } from '../badge/badge.js';
-import { Button } from '../button/button.js';
+import { OhmyuiBadge } from '../badge/badge.js';
+import { OhmyuiButton } from '../button/button.js';
 import { OhmyuiRouterProvider } from '../router/router.js';
-import { Text } from '../text/text.js';
+import { OhmyuiText } from '../text/text.js';
 import {
-  List,
-  type ListAppearance,
-  type ListItem,
-  type ListSize,
-  type ListVariant,
+  OhmyuiList,
+  type OhmyuiListAppearance,
+  type OhmyuiListItem,
+  type OhmyuiListSize,
+  type OhmyuiListVariant,
 } from './list.js';
 
-const variants: ListVariant[] = [
+const variants: OhmyuiListVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -48,10 +48,10 @@ const variants: ListVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: ListSize[] = ['sm', 'md', 'lg'];
-const appearances: ListAppearance[] = ['plain', 'divided', 'cards'];
+const sizes: OhmyuiListSize[] = ['sm', 'md', 'lg'];
+const appearances: OhmyuiListAppearance[] = ['plain', 'divided', 'cards'];
 
-const people: ListItem[] = [
+const people: OhmyuiListItem[] = [
   {
     id: 1,
     title: 'Ada Lovelace',
@@ -84,7 +84,7 @@ const people: ListItem[] = [
     badgeVariant: 'success',
   },
 ];
-const pages: ListItem[] = [
+const pages: OhmyuiListItem[] = [
   { id: 'courses', title: 'Courses', icon: <BookOpen />, href: '/courses' },
   { id: 'exams', title: 'Exams', icon: <GraduationCap />, href: '/exams' },
   {
@@ -102,7 +102,7 @@ const pages: ListItem[] = [
     disabled: true,
   },
 ];
-const settings: ListItem[] = [
+const settings: OhmyuiListItem[] = [
   {
     id: 'notifications',
     title: 'Notifications',
@@ -122,7 +122,7 @@ const settings: ListItem[] = [
     icon: <Settings />,
   },
 ];
-const courses: ListItem[] = [
+const courses: OhmyuiListItem[] = [
   {
     id: 'analysis',
     title: 'Analysis I',
@@ -161,9 +161,9 @@ function gridOf(width: number): CSSProperties {
   };
 }
 
-const meta: Meta<typeof List> = {
+const meta: Meta<typeof OhmyuiList> = {
   title: 'Components/List',
-  component: List,
+  component: OhmyuiList,
   decorators: [
     (Story) => (
       <OhmyuiRouterProvider navigate={action('navigate')}>
@@ -278,7 +278,7 @@ export const CustomRows: Story = {
     },
   },
   render: () => (
-    <List
+    <OhmyuiList
       ariaLabel="Courses"
       items={courses.slice(0, 4)}
       selectable
@@ -286,10 +286,10 @@ export const CustomRows: Story = {
       framed
       renderItem={(item, _index, selected) => (
         <>
-          <Text as="span" style={{ flex: 1 }}>
+          <OhmyuiText as="span" style={{ flex: 1 }}>
             {item.title}
-          </Text>
-          <Badge
+          </OhmyuiText>
+          <OhmyuiBadge
             size="sm"
             variant={selected ? 'primary' : 'neutral'}
             label={item.meta}
@@ -317,7 +317,7 @@ export const Empty: Story = {
     items: [],
     emptyTitle: 'No messages',
     emptyDescription: 'Messages from students and teachers appear here.',
-    emptyActions: <Button size="sm" label="Write a message" />,
+    emptyActions: <OhmyuiButton size="sm" label="Write a message" />,
   },
 };
 export const RightToLeft: Story = {
@@ -325,7 +325,7 @@ export const RightToLeft: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div dir="rtl" style={{ maxWidth: 480 }}>
-      <List ariaLabel="Sections" current="courses" items={pages} framed />
+      <OhmyuiList ariaLabel="Sections" current="courses" items={pages} framed />
     </div>
   ),
 };
@@ -336,7 +336,7 @@ export const Appearances: Story = {
   render: () => (
     <div style={gridOf(300)}>
       {appearances.map((appearance) => (
-        <List
+        <OhmyuiList
           key={appearance}
           ariaLabel={appearance}
           appearance={appearance}
@@ -355,7 +355,7 @@ export const Variants: Story = {
   render: () => (
     <div style={gridOf(280)}>
       {variants.map((variant) => (
-        <List
+        <OhmyuiList
           key={variant}
           size="sm"
           ariaLabel={variant}
@@ -376,7 +376,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24, maxWidth: 520 }}>
       {sizes.map((size) => (
-        <List
+        <OhmyuiList
           key={size}
           ariaLabel={`Size ${size}`}
           size={size}

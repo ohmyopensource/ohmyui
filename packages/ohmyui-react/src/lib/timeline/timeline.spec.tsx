@@ -19,9 +19,13 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { OhmyuiI18nProvider } from '../i18n/i18n.js';
-import { Timeline, type TimelineItem, type TimelineProps } from './timeline.js';
+import {
+  OhmyuiTimeline,
+  type OhmyuiTimelineItem,
+  type OhmyuiTimelineProps,
+} from './timeline.js';
 
-const items: TimelineItem[] = [
+const items: OhmyuiTimelineItem[] = [
   { title: 'Ordered', date: '2026-12-01', status: 'done' },
   {
     title: 'Shipped',
@@ -34,10 +38,13 @@ const items: TimelineItem[] = [
 ];
 
 /** Renders a timeline and returns functions that read its parts. */
-function renderTimeline(props: TimelineProps = {}, locale: 'en' | 'it' = 'en') {
-  const ui = (next: TimelineProps) => (
+function renderTimeline(
+  props: OhmyuiTimelineProps = {},
+  locale: 'en' | 'it' = 'en',
+) {
+  const ui = (next: OhmyuiTimelineProps) => (
     <OhmyuiI18nProvider locale={locale}>
-      <Timeline items={items} {...next} />
+      <OhmyuiTimeline items={items} {...next} />
     </OhmyuiI18nProvider>
   );
   const { container, rerender } = render(ui(props));
@@ -48,7 +55,7 @@ function renderTimeline(props: TimelineProps = {}, locale: 'en' | 'it' = 'en') {
     queryAll,
     texts: (selector: string) =>
       queryAll(selector).map((element) => element.textContent),
-    update: (next: TimelineProps) => rerender(ui(next)),
+    update: (next: OhmyuiTimelineProps) => rerender(ui(next)),
   };
 }
 

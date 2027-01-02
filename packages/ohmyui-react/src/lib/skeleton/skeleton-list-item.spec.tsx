@@ -17,13 +17,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import {
-  SkeletonListItem,
-  type SkeletonListItemProps,
+  OhmyuiSkeletonListItem,
+  type OhmyuiSkeletonListItemProps,
 } from './skeleton-list-item.js';
 
 /** Renders a placeholder and returns its host element. */
-function renderItem(props: SkeletonListItemProps = {}): HTMLElement {
-  const { container } = render(<SkeletonListItem {...props} />);
+function renderItem(props: OhmyuiSkeletonListItemProps = {}): HTMLElement {
+  const { container } = render(<OhmyuiSkeletonListItem {...props} />);
   return container.querySelector('ohmyui-skeleton-list-item') as HTMLElement;
 }
 

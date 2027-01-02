@@ -19,11 +19,11 @@
 import { createRef, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { Checkbox, type CheckboxProps } from './checkbox.js';
+import { OhmyuiCheckbox, type OhmyuiCheckboxProps } from './checkbox.js';
 
 /** Renders a checkbox and returns its root and native input. */
-function renderCheckbox(props: CheckboxProps = {}) {
-  const { container } = render(<Checkbox {...props} />);
+function renderCheckbox(props: OhmyuiCheckboxProps = {}) {
+  const { container } = render(<OhmyuiCheckbox {...props} />);
   return {
     root: container.querySelector('ohmyui-checkbox > div') as HTMLElement,
     input: container.querySelector('input') as HTMLInputElement,
@@ -75,7 +75,7 @@ describe('Checkbox', () => {
   it('should change when the application updates checked', () => {
     function Controlled() {
       const [checked, setChecked] = useState(false);
-      return <Checkbox checked={checked} onCheckedChange={setChecked} />;
+      return <OhmyuiCheckbox checked={checked} onCheckedChange={setChecked} />;
     }
     const { container } = render(<Controlled />);
     const input = container.querySelector('input') as HTMLInputElement;
@@ -91,7 +91,7 @@ describe('Checkbox', () => {
   it('should go back to defaultChecked when its form is reset', () => {
     const { container } = render(
       <form>
-        <Checkbox name="terms" />
+        <OhmyuiCheckbox name="terms" />
       </form>,
     );
     const form = container.querySelector('form') as HTMLFormElement;
@@ -110,7 +110,7 @@ describe('Checkbox', () => {
   it('should keep the state of the application when its form is reset', () => {
     const checkbox = (checked: boolean) => (
       <form>
-        <Checkbox name="terms" value="yes" checked={checked} />
+        <OhmyuiCheckbox name="terms" value="yes" checked={checked} />
       </form>
     );
     const { container, rerender } = render(checkbox(false));
@@ -124,8 +124,8 @@ describe('Checkbox', () => {
   it('should send its name and value with the form when checked', () => {
     const { container } = render(
       <form>
-        <Checkbox name="newsletter" value="yes" defaultChecked />
-        <Checkbox name="terms" value="yes" />
+        <OhmyuiCheckbox name="newsletter" value="yes" defaultChecked />
+        <OhmyuiCheckbox name="terms" value="yes" />
       </form>,
     );
     const data = new FormData(
@@ -150,11 +150,11 @@ describe('Checkbox', () => {
   });
 
   it('should show the indeterminate state again when the application sets it again', () => {
-    const { container, rerender } = render(<Checkbox indeterminate />);
+    const { container, rerender } = render(<OhmyuiCheckbox indeterminate />);
     const input = container.querySelector('input') as HTMLInputElement;
     fireEvent.click(input);
-    rerender(<Checkbox indeterminate={false} />);
-    rerender(<Checkbox indeterminate />);
+    rerender(<OhmyuiCheckbox indeterminate={false} />);
+    rerender(<OhmyuiCheckbox indeterminate />);
     expect(input.indeterminate).toBe(true);
   });
 

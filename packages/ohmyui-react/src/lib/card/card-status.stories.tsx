@@ -17,12 +17,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bell } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import { CardStatus } from './card-status.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiCardStatus } from './card-status.js';
 
-const meta: Meta<typeof CardStatus> = {
+const meta: Meta<typeof OhmyuiCardStatus> = {
   title: 'Components/CardStatus',
-  component: CardStatus,
+  component: OhmyuiCardStatus,
   argTypes: {
     variant: {
       control: 'select',
@@ -47,7 +47,7 @@ const meta: Meta<typeof CardStatus> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 360 }}>
-      <CardStatus {...args} />
+      <OhmyuiCardStatus {...args} />
     </div>
   ),
 };
@@ -106,7 +106,7 @@ export const ProjectedContent: Story = {
     description: 'The server did not respond.',
     children: (
       <div style={{ marginTop: 8 }}>
-        <Button label="Try again" size="sm" variant="error" />
+        <OhmyuiButton label="Try again" size="sm" variant="error" />
       </div>
     ),
   },

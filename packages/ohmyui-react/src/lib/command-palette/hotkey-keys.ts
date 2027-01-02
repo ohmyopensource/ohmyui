@@ -10,8 +10,8 @@
 
 /**
  * @file hotkey-keys.ts
- * @description useHotkeyKeys: the keys of a shortcut as the device names them,
- * to show in a button that opens a CommandPalette.
+ * @description useOhmyuiHotkeyKeys: the keys of a shortcut as the device names
+ * them, to show in a button that opens a CommandPalette.
  */
 
 'use client';
@@ -32,7 +32,7 @@ import { noChanges } from '../utils/in-browser.js';
  * @param hotkey The shortcut, as the `hotkey` of the CommandPalette; null for
  * no keys.
  */
-export function useHotkeyKeys(hotkey: string | null = 'mod+k'): string[] {
+export function useOhmyuiHotkeyKeys(hotkey: string | null = 'mod+k'): string[] {
   const apple = useSyncExternalStore(
     noChanges,
     () => isApplePlatform(window),

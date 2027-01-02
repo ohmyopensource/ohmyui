@@ -17,12 +17,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bell, Settings, Star } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import { CardSimple } from './card-simple.js';
+import { OhmyuiButton } from '../button/button.js';
+import { OhmyuiCardSimple } from './card-simple.js';
 
-const meta: Meta<typeof CardSimple> = {
+const meta: Meta<typeof OhmyuiCardSimple> = {
   title: 'Components/CardSimple',
-  component: CardSimple,
+  component: OhmyuiCardSimple,
   argTypes: {
     variant: {
       control: 'select',
@@ -65,7 +65,7 @@ const meta: Meta<typeof CardSimple> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 320 }}>
-      <CardSimple {...args} />
+      <OhmyuiCardSimple {...args} />
     </div>
   ),
 };
@@ -96,7 +96,7 @@ export const ProjectedContent: Story = {
   args: {
     icon: <Settings />,
     title: 'Workspace settings',
-    children: <Button label="Open settings" size="sm" />,
+    children: <OhmyuiButton label="Open settings" size="sm" />,
   },
 };
 export const StretchHeight: Story = {
@@ -109,8 +109,8 @@ export const StretchHeight: Story = {
         gap: 16,
       }}
     >
-      <CardSimple icon={icon} title={title} body={body} stretchHeight />
-      <CardSimple icon={icon} title="Short" stretchHeight />
+      <OhmyuiCardSimple icon={icon} title={title} body={body} stretchHeight />
+      <OhmyuiCardSimple icon={icon} title="Short" stretchHeight />
     </div>
   ),
 };

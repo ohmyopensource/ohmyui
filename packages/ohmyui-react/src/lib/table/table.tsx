@@ -40,19 +40,19 @@ import {
   toggleKey,
   type TableSort,
 } from '@ohmyopensource/ohmyui-core-js';
-import { Checkbox } from '../checkbox/checkbox.js';
-import { EmptyState } from '../empty-state/empty-state.js';
+import { OhmyuiCheckbox } from '../checkbox/checkbox.js';
+import { OhmyuiEmptyState } from '../empty-state/empty-state.js';
 import { useFieldValue } from '../field/field.js';
 import { useOhmyuiI18n } from '../i18n/i18n.js';
 import { classNames } from '../utils/class-names.js';
 
 export type {
-  TableSort,
-  TableSortDirection,
+  TableSort as OhmyuiTableSort,
+  TableSortDirection as OhmyuiTableSortDirection,
 } from '@ohmyopensource/ohmyui-core-js';
 
 /** Color of the selected rows, of the sort icons and of the focus. */
-export type TableVariant =
+export type OhmyuiTableVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -62,14 +62,14 @@ export type TableVariant =
   | 'info'
   | 'neutral';
 /** Density of the cells and size of the text. */
-export type TableSize = 'sm' | 'md' | 'lg';
+export type OhmyuiTableSize = 'sm' | 'md' | 'lg';
 /** Alignment of the cells of a column. */
-export type TableAlign = 'start' | 'center' | 'end';
+export type OhmyuiTableAlign = 'start' | 'center' | 'end';
 /** Key of a row. */
-export type TableKey = string | number;
+export type OhmyuiTableKey = string | number;
 
 /** Column of a table. */
-export interface TableColumn<T = Record<string, unknown>> {
+export interface OhmyuiTableColumn<T = Record<string, unknown>> {
   /** Property of the rows shown in the column, and id of the column. */
   key: string;
   /** Text of the header. */
@@ -77,7 +77,7 @@ export interface TableColumn<T = Record<string, unknown>> {
   /** Whether the header sorts the rows. */
   sortable?: boolean;
   /** Alignment of the cells; `end` for numbers. */
-  align?: TableAlign;
+  align?: OhmyuiTableAlign;
   /** CSS width of the column. */
   width?: string;
   /** Whether the header is read by screen readers only. */
@@ -94,13 +94,13 @@ export interface TableColumn<T = Record<string, unknown>> {
 }
 
 /** Props of Table. */
-export interface TableProps<T extends object = Record<string, unknown>> {
+export interface OhmyuiTableProps<T extends object = Record<string, unknown>> {
   /** Columns, in order. */
-  columns?: readonly TableColumn<T>[];
+  columns?: readonly OhmyuiTableColumn<T>[];
   /** Rows. */
   rows?: readonly T[];
   /** Property, or function, that gives the key of a row. */
-  rowKey?: string | ((row: T) => TableKey);
+  rowKey?: string | ((row: T) => OhmyuiTableKey);
   /**
    * Key of the column that names each row for the checkboxes ("Select Ada");
    * the first column by default.
@@ -126,9 +126,9 @@ export interface TableProps<T extends object = Record<string, unknown>> {
    * Keys of the selected rows, set by the application together with
    * `onSelectionChange`. Leave it out to let the table keep them.
    */
-  selection?: readonly TableKey[];
+  selection?: readonly OhmyuiTableKey[];
   /** Keys of the rows selected at the start when `selection` is left out. */
-  defaultSelection?: readonly TableKey[];
+  defaultSelection?: readonly OhmyuiTableKey[];
   /** Whether the rows are loading. */
   loading?: boolean;
   /** Rows that shimmer while loading. */
@@ -142,9 +142,9 @@ export interface TableProps<T extends object = Record<string, unknown>> {
   /** Actions of the empty state, such as a Button. */
   emptyActions?: ReactNode;
   /** Color of the selected rows, of the sort icons and of the focus. */
-  variant?: TableVariant;
+  variant?: OhmyuiTableVariant;
   /** Density of the cells and size of the text. */
-  size?: TableSize;
+  size?: OhmyuiTableSize;
   /** Whether every other row has a darker background. */
   striped?: boolean;
   /** CSS height after which the rows scroll under the headers. */
@@ -154,7 +154,7 @@ export interface TableProps<T extends object = Record<string, unknown>> {
   /** Called with the new sort, or `null` when the sort is removed. */
   onSortChange?: (sort: TableSort | null) => void;
   /** Called with the keys of the selected rows when the user changes them. */
-  onSelectionChange?: (keys: TableKey[]) => void;
+  onSelectionChange?: (keys: OhmyuiTableKey[]) => void;
   /** Native table. */
   ref?: Ref<HTMLTableElement>;
 }
@@ -190,7 +190,7 @@ function SortIcon({
  * Below `stackBelow` pixels of width each row becomes a card with the labels
  * of its values.
  */
-export function Table<T extends object = Record<string, unknown>>({
+export function OhmyuiTable<T extends object = Record<string, unknown>>({
   columns = [],
   rows = [],
   rowKey = 'id',
@@ -217,7 +217,7 @@ export function Table<T extends object = Record<string, unknown>>({
   onSortChange,
   onSelectionChange,
   ref,
-}: TableProps<T>) {
+}: OhmyuiTableProps<T>) {
   const { locale, messages } = useOhmyuiI18n();
   const texts = messages.table;
   const captionId = `ohmyui-table-${useId()}-caption`;
@@ -270,10 +270,10 @@ export function Table<T extends object = Record<string, unknown>>({
   }, [stackBelow]);
 
   /** Key of a row. */
-  function keyOf(row: T): TableKey {
+  function keyOf(row: T): OhmyuiTableKey {
     return typeof rowKey === 'function'
       ? rowKey(row)
-      : (cellValue(row, rowKey) as TableKey);
+      : (cellValue(row, rowKey) as OhmyuiTableKey);
   }
 
   const viewKeys = viewRows.map(keyOf);
@@ -283,7 +283,7 @@ export function Table<T extends object = Record<string, unknown>>({
     !allSelected && viewKeys.some((key) => selected.includes(key));
 
   /** Keeps the keys of the selected rows and calls `onSelectionChange`. */
-  function select(keys: TableKey[]): void {
+  function select(keys: OhmyuiTableKey[]): void {
     setOwnSelection(keys);
     onSelectionChange?.(keys);
   }
@@ -297,7 +297,7 @@ export function Table<T extends object = Record<string, unknown>>({
   }
 
   /** Sorts by a column: ascending, then descending, then not sorted. */
-  function toggleSort(column: TableColumn<T>): void {
+  function toggleSort(column: OhmyuiTableColumn<T>): void {
     const next = nextTableSort(currentSort, column.key);
     setOwnSort(next);
     setChosenSort(next);
@@ -327,7 +327,7 @@ export function Table<T extends object = Record<string, unknown>>({
   /** CSS classes of a cell of a column, or of its header. */
   function cellClasses(
     name: string,
-    { key, align = 'start' }: TableColumn<T>,
+    { key, align = 'start' }: OhmyuiTableColumn<T>,
   ): Record<string, boolean> {
     return {
       [name]: true,
@@ -337,7 +337,7 @@ export function Table<T extends object = Record<string, unknown>>({
   }
 
   /** Header of a column, with a button when it sorts the rows. */
-  function renderHeader(column: TableColumn<T>): ReactNode {
+  function renderHeader(column: OhmyuiTableColumn<T>): ReactNode {
     const { key, label, width, sortable, labelHidden } = column;
     let ariaSort: 'ascending' | 'descending' | undefined;
     if (currentSort?.key === key) {
@@ -417,7 +417,7 @@ export function Table<T extends object = Record<string, unknown>>({
       >
         {selectable ? (
           <td className="ohmyui-table__select" role={roleOf('cell')}>
-            <Checkbox
+            <OhmyuiCheckbox
               size="sm"
               variant={variant}
               checked={isSelected}
@@ -463,7 +463,7 @@ export function Table<T extends object = Record<string, unknown>>({
           colSpan={columns.length + (selectable ? 1 : 0)}
           role={roleOf('cell')}
         >
-          <EmptyState
+          <OhmyuiEmptyState
             size="sm"
             variant={variant}
             icon={emptyIcon}
@@ -516,7 +516,7 @@ export function Table<T extends object = Record<string, unknown>>({
                   className="ohmyui-table__select"
                   role={roleOf('columnheader')}
                 >
-                  <Checkbox
+                  <OhmyuiCheckbox
                     size="sm"
                     variant={variant}
                     checked={allSelected}

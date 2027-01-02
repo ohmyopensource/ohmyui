@@ -18,11 +18,11 @@
 import { createRef } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { Text, type TextProps } from './text.js';
+import { OhmyuiText, type OhmyuiTextProps } from './text.js';
 
 /** Renders a text and returns its element. */
-function renderText(props: TextProps = {}): HTMLElement {
-  const { container } = render(<Text {...props}>Hello</Text>);
+function renderText(props: OhmyuiTextProps = {}): HTMLElement {
+  const { container } = render(<OhmyuiText {...props}>Hello</OhmyuiText>);
   return container.firstElementChild as HTMLElement;
 }
 
@@ -144,9 +144,9 @@ describe('Text', () => {
   it('should pass ref to the element', () => {
     const ref = createRef<HTMLElement>();
     render(
-      <Text as="p" ref={ref}>
+      <OhmyuiText as="p" ref={ref}>
         Hello
-      </Text>,
+      </OhmyuiText>,
     );
     expect(ref.current?.tagName).toBe('P');
   });

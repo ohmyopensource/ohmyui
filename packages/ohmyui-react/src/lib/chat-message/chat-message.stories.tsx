@@ -21,19 +21,22 @@ import { Fragment, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FaceSlightlySmilingPlus, Reply } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import { Reactions, type Reaction } from '../reactions/reactions.js';
+import { OhmyuiButton } from '../button/button.js';
 import {
-  ChatMessage,
-  type ChatAttachment,
-  type ChatMessageDirection,
-  type ChatMessageGroupPosition,
-  type ChatMessageSize,
-  type ChatMessageStatus,
-  type ChatMessageVariant,
+  OhmyuiReactions,
+  type OhmyuiReaction,
+} from '../reactions/reactions.js';
+import {
+  OhmyuiChatMessage,
+  type OhmyuiChatAttachment,
+  type OhmyuiChatMessageDirection,
+  type OhmyuiChatMessageGroupPosition,
+  type OhmyuiChatMessageSize,
+  type OhmyuiChatMessageStatus,
+  type OhmyuiChatMessageVariant,
 } from './chat-message.js';
 
-const variants: ChatMessageVariant[] = [
+const variants: OhmyuiChatMessageVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -43,15 +46,15 @@ const variants: ChatMessageVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: ChatMessageSize[] = ['sm', 'md', 'lg'];
-const directions: ChatMessageDirection[] = ['incoming', 'outgoing'];
-const positions: ChatMessageGroupPosition[] = [
+const sizes: OhmyuiChatMessageSize[] = ['sm', 'md', 'lg'];
+const directions: OhmyuiChatMessageDirection[] = ['incoming', 'outgoing'];
+const positions: OhmyuiChatMessageGroupPosition[] = [
   'single',
   'first',
   'middle',
   'last',
 ];
-const statuses: ChatMessageStatus[] = [
+const statuses: OhmyuiChatMessageStatus[] = [
   'sending',
   'sent',
   'delivered',
@@ -70,7 +73,7 @@ function picture(sky: string, hill: string, sun: string): string {
   return `data:image/svg+xml;utf8,${svg.replace(/#/g, '%23')}`;
 }
 
-const attachments: ChatAttachment[] = [
+const attachments: OhmyuiChatAttachment[] = [
   {
     name: 'whiteboard.png',
     type: 'image/png',
@@ -84,16 +87,16 @@ const attachments: ChatAttachment[] = [
     url: '#exercise-3',
   },
 ];
-const reactions: Reaction[] = [
+const reactions: OhmyuiReaction[] = [
   { emoji: '👍', count: 3, label: 'Luca, Marco and Giulia' },
   { emoji: '🎉', count: 1, reacted: true, label: 'You' },
 ];
 
 const thread: CSSProperties = { maxWidth: 560 };
 
-const meta: Meta<typeof ChatMessage> = {
+const meta: Meta<typeof OhmyuiChatMessage> = {
   title: 'Components/ChatMessage',
-  component: ChatMessage,
+  component: OhmyuiChatMessage,
   argTypes: {
     direction: { control: 'select', options: directions },
     groupPosition: { control: 'select', options: positions },
@@ -127,7 +130,7 @@ const meta: Meta<typeof ChatMessage> = {
   },
   render: (args) => (
     <div style={thread}>
-      <ChatMessage {...args} />
+      <OhmyuiChatMessage {...args} />
     </div>
   ),
 };
@@ -151,39 +154,39 @@ export const Conversation: Story = {
   },
   render: () => (
     <div style={thread}>
-      <ChatMessage
+      <OhmyuiChatMessage
         author="Anna Bianchi"
         groupPosition="first"
         text="Hi! Did you finish the exercise on graphs?"
         time={minutesAgo(14)}
       />
-      <ChatMessage
+      <OhmyuiChatMessage
         author="Anna Bianchi"
         groupPosition="middle"
         text="I am stuck on the second part."
         time={minutesAgo(14)}
       />
-      <ChatMessage
+      <OhmyuiChatMessage
         author="Anna Bianchi"
         groupPosition="last"
         text="The one with the shortest paths."
         time={minutesAgo(13)}
       />
-      <ChatMessage
+      <OhmyuiChatMessage
         direction="outgoing"
         groupPosition="first"
         status="read"
         text="Yes, use Dijkstra from every node."
         time={minutesAgo(10)}
       />
-      <ChatMessage
+      <OhmyuiChatMessage
         direction="outgoing"
         groupPosition="last"
         status="delivered"
         text="I can send you my notes after lunch 🙂"
         time={minutesAgo(9)}
       />
-      <ChatMessage
+      <OhmyuiChatMessage
         author="Marco Verdi"
         text="Can I have them too?"
         time={minutesAgo(2)}
@@ -224,15 +227,15 @@ export const ReactionsAndActions: Story = {
   },
   render: () => (
     <div style={thread}>
-      <ChatMessage
+      <OhmyuiChatMessage
         author="Anna Bianchi"
         text="The exam results are online!"
         time={minutesAgo(3)}
-        reactions={<Reactions size="sm" reactions={reactions} />}
+        reactions={<OhmyuiReactions size="sm" reactions={reactions} />}
         actions={
           <span style={{ display: 'flex', gap: 2 }}>
             <span>
-              <Button
+              <OhmyuiButton
                 variant="ghost"
                 size="xs"
                 rounded="full"
@@ -242,7 +245,7 @@ export const ReactionsAndActions: Story = {
               />
             </span>
             <span>
-              <Button
+              <OhmyuiButton
                 variant="ghost"
                 size="xs"
                 rounded="full"
@@ -273,7 +276,7 @@ export const Delivery: Story = {
   render: () => (
     <div style={thread}>
       {statuses.map((status) => (
-        <ChatMessage
+        <OhmyuiChatMessage
           key={status}
           direction="outgoing"
           status={status}
@@ -297,14 +300,14 @@ export const EditedAndDeleted: Story = {
   },
   render: () => (
     <div style={thread}>
-      <ChatMessage
+      <OhmyuiChatMessage
         author="Anna Bianchi"
         text="The lecture starts at 10:15, not at 10."
         edited
         time={minutesAgo(20)}
       />
-      <ChatMessage author="Marco Verdi" deleted time={minutesAgo(20)} />
-      <ChatMessage
+      <OhmyuiChatMessage author="Marco Verdi" deleted time={minutesAgo(20)} />
+      <OhmyuiChatMessage
         direction="outgoing"
         deleted
         status="read"
@@ -340,7 +343,7 @@ export const Variants: Story = {
   render: () => (
     <div style={thread}>
       {variants.map((variant) => (
-        <ChatMessage
+        <OhmyuiChatMessage
           key={variant}
           direction="outgoing"
           status="read"
@@ -360,13 +363,13 @@ export const Sizes: Story = {
     <div style={thread}>
       {sizes.map((size) => (
         <Fragment key={size}>
-          <ChatMessage
+          <OhmyuiChatMessage
             author="Anna Bianchi"
             size={size}
             text={`A message in size ${size}.`}
             time={minutesAgo(1)}
           />
-          <ChatMessage
+          <OhmyuiChatMessage
             direction="outgoing"
             status="sent"
             size={size}

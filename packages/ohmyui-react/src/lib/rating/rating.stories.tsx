@@ -19,10 +19,14 @@ import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Heart, ThumbsUp } from 'lucide-react';
 import { action } from 'storybook/actions';
-import { Button } from '../button/button.js';
-import { Rating, type RatingSize, type RatingVariant } from './rating.js';
+import { OhmyuiButton } from '../button/button.js';
+import {
+  OhmyuiRating,
+  type OhmyuiRatingSize,
+  type OhmyuiRatingVariant,
+} from './rating.js';
 
-const variants: RatingVariant[] = [
+const variants: OhmyuiRatingVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -32,7 +36,7 @@ const variants: RatingVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: RatingSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: OhmyuiRatingSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /** Column of ratings. */
 const column: CSSProperties = { display: 'grid', gap: 20 };
@@ -43,7 +47,7 @@ function CourseForm() {
   const [sent, setSent] = useState(false);
   return (
     <form noValidate style={column} action={() => setSent(true)}>
-      <Rating
+      <OhmyuiRating
         label="Rate the course"
         name="rating"
         required
@@ -53,16 +57,16 @@ function CourseForm() {
         onValueChange={setRating}
       />
       <span>
-        <Button type="submit" label="Send" size="sm" />
+        <OhmyuiButton type="submit" label="Send" size="sm" />
       </span>
       <code>value: {rating ?? 'null'}</code>
     </form>
   );
 }
 
-const meta: Meta<typeof Rating> = {
+const meta: Meta<typeof OhmyuiRating> = {
   title: 'Components/Rating',
-  component: Rating,
+  component: OhmyuiRating,
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: sizes },
@@ -126,7 +130,7 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <Rating
+        <OhmyuiRating
           key={variant}
           label={variant}
           variant={variant}
@@ -144,7 +148,7 @@ export const Sizes: Story = {
   render: () => (
     <div style={column}>
       {sizes.map((size) => (
-        <Rating
+        <OhmyuiRating
           key={size}
           label={`Size ${size}`}
           size={size}
@@ -161,18 +165,18 @@ export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={column}>
-      <Rating
+      <OhmyuiRating
         label="Error"
         errorMessage="Choose a rating before you send."
         required
       />
-      <Rating
+      <OhmyuiRating
         label="Success"
         successMessage="Thank you for your rating."
         defaultValue={5}
       />
-      <Rating label="Disabled" disabled defaultValue={2} />
-      <Rating label="Read-only" readonly value={4} />
+      <OhmyuiRating label="Disabled" disabled defaultValue={2} />
+      <OhmyuiRating label="Read-only" readonly value={4} />
     </div>
   ),
 };
@@ -226,15 +230,15 @@ export const ReadOnly: Story = {
   },
   render: () => (
     <div style={column}>
-      <Rating label="Course average" readonly value={4.3} showValue />
-      <Rating
+      <OhmyuiRating label="Course average" readonly value={4.3} showValue />
+      <OhmyuiRating
         ariaLabel="Teacher average"
         size="sm"
         readonly
         value={3.75}
         showValue
       />
-      <Rating ariaLabel="Not rated yet" size="sm" readonly value={null} />
+      <OhmyuiRating ariaLabel="Not rated yet" size="sm" readonly value={null} />
     </div>
   ),
 };
@@ -251,13 +255,13 @@ export const Icons: Story = {
   },
   render: () => (
     <div style={column}>
-      <Rating
+      <OhmyuiRating
         label="How much did you like it?"
         variant="error"
         icon={<Heart />}
         defaultValue={4}
       />
-      <Rating
+      <OhmyuiRating
         label="Was it useful?"
         variant="primary"
         icon={<ThumbsUp />}

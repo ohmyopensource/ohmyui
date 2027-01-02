@@ -29,11 +29,11 @@ import {
   type Ref,
 } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { Badge, type BadgeVariant } from '../badge/badge.js';
+import { OhmyuiBadge, type OhmyuiBadgeVariant } from '../badge/badge.js';
 import { classNames } from '../utils/class-names.js';
 
 /** Accent color of an open item: border, shadow, title and chevron. */
-export type AccordionVariant =
+export type OhmyuiAccordionVariant =
   | 'primary'
   | 'secondary'
   | 'tertiary'
@@ -43,12 +43,12 @@ export type AccordionVariant =
   | 'info'
   | 'neutral';
 /** Size of the headers and panels. */
-export type AccordionSize = 'sm' | 'md' | 'lg';
+export type OhmyuiAccordionSize = 'sm' | 'md' | 'lg';
 /** Corner radius of each item. */
-export type AccordionRadius = 'sm' | 'md' | 'lg';
+export type OhmyuiAccordionRadius = 'sm' | 'md' | 'lg';
 
 /** Item of an accordion: a header title and the content of its panel. */
-export interface AccordionItem {
+export interface OhmyuiAccordionItem {
   /** Text of the header. */
   title: string;
   /** Content of the panel: a text, or elements shown as they are. */
@@ -58,11 +58,11 @@ export interface AccordionItem {
   /** Text of a badge next to the title. */
   badge?: string;
   /** Variant of the badge. */
-  badgeVariant?: BadgeVariant;
+  badgeVariant?: OhmyuiBadgeVariant;
 }
 
 /** Item opened or closed by the user. */
-export interface AccordionToggle {
+export interface OhmyuiAccordionToggle {
   /** Position of the item. */
   index: number;
   /** Whether the item is now open. */
@@ -70,23 +70,23 @@ export interface AccordionToggle {
 }
 
 /** Props of Accordion. */
-export interface AccordionProps {
+export interface OhmyuiAccordionProps {
   /** Items of the accordion. */
-  items?: AccordionItem[];
+  items?: OhmyuiAccordionItem[];
   /** Position of the item open at start, or of the items in multiple mode. */
   defaultOpenIndex?: number | readonly number[];
   /** Accent color of an open item. */
-  variant?: AccordionVariant;
+  variant?: OhmyuiAccordionVariant;
   /** Size of the headers and panels. */
-  size?: AccordionSize;
+  size?: OhmyuiAccordionSize;
   /** Corner radius of each item. */
-  radius?: AccordionRadius;
+  radius?: OhmyuiAccordionRadius;
   /** Whether several items can be open at a time. */
   multiple?: boolean;
   /** Level of the headings that hold the header buttons, from 2 to 6. */
   headingLevel?: number;
   /** Called when the user opens or closes an item. */
-  onToggled?: (toggle: AccordionToggle) => void;
+  onToggled?: (toggle: OhmyuiAccordionToggle) => void;
   /** List of the items inside the host element. */
   ref?: Ref<HTMLDivElement>;
 }
@@ -110,7 +110,7 @@ function startIndexes(
  * panel is a region labeled by the header. The arrow keys, Home and End move
  * the focus between the headers.
  */
-export function Accordion({
+export function OhmyuiAccordion({
   items = [],
   defaultOpenIndex = -1,
   variant = 'primary',
@@ -120,7 +120,7 @@ export function Accordion({
   headingLevel = 3,
   onToggled,
   ref,
-}: AccordionProps) {
+}: OhmyuiAccordionProps) {
   const id = `ohmyui-accordion-${useId()}`;
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const [openIndexes, setOpenIndexes] = useState(() =>
@@ -208,7 +208,7 @@ export function Accordion({
               >
                 <span className="ohmyui-accordion__title">{item.title}</span>
                 {item.badge ? (
-                  <Badge
+                  <OhmyuiBadge
                     label={item.badge}
                     variant={item.badgeVariant ?? 'neutral'}
                     size="sm"

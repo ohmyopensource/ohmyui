@@ -50,24 +50,24 @@ import { useOutsideClick } from '../utils/outside-click.js';
 import { moveOverlay, useTopLayer, viewportSize } from '../utils/top-layer.js';
 
 /** Side of the trigger where the popover opens. */
-export type PopoverSide = OverlaySide;
+export type OhmyuiPopoverSide = OverlaySide;
 /** Alignment of the popover along the side of the trigger. */
-export type PopoverAlign = OverlayAlign;
+export type OhmyuiPopoverAlign = OverlayAlign;
 /** Width of the popover: 240, 320 or 400 pixels. */
-export type PopoverSize = 'sm' | 'md' | 'lg';
+export type OhmyuiPopoverSize = 'sm' | 'md' | 'lg';
 
 /** Props of Popover. */
-export interface PopoverProps {
+export interface OhmyuiPopoverProps {
   /** Button that opens and closes the popover, such as a Button. */
   trigger: ReactElement;
   /** Title of the popover, which names the dialog. */
   title?: string;
   /** Side of the trigger where the popover opens. */
-  side?: PopoverSide;
+  side?: OhmyuiPopoverSide;
   /** Alignment of the popover along the side of the trigger. */
-  align?: PopoverAlign;
+  align?: OhmyuiPopoverAlign;
   /** Width of the popover. */
-  size?: PopoverSize;
+  size?: OhmyuiPopoverSize;
   /** Whether the popover has a close button. */
   closable?: boolean;
   /**
@@ -107,7 +107,7 @@ const MARGIN = 8;
  * popover itself; when it closes with the focus inside, the focus goes back to
  * the trigger.
  */
-export function Popover({
+export function OhmyuiPopover({
   trigger,
   title = '',
   side = 'bottom',
@@ -123,7 +123,7 @@ export function Popover({
   onClosed,
   children,
   ref,
-}: PopoverProps) {
+}: OhmyuiPopoverProps) {
   const texts = useOhmyuiI18n().messages.popover;
   const id = `ohmyui-popover-${useId()}`;
   const titleId = `${id}-title`;

@@ -20,21 +20,21 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import {
-  RadioGroup,
-  type RadioGroupProps,
-  type RadioOption,
+  OhmyuiRadioGroup,
+  type OhmyuiRadioGroupProps,
+  type OhmyuiRadioOption,
 } from './radio-group.js';
 
-const options: RadioOption[] = [
+const options: OhmyuiRadioOption[] = [
   { label: 'One', value: 1 },
   { label: 'Two', value: 2, description: 'The second option' },
   { label: 'Three', value: 'three', disabled: true },
 ];
 
 /** Renders a radio group and returns its parts. */
-function renderGroup(props: RadioGroupProps = {}) {
+function renderGroup(props: OhmyuiRadioGroupProps = {}) {
   const { container } = render(
-    <RadioGroup options={options} label="Count" {...props} />,
+    <OhmyuiRadioGroup options={options} label="Count" {...props} />,
   );
   const host = container.querySelector('ohmyui-radio-group') as HTMLElement;
   const radios = Array.from(
@@ -81,22 +81,26 @@ describe('RadioGroup', () => {
   it('should follow the value when the application controls it', () => {
     const onValueChange = vi.fn();
     const { container, rerender } = render(
-      <RadioGroup options={options} value={1} onValueChange={onValueChange} />,
+      <OhmyuiRadioGroup
+        options={options}
+        value={1}
+        onValueChange={onValueChange}
+      />,
     );
     const radios = Array.from(container.querySelectorAll('input'));
     fireEvent.click(radios[1]);
     expect(onValueChange).toHaveBeenCalledWith(2);
     expect(radios.map((radio) => radio.checked)).toEqual([true, false, false]);
-    rerender(<RadioGroup options={options} value={2} />);
+    rerender(<OhmyuiRadioGroup options={options} value={2} />);
     expect(radios.map((radio) => radio.checked)).toEqual([false, true, false]);
-    rerender(<RadioGroup options={options} value={null} />);
+    rerender(<OhmyuiRadioGroup options={options} value={null} />);
     expect(radios.some((radio) => radio.checked)).toBe(false);
   });
 
   it('should go back to defaultValue when its form is reset', () => {
     const { container } = render(
       <form>
-        <RadioGroup options={options} name="count" defaultValue={2} />
+        <OhmyuiRadioGroup options={options} name="count" defaultValue={2} />
       </form>,
     );
     const form = container.querySelector('form') as HTMLFormElement;
@@ -116,7 +120,7 @@ describe('RadioGroup', () => {
   it('should keep the value of the application when its form is reset', () => {
     const group = (value: number) => (
       <form>
-        <RadioGroup options={options} name="count" value={value} />
+        <OhmyuiRadioGroup options={options} name="count" value={value} />
       </form>
     );
     const { container, rerender } = render(group(1));

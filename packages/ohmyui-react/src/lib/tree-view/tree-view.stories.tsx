@@ -29,16 +29,16 @@ import {
   GraduationCap,
   Image,
 } from 'lucide-react';
-import { Text } from '../text/text.js';
+import { OhmyuiText } from '../text/text.js';
 import {
-  TreeView,
-  type TreeNode,
-  type TreeViewSelection,
-  type TreeViewSize,
-  type TreeViewVariant,
+  OhmyuiTreeView,
+  type OhmyuiTreeNode,
+  type OhmyuiTreeViewSelection,
+  type OhmyuiTreeViewSize,
+  type OhmyuiTreeViewVariant,
 } from './tree-view.js';
 
-const variants: TreeViewVariant[] = [
+const variants: OhmyuiTreeViewVariant[] = [
   'primary',
   'secondary',
   'tertiary',
@@ -48,13 +48,13 @@ const variants: TreeViewVariant[] = [
   'info',
   'neutral',
 ];
-const sizes: TreeViewSize[] = ['sm', 'md', 'lg'];
-const selections: TreeViewSelection[] = ['none', 'single', 'multiple'];
+const sizes: OhmyuiTreeViewSize[] = ['sm', 'md', 'lg'];
+const selections: OhmyuiTreeViewSelection[] = ['none', 'single', 'multiple'];
 
 const folder = { icon: <Folder />, openIcon: <FolderOpen /> };
 
 /** Files of a small React project. */
-const files: TreeNode[] = [
+const files: OhmyuiTreeNode[] = [
   {
     id: 'src',
     label: 'src',
@@ -123,7 +123,7 @@ const files: TreeNode[] = [
 ];
 
 /** Degree courses of a department, with their modules. */
-const courses: TreeNode[] = [
+const courses: OhmyuiTreeNode[] = [
   {
     id: 'cs',
     label: 'Computer Science',
@@ -158,22 +158,24 @@ const courses: TreeNode[] = [
   },
 ];
 
-const departments: TreeNode[] = ['Engineering', 'Humanities', 'Medicine'].map(
-  (name) => ({
-    id: name,
-    label: name,
-    icon: <GraduationCap />,
-    hasChildren: true,
-  }),
-);
+const departments: OhmyuiTreeNode[] = [
+  'Engineering',
+  'Humanities',
+  'Medicine',
+].map((name) => ({
+  id: name,
+  label: name,
+  icon: <GraduationCap />,
+  hasChildren: true,
+}));
 
 /** A tree whose departments load their courses when opened. */
 function LazyTree() {
   const [nodes, setNodes] = useState(departments);
 
   /** Loads the courses of a department in a second and a half. */
-  function load({ id, label }: TreeNode): void {
-    const children: TreeNode[] = ['Bachelor', 'Master'].map((level) => ({
+  function load({ id, label }: OhmyuiTreeNode): void {
+    const children: OhmyuiTreeNode[] = ['Bachelor', 'Master'].map((level) => ({
       id: `${id}-${level}`,
       label: `${level} in ${label}`,
       icon: <BookOpen />,
@@ -187,17 +189,17 @@ function LazyTree() {
 
   return (
     <div style={{ display: 'grid', gap: 12, maxWidth: 420 }}>
-      <TreeView label="Departments" nodes={nodes} onLoadChildren={load} />
-      <Text as="p" variant="body-sm" color="muted">
+      <OhmyuiTreeView label="Departments" nodes={nodes} onLoadChildren={load} />
+      <OhmyuiText as="p" variant="body-sm" color="muted">
         Each department loads its courses in a second and a half.
-      </Text>
+      </OhmyuiText>
     </div>
   );
 }
 
-const meta: Meta<typeof TreeView> = {
+const meta: Meta<typeof OhmyuiTreeView> = {
   title: 'Components/TreeView',
-  component: TreeView,
+  component: OhmyuiTreeView,
   argTypes: {
     nodes: { control: false },
     expanded: { control: false },
@@ -224,7 +226,7 @@ const meta: Meta<typeof TreeView> = {
   },
   render: (args) => (
     <div style={{ maxWidth: 420 }}>
-      <TreeView {...args} />
+      <OhmyuiTreeView {...args} />
     </div>
   ),
 };
@@ -299,7 +301,7 @@ export const Variants: Story = {
       }}
     >
       {variants.map((variant) => (
-        <TreeView
+        <OhmyuiTreeView
           key={variant}
           selection="multiple"
           label={variant}
@@ -325,7 +327,7 @@ export const Sizes: Story = {
       }}
     >
       {sizes.map((size) => (
-        <TreeView
+        <OhmyuiTreeView
           key={size}
           selection="single"
           label={`Files ${size}`}
