@@ -237,6 +237,17 @@ describe('DatePicker', () => {
     expect(field.value).toBe('02/01/2027');
   });
 
+  it('should close when Tab leaves the page, not when the window loses the focus', () => {
+    const { open, isOpen, key } = renderPicker();
+    open();
+    const focusedDay = document.activeElement as HTMLElement;
+    fireEvent.focusOut(focusedDay);
+    expect(isOpen()).toBe(true);
+    key(focusedDay, 'Tab');
+    fireEvent.focusOut(focusedDay);
+    expect(isOpen()).toBe(false);
+  });
+
   it('should choose a range of days', () => {
     const onValueChange = vi.fn();
     const picker = renderPicker({ range: true, onValueChange });

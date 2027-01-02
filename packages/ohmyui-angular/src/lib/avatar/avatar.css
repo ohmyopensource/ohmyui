@@ -148,6 +148,7 @@
   bottom: var(--ohmyui-avatar-dot-offset);
   width: var(--ohmyui-avatar-dot-size);
   height: var(--ohmyui-avatar-dot-size);
+  box-sizing: content-box;
   border: var(--ohmyui-avatar-dot-border) solid var(--ohmyui-avatar-surface);
   border-radius: var(--ohmyui-radius-full);
 }

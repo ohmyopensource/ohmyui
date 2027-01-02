@@ -50,7 +50,7 @@
       "dark": { "value": "{color.error.600}", "type": "color" },
       "strong": { "value": "{color.error.700}", "type": "color" },
       "on-strong": { "value": "{color.neutral.0}", "type": "color" },
-      "text": { "value": "#4a1010", "type": "color" },
+      "text": { "value": "#330b0b", "type": "color" },
       "shadow": { "value": "rgba(212, 92, 92, 0.35)", "type": "color" },
       "focus": { "value": "rgba(146, 27, 27, 0.75)", "type": "color" }
     },
@@ -59,7 +59,7 @@
       "dark": { "value": "{color.info.600}", "type": "color" },
       "strong": { "value": "{color.info.700}", "type": "color" },
       "on-strong": { "value": "{color.neutral.0}", "type": "color" },
-      "text": { "value": "#1a2a4a", "type": "color" },
+      "text": { "value": "#0d1526", "type": "color" },
       "shadow": { "value": "rgba(92, 124, 212, 0.35)", "type": "color" },
       "focus": { "value": "rgba(27, 59, 146, 0.75)", "type": "color" }
     },

@@ -62,6 +62,7 @@ import {
   eyeDropperOf,
   formatColor,
   hsvToRgb,
+  onTabOut,
   parseColor,
   placeOverlay,
   rgbToHsv,
@@ -321,6 +322,13 @@ export class ColorPickerComponent
       0,
     ),
   );
+
+  constructor() {
+    onTabOut(this.host.nativeElement, () => {
+      this.commitText();
+      this.close();
+    });
+  }
 
   /** Texts in the current language. */
   get texts(): OhmyuiMessages['colorPicker'] {

@@ -49,6 +49,7 @@ import type { BadgeVariant } from '../badge/badge';
 import { OhmyuiI18n, interpolate } from '../i18n/i18n';
 import {
   fitOverlay,
+  onTabOut,
   type OhmyuiMessages,
 } from '@ohmyopensource/ohmyui-core-js';
 
@@ -216,6 +217,10 @@ export class AvatarProfilePanelComponent implements OnChanges {
   placedAlign: ProfilePanelAlign = 'start';
 
   private active = false;
+
+  constructor() {
+    onTabOut(this.host.nativeElement, () => this.close());
+  }
 
   /** The account in use. */
   get currentAccount(): ProfileAccount | null {

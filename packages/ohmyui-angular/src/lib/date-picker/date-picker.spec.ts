@@ -343,6 +343,20 @@ describe('DatePickerComponent', () => {
     expect(field.disabled).toBe(true);
   });
 
+  it('should close when Tab leaves the page, not when the window loses the focus', () => {
+    open();
+    const focusedDay = document.activeElement as HTMLElement;
+    const leave = (): void => {
+      focusedDay.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+      fixture.detectChanges();
+    };
+    leave();
+    expect(component.isOpen()).toBe(true);
+    key(focusedDay, 'Tab');
+    leave();
+    expect(component.isOpen()).toBe(false);
+  });
+
   it('should use the language of the texts', () => {
     TestBed.inject(OhmyuiI18n).setLocale('it');
     set({ value: '2026-12-03' });

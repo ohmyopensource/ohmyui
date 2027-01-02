@@ -1,7 +1,7 @@
 {
   "color": {
     "primary": {
-      "light": { "value": "#3a7fa8", "type": "color" },
+      "light": { "value": "#337095", "type": "color" },
       "dark": { "value": "#1a4f6e", "type": "color" },
       "strong": { "value": "{color.primary.300}", "type": "color" },
       "on-strong": { "value": "{color.primary.900}", "type": "color" },
@@ -19,7 +19,7 @@
       "focus": { "value": "rgba(212, 197, 240, 0.6)", "type": "color" }
     },
     "tertiary": {
-      "light": { "value": "#a85278", "type": "color" },
+      "light": { "value": "#994b6d", "type": "color" },
       "dark": { "value": "#6e2a48", "type": "color" },
       "strong": { "value": "{color.tertiary.300}", "type": "color" },
       "on-strong": { "value": "{color.tertiary.900}", "type": "color" },
@@ -28,7 +28,7 @@
       "focus": { "value": "rgba(240, 197, 212, 0.6)", "type": "color" }
     },
     "success": {
-      "light": { "value": "#3a9468", "type": "color" },
+      "light": { "value": "#317e58", "type": "color" },
       "dark": { "value": "#1a5a3a", "type": "color" },
       "strong": { "value": "{color.success.300}", "type": "color" },
       "on-strong": { "value": "{color.success.900}", "type": "color" },
@@ -37,7 +37,7 @@
       "focus": { "value": "rgba(184, 240, 212, 0.6)", "type": "color" }
     },
     "warning": {
-      "light": { "value": "#a87e2a", "type": "color" },
+      "light": { "value": "#8a6722", "type": "color" },
       "dark": { "value": "#6e4e00", "type": "color" },
       "strong": { "value": "{color.warning.300}", "type": "color" },
       "on-strong": { "value": "{color.warning.900}", "type": "color" },

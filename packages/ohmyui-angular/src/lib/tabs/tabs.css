@@ -66,6 +66,9 @@
   overflow-y: visible;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  /* Draw the line inside the box: a scroll box clips the tabs at its border. */
+  box-shadow: inset 0 calc(-1 * var(--ohmyui-tabs-rule-width, 0px))
+    var(--ohmyui-tabs-rule-color, transparent);
 }
 .ohmyui-tabs::-webkit-scrollbar {
   display: none;
@@ -153,18 +156,17 @@
 .ohmyui-tabs--line {
   --ohmyui-tabs-hover-bg: transparent;
   --ohmyui-tabs-hover-color: var(--ohmyui-color-neutral-700);
-  border-bottom: var(--ohmyui-tabs-line-border-width) solid
-    var(--ohmyui-color-neutral-200);
+  --ohmyui-tabs-rule-width: var(--ohmyui-tabs-line-border-width);
+  --ohmyui-tabs-rule-color: var(--ohmyui-color-neutral-200);
   gap: 0;
 }
 .ohmyui-tabs--line .ohmyui-tabs__tab {
   color: var(--ohmyui-color-neutral-500);
   border-radius: 0;
-  margin-bottom: calc(-1 * var(--ohmyui-tabs-line-border-width));
 }
 .ohmyui-tabs--line .ohmyui-tabs__indicator {
   position: absolute;
-  bottom: calc(-1 * var(--ohmyui-tabs-line-border-width));
+  bottom: 0;
   left: 0;
   right: 0;
   height: var(--ohmyui-tabs-indicator-height);
@@ -189,34 +191,31 @@
 .ohmyui-tabs--card {
   --ohmyui-tabs-hover-bg: var(--ohmyui-tabs-card-bg-active);
   --ohmyui-tabs-hover-color: var(--ohmyui-color-neutral-600);
+  --ohmyui-tabs-rule-width: var(--ohmyui-tabs-border-width);
+  --ohmyui-tabs-rule-color: var(--ohmyui-tabs-card-border);
   gap: var(--ohmyui-spacing-1);
   align-items: flex-end;
-  border-bottom: var(--ohmyui-tabs-border-width) solid
-    var(--ohmyui-tabs-card-border);
 }
 .ohmyui-tabs--card .ohmyui-tabs__tab {
   color: var(--ohmyui-tabs-card-text-inactive);
   background: var(--ohmyui-tabs-card-bg-inactive);
   border: var(--ohmyui-tabs-border-width) solid var(--ohmyui-tabs-card-border);
-  border-bottom: none;
   border-radius: var(--ohmyui-radius-md) var(--ohmyui-radius-md) 0 0;
-  margin-bottom: calc(-1 * var(--ohmyui-tabs-border-width));
 }
 .ohmyui-tabs--underline {
   --ohmyui-tabs-hover-bg: transparent;
   --ohmyui-tabs-hover-color: var(--ohmyui-color-neutral-600);
+  --ohmyui-tabs-rule-width: var(--ohmyui-tabs-underline-border-width);
+  --ohmyui-tabs-rule-color: var(--ohmyui-color-neutral-200);
   gap: 0;
-  border-bottom: var(--ohmyui-tabs-underline-border-width) solid
-    var(--ohmyui-color-neutral-200);
 }
 .ohmyui-tabs--underline .ohmyui-tabs__tab {
   color: var(--ohmyui-color-text-subtle);
   border-radius: 0;
-  margin-bottom: calc(-1 * var(--ohmyui-tabs-underline-border-width));
 }
 .ohmyui-tabs--underline .ohmyui-tabs__indicator {
   position: absolute;
-  bottom: calc(-1 * var(--ohmyui-tabs-underline-border-width));
+  bottom: 0;
   left: 15%;
   right: 15%;
   height: var(--ohmyui-tabs-indicator-height);
@@ -233,6 +232,7 @@
 .ohmyui-tabs--primary {
   --ohmyui-tabs-line-accent: var(--ohmyui-tabs-line-active-primary);
   --ohmyui-tabs-card-accent: var(--ohmyui-tabs-card-active-primary);
+  --ohmyui-tabs-on-accent: var(--ohmyui-color-primary-on-strong);
   --ohmyui-tabs-pill-active-g1: var(--ohmyui-color-primary-light);
   --ohmyui-tabs-pill-active-g2: var(--ohmyui-color-primary-dark);
   --ohmyui-tabs-pill-active-text: var(--ohmyui-color-primary-text);
@@ -241,6 +241,7 @@
 .ohmyui-tabs--secondary {
   --ohmyui-tabs-line-accent: var(--ohmyui-tabs-line-active-secondary);
   --ohmyui-tabs-card-accent: var(--ohmyui-tabs-card-active-secondary);
+  --ohmyui-tabs-on-accent: var(--ohmyui-color-secondary-on-strong);
   --ohmyui-tabs-pill-active-g1: var(--ohmyui-color-secondary-light);
   --ohmyui-tabs-pill-active-g2: var(--ohmyui-color-secondary-dark);
   --ohmyui-tabs-pill-active-text: var(--ohmyui-color-secondary-text);
@@ -249,6 +250,7 @@
 .ohmyui-tabs--tertiary {
   --ohmyui-tabs-line-accent: var(--ohmyui-tabs-line-active-tertiary);
   --ohmyui-tabs-card-accent: var(--ohmyui-tabs-card-active-tertiary);
+  --ohmyui-tabs-on-accent: var(--ohmyui-color-tertiary-on-strong);
   --ohmyui-tabs-pill-active-g1: var(--ohmyui-color-tertiary-light);
   --ohmyui-tabs-pill-active-g2: var(--ohmyui-color-tertiary-dark);
   --ohmyui-tabs-pill-active-text: var(--ohmyui-color-tertiary-text);
@@ -257,6 +259,7 @@
 .ohmyui-tabs--success {
   --ohmyui-tabs-line-accent: var(--ohmyui-tabs-line-active-success);
   --ohmyui-tabs-card-accent: var(--ohmyui-tabs-card-active-success);
+  --ohmyui-tabs-on-accent: var(--ohmyui-color-success-on-strong);
   --ohmyui-tabs-pill-active-g1: var(--ohmyui-color-success-light);
   --ohmyui-tabs-pill-active-g2: var(--ohmyui-color-success-dark);
   --ohmyui-tabs-pill-active-text: var(--ohmyui-color-success-text);
@@ -265,6 +268,7 @@
 .ohmyui-tabs--warning {
   --ohmyui-tabs-line-accent: var(--ohmyui-tabs-line-active-warning);
   --ohmyui-tabs-card-accent: var(--ohmyui-tabs-card-active-warning);
+  --ohmyui-tabs-on-accent: var(--ohmyui-color-warning-on-strong);
   --ohmyui-tabs-pill-active-g1: var(--ohmyui-color-warning-light);
   --ohmyui-tabs-pill-active-g2: var(--ohmyui-color-warning-dark);
   --ohmyui-tabs-pill-active-text: var(--ohmyui-color-warning-text);
@@ -273,6 +277,7 @@
 .ohmyui-tabs--error {
   --ohmyui-tabs-line-accent: var(--ohmyui-tabs-line-active-error);
   --ohmyui-tabs-card-accent: var(--ohmyui-tabs-card-active-error);
+  --ohmyui-tabs-on-accent: var(--ohmyui-color-error-on-strong);
   --ohmyui-tabs-pill-active-g1: var(--ohmyui-color-error-light);
   --ohmyui-tabs-pill-active-g2: var(--ohmyui-color-error-dark);
   --ohmyui-tabs-pill-active-text: var(--ohmyui-color-error-text);
@@ -281,6 +286,7 @@
 .ohmyui-tabs--info {
   --ohmyui-tabs-line-accent: var(--ohmyui-tabs-line-active-info);
   --ohmyui-tabs-card-accent: var(--ohmyui-tabs-card-active-info);
+  --ohmyui-tabs-on-accent: var(--ohmyui-color-info-on-strong);
   --ohmyui-tabs-pill-active-g1: var(--ohmyui-color-info-light);
   --ohmyui-tabs-pill-active-g2: var(--ohmyui-color-info-dark);
   --ohmyui-tabs-pill-active-text: var(--ohmyui-color-info-text);
@@ -290,9 +296,9 @@
 /* Vertical */
 .ohmyui-tabs--vertical {
   flex-direction: column;
-  border-bottom: none;
   align-items: stretch;
   overflow-x: visible;
+  box-shadow: none;
 }
 .ohmyui-tabs--vertical.ohmyui-tabs--pill {
   border-radius: var(--ohmyui-radius-lg);
@@ -305,25 +311,27 @@
   border-radius: var(--ohmyui-radius-md);
 }
 .ohmyui-tabs--vertical.ohmyui-tabs--line {
-  border-bottom: none;
   border-left: var(--ohmyui-tabs-line-border-width) solid
     var(--ohmyui-color-neutral-200);
   gap: 0;
 }
 .ohmyui-tabs--vertical.ohmyui-tabs--line .ohmyui-tabs__tab {
-  margin-bottom: 0;
   margin-left: calc(-1 * var(--ohmyui-tabs-line-border-width));
   justify-content: flex-start;
 }
 .ohmyui-tabs--vertical.ohmyui-tabs--line .ohmyui-tabs__indicator {
   bottom: auto;
   top: 0;
-  left: calc(-1 * var(--ohmyui-tabs-line-border-width));
+  left: 0;
   right: auto;
   width: var(--ohmyui-tabs-indicator-height);
   height: 100%;
   border-radius: 0 var(--ohmyui-tabs-indicator-radius)
     var(--ohmyui-tabs-indicator-radius) 0;
+}
+.ohmyui-tabs--vertical.ohmyui-tabs--card .ohmyui-tabs__tab {
+  border-color: var(--ohmyui-tabs-card-border);
+  border-radius: var(--ohmyui-radius-md);
 }
 
 /* States */
@@ -347,7 +355,7 @@
 }
 .ohmyui-tabs--line .ohmyui-tabs__tab--active .ohmyui-tabs__badge {
   background: var(--ohmyui-tabs-line-accent);
-  color: var(--ohmyui-color-neutral-0);
+  color: var(--ohmyui-tabs-on-accent);
 }
 .ohmyui-tabs--pill .ohmyui-tabs__tab--active {
   background: linear-gradient(
@@ -373,7 +381,7 @@
 }
 .ohmyui-tabs--card .ohmyui-tabs__tab--active .ohmyui-tabs__badge {
   background: var(--ohmyui-tabs-card-accent);
-  color: var(--ohmyui-color-neutral-0);
+  color: var(--ohmyui-tabs-on-accent);
 }
 .ohmyui-tabs--underline .ohmyui-tabs__tab--active {
   color: var(--ohmyui-tabs-line-accent);

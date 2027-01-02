@@ -53,6 +53,7 @@ import {
   dateFormatText,
   firstTypedDate,
   formatDates,
+  onTabOut,
   parseDates,
   placeOverlay,
   type CalendarDate,
@@ -280,6 +281,13 @@ export class DatePickerComponent
   readonly text = computed(() =>
     this.typed() ? this.draft() : this.formatted(),
   );
+
+  constructor() {
+    onTabOut(this.host.nativeElement, () => {
+      this.commitText();
+      this.close();
+    });
+  }
 
   /** Texts in the current language. */
   get texts(): OhmyuiMessages['datePicker'] {

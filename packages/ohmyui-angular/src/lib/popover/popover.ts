@@ -37,6 +37,7 @@ import { LucideDynamicIcon, LucideIconData, LucideX } from '@lucide/angular';
 import { OhmyuiI18n } from '../i18n/i18n';
 import {
   focusableElements,
+  onTabOut,
   placeOverlay,
   type OverlayAlign,
   type OverlaySide,
@@ -131,6 +132,11 @@ export class PopoverComponent implements OnDestroy {
       this.reposition();
     });
   };
+
+  constructor() {
+    const host: ElementRef<HTMLElement> = inject(ElementRef);
+    onTabOut(host.nativeElement, () => this.close());
+  }
 
   /** Name of the dialog when there is no title. */
   get accessibleName(): string | null {

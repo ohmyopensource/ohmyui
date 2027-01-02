@@ -11,7 +11,8 @@
 /**
  * @file focus.spec.ts
  * @description Unit tests of the focus of the overlays: the elements that take
- * the focus, the first one to focus, and Tab and Shift+Tab at the two ends.
+ * the focus, the first one to focus, Tab and Shift+Tab at the two ends, and
+ * Tab that leaves the page.
  */
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -19,6 +20,7 @@ import {
   focusFirstElement,
   focusableElements,
   keepTabInside,
+  onTabOut,
 } from './focus.js';
 
 /** Adds an overlay with the given content to the page. */
@@ -104,5 +106,34 @@ describe('focus of the overlays', () => {
     keepTabInside({ shiftKey: false, preventDefault }, container);
     expect(document.activeElement).toBe(container);
     expect(preventDefault).toHaveBeenCalledTimes(1);
+  });
+
+  it('should tell when Tab leaves the page, until it is stopped', () => {
+    const container = overlay(buttons);
+    const last = container.querySelector('#last') as HTMLElement;
+    const onLeave = vi.fn();
+    const stop = onTabOut(container, onLeave);
+    const press = (key: string) =>
+      last.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    const leave = (relatedTarget: EventTarget | null = null) =>
+      last.dispatchEvent(
+        new FocusEvent('focusout', { bubbles: true, relatedTarget }),
+      );
+    // The window loses the focus.
+    leave();
+    press('Tab');
+    press('Alt');
+    leave();
+    // Tab goes to another element of the page.
+    press('Tab');
+    leave(document.body);
+    expect(onLeave).not.toHaveBeenCalled();
+    press('Tab');
+    leave();
+    expect(onLeave).toHaveBeenCalledTimes(1);
+    stop();
+    press('Tab');
+    leave();
+    expect(onLeave).toHaveBeenCalledTimes(1);
   });
 });

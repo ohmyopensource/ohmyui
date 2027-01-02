@@ -55,6 +55,7 @@ import {
   currentClock,
   formatClock,
   hourCycleOf,
+  onTabOut,
   placeOverlay,
   startClock,
   typedClock,
@@ -289,6 +290,13 @@ export class TimePickerComponent
   readonly text = computed(() =>
     this.typed() ? this.draft() : this.formatted(),
   );
+
+  constructor() {
+    onTabOut(this.host.nativeElement, () => {
+      this.commitText();
+      this.close();
+    });
+  }
 
   /** Texts in the current language. */
   get texts(): OhmyuiMessages['timePicker'] {

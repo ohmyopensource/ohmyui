@@ -49,6 +49,7 @@ import {
   checkTag,
   firstEnabled,
   lastEnabled,
+  onTabOut,
   splitTags,
   stepEnabled,
   suggestTags,
@@ -237,6 +238,7 @@ export class TagInputComponent implements ControlValueAccessor, OnChanges {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.searchTimer));
+    onTabOut(this.host.nativeElement, () => this.leave());
   }
 
   /** Texts in the current language. */

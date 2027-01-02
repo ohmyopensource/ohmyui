@@ -512,12 +512,12 @@ export class VirtualScroller<T> {
     const { keys, offsets } = this.layout;
     if (!this.viewport || keys.length === 0) return null;
     if (this.pending) return { scroll: this.pending };
-    // Rows that change height keep the end in view; new rows only with
-    // stickToEnd.
-    if ((this.options.stickToEnd || !itemsChange) && this.isAtEnd()) {
-      return { end: true };
-    }
     const top = this.viewport.scrollTop;
+    // Rows that change height keep the end in view, unless the list has not
+    // scrolled: it is at the end only until its rows are measured. New rows
+    // keep it only with stickToEnd.
+    const keepsEnd = this.options.stickToEnd || (!itemsChange && top > 0);
+    if (keepsEnd && this.isAtEnd()) return { end: true };
     const index = virtualRowAt(offsets, top);
     return { key: keys[index], delta: top - offsets[index] };
   }

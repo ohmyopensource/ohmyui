@@ -199,6 +199,16 @@ describe('VirtualScroller', () => {
     expect(row(20).style.transform).toBe('translateY(1880px)');
   });
 
+  it('should keep the end in view only after a scroll', () => {
+    // With 50 pixels each, the rows fill the view.
+    const { viewport, scroll, measure } = createList({ items: items(0, 4) });
+    measure(() => 80);
+    expect(viewport.scrollTop).toBe(0);
+    scroll(120);
+    measure(() => 100);
+    expect(viewport.scrollTop).toBe(200);
+  });
+
   it('should forget the heights of the rows that are gone', () => {
     const { scroller, measure, update } = createList();
     measure(() => 100);

@@ -52,6 +52,7 @@ import {
   firstEnabled,
   labelIndex,
   lastEnabled,
+  onTabOut,
   orderItems,
   stepEnabled,
 } from '@ohmyopensource/ohmyui-core-js';
@@ -269,6 +270,10 @@ export class ComboboxComponent implements ControlValueAccessor, OnChanges {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.searchTimer));
+    onTabOut(this.host.nativeElement, () => {
+      this.commitText();
+      this.close();
+    });
   }
 
   /** Texts in the current language. */

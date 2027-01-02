@@ -63,6 +63,7 @@ import {
   hourCycleOf,
   isValidDate,
   joinDateTime,
+  onTabOut,
   parseDateTime,
   placeOverlay,
   splitDateTime,
@@ -350,6 +351,13 @@ export class DateTimePickerComponent
   readonly timeMax = computed(
     () => dateTimeOptions(this.activeDate(), this.rules()).max,
   );
+
+  constructor() {
+    onTabOut(this.host.nativeElement, () => {
+      this.commitText();
+      this.close();
+    });
+  }
 
   /** Texts in the current language. */
   get texts(): OhmyuiMessages['dateTimePicker'] {

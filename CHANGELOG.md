@@ -25,6 +25,28 @@ released together and share one version number.
   type of a toast; the type of `ohmyuiToast` is `OhmyuiToastController`. Props,
   HTML, classes and styles do not change.
 
+### Fixed
+
+- The text on a filled color, as in Button, Badge and the active tab of the
+  `pill` style, has a contrast of at least 4.5:1 on both ends of the gradient,
+  in Angular, React and Flutter: before, one corner was below it. In the light
+  theme the text on `error` and `info` is darker; in the dark theme the light
+  end of `primary`, `tertiary`, `success` and `warning` is.
+- Tabs in Angular and React: the line under the active tab of the `line` and
+  `underline` styles shows, and the active tab of the `card` style has no line
+  below it, as it opens on its content; the number in the badge of the active
+  tab keeps its contrast in the dark theme; vertical tabs keep the bottom
+  border in the `pill` and `card` styles.
+- Avatar in Angular and React: the presence dot has the same size in every
+  page, also with a style reset that changes `box-sizing`.
+- DatePicker, TimePicker, DateTimePicker, ColorPicker, Combobox, TagInput,
+  Popover and AvatarProfilePanel in Angular and React close when Tab moves the
+  focus from their last control out of the page, to the browser, and a typed
+  value is read. They still stay open when the window loses the focus.
+- VirtualList in Angular and React: a list that seems to fit with `itemSize`,
+  but whose rows are higher once measured, starts at the top instead of the
+  end.
+
 ## [0.5.0] - 2026-12-30
 
 Fifth development release. No package is published to a registry yet. React and

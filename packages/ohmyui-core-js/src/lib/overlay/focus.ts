@@ -10,9 +10,9 @@
 
 /**
  * @file focus.ts
- * @description Focus of the overlays that cover the page, as Modal: the
- * elements that take the focus, the first one to focus when an overlay opens,
- * and Tab and Shift+Tab kept inside it.
+ * @description Focus of the overlays: the elements that take the focus, the
+ * first one to focus when an overlay opens, Tab and Shift+Tab kept inside one
+ * that covers the page, as Modal, and Tab that leaves the page from the others.
  */
 
 /** Elements that take the focus with the Tab key. */
@@ -79,4 +79,33 @@ export function keepTabInside(
     event.preventDefault();
     first.focus();
   }
+}
+
+/**
+ * Calls a function when Tab takes the focus out of the page, to the browser.
+ * No element gets the focus then, as when the window loses it and will give it
+ * back to the same element: only the key tells the two apart.
+ *
+ * @param container Element that holds the focus.
+ * @param onLeave Function called as the focus leaves the page.
+ * @returns A function that ends the calls.
+ */
+export function onTabOut(
+  container: HTMLElement,
+  onLeave: () => void,
+): () => void {
+  /** Element on which Tab was pressed last, or null after another key. */
+  let tabbed: EventTarget | null = null;
+  const onKeydown = (event: KeyboardEvent) => {
+    tabbed = event.key === 'Tab' ? event.target : null;
+  };
+  const onFocusout = (event: FocusEvent) => {
+    if (event.relatedTarget === null && event.target === tabbed) onLeave();
+  };
+  container.addEventListener('keydown', onKeydown, true);
+  container.addEventListener('focusout', onFocusout);
+  return () => {
+    container.removeEventListener('keydown', onKeydown, true);
+    container.removeEventListener('focusout', onFocusout);
+  };
 }
