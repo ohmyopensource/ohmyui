@@ -41,7 +41,9 @@ export type FileUploadRejectReason = 'type' | 'size' | 'count';
 
 /** A file that was not added, and why. */
 export interface FileUploadRejection {
+  /** The file that was not added. */
   file: File;
+  /** The rule that the file breaks: its type, its size or the number of files. */
   reason: FileUploadRejectReason;
 }
 
